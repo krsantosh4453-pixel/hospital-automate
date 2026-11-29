@@ -32,6 +32,14 @@ import '../../features/doctor/ui/queue_board_screen.dart';
 import '../../features/emergency/ui/emergency_screen.dart';
 import '../../features/emergency/ui/emergency_ui.dart';
 import '../../features/emergency/ui/emergency_visit_screen.dart';
+import '../../features/admin/ui/admin_dashboard_screen.dart';
+import '../../features/admin/ui/audit_log_screen.dart';
+import '../../features/admin/ui/emergency_access_screen.dart';
+import '../../features/admin/ui/hospital_setup_screen.dart';
+import '../../features/admin/ui/nurse_duty_screen.dart';
+import '../../features/admin/ui/permissions_screen.dart';
+import '../../features/admin/ui/roles_screen.dart';
+import '../../features/admin/ui/security_screen.dart';
 import '../../features/hospital/ui/hospital_screens.dart';
 import '../../features/ipd/ui/admission_screen.dart';
 import '../../features/ipd/ui/ipd_screen.dart';
@@ -151,6 +159,14 @@ GoRouter buildAppRouter({
     HospitalRoutes.hospitals: (_) => const HospitalOverviewScreen(),
     HospitalRoutes.departments: (_) => const DepartmentsScreen(),
     HospitalRoutes.staff: (_) => const StaffScreen(),
+    AdminRoutes.dashboard: (_) => const AdminDashboardScreen(),
+    AdminRoutes.roles: (_) => const RolesScreen(),
+    AdminRoutes.permissions: (_) => const PermissionsScreen(),
+    AdminRoutes.nurseDuty: (_) => const NurseDutyScreen(),
+    AdminRoutes.audit: (_) => const AuditLogScreen(),
+    AdminRoutes.security: (_) => const SecurityScreen(),
+    AdminRoutes.setup: (_) => const HospitalSetupScreen(),
+    AdminRoutes.emergencyAccess: (_) => const EmergencyAccessScreen(),
   };
   GoRoute rolePage(
     String path,
@@ -247,6 +263,9 @@ GoRouter buildAppRouter({
                 state,
                 StaffModulePage(
                   location: state.uri.path,
+                  // Setup switches to the hospital it creates and must
+                  // keep its step; it reloads its lists itself.
+                  remountOnHospitalSwitch: entry.key != AdminRoutes.setup,
                   child: entry.value(state),
                 ),
               ),
@@ -290,7 +309,7 @@ String? redirectFor(SessionState session, String location) {
   }
   if (patientPage) return AppRoutes.home;
   final match = findNavMatch(location);
-  if (match == null) return null;
+  if (match == null) return _unlistedPageRedirect(session, location);
   final adminBlocked =
       match.group.adminOnly && !adminModules.any(session.canView);
   final moduleBlocked =
@@ -302,6 +321,23 @@ String? redirectFor(SessionState session, String location) {
     ).toString();
   }
   return null;
+}
+
+/// Staff pages no sidebar item covers, with the module that opens them. The
+/// web's ProtectedRoute maps them through its `/admin` prefix to "Users"
+/// (roleRouting.js), which the server grants Admin and Hospital Manager
+/// only (users/role_permissions.py).
+const _unlistedStaffPages = {AdminRoutes.setup: 'Users'};
+
+/// [redirectFor] for a staff path outside the sidebar: Home with
+/// `?denied=` when the role may not view the page's module.
+String? _unlistedPageRedirect(SessionState session, String location) {
+  final module = _unlistedStaffPages[location];
+  if (module == null || session.canView(module)) return null;
+  return Uri(
+    path: AppRoutes.home,
+    queryParameters: {'denied': location},
+  ).toString();
 }
 
 /// The numeric path parameter [name]; 0 (never a real id: the server answers

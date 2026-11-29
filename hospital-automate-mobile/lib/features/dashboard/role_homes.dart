@@ -349,6 +349,7 @@ String roleLabel(AppLocalizations t, String role) => switch (role) {
   'Receptionist' => t.roleReceptionist,
   'Pharmacist' => t.rolePharmacist,
   'Lab Staff' => t.roleLabStaff,
+  'Radiology Staff' => t.roleRadiologyStaff,
   'Blood Bank Staff' => t.roleBloodBankStaff,
   'Billing Staff' => t.roleBillingStaff,
   'Inventory Staff' => t.roleInventoryStaff,

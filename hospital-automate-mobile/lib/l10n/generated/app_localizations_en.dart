@@ -4576,4 +4576,1214 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get labRejectReasonRequired =>
       'Say why the result is wrong (at least 5 characters).';
+
+  @override
+  String get devSignInTitle => 'Development sign-in (temporary)';
+
+  @override
+  String get devSignInIntro =>
+      'Shared mobile number or email and password for every role. Replaced by OTP sign-in later.';
+
+  @override
+  String get devSignInIdentifier => 'Mobile number or email';
+
+  @override
+  String get devSignInPassword => 'Demo password';
+
+  @override
+  String get devSignInRole => 'Sign in as';
+
+  @override
+  String devSignInAs(String role) {
+    return 'Sign in as $role';
+  }
+
+  @override
+  String adminIntro(String hospital) {
+    return 'Staff, structure and activity for $hospital.';
+  }
+
+  @override
+  String get adminSelectHospital => 'Select a hospital to administer.';
+
+  @override
+  String get adminSelectHospitalTitle => 'Select a hospital';
+
+  @override
+  String get adminSelectHospitalBody => 'Choose a hospital in the header.';
+
+  @override
+  String get adminSomeFigures => 'Some figures could not be loaded';
+
+  @override
+  String get adminActiveStaff => 'Active staff';
+
+  @override
+  String adminInTotal(String count) {
+    return '$count in total';
+  }
+
+  @override
+  String get adminInvitePending => 'Invite pending';
+
+  @override
+  String get adminInviteHint => 'Invited, password not set yet';
+
+  @override
+  String adminPatientsRegistered(String total) {
+    return '$total patients registered';
+  }
+
+  @override
+  String get adminAreas => 'Administration areas';
+
+  @override
+  String get adminAreaSetup => 'Hospital setup';
+
+  @override
+  String get adminAreaSetupText => 'New hospital, wards, beds and staff';
+
+  @override
+  String get adminAreaUsersText => 'Invite staff and set roles';
+
+  @override
+  String get adminAreaRolesText => 'What each role is for';
+
+  @override
+  String get adminAreaPermissionsText => 'Module access per role';
+
+  @override
+  String get adminAreaDepartmentsText => 'Clinics and their heads';
+
+  @override
+  String get adminAreaHospitalsText => 'Hospital details';
+
+  @override
+  String get adminAreaDoctorsText => 'Directory and availability';
+
+  @override
+  String get adminAreaNursing => 'Nursing';
+
+  @override
+  String get adminAreaNursingText => 'Nurses and ward work';
+
+  @override
+  String get adminAreaCompounders => 'Compounders';
+
+  @override
+  String get adminAreaCompoundersText => 'Compounder workspace';
+
+  @override
+  String get adminRecentActivity => 'Recent activity';
+
+  @override
+  String get adminFromAudit => 'From the audit trail';
+
+  @override
+  String get adminOpenAudit => 'Open audit log';
+
+  @override
+  String get adminAuditUnavailable => 'Audit trail not available';
+
+  @override
+  String get adminAuditUnavailableBody =>
+      'Only hospital administrators can read the audit trail.';
+
+  @override
+  String get adminNoActivity => 'No recorded activity yet';
+
+  @override
+  String get adminJustNow => 'just now';
+
+  @override
+  String adminMinutesAgo(String count) {
+    return '$count min ago';
+  }
+
+  @override
+  String adminHoursAgo(String count) {
+    return '$count h ago';
+  }
+
+  @override
+  String adminUserId(String id) {
+    return 'user $id';
+  }
+
+  @override
+  String get adminDeliveryTitle => 'Message delivery';
+
+  @override
+  String get adminDeliveryIntro =>
+      'Each attempt to send a notification, with its result.';
+
+  @override
+  String get adminNotForRole => 'Not available for your role';
+
+  @override
+  String get adminDeliveryFailed => 'Could not load deliveries';
+
+  @override
+  String get adminNoDeliveries => 'No messages sent yet';
+
+  @override
+  String get adminVoiceTitle => 'Voice call fallback';
+
+  @override
+  String get adminVoiceIntro =>
+      'Automated calls queued when a text message could not be delivered.';
+
+  @override
+  String get adminVoiceFailed => 'Could not load voice calls';
+
+  @override
+  String get adminNoVoice => 'No voice calls queued';
+
+  @override
+  String get adminRightsTitle => 'Patients\' data requests';
+
+  @override
+  String get adminRightsIntro =>
+      'Requests and complaints under the DPDP Act, answered by their due date.';
+
+  @override
+  String get adminNoRights => 'No open data requests';
+
+  @override
+  String get adminRightsFailed => 'Data requests could not be loaded.';
+
+  @override
+  String get adminOverdue => 'Overdue';
+
+  @override
+  String adminDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get adminAnswer => 'Answer';
+
+  @override
+  String get adminAnswerTitle => 'Answer the request';
+
+  @override
+  String get adminOutcome => 'Outcome';
+
+  @override
+  String get adminInProgress => 'In progress';
+
+  @override
+  String get adminCompleted => 'Completed';
+
+  @override
+  String get adminRefused => 'Refused';
+
+  @override
+  String get adminAnswerToPatient => 'Answer to the patient';
+
+  @override
+  String get adminAnswerHint =>
+      'What was done, or why not (for example a record that must be kept by law).';
+
+  @override
+  String get adminSave => 'Save';
+
+  @override
+  String get adminAnswerRecorded => 'Answer recorded.';
+
+  @override
+  String get adminAnswerFailed => 'The answer was not saved.';
+
+  @override
+  String adminChannelStatus(String channel, String when) {
+    return '$channel · $when';
+  }
+
+  @override
+  String get usersTotal => 'Total Staff';
+
+  @override
+  String get usersActive => 'Active';
+
+  @override
+  String get usersInactive => 'Inactive';
+
+  @override
+  String get usersAllRoles => 'All roles';
+
+  @override
+  String get usersAllStatus => 'All status';
+
+  @override
+  String get usersInvite => 'Invite staff';
+
+  @override
+  String get usersInviteIntro =>
+      'They get a link to set their password, then sign in with the role you choose.';
+
+  @override
+  String get usersFullName => 'Full name';
+
+  @override
+  String get usersMobile => 'Mobile number';
+
+  @override
+  String get usersMobileHint => 'Receives the sign-in code';
+
+  @override
+  String get usersEmail => 'Email';
+
+  @override
+  String get usersEmailHint =>
+      'The invitation is emailed here when email is set up';
+
+  @override
+  String get usersRole => 'Role';
+
+  @override
+  String get usersSpeciality => 'Speciality';
+
+  @override
+  String get usersSpecialityHint =>
+      'Shown when booking; the department is used if left empty';
+
+  @override
+  String get usersDepartment => 'Department';
+
+  @override
+  String get usersDepartmentHint =>
+      'Leave empty to work across all departments';
+
+  @override
+  String get usersAllDepartments => 'All departments';
+
+  @override
+  String get usersSend => 'Send invitation';
+
+  @override
+  String get usersPhoneInvalid =>
+      'Enter a 10-digit mobile number. The sign-in code is sent to it.';
+
+  @override
+  String get usersNameRequired => 'Enter the person\'s full name.';
+
+  @override
+  String usersInviteFor(String name) {
+    return 'Invitation for $name';
+  }
+
+  @override
+  String usersInviteUsername(String username) {
+    return 'Username $username.';
+  }
+
+  @override
+  String get usersEmailed => 'The link was emailed to them.';
+
+  @override
+  String get usersNotEmailed =>
+      'Email is not set up, so send them this link yourself.';
+
+  @override
+  String get usersLinkOnce => 'It works once and expires in a few days.';
+
+  @override
+  String get usersCopyLink => 'Copy link';
+
+  @override
+  String get usersCopied => 'Copied';
+
+  @override
+  String usersAlreadyStaff(String name, String role) {
+    return '$name already has a staff account and was added to this hospital as $role. They sign in with their existing password.';
+  }
+
+  @override
+  String get usersManage => 'Manage';
+
+  @override
+  String usersRoleChanged(String name, String role) {
+    return '$name is now $role.';
+  }
+
+  @override
+  String usersDeptChanged(String name, String department) {
+    return '$name now works in $department.';
+  }
+
+  @override
+  String usersAllDeptChanged(String name) {
+    return '$name now works across all departments.';
+  }
+
+  @override
+  String get usersRemoveAccess => 'Remove access';
+
+  @override
+  String get usersRestoreAccess => 'Restore access';
+
+  @override
+  String usersRemoveConfirm(String name) {
+    return 'Remove $name\'s access to this hospital?';
+  }
+
+  @override
+  String usersRestored(String name) {
+    return '$name can sign in to this hospital again.';
+  }
+
+  @override
+  String usersRemoved(String name) {
+    return '$name\'s access was removed.';
+  }
+
+  @override
+  String get usersNewLink => 'New link';
+
+  @override
+  String usersNewLinkNotice(String name) {
+    return 'New invitation link for $name is below.';
+  }
+
+  @override
+  String get usersNotSaved => 'The change was not saved.';
+
+  @override
+  String get usersInviteFailed => 'The invitation was not sent.';
+
+  @override
+  String get usersInvitePendingTotal => 'Invite Pending';
+
+  @override
+  String get roleDescAdmin =>
+      'Full administration of this hospital, including staff and settings';
+
+  @override
+  String get roleDescHospitalManager =>
+      'Hospital operations, staff (except Admins), billing and reports';
+
+  @override
+  String get roleDescDoctor =>
+      'Consultations, diagnoses, prescriptions, orders, AI notes, discharge summaries';
+
+  @override
+  String get roleDescNurse =>
+      'Vitals, nursing notes and assessments, MAR, sample collection, IPD and ER care';
+
+  @override
+  String get roleDescReceptionist =>
+      'Patient registration, appointments, queue and OPD billing';
+
+  @override
+  String get roleDescPharmacist =>
+      'Medicines, stock, dispensing and pharmacy sales';
+
+  @override
+  String get roleDescCompounder =>
+      'Medicine preparation and dispensing support';
+
+  @override
+  String get roleDescLabStaff =>
+      'Sample handling, result entry, verification and release';
+
+  @override
+  String get roleDescRadiologyStaff =>
+      'Imaging schedule, studies performed and images attached';
+
+  @override
+  String get roleDescBillingStaff =>
+      'Invoices, payments, refunds and insurance claims';
+
+  @override
+  String get roleDescInventoryStaff =>
+      'Suppliers, purchase orders, goods receipt and stock';
+
+  @override
+  String get roleDescBloodBankStaff => 'Blood inventory, requests and issue';
+
+  @override
+  String get permDescAdmin =>
+      'Full system access to all modules and administration';
+
+  @override
+  String get permDescDoctor =>
+      'Access to patients, consultations, appointments, lab results and prescriptions';
+
+  @override
+  String get permDescNurse =>
+      'Manage patient vitals, queue triage, and view appointments';
+
+  @override
+  String get permDescCompounder =>
+      'Dispense medicines, manage stock and pharmacy orders';
+
+  @override
+  String get permDescReceptionist =>
+      'Patient registration, token generation, appointments, and billing';
+
+  @override
+  String get permDescPharmacist =>
+      'Manage pharmacy inventory, sales, and dispensing';
+
+  @override
+  String get permDescLabStaff => 'Manage laboratory tests and results';
+
+  @override
+  String get permDescRadiologyStaff =>
+      'Schedule and perform imaging studies and attach images';
+
+  @override
+  String get permDescBloodBankStaff =>
+      'Manage blood inventory, requests, and transactions';
+
+  @override
+  String get permDescBillingStaff =>
+      'Manage invoices, payments, and insurance claims';
+
+  @override
+  String get permDescInventoryStaff => 'Manage procurement and stock';
+
+  @override
+  String get permDescHospitalManager =>
+      'Hospital-level administration and oversight';
+
+  @override
+  String get roleRadiologyStaff => 'Radiology Staff';
+
+  @override
+  String get rolesIntro =>
+      'The server enforces these roles for each hospital membership. Assign roles to people on the Users page.';
+
+  @override
+  String rolesActive(String count) {
+    return '$count active';
+  }
+
+  @override
+  String get rolesCountsFailed => 'Staff counts unavailable.';
+
+  @override
+  String get rolesMatrix => 'Access Matrix';
+
+  @override
+  String get rolesMatrixHint =>
+      'R = read, RW = read and write. Patients see only their own released records.';
+
+  @override
+  String get rolesModule => 'Module';
+
+  @override
+  String get permIntro =>
+      'What each role can see and do in this hospital system.';
+
+  @override
+  String get permBuiltInTitle => 'Roles are built in';
+
+  @override
+  String get permBuiltInAdmin =>
+      'These rules are part of the application, and the server checks every request against them. At this hospital you can make a module view only or turn it off for a role; you cannot give a role more than it has. To change what one person can do, give them a different role under Users.';
+
+  @override
+  String get permBuiltInReadOnly =>
+      'These rules are part of the application, and the server checks every request against them. They cannot be edited here. To change what a person can do, give them a different role for that hospital under Users.';
+
+  @override
+  String get permAtHospital => 'At this hospital';
+
+  @override
+  String get permBuiltIn => 'Built-in';
+
+  @override
+  String get permViewOnly => 'View only';
+
+  @override
+  String get permNoAccess => 'No access';
+
+  @override
+  String get permAllowed => 'Allowed';
+
+  @override
+  String get permNotAllowed => 'Not allowed';
+
+  @override
+  String get permAdminFull =>
+      'Admin has full access to every module of their hospital.';
+
+  @override
+  String permNotListed(String name) {
+    return 'Modules not listed are not available to $name.';
+  }
+
+  @override
+  String permSaved(String role, String module) {
+    return 'Saved for $role: $module.';
+  }
+
+  @override
+  String get permSaveFailed => 'Could not save the restriction.';
+
+  @override
+  String deptIntroHospital(String hospital) {
+    return 'Departments and clinics of $hospital.';
+  }
+
+  @override
+  String get deptAdd => 'Add department';
+
+  @override
+  String get deptAddTitle => 'Add Department';
+
+  @override
+  String get deptEditTitle => 'Edit Department';
+
+  @override
+  String get deptUpdate => 'Update Department';
+
+  @override
+  String get deptEdit => 'Edit';
+
+  @override
+  String get deptName => 'Department Name';
+
+  @override
+  String get deptCode => 'Code';
+
+  @override
+  String get deptHeadOf => 'Head of Department';
+
+  @override
+  String get deptNotAssigned => 'Not assigned';
+
+  @override
+  String get deptDescriptionField => 'Description';
+
+  @override
+  String get deptStatus => 'Status';
+
+  @override
+  String get deptTotal => 'Total Departments';
+
+  @override
+  String get deptDoctorsAssigned => 'Doctors Assigned';
+
+  @override
+  String get deptSearch => 'Search by name, code or head';
+
+  @override
+  String get deptAllStatus => 'All Status';
+
+  @override
+  String get deptNameRequired => 'Please enter department name';
+
+  @override
+  String get deptSaveFailed => 'Department was not saved.';
+
+  @override
+  String get deptStatusFailed => 'Status was not changed.';
+
+  @override
+  String get deptNoneYet => 'No departments yet.';
+
+  @override
+  String get hospListAdd => 'Add hospital';
+
+  @override
+  String get hospAddTitle => 'Add Hospital';
+
+  @override
+  String get hospEditTitle => 'Edit Hospital';
+
+  @override
+  String get hospUpdate => 'Update Hospital';
+
+  @override
+  String get hospFormIntro => 'Enter hospital information';
+
+  @override
+  String get hospTotal => 'Total Hospitals';
+
+  @override
+  String get hospActiveTotal => 'Active Hospitals';
+
+  @override
+  String get hospGovernment => 'Government';
+
+  @override
+  String get hospPrivate => 'Private';
+
+  @override
+  String get hospSearch => 'Search hospital...';
+
+  @override
+  String get hospAllTypes => 'All Types';
+
+  @override
+  String get hospNoneFound => 'No hospitals found';
+
+  @override
+  String get hospDelete => 'Delete';
+
+  @override
+  String get hospDeleteConfirm =>
+      'Are you sure you want to delete this hospital?';
+
+  @override
+  String get hospNameLabel => 'Hospital Name';
+
+  @override
+  String get hospCodeLabel => 'Hospital Code';
+
+  @override
+  String get hospCodeHint => 'Example: CHB001';
+
+  @override
+  String get hospUhidPrefix => 'UHID prefix';
+
+  @override
+  String hospUhidHint(String example) {
+    return 'Letters and digits. New patients get UHIDs like $example. Blank uses the hospital code.';
+  }
+
+  @override
+  String get hospGrievanceTitle => 'Grievance officer (data protection)';
+
+  @override
+  String get hospGrievanceName => 'Grievance officer name';
+
+  @override
+  String get hospGrievanceEmail => 'Grievance officer email';
+
+  @override
+  String get hospGrievancePhone => 'Grievance officer phone';
+
+  @override
+  String get hospAddressLabel => 'Address';
+
+  @override
+  String get hospContactNumber => 'Contact Number';
+
+  @override
+  String get hospEmailLabel => 'Email';
+
+  @override
+  String get hospTypeLabel => 'Hospital Type';
+
+  @override
+  String get hospNameRequired => 'Please enter hospital name';
+
+  @override
+  String get hospCodeRequired => 'Please enter hospital code';
+
+  @override
+  String get hospPhoneInvalid => 'Please enter valid 10 digit phone number';
+
+  @override
+  String get hospSaveFailed => 'Could not save the hospital.';
+
+  @override
+  String get hospDeleteFailed => 'Could not delete the hospital.';
+
+  @override
+  String get hospStatusFailed => 'Could not change the hospital status.';
+
+  @override
+  String hospCounts(String departments, String doctors, String nurses) {
+    return '$departments departments · $doctors doctors · $nurses nurses';
+  }
+
+  @override
+  String dutyIntro(String hospital) {
+    return 'Ward and shift duty of $hospital. A nurse sees the patients of their own duty.';
+  }
+
+  @override
+  String dutyUnlinked(String names) {
+    return 'Not linked to a staff login, so they see no ward patients yet: $names. Set each nurse\'s email to their login email on the Nursing page.';
+  }
+
+  @override
+  String get dutyAssignTitle => 'Assign duty';
+
+  @override
+  String get dutyAssignIntro =>
+      'One nurse, one ward, one shift of the chosen day.';
+
+  @override
+  String get dutyDate => 'Date';
+
+  @override
+  String get dutyNurse => 'Nurse';
+
+  @override
+  String get dutyWard => 'Ward';
+
+  @override
+  String get dutyShift => 'Shift';
+
+  @override
+  String get dutyMorning => 'Morning';
+
+  @override
+  String get dutyEvening => 'Evening';
+
+  @override
+  String get dutyNight => 'Night';
+
+  @override
+  String get dutyAssign => 'Assign';
+
+  @override
+  String dutyOn(String day) {
+    return 'Duty on $day';
+  }
+
+  @override
+  String get dutyNone => 'No duty assigned for this day.';
+
+  @override
+  String get dutyOnDuty => 'On duty';
+
+  @override
+  String get dutyCancelled => 'Cancelled';
+
+  @override
+  String get dutyCancel => 'Cancel';
+
+  @override
+  String get dutyRestore => 'Restore';
+
+  @override
+  String get dutyAssigned => 'Duty assigned.';
+
+  @override
+  String get dutyLoadFailed => 'Could not load the duty roster.';
+
+  @override
+  String get dutyAssignFailed => 'Could not assign the duty.';
+
+  @override
+  String get dutyChangeFailed => 'Could not change the duty.';
+
+  @override
+  String get dutyNoWards => 'No wards yet. Add wards under Hospital setup.';
+
+  @override
+  String auditIntroHospital(String hospital) {
+    return 'Every recorded change at $hospital, newest first. Read only.';
+  }
+
+  @override
+  String get auditIntro => 'Every recorded change, newest first. Read only.';
+
+  @override
+  String get auditAction => 'Action';
+
+  @override
+  String get auditRecordType => 'Record type';
+
+  @override
+  String get auditUser => 'User';
+
+  @override
+  String get auditFrom => 'From';
+
+  @override
+  String get auditTo => 'To';
+
+  @override
+  String get auditActionHint => 'e.g. delete';
+
+  @override
+  String get auditModelHint => 'e.g. Patient';
+
+  @override
+  String get auditUserHint => 'username';
+
+  @override
+  String get auditClear => 'Clear';
+
+  @override
+  String get auditRemoved => 'Removed records';
+
+  @override
+  String get auditApply => 'Apply filters';
+
+  @override
+  String get auditNoMatch => 'No matching activity';
+
+  @override
+  String get auditForbidden =>
+      'Only this hospital\'s administrators can read the audit trail.';
+
+  @override
+  String get auditSystem => 'system';
+
+  @override
+  String get auditReason => 'Reason';
+
+  @override
+  String get auditValuesBefore => 'Values before';
+
+  @override
+  String auditPageOf(String page, String pages, String count) {
+    return 'Page $page of $pages · $count records';
+  }
+
+  @override
+  String get auditNext => 'Next';
+
+  @override
+  String get auditPrevious => 'Previous';
+
+  @override
+  String get auditAnyDate => 'Any date';
+
+  @override
+  String auditIp(String ip) {
+    return 'IP $ip';
+  }
+
+  @override
+  String get secTitle => 'Security settings';
+
+  @override
+  String get secIntro =>
+      'Sessions, sign-ins, permissions and alerts for this hospital. Read only.';
+
+  @override
+  String secAlertCount(String count) {
+    return '$count security alert(s)';
+  }
+
+  @override
+  String get secNoAlerts => 'No security alerts';
+
+  @override
+  String get secVerifiedRequired =>
+      'Doctors sign only after their registration is verified.';
+
+  @override
+  String secUnverified(String count) {
+    return '$count doctor(s) not yet verified; verification is not required yet.';
+  }
+
+  @override
+  String get secAlerts => 'Security alerts';
+
+  @override
+  String get secAlertsEmpty => 'Nothing needs attention.';
+
+  @override
+  String get secSessions => 'Active sessions';
+
+  @override
+  String get secSessionsEmpty => 'No staff member is signed in.';
+
+  @override
+  String get secSignIns => 'Sign-in history (30 days)';
+
+  @override
+  String get secSignInsEmpty => 'No sign-ins recorded.';
+
+  @override
+  String get secStaff => 'Staff permissions';
+
+  @override
+  String get secStaffEmpty => 'No staff.';
+
+  @override
+  String secSignedInLast(String signedIn, String lastUsed) {
+    return 'Signed in $signedIn · last used $lastUsed';
+  }
+
+  @override
+  String get secServer => 'Server configuration (platform staff)';
+
+  @override
+  String secWeak(String weak) {
+    return '$weak setting(s) are not suitable for production';
+  }
+
+  @override
+  String get secAllGood =>
+      'All checked settings are at their recommended values';
+
+  @override
+  String get secRecommended => 'Recommended';
+
+  @override
+  String get secNotProduction => 'Not for production';
+
+  @override
+  String get secInformation => 'Information';
+
+  @override
+  String get secOn => 'On';
+
+  @override
+  String get secOff => 'Off';
+
+  @override
+  String get secForbidden =>
+      'Only this hospital\'s Admin can see its security overview.';
+
+  @override
+  String get secUnavailable => 'Security settings not available';
+
+  @override
+  String get setupTitle => 'Hospital setup';
+
+  @override
+  String get setupIntro =>
+      'Add a hospital, its departments, wards and beds, and invite its staff with their roles.';
+
+  @override
+  String get setupStepHospital => 'Hospital';
+
+  @override
+  String get setupStepDepartments => 'Departments';
+
+  @override
+  String get setupStepWards => 'Wards & beds';
+
+  @override
+  String get setupStepStaff => 'Staff';
+
+  @override
+  String setupStepLabel(String number, String title) {
+    return '$number. $title';
+  }
+
+  @override
+  String setupSettingUp(String hospital) {
+    return 'Setting up $hospital. Continue to add its departments, wards and staff.';
+  }
+
+  @override
+  String get setupAddNew => 'Add a new hospital instead';
+
+  @override
+  String get setupOnlyAdmin => 'Only an Admin can add a hospital';
+
+  @override
+  String get setupOnlyAdminBody =>
+      'Ask your platform administrator for an Admin account, or for a hospital to be added for you.';
+
+  @override
+  String get setupBecomeAdmin => 'You become the Admin of the new hospital.';
+
+  @override
+  String get setupHospitalName => 'Hospital name';
+
+  @override
+  String get setupRegCode => 'Registration code';
+
+  @override
+  String get setupRegCodeHint => 'Short code shown in lists, e.g. CCH01';
+
+  @override
+  String get setupType => 'Type';
+
+  @override
+  String get setupTrust => 'Trust';
+
+  @override
+  String get setupPhone => 'Phone';
+
+  @override
+  String get setupCity => 'City';
+
+  @override
+  String get setupState => 'State';
+
+  @override
+  String get setupPhoneInvalid =>
+      'Enter a 10-digit phone number, or leave it empty.';
+
+  @override
+  String get setupCreateHospital => 'Create hospital';
+
+  @override
+  String get setupCreateFailed => 'The hospital was not created.';
+
+  @override
+  String get setupDeptName => 'Department name';
+
+  @override
+  String get setupDeptHint => 'e.g. General Medicine';
+
+  @override
+  String get setupAdd => 'Add';
+
+  @override
+  String get setupDeptFailed => 'The department was not added.';
+
+  @override
+  String get setupNoDepts => 'No departments yet.';
+
+  @override
+  String get setupNoWards => 'No wards yet.';
+
+  @override
+  String setupWardCreated(String name, String rooms, String beds) {
+    return '$name was created with $rooms rooms and $beds beds.';
+  }
+
+  @override
+  String get setupWardName => 'Ward name';
+
+  @override
+  String get setupWardHint => 'e.g. General Ward A';
+
+  @override
+  String get setupWardType => 'Ward type';
+
+  @override
+  String get setupRoomsBeds => 'Rooms and beds';
+
+  @override
+  String setupRoom(String number) {
+    return 'Room $number';
+  }
+
+  @override
+  String get setupBeds => 'Beds';
+
+  @override
+  String get setupAddRoom => 'Add room';
+
+  @override
+  String setupRemoveRoom(String number) {
+    return 'Remove room $number';
+  }
+
+  @override
+  String get setupRoomRequired => 'Give every room a number or name.';
+
+  @override
+  String setupCreateWard(String count) {
+    return 'Create ward with $count beds';
+  }
+
+  @override
+  String get setupWardFailed => 'The ward was not saved.';
+
+  @override
+  String get setupBedsLater =>
+      'Beds can be renamed or put under maintenance later on the IPD page.';
+
+  @override
+  String get setupInvitedOne =>
+      '1 person was invited. Manage everyone\'s roles on the Users page.';
+
+  @override
+  String setupInvitedMany(String count) {
+    return '$count people were invited. Manage everyone\'s roles on the Users page.';
+  }
+
+  @override
+  String get setupBack => 'Back';
+
+  @override
+  String get setupNext => 'Next';
+
+  @override
+  String get setupFinish => 'Finish';
+
+  @override
+  String get bgTitle => 'Emergency access';
+
+  @override
+  String get bgIntro =>
+      'Break-glass access to patients outside a clinician\'s care, with the reason and review.';
+
+  @override
+  String get bgSelectHospital => 'Select a hospital';
+
+  @override
+  String get bgNotForRoleBody =>
+      'Doctors and Nurses open emergency access; Admins and Hospital Managers review it.';
+
+  @override
+  String get bgOpenTitle => 'Open emergency access';
+
+  @override
+  String get bgOpenIntro =>
+      'For a patient outside your care who needs you now. Access is time-limited, every record you open is logged, and an administrator reviews it.';
+
+  @override
+  String get bgPatientNumber => 'Patient number';
+
+  @override
+  String get bgReason => 'Reason';
+
+  @override
+  String bgReasonHint(String count) {
+    return 'At least $count characters.';
+  }
+
+  @override
+  String get bgPatientInvalid => 'Enter the patient number, for example P012.';
+
+  @override
+  String bgReasonShort(String count) {
+    return 'Describe the emergency in at least $count characters.';
+  }
+
+  @override
+  String get bgOpen => 'Open access';
+
+  @override
+  String get bgYours => 'Your emergency access';
+
+  @override
+  String bgGrantsAt(String hospital) {
+    return 'Grants at $hospital';
+  }
+
+  @override
+  String get bgAwaiting => 'Awaiting review';
+
+  @override
+  String get bgAll => 'All';
+
+  @override
+  String get bgNothingAwaiting => 'Nothing awaiting review';
+
+  @override
+  String get bgNone => 'No emergency access yet';
+
+  @override
+  String get bgActive => 'Active';
+
+  @override
+  String get bgEnded => 'Ended';
+
+  @override
+  String get bgExpired => 'Expired';
+
+  @override
+  String bgUntil(String opened, String until) {
+    return '$opened until $until';
+  }
+
+  @override
+  String get bgEndNow => 'End now';
+
+  @override
+  String get bgReview => 'Review';
+
+  @override
+  String get bgReviewTitle => 'Review emergency access';
+
+  @override
+  String get bgReviewNote => 'Review note (what you checked)';
+
+  @override
+  String get bgSignOff => 'Sign off';
+
+  @override
+  String bgReviewedBy(String name) {
+    return 'Reviewed by $name';
+  }
 }

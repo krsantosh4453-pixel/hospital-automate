@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../features/admin/data/admin_repository.dart';
 import '../features/ai/data/ai_repository.dart';
 import '../features/ai/data/scribe_recorder.dart';
 import '../features/auth/auth_service.dart';
@@ -46,6 +47,7 @@ class AppServices {
     this.receptionOverride,
     this.clinicalWorkOverride,
     this.scribeRecorderFactory,
+    this.adminOverride,
   });
 
   final ApiConfig config;
@@ -107,6 +109,13 @@ class AppServices {
   /// bill and the patient's history (Prompt 3). Holds no state.
   ClinicalWorkRepository get clinicalWork =>
       clinicalWorkOverride ?? ApiClinicalWorkRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [admin]).
+  final AdminRepository? adminOverride;
+
+  /// Audit trail, message logs and data requests (Administration pages).
+  /// Optional for the same reason as [ai]; the repository holds no state.
+  AdminRepository get admin => adminOverride ?? ApiAdminRepository(api);
 
   /// Tests pass a fake microphone here.
   final ScribeRecorder Function()? scribeRecorderFactory;

@@ -315,4 +315,20 @@ class FakeAuthRepository implements AuthRepository {
   @override
   Future<void> revokeSession(String sessionId) =>
       _answer('revokeSession:$sessionId', null, () {});
+
+  /// Off by default, as on any server without DEV_LOGIN_* settings, so the
+  /// development panel stays hidden in every other test.
+  DevLoginStatus devStatus = DevLoginStatus.disabled;
+  Object? devStatusError;
+  Object? devLoginError;
+
+  @override
+  Future<DevLoginStatus> devLoginStatus() =>
+      _answer('devLoginStatus', devStatusError, () => devStatus);
+
+  @override
+  Future<AuthTokens> devLogin(String identifier, String password, String role) {
+    sent.add({'identifier': identifier, 'password': password, 'role': role});
+    return _answer('devLogin:$role', devLoginError, nextTokens);
+  }
 }

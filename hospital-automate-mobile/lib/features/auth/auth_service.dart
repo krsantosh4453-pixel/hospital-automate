@@ -168,6 +168,13 @@ class AuthService implements TokenRefreshHandler {
     await _session.selectHospital(hospitalId);
   }
 
+  /// Reloads the signed-in staff session (a hospital was just created for
+  /// this login) and selects [hospitalId] when given.
+  Future<void> reloadSession({int? hospitalId}) async {
+    await _loadSession();
+    if (hospitalId != null) await _session.selectHospital(hospitalId);
+  }
+
   Future<OtpDelivery> requestEmailOtp(String email) =>
       _repository.requestEmailOtp(email);
 
@@ -187,6 +194,27 @@ class AuthService implements TokenRefreshHandler {
       completeSignIn(
         await _repository.proxyLogin(ticket, grant.id, await deviceInfo()),
       );
+
+  // ---- Development sign-in (temporary) -----------------------------------
+
+  /// Whether this server offers the development sign-in. Any failure (404
+  /// on servers without it, no network) means no panel.
+  Future<DevLoginStatus> devLoginStatus() async {
+    try {
+      return await _repository.devLoginStatus();
+    } on ApiException {
+      return DevLoginStatus.disabled;
+    }
+  }
+
+  /// Opens the demo account of [role] with the shared development login.
+  Future<void> devSignIn(
+    String identifier,
+    String password,
+    String role,
+  ) async => completeSignIn(
+    await _repository.devLogin(identifier.trim(), password, role),
+  );
 
   // ---- Google (patients) ------------------------------------------------
 

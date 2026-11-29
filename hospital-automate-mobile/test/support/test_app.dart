@@ -11,6 +11,7 @@ import 'package:hms_mobile/core/network/api_client.dart';
 import 'package:hms_mobile/core/network/backend_health.dart';
 import 'package:hms_mobile/core/security/session_controller.dart';
 import 'package:hms_mobile/core/security/token_store.dart';
+import 'package:hms_mobile/features/admin/data/admin_repository.dart';
 import 'package:hms_mobile/features/ai/data/ai_repository.dart';
 import 'package:hms_mobile/features/ai/data/scribe_recorder.dart';
 import 'package:hms_mobile/features/auth/auth_repository.dart';
@@ -28,6 +29,7 @@ import 'package:hms_mobile/features/hospital/data/hospital_repository.dart';
 import 'package:hms_mobile/features/ipd/data/ipd_repository.dart';
 import 'package:hms_mobile/features/patient/data/patient_repository.dart';
 
+import 'fake_admin_repository.dart';
 import 'fake_auth_repository.dart';
 import 'fake_doctor_repository.dart';
 import 'fake_patient_repository.dart';
@@ -117,6 +119,7 @@ AppServices testServices({
   ReceptionRepository? reception,
   ClinicalWorkRepository? clinicalWork,
   ScribeRecorder Function()? scribeRecorder,
+  AdminRepository? admin,
 }) {
   final store = tokenStore ?? InMemoryTokenStore();
   final controller = SessionController(tokenStore: store, initial: session);
@@ -161,6 +164,7 @@ AppServices testServices({
     aiOverride: ai ?? FakeAiRepository(),
     receptionOverride: reception,
     clinicalWorkOverride: clinicalWork,
+    adminOverride: admin ?? FakeAdminRepository(),
     scribeRecorderFactory: scribeRecorder ?? FakeScribeRecorder.new,
   );
 }

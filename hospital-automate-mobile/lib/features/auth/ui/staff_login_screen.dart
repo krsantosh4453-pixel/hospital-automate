@@ -13,6 +13,7 @@ import '../auth_errors.dart';
 import '../auth_models.dart';
 import '../auth_service.dart';
 import 'auth_card.dart';
+import 'dev_login_panel.dart';
 
 enum _Step { credentials, code, resetRequest, resetConfirm }
 
@@ -186,6 +187,7 @@ class _StaffLoginScreenState extends State<StaffLoginScreen> {
   }
 
   List<Widget> _credentials(AppLocalizations t) => [
+    const DevLoginPanel(),
     HmsTextField(
       label: t.usernameOrEmail,
       controller: _username,

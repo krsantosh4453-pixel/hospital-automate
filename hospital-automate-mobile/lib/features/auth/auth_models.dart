@@ -50,6 +50,35 @@ class StaffLoginOptions {
   bool get tryOtp => otpRequired || otpAvailable;
 }
 
+/// `GET auth/dev/login/`: the server's temporary development sign-in
+/// (DevLoginPanel.jsx). The server offers it only with DEBUG and the
+/// DEV_LOGIN_* settings; anywhere else it answers 404 and the panel hides.
+@immutable
+class DevLoginStatus {
+  const DevLoginStatus({required this.enabled, this.roles = const []});
+
+  factory DevLoginStatus.fromJson(Object? json) {
+    final map = json is Map ? json : const {};
+    final roles = map['roles'];
+    return DevLoginStatus(
+      enabled: map['enabled'] == true,
+      roles: roles is List
+          ? List.unmodifiable(roles.whereType<String>())
+          : const [],
+    );
+  }
+
+  static const disabled = DevLoginStatus(enabled: false);
+
+  final bool enabled;
+
+  /// Role names as the server spells them ("Doctor", "Patient", ...).
+  final List<String> roles;
+
+  /// Whether to show the panel: switched on with at least one role.
+  bool get available => enabled && roles.isNotEmpty;
+}
+
 /// `staff/login/otp/start/`: a code was sent; [challenge] proves the
 /// password step and is held in memory only until the code is entered.
 @immutable
