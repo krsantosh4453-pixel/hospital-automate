@@ -1,5 +1,6 @@
 from datetime import date, datetime, time, timedelta
 
+from django.conf import settings
 from django.db import IntegrityError, transaction
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
@@ -28,7 +29,8 @@ from users.permissions import (
     parse_hospital_id,
 )
 
-# Online booking by patients: 15-minute OPD slots between these times.
+# Online booking by patients: 15-minute OPD slots between these times, unless
+# APPOINTMENT_DAY_START / APPOINTMENT_DAY_END are set (only the e2e settings do).
 SLOT_START = time(9, 0)
 SLOT_END = time(17, 0)
 SLOT_MINUTES = 15
@@ -45,8 +47,9 @@ def _hospital_now():
 
 
 def _day_slots():
-    slots, current = [], datetime.combine(date.today(), SLOT_START)
-    end = datetime.combine(date.today(), SLOT_END)
+    start = getattr(settings, "APPOINTMENT_DAY_START", SLOT_START)
+    slots, current = [], datetime.combine(date.today(), start)
+    end = datetime.combine(date.today(), getattr(settings, "APPOINTMENT_DAY_END", SLOT_END))
     while current < end:
         slots.append(current.time())
         current += timedelta(minutes=SLOT_MINUTES)

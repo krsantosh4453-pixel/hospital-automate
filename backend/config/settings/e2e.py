@@ -8,6 +8,7 @@ a real server.
 """
 
 import os
+from datetime import time
 
 # development.py refuses to start without these; the e2e server needs no real ones.
 os.environ.setdefault("DJANGO_SECRET_KEY", "e2e-only-not-a-secret")
@@ -41,6 +42,12 @@ DEV_LOGIN_ENABLED = False
 AI_SCRIBE_ENABLED = False
 FHIR_ENABLED = HL7_ENABLED = ABDM_ENABLED = False
 CELERY_TASK_ALWAYS_EAGER = True
+
+# Booking slots all day (a real hospital keeps 09:00-17:00): the fresh-hospital
+# journey books, checks in and treats a patient "today" whenever CI runs. Only
+# the last quarter hour of the hospital's day has no slot left.
+APPOINTMENT_DAY_START = time(0, 0)
+APPOINTMENT_DAY_END = time(23, 59)
 
 RATE_LIMIT_ENABLED = False
 REST_FRAMEWORK["DEFAULT_THROTTLE_CLASSES"] = []  # noqa: F405
