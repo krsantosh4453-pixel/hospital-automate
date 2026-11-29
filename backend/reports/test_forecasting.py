@@ -7,6 +7,7 @@ from django.test import SimpleTestCase, TestCase
 from django.utils import timezone
 
 from billing.models import Invoice, Payment
+from config.hospital_time import hospital_today, hospital_tz
 from hospital.models import Hospital
 from patients.models import Patient
 from reports.forecasting import ForecastingService
@@ -14,13 +15,16 @@ from reports.forecasting import ForecastingService
 HISTORY_DAYS = 21
 
 
+# The service counts the hospital's days (India), not the server's (UTC): build
+# the history on the same calendar, or one day goes missing between 18:30 and
+# midnight UTC, when the two dates differ.
 def at_noon(day, minute=0):
-    return timezone.make_aware(datetime.combine(day, time(12, minute)))
+    return timezone.make_aware(datetime.combine(day, time(12, minute)), hospital_tz())
 
 
 def weekly_series(days=HISTORY_DAYS):
     """Mondays 10, every other day 2, ending yesterday."""
-    end = timezone.localdate() - timedelta(days=1)
+    end = hospital_today() - timedelta(days=1)
     start = end - timedelta(days=days - 1)
     return [(start + timedelta(days=i), 10.0 if (start + timedelta(days=i)).weekday() == 0 else 2.0)
             for i in range(days)]
@@ -67,7 +71,7 @@ class ForecastMethodTests(SimpleTestCase):
                 self.assertEqual(error, "INSUFFICIENT DATA FOR RELIABLE FORECAST")
 
     def test_flat_history_gives_flat_trend(self):
-        series = [(timezone.localdate() - timedelta(days=i), 4.0) for i in range(20, 0, -1)]
+        series = [(hospital_today() - timedelta(days=i), 4.0) for i in range(20, 0, -1)]
         result, error = self.service._linear_trend(series, forecast_days=3)
         self.assertIsNone(error)
         self.assertEqual(result["forecast"], [4.0, 4.0, 4.0])
@@ -81,7 +85,7 @@ class DailySeriesTests(TestCase):
     def setUpTestData(cls):
         cls.hospital = Hospital.objects.create(name="Synthetic Forecast Hospital", is_active=True)
         cls.service = ForecastingService(cls.hospital.id)
-        cls.days = [timezone.localdate() - timedelta(days=i) for i in range(HISTORY_DAYS, 0, -1)]
+        cls.days = [hospital_today() - timedelta(days=i) for i in range(HISTORY_DAYS, 0, -1)]
 
     def test_three_registrations_a_day_count_as_three(self):
         for d_index, day in enumerate(self.days):
