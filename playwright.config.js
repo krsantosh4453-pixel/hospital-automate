@@ -12,6 +12,10 @@ const DB_PATH = process.env.E2E_DB_PATH || "e2e.sqlite3"
 const OTP_LOG = "e2e-otp.log"
 const BACKEND_PORT = 8020
 const FRONTEND_PORT = 5185
+// One id for the whole run. Set here, in the runner, so every worker inherits
+// it: a worker restarted after a failure would otherwise invent a new id, and
+// final-validation.spec.js derives its accounts' passwords from it.
+process.env.FINAL_RUN_ID = process.env.FINAL_RUN_ID || `FV${Date.now().toString(36).toUpperCase()}`
 
 export default defineConfig({
   testDir: "e2e",

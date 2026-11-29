@@ -12,6 +12,8 @@ import os
 # development.py refuses to start without these; the e2e server needs no real ones.
 os.environ.setdefault("DJANGO_SECRET_KEY", "e2e-only-not-a-secret")
 os.environ.setdefault("GOOGLE_CLIENT_ID", "e2e-google-client")
+# The fresh-hospital journey signs a new Admin up; e2e/final-validation.spec.js uses the same code.
+os.environ.setdefault("ADMIN_INVITE_CODE", "e2e-admin-invite")
 
 from .development import *  # noqa: E402,F403,F401
 

@@ -17,7 +17,8 @@ const STATE = join(tmpdir(), "hms-final-validation-state.json")
 const SESSION = join(tmpdir(), "hms-final-validation-patient.json")
 const RUN = process.env.FINAL_RUN_ID || `FV${Date.now().toString(36).toUpperCase()}`
 const PASS = `Synth-${RUN}-pw1`
-const ADMIN_CODE = process.env.ADMIN_INVITE_CODE || ""
+// The e2e backend's own throwaway code (backend/config/settings/e2e.py) unless one is given.
+const ADMIN_CODE = process.env.ADMIN_INVITE_CODE || "e2e-admin-invite"
 
 test.describe.configure({ mode: "default" })
 
