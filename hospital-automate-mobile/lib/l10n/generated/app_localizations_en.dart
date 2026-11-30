@@ -7264,4 +7264,126 @@ class AppLocalizationsEn extends AppLocalizations {
   String phVerified(String rx) {
     return '$rx verified; it can now be dispensed.';
   }
+
+  @override
+  String invIntro(String hospital) {
+    return 'Stock levels for $hospital.';
+  }
+
+  @override
+  String get invTabStock => 'Stock';
+
+  @override
+  String invTabSuppliers(String count) {
+    return 'Suppliers ($count)';
+  }
+
+  @override
+  String get invItems => 'Items';
+
+  @override
+  String get invUnits => 'Units in stock';
+
+  @override
+  String get invLow => 'Low stock';
+
+  @override
+  String get invOut => 'Out of stock';
+
+  @override
+  String get invSearch => 'Search by item, category or supplier';
+
+  @override
+  String get invNone => 'No items match';
+
+  @override
+  String get invInStock => 'In Stock';
+
+  @override
+  String get invLowStock => 'Low Stock';
+
+  @override
+  String get invOutOfStock => 'Out of Stock';
+
+  @override
+  String invItemLine(String quantity, String unit, String reorder) {
+    return '$quantity $unit · reorder at $reorder';
+  }
+
+  @override
+  String get invUpdateStock => 'Update stock';
+
+  @override
+  String get invAddStock => 'Add stock';
+
+  @override
+  String get invRemoveStock => 'Remove stock';
+
+  @override
+  String get invQuantity => 'Quantity';
+
+  @override
+  String get invReason => 'Reason';
+
+  @override
+  String get invReasonHint => 'Manual stock update';
+
+  @override
+  String get invQtyPositive => 'Quantity must be greater than 0.';
+
+  @override
+  String invOnlyAvailable(String quantity, String unit) {
+    return 'Only $quantity $unit available.';
+  }
+
+  @override
+  String invUpdated(String name) {
+    return '$name stock updated successfully.';
+  }
+
+  @override
+  String get supAdd => 'Add supplier';
+
+  @override
+  String supEditTitle(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get supName => 'Supplier name';
+
+  @override
+  String get supContact => 'Contact person';
+
+  @override
+  String get supEmail => 'Email';
+
+  @override
+  String get supAddress => 'Address';
+
+  @override
+  String get supActiveHint =>
+      'Active (inactive suppliers are not offered for new purchase orders)';
+
+  @override
+  String get supNameRequired => 'Enter the supplier\'s name.';
+
+  @override
+  String get supAdded => 'Supplier added.';
+
+  @override
+  String get supUpdated => 'Supplier updated.';
+
+  @override
+  String get supNone => 'No suppliers yet';
+
+  @override
+  String get supNoneHint =>
+      'Add the companies you buy from, then raise purchase orders to them.';
+
+  @override
+  String get supActive => 'Active';
+
+  @override
+  String get supInactive => 'Inactive';
 }

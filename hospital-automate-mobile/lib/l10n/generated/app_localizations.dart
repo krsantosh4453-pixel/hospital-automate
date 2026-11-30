@@ -12960,6 +12960,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{rx} verified; it can now be dispensed.'**
   String phVerified(String rx);
+
+  /// No description provided for @invIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock levels for {hospital}.'**
+  String invIntro(String hospital);
+
+  /// No description provided for @invTabStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get invTabStock;
+
+  /// No description provided for @invTabSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers ({count})'**
+  String invTabSuppliers(String count);
+
+  /// No description provided for @invItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get invItems;
+
+  /// No description provided for @invUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units in stock'**
+  String get invUnits;
+
+  /// No description provided for @invLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get invLow;
+
+  /// No description provided for @invOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get invOut;
+
+  /// No description provided for @invSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by item, category or supplier'**
+  String get invSearch;
+
+  /// No description provided for @invNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match'**
+  String get invNone;
+
+  /// No description provided for @invInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get invInStock;
+
+  /// No description provided for @invLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get invLowStock;
+
+  /// No description provided for @invOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock'**
+  String get invOutOfStock;
+
+  /// No description provided for @invItemLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} {unit} · reorder at {reorder}'**
+  String invItemLine(String quantity, String unit, String reorder);
+
+  /// No description provided for @invUpdateStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Update stock'**
+  String get invUpdateStock;
+
+  /// No description provided for @invAddStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add stock'**
+  String get invAddStock;
+
+  /// No description provided for @invRemoveStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove stock'**
+  String get invRemoveStock;
+
+  /// No description provided for @invQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get invQuantity;
+
+  /// No description provided for @invReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get invReason;
+
+  /// No description provided for @invReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual stock update'**
+  String get invReasonHint;
+
+  /// No description provided for @invQtyPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be greater than 0.'**
+  String get invQtyPositive;
+
+  /// No description provided for @invOnlyAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {quantity} {unit} available.'**
+  String invOnlyAvailable(String quantity, String unit);
+
+  /// No description provided for @invUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stock updated successfully.'**
+  String invUpdated(String name);
+
+  /// No description provided for @supAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add supplier'**
+  String get supAdd;
+
+  /// No description provided for @supEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String supEditTitle(String name);
+
+  /// No description provided for @supName.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier name'**
+  String get supName;
+
+  /// No description provided for @supContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact person'**
+  String get supContact;
+
+  /// No description provided for @supEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get supEmail;
+
+  /// No description provided for @supAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get supAddress;
+
+  /// No description provided for @supActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Active (inactive suppliers are not offered for new purchase orders)'**
+  String get supActiveHint;
+
+  /// No description provided for @supNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the supplier\'s name.'**
+  String get supNameRequired;
+
+  /// No description provided for @supAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier added.'**
+  String get supAdded;
+
+  /// No description provided for @supUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier updated.'**
+  String get supUpdated;
+
+  /// No description provided for @supNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No suppliers yet'**
+  String get supNone;
+
+  /// No description provided for @supNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the companies you buy from, then raise purchase orders to them.'**
+  String get supNoneHint;
+
+  /// No description provided for @supActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get supActive;
+
+  /// No description provided for @supInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get supInactive;
 }
 
 class _AppLocalizationsDelegate

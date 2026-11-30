@@ -11,6 +11,7 @@ import '../features/doctor/data/doctor_repository.dart';
 import '../features/doctor/data/visit_documents.dart';
 import '../features/emergency/data/emergency_repository.dart';
 import '../features/hospital/data/hospital_repository.dart';
+import '../features/inventory/data/inventory_repository.dart';
 import '../features/ipd/data/clinical_work_repository.dart';
 import '../features/ipd/data/ipd_repository.dart';
 import '../features/nursing/data/nursing_repository.dart';
@@ -56,6 +57,7 @@ class AppServices {
     this.visitDocumentsOverride,
     this.rosterOverride,
     this.imagingOverride,
+    this.inventoryOverride,
   });
 
   final ApiConfig config;
@@ -150,6 +152,13 @@ class AppServices {
 
   /// Radiology studies (web Radiology page).
   ImagingRepository get imaging => imagingOverride ?? ApiImagingRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [inventory]).
+  final InventoryRepository? inventoryOverride;
+
+  /// The store: suppliers and stock changes (web Inventory page).
+  InventoryRepository get inventory =>
+      inventoryOverride ?? ApiInventoryRepository(api);
 
   /// Tests pass a fake microphone here.
   final ScribeRecorder Function()? scribeRecorderFactory;

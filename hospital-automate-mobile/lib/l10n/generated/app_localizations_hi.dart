@@ -7238,4 +7238,126 @@ class AppLocalizationsHi extends AppLocalizations {
   String phVerified(String rx) {
     return '$rx जाँचा गया; अब दवा दी जा सकती है।';
   }
+
+  @override
+  String invIntro(String hospital) {
+    return '$hospital का स्टॉक स्तर।';
+  }
+
+  @override
+  String get invTabStock => 'स्टॉक';
+
+  @override
+  String invTabSuppliers(String count) {
+    return 'सप्लायर ($count)';
+  }
+
+  @override
+  String get invItems => 'आइटम';
+
+  @override
+  String get invUnits => 'स्टॉक में यूनिट';
+
+  @override
+  String get invLow => 'कम स्टॉक';
+
+  @override
+  String get invOut => 'स्टॉक ख़त्म';
+
+  @override
+  String get invSearch => 'आइटम, श्रेणी या सप्लायर से खोजें';
+
+  @override
+  String get invNone => 'कोई आइटम मेल नहीं खाता';
+
+  @override
+  String get invInStock => 'स्टॉक में';
+
+  @override
+  String get invLowStock => 'कम स्टॉक';
+
+  @override
+  String get invOutOfStock => 'स्टॉक ख़त्म';
+
+  @override
+  String invItemLine(String quantity, String unit, String reorder) {
+    return '$quantity $unit · $reorder पर दोबारा मँगाएँ';
+  }
+
+  @override
+  String get invUpdateStock => 'स्टॉक अपडेट करें';
+
+  @override
+  String get invAddStock => 'स्टॉक जोड़ें';
+
+  @override
+  String get invRemoveStock => 'स्टॉक घटाएँ';
+
+  @override
+  String get invQuantity => 'मात्रा';
+
+  @override
+  String get invReason => 'कारण';
+
+  @override
+  String get invReasonHint => 'स्टॉक में हाथ से बदलाव';
+
+  @override
+  String get invQtyPositive => 'मात्रा 0 से ज़्यादा होनी चाहिए।';
+
+  @override
+  String invOnlyAvailable(String quantity, String unit) {
+    return 'सिर्फ़ $quantity $unit उपलब्ध।';
+  }
+
+  @override
+  String invUpdated(String name) {
+    return '$name का स्टॉक सफलतापूर्वक अपडेट हुआ।';
+  }
+
+  @override
+  String get supAdd => 'सप्लायर जोड़ें';
+
+  @override
+  String supEditTitle(String name) {
+    return '$name संपादित करें';
+  }
+
+  @override
+  String get supName => 'सप्लायर का नाम';
+
+  @override
+  String get supContact => 'संपर्क व्यक्ति';
+
+  @override
+  String get supEmail => 'ईमेल';
+
+  @override
+  String get supAddress => 'पता';
+
+  @override
+  String get supActiveHint =>
+      'सक्रिय (निष्क्रिय सप्लायर नए खरीद ऑर्डर में नहीं दिखते)';
+
+  @override
+  String get supNameRequired => 'सप्लायर का नाम लिखें।';
+
+  @override
+  String get supAdded => 'सप्लायर जोड़ा गया।';
+
+  @override
+  String get supUpdated => 'सप्लायर अपडेट हुआ।';
+
+  @override
+  String get supNone => 'अभी कोई सप्लायर नहीं';
+
+  @override
+  String get supNoneHint =>
+      'जिनसे आप खरीदते हैं उन कंपनियों को जोड़ें, फिर उन्हें खरीद ऑर्डर भेजें।';
+
+  @override
+  String get supActive => 'सक्रिय';
+
+  @override
+  String get supInactive => 'निष्क्रिय';
 }
