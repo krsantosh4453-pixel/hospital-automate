@@ -6845,4 +6845,165 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get labResultOneValue => 'कम से कम एक मान या टिप्पणी लिखें।';
+
+  @override
+  String imgIntro(String hospital) {
+    return '$hospital में इमेजिंग ऑर्डर, स्कैन और रिपोर्ट।';
+  }
+
+  @override
+  String get imgNew => 'नया इमेजिंग ऑर्डर';
+
+  @override
+  String imgTabToPerform(String count) {
+    return 'करना बाकी ($count)';
+  }
+
+  @override
+  String imgTabAwaiting(String count) {
+    return 'रिपोर्ट की प्रतीक्षा ($count)';
+  }
+
+  @override
+  String imgTabReported(String count) {
+    return 'रिपोर्ट हो चुकी ($count)';
+  }
+
+  @override
+  String imgTabAll(String count) {
+    return 'सभी ($count)';
+  }
+
+  @override
+  String get imgNothing => 'यहाँ कुछ नहीं है';
+
+  @override
+  String get imgSchedule => 'समय तय करें';
+
+  @override
+  String get imgPerformed => 'हो गया';
+
+  @override
+  String get imgReport => 'रिपोर्ट';
+
+  @override
+  String get imgImages => 'इमेज';
+
+  @override
+  String get imgCancel => 'रद्द करें';
+
+  @override
+  String get imgPlaceOrder => 'ऑर्डर दें';
+
+  @override
+  String get imgPatient => 'मरीज़';
+
+  @override
+  String get imgPatientSearch => 'नाम, फ़ोन या UHID';
+
+  @override
+  String get imgFind => 'खोजें';
+
+  @override
+  String get imgChange => 'बदलें';
+
+  @override
+  String get imgVisit => 'विज़िट (वैकल्पिक)';
+
+  @override
+  String get imgNoVisit => 'कोई विज़िट नहीं';
+
+  @override
+  String get imgModality => 'जाँच का प्रकार';
+
+  @override
+  String get imgPriority => 'प्राथमिकता';
+
+  @override
+  String get imgBodyPart => 'शरीर का हिस्सा';
+
+  @override
+  String get imgBodyPartHint => 'जैसे Chest PA';
+
+  @override
+  String get imgQuestion => 'क्लिनिकल प्रश्न';
+
+  @override
+  String get imgOrderMissing =>
+      'मरीज़ चुनें और शरीर का हिस्सा व क्लिनिकल प्रश्न भरें।';
+
+  @override
+  String get imgScheduleTitle => 'स्कैन का समय तय करें';
+
+  @override
+  String get imgDateTime => 'तारीख़ और समय';
+
+  @override
+  String get imgPerformTitle => 'स्कैन हो गया दर्ज करें';
+
+  @override
+  String get imgMarkPerformed => 'हो गया दर्ज करें';
+
+  @override
+  String get imgTechNotes => 'टेक्नीशियन के नोट्स';
+
+  @override
+  String get imgReportTitle => 'रिपोर्ट लिखें और हस्ताक्षर करें';
+
+  @override
+  String get imgFindings => 'निष्कर्ष';
+
+  @override
+  String get imgImpression => 'राय';
+
+  @override
+  String get imgReportLocks =>
+      'हस्ताक्षर के बाद रिपोर्ट लॉक हो जाती है; फिर बदली नहीं जा सकती।';
+
+  @override
+  String get imgSignReport => 'रिपोर्ट पर हस्ताक्षर करें';
+
+  @override
+  String get imgReportMissing => 'निष्कर्ष और राय दोनों लिखें।';
+
+  @override
+  String imgTechnicianSaid(String notes) {
+    return 'टेक्नीशियन: $notes';
+  }
+
+  @override
+  String get imgCancelTitle => 'इमेजिंग ऑर्डर रद्द करें?';
+
+  @override
+  String get imgCancelBody => 'ऑर्डर रद्द के रूप में रिकॉर्ड में रहेगा।';
+
+  @override
+  String get imgCancelOrder => 'ऑर्डर रद्द करें';
+
+  @override
+  String get imgImagesTitle => 'स्टडी की इमेज';
+
+  @override
+  String get imgNoImages => 'कोई इमेज नहीं जुड़ी';
+
+  @override
+  String get imgImagesWebOnly => 'इमेज अभी वेब पर ही जोड़ी और खोली जाती हैं।';
+
+  @override
+  String get imgOrdered => 'इमेजिंग का ऑर्डर दिया गया।';
+
+  @override
+  String get imgScheduled => 'स्कैन का समय तय हुआ।';
+
+  @override
+  String get imgPerformedDone => 'स्कैन हो गया; रिपोर्ट की प्रतीक्षा।';
+
+  @override
+  String get imgSigned => 'रिपोर्ट पर हस्ताक्षर हो गए।';
+
+  @override
+  String get imgCancelled => 'ऑर्डर रद्द हुआ।';
+
+  @override
+  String get imgLoadFailed => 'इमेजिंग लोड नहीं हो सकी';
 }

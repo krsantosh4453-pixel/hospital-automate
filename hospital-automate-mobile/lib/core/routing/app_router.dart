@@ -5,6 +5,7 @@ import '../../features/ipd/ui/clinical_work_sections.dart'
 
 import 'package:go_router/go_router.dart';
 
+import '../../features/radiology/ui/radiology_screen.dart';
 import '../../features/reception/ui/reception_screens.dart';
 
 import '../../features/ai/ui/ai_dashboard_screen.dart';
@@ -159,6 +160,7 @@ GoRouter buildAppRouter({
     // Web parity: the doctors directory for every role that may view it.
     '/doctors': (_) => const DoctorsDirectoryScreen(),
     '/compounter': (_) => const StaffRosterScreen(kind: RosterKind.compounders),
+    '/radiology': (_) => const RadiologyScreen(),
     EmergencyRoutes.list: (_) => const EmergencyScreen(),
     '${EmergencyRoutes.list}/:id': (state) =>
         EmergencyVisitScreen(visitId: _idOf(state)),

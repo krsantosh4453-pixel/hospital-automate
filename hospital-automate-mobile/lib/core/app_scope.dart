@@ -18,6 +18,7 @@ import '../features/patient/data/patient_repository.dart';
 import '../features/pharmacy/data/pharmacy_repository.dart';
 import '../features/doctors/data/directory_repository.dart';
 import '../features/nursing/data/staff_roster.dart';
+import '../features/radiology/data/imaging_repository.dart';
 import '../features/reception/data/reception_repository.dart';
 import 'config/api_config.dart';
 import 'localization/locale_controller.dart';
@@ -54,6 +55,7 @@ class AppServices {
     this.directoryOverride,
     this.visitDocumentsOverride,
     this.rosterOverride,
+    this.imagingOverride,
   });
 
   final ApiConfig config;
@@ -142,6 +144,12 @@ class AppServices {
 
   /// The hospital's nurses and compounders (web Nurses and Compounder).
   RosterRepository get roster => rosterOverride ?? ApiRosterRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [imaging]).
+  final ImagingRepository? imagingOverride;
+
+  /// Radiology studies (web Radiology page).
+  ImagingRepository get imaging => imagingOverride ?? ApiImagingRepository(api);
 
   /// Tests pass a fake microphone here.
   final ScribeRecorder Function()? scribeRecorderFactory;

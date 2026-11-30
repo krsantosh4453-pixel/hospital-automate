@@ -12282,6 +12282,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter at least one value or a comment.'**
   String get labResultOneValue;
+
+  /// No description provided for @imgIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging orders, scans and reports at {hospital}.'**
+  String imgIntro(String hospital);
+
+  /// No description provided for @imgNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New imaging order'**
+  String get imgNew;
+
+  /// No description provided for @imgTabToPerform.
+  ///
+  /// In en, this message translates to:
+  /// **'To perform ({count})'**
+  String imgTabToPerform(String count);
+
+  /// No description provided for @imgTabAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting report ({count})'**
+  String imgTabAwaiting(String count);
+
+  /// No description provided for @imgTabReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported ({count})'**
+  String imgTabReported(String count);
+
+  /// No description provided for @imgTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String imgTabAll(String count);
+
+  /// No description provided for @imgNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get imgNothing;
+
+  /// No description provided for @imgSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get imgSchedule;
+
+  /// No description provided for @imgPerformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Performed'**
+  String get imgPerformed;
+
+  /// No description provided for @imgReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get imgReport;
+
+  /// No description provided for @imgImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get imgImages;
+
+  /// No description provided for @imgCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get imgCancel;
+
+  /// No description provided for @imgPlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place order'**
+  String get imgPlaceOrder;
+
+  /// No description provided for @imgPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get imgPatient;
+
+  /// No description provided for @imgPatientSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, phone or UHID'**
+  String get imgPatientSearch;
+
+  /// No description provided for @imgFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get imgFind;
+
+  /// No description provided for @imgChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get imgChange;
+
+  /// No description provided for @imgVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit (optional)'**
+  String get imgVisit;
+
+  /// No description provided for @imgNoVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'No visit'**
+  String get imgNoVisit;
+
+  /// No description provided for @imgModality.
+  ///
+  /// In en, this message translates to:
+  /// **'Modality'**
+  String get imgModality;
+
+  /// No description provided for @imgPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get imgPriority;
+
+  /// No description provided for @imgBodyPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Body part / region'**
+  String get imgBodyPart;
+
+  /// No description provided for @imgBodyPartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Chest PA'**
+  String get imgBodyPartHint;
+
+  /// No description provided for @imgQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical question'**
+  String get imgQuestion;
+
+  /// No description provided for @imgOrderMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient and fill in the body part and the clinical question.'**
+  String get imgOrderMissing;
+
+  /// No description provided for @imgScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule scan'**
+  String get imgScheduleTitle;
+
+  /// No description provided for @imgDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time'**
+  String get imgDateTime;
+
+  /// No description provided for @imgPerformTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark scan performed'**
+  String get imgPerformTitle;
+
+  /// No description provided for @imgMarkPerformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark performed'**
+  String get imgMarkPerformed;
+
+  /// No description provided for @imgTechNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician notes'**
+  String get imgTechNotes;
+
+  /// No description provided for @imgReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report and sign'**
+  String get imgReportTitle;
+
+  /// No description provided for @imgFindings.
+  ///
+  /// In en, this message translates to:
+  /// **'Findings'**
+  String get imgFindings;
+
+  /// No description provided for @imgImpression.
+  ///
+  /// In en, this message translates to:
+  /// **'Impression'**
+  String get imgImpression;
+
+  /// No description provided for @imgReportLocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing locks the report; it cannot be edited afterwards.'**
+  String get imgReportLocks;
+
+  /// No description provided for @imgSignReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign report'**
+  String get imgSignReport;
+
+  /// No description provided for @imgReportMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the findings and the impression.'**
+  String get imgReportMissing;
+
+  /// No description provided for @imgTechnicianSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician: {notes}'**
+  String imgTechnicianSaid(String notes);
+
+  /// No description provided for @imgCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel imaging order?'**
+  String get imgCancelTitle;
+
+  /// No description provided for @imgCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order stays on record as cancelled.'**
+  String get imgCancelBody;
+
+  /// No description provided for @imgCancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get imgCancelOrder;
+
+  /// No description provided for @imgImagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study images'**
+  String get imgImagesTitle;
+
+  /// No description provided for @imgNoImages.
+  ///
+  /// In en, this message translates to:
+  /// **'No images attached'**
+  String get imgNoImages;
+
+  /// No description provided for @imgImagesWebOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Images are attached and opened on the web for now.'**
+  String get imgImagesWebOnly;
+
+  /// No description provided for @imgOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging ordered.'**
+  String get imgOrdered;
+
+  /// No description provided for @imgScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan scheduled.'**
+  String get imgScheduled;
+
+  /// No description provided for @imgPerformedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan performed; awaiting report.'**
+  String get imgPerformedDone;
+
+  /// No description provided for @imgSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Report signed.'**
+  String get imgSigned;
+
+  /// No description provided for @imgCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Order cancelled.'**
+  String get imgCancelled;
+
+  /// No description provided for @imgLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging could not be loaded'**
+  String get imgLoadFailed;
 }
 
 class _AppLocalizationsDelegate

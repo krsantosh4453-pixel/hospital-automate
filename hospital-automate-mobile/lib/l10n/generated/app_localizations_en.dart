@@ -6867,4 +6867,166 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get labResultOneValue => 'Enter at least one value or a comment.';
+
+  @override
+  String imgIntro(String hospital) {
+    return 'Imaging orders, scans and reports at $hospital.';
+  }
+
+  @override
+  String get imgNew => 'New imaging order';
+
+  @override
+  String imgTabToPerform(String count) {
+    return 'To perform ($count)';
+  }
+
+  @override
+  String imgTabAwaiting(String count) {
+    return 'Awaiting report ($count)';
+  }
+
+  @override
+  String imgTabReported(String count) {
+    return 'Reported ($count)';
+  }
+
+  @override
+  String imgTabAll(String count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String get imgNothing => 'Nothing here';
+
+  @override
+  String get imgSchedule => 'Schedule';
+
+  @override
+  String get imgPerformed => 'Performed';
+
+  @override
+  String get imgReport => 'Report';
+
+  @override
+  String get imgImages => 'Images';
+
+  @override
+  String get imgCancel => 'Cancel';
+
+  @override
+  String get imgPlaceOrder => 'Place order';
+
+  @override
+  String get imgPatient => 'Patient';
+
+  @override
+  String get imgPatientSearch => 'Name, phone or UHID';
+
+  @override
+  String get imgFind => 'Find';
+
+  @override
+  String get imgChange => 'Change';
+
+  @override
+  String get imgVisit => 'Visit (optional)';
+
+  @override
+  String get imgNoVisit => 'No visit';
+
+  @override
+  String get imgModality => 'Modality';
+
+  @override
+  String get imgPriority => 'Priority';
+
+  @override
+  String get imgBodyPart => 'Body part / region';
+
+  @override
+  String get imgBodyPartHint => 'e.g. Chest PA';
+
+  @override
+  String get imgQuestion => 'Clinical question';
+
+  @override
+  String get imgOrderMissing =>
+      'Choose the patient and fill in the body part and the clinical question.';
+
+  @override
+  String get imgScheduleTitle => 'Schedule scan';
+
+  @override
+  String get imgDateTime => 'Date and time';
+
+  @override
+  String get imgPerformTitle => 'Mark scan performed';
+
+  @override
+  String get imgMarkPerformed => 'Mark performed';
+
+  @override
+  String get imgTechNotes => 'Technician notes';
+
+  @override
+  String get imgReportTitle => 'Report and sign';
+
+  @override
+  String get imgFindings => 'Findings';
+
+  @override
+  String get imgImpression => 'Impression';
+
+  @override
+  String get imgReportLocks =>
+      'Signing locks the report; it cannot be edited afterwards.';
+
+  @override
+  String get imgSignReport => 'Sign report';
+
+  @override
+  String get imgReportMissing => 'Write the findings and the impression.';
+
+  @override
+  String imgTechnicianSaid(String notes) {
+    return 'Technician: $notes';
+  }
+
+  @override
+  String get imgCancelTitle => 'Cancel imaging order?';
+
+  @override
+  String get imgCancelBody => 'The order stays on record as cancelled.';
+
+  @override
+  String get imgCancelOrder => 'Cancel order';
+
+  @override
+  String get imgImagesTitle => 'Study images';
+
+  @override
+  String get imgNoImages => 'No images attached';
+
+  @override
+  String get imgImagesWebOnly =>
+      'Images are attached and opened on the web for now.';
+
+  @override
+  String get imgOrdered => 'Imaging ordered.';
+
+  @override
+  String get imgScheduled => 'Scan scheduled.';
+
+  @override
+  String get imgPerformedDone => 'Scan performed; awaiting report.';
+
+  @override
+  String get imgSigned => 'Report signed.';
+
+  @override
+  String get imgCancelled => 'Order cancelled.';
+
+  @override
+  String get imgLoadFailed => 'Imaging could not be loaded';
 }
