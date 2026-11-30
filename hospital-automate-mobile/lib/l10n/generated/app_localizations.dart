@@ -10225,6 +10225,30 @@ abstract class AppLocalizations {
   /// **'Finish'**
   String get setupFinish;
 
+  /// No description provided for @setupSwitchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The app could not switch to {hospital}.'**
+  String setupSwitchFailed(String hospital);
+
+  /// No description provided for @setupSwitchFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Departments, wards and invitations on these steps are still saved to {hospital}. Try again to finish switching.'**
+  String setupSwitchFailedBody(String hospital);
+
+  /// No description provided for @setupNotMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not a member of {hospital}'**
+  String setupNotMember(String hospital);
+
+  /// No description provided for @setupNotMemberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its departments, wards and staff are added by its Admin. Ask your platform administrator to add you to it.'**
+  String get setupNotMemberBody;
+
   /// No description provided for @bgTitle.
   ///
   /// In en, this message translates to:

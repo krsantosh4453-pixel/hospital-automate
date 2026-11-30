@@ -5670,6 +5670,25 @@ class AppLocalizationsHi extends AppLocalizations {
   String get setupFinish => 'पूरा करें';
 
   @override
+  String setupSwitchFailed(String hospital) {
+    return 'ऐप $hospital पर नहीं बदल सका।';
+  }
+
+  @override
+  String setupSwitchFailedBody(String hospital) {
+    return 'इन चरणों के विभाग, वार्ड और निमंत्रण फिर भी $hospital में ही सहेजे जाते हैं। बदलाव पूरा करने के लिए फिर से कोशिश करें।';
+  }
+
+  @override
+  String setupNotMember(String hospital) {
+    return 'आप $hospital के सदस्य नहीं हैं';
+  }
+
+  @override
+  String get setupNotMemberBody =>
+      'इसके विभाग, वार्ड और स्टाफ़ इसके एडमिन जोड़ते हैं। इसमें जोड़े जाने के लिए अपने प्लेटफ़ॉर्म एडमिनिस्ट्रेटर से कहें।';
+
+  @override
   String get bgTitle => 'आपातकालीन पहुँच';
 
   @override

@@ -298,10 +298,11 @@ class FakeHospitalRepository implements HospitalRepository {
   }
 
   @override
-  Future<List<Department>> departments() async => departmentList;
+  Future<List<Department>> departments({int? hospitalId}) async =>
+      departmentList;
 
   @override
-  Future<List<Ward>> wards() async => wardList;
+  Future<List<Ward>> wards({int? hospitalId}) async => wardList;
 
   @override
   Future<List<StaffMember>> staff({String search = ''}) async {
@@ -337,7 +338,10 @@ class FakeHospitalRepository implements HospitalRepository {
   }
 
   @override
-  Future<InviteResult> inviteStaff(StaffInvite invite) async {
+  Future<InviteResult> inviteStaff(
+    StaffInvite invite, {
+    int? hospitalId,
+  }) async {
     if (writeError != null) throw writeError!;
     invites.add(invite);
     final member = StaffMember(

@@ -9,6 +9,7 @@ import 'hospital_models.dart';
 /// belongs to and answers 403 for staff lists outside Admin or Manager.
 abstract interface class HospitalRepository {
   Future<HospitalInfo> hospital(int id);
+
   /// The acting hospital's departments, or [hospitalId]'s when given (sent
   /// as `?hospital=`, which the server prefers over `X-Hospital-ID`).
   Future<List<Department>> departments({int? hospitalId});
@@ -121,10 +122,12 @@ class ApiHospitalRepository implements HospitalRepository {
   @override
   Future<InviteResult> inviteStaff(StaffInvite invite, {int? hospitalId}) =>
       _api.post(
-    hospitalId == null ? 'users/invite/' : 'users/invite/?hospital=$hospitalId',
-    body: invite.toJson(),
-    decode: (json) => InviteResult.fromJson(asMap(json)),
-  );
+        hospitalId == null
+            ? 'users/invite/'
+            : 'users/invite/?hospital=$hospitalId',
+        body: invite.toJson(),
+        decode: (json) => InviteResult.fromJson(asMap(json)),
+      );
 
   @override
   Future<StaffMember> setRole(int userId, String role) =>

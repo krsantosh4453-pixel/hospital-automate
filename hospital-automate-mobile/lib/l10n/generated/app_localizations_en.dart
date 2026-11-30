@@ -5691,6 +5691,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setupFinish => 'Finish';
 
   @override
+  String setupSwitchFailed(String hospital) {
+    return 'The app could not switch to $hospital.';
+  }
+
+  @override
+  String setupSwitchFailedBody(String hospital) {
+    return 'Departments, wards and invitations on these steps are still saved to $hospital. Try again to finish switching.';
+  }
+
+  @override
+  String setupNotMember(String hospital) {
+    return 'You are not a member of $hospital';
+  }
+
+  @override
+  String get setupNotMemberBody =>
+      'Its departments, wards and staff are added by its Admin. Ask your platform administrator to add you to it.';
+
+  @override
   String get bgTitle => 'Emergency access';
 
   @override
