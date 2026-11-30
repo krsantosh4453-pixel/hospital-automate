@@ -14,6 +14,7 @@ import 'package:hms_mobile/core/security/token_store.dart';
 import 'package:hms_mobile/features/admin/data/admin_repository.dart';
 import 'package:hms_mobile/features/doctor/data/visit_documents.dart';
 import 'package:hms_mobile/features/doctors/data/directory_repository.dart';
+import 'package:hms_mobile/features/billing/data/billing_extras.dart';
 import 'package:hms_mobile/features/inventory/data/inventory_repository.dart';
 import 'package:hms_mobile/features/nursing/data/staff_roster.dart';
 import 'package:hms_mobile/features/radiology/data/imaging_repository.dart';
@@ -37,6 +38,7 @@ import 'package:hms_mobile/features/patient/data/patient_repository.dart';
 import 'fake_admin_repository.dart';
 import 'fake_directory_repository.dart';
 import 'fake_imaging_repository.dart';
+import 'fake_billing_extras_repository.dart';
 import 'fake_inventory_repository.dart';
 import 'fake_roster_repository.dart';
 import 'fake_visit_documents_repository.dart';
@@ -61,6 +63,7 @@ export 'fake_ops_repositories.dart';
 export 'fake_ai_repository.dart';
 export 'fake_directory_repository.dart';
 export 'fake_imaging_repository.dart';
+export 'fake_billing_extras_repository.dart';
 export 'fake_inventory_repository.dart';
 export 'fake_roster_repository.dart';
 export 'fake_visit_documents_repository.dart';
@@ -140,6 +143,7 @@ AppServices testServices({
   RosterRepository? roster,
   ImagingRepository? imaging,
   InventoryRepository? inventory,
+  BillingExtrasRepository? billingExtras,
 }) {
   final store = tokenStore ?? InMemoryTokenStore();
   final controller = SessionController(tokenStore: store, initial: session);
@@ -190,6 +194,7 @@ AppServices testServices({
     rosterOverride: roster ?? FakeRosterRepository(),
     imagingOverride: imaging ?? FakeImagingRepository(),
     inventoryOverride: inventory ?? FakeInventoryRepository(),
+    billingExtrasOverride: billingExtras ?? FakeBillingExtrasRepository(),
     scribeRecorderFactory: scribeRecorder ?? FakeScribeRecorder.new,
   );
 }

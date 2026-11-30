@@ -7777,4 +7777,106 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get invNoItems => 'अभी कोई भंडार वस्तु नहीं';
+
+  @override
+  String get advTitle => 'अग्रिम भुगतान';
+
+  @override
+  String get advIntro =>
+      'मरीज़ों की जमा राशि, जो उनके बिलों में समायोजित होती है।';
+
+  @override
+  String get advReceive => 'अग्रिम राशि लें';
+
+  @override
+  String get advNone => 'अभी कोई अग्रिम भुगतान नहीं';
+
+  @override
+  String advBalance(String amount) {
+    return 'शेष राशि $amount';
+  }
+
+  @override
+  String get advAdjust => 'बिल में समायोजित करें';
+
+  @override
+  String get advRefund => 'रिफ़ंड';
+
+  @override
+  String get advAdjustTitle => 'अग्रिम राशि को बिल में समायोजित करें';
+
+  @override
+  String get advRefundTitle => 'अग्रिम राशि लौटाएँ';
+
+  @override
+  String advAccountLine(String name, String amount) {
+    return '$name · अग्रिम शेष: $amount';
+  }
+
+  @override
+  String get advBill => 'बिल';
+
+  @override
+  String advDueOnBill(String due) {
+    return 'इस बिल पर बकाया: $due';
+  }
+
+  @override
+  String get advNoBills => 'इस मरीज़ का कोई बकाया बिल नहीं';
+
+  @override
+  String advBillOption(String number, String amount) {
+    return '$number · बकाया $amount';
+  }
+
+  @override
+  String get advAmount => 'राशि (₹)';
+
+  @override
+  String get advPaidBackBy => 'किस तरह लौटाया';
+
+  @override
+  String get advReceivedBy => 'किस तरह मिला';
+
+  @override
+  String get advReference => 'संदर्भ (वैकल्पिक)';
+
+  @override
+  String get advReferenceHint => 'UPI या चेक संदर्भ';
+
+  @override
+  String get advReasonHint => 'जैसे: छुट्टी हो गई, अग्रिम राशि बची';
+
+  @override
+  String get advNeedAmount => 'शून्य से बड़ी राशि लिखें।';
+
+  @override
+  String get advNeedPatient => 'मरीज़ चुनें।';
+
+  @override
+  String get advNeedBill => 'बिल चुनें।';
+
+  @override
+  String get advNeedReason => 'रिफ़ंड का कारण लिखें।';
+
+  @override
+  String get advReceived => 'अग्रिम राशि मिल गई।';
+
+  @override
+  String get advAdjusted => 'अग्रिम राशि बिल में समायोजित हो गई।';
+
+  @override
+  String get advRefunded => 'अग्रिम राशि लौटा दी गई।';
+
+  @override
+  String get advKindDeposit => 'जमा';
+
+  @override
+  String get advKindApplied => 'बिल में लगाया';
+
+  @override
+  String get advKindReturned => 'बिल से वापस';
+
+  @override
+  String get advKindRefund => 'मरीज़ को लौटाया';
 }

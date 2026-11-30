@@ -13896,6 +13896,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No inventory items yet'**
   String get invNoItems;
+
+  /// No description provided for @advTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance payments'**
+  String get advTitle;
+
+  /// No description provided for @advIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits held for patients, adjusted against their bills.'**
+  String get advIntro;
+
+  /// No description provided for @advReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive advance'**
+  String get advReceive;
+
+  /// No description provided for @advNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No advance payments yet'**
+  String get advNone;
+
+  /// No description provided for @advBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {amount}'**
+  String advBalance(String amount);
+
+  /// No description provided for @advAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust against bill'**
+  String get advAdjust;
+
+  /// No description provided for @advRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get advRefund;
+
+  /// No description provided for @advAdjustTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust advance against a bill'**
+  String get advAdjustTitle;
+
+  /// No description provided for @advRefundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund advance'**
+  String get advRefundTitle;
+
+  /// No description provided for @advAccountLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · Advance balance: {amount}'**
+  String advAccountLine(String name, String amount);
+
+  /// No description provided for @advBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get advBill;
+
+  /// No description provided for @advDueOnBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on this bill: {due}'**
+  String advDueOnBill(String due);
+
+  /// No description provided for @advNoBills.
+  ///
+  /// In en, this message translates to:
+  /// **'No unpaid bills for this patient'**
+  String get advNoBills;
+
+  /// No description provided for @advBillOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · due {amount}'**
+  String advBillOption(String number, String amount);
+
+  /// No description provided for @advAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₹)'**
+  String get advAmount;
+
+  /// No description provided for @advPaidBackBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back by'**
+  String get advPaidBackBy;
+
+  /// No description provided for @advReceivedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by'**
+  String get advReceivedBy;
+
+  /// No description provided for @advReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference (optional)'**
+  String get advReference;
+
+  /// No description provided for @advReferenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI or cheque reference'**
+  String get advReferenceHint;
+
+  /// No description provided for @advReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Discharged, unused advance'**
+  String get advReasonHint;
+
+  /// No description provided for @advNeedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than zero.'**
+  String get advNeedAmount;
+
+  /// No description provided for @advNeedPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient.'**
+  String get advNeedPatient;
+
+  /// No description provided for @advNeedBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the bill.'**
+  String get advNeedBill;
+
+  /// No description provided for @advNeedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reason for the refund.'**
+  String get advNeedReason;
+
+  /// No description provided for @advReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance received.'**
+  String get advReceived;
+
+  /// No description provided for @advAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance adjusted against the bill.'**
+  String get advAdjusted;
+
+  /// No description provided for @advRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance refunded.'**
+  String get advRefunded;
+
+  /// No description provided for @advKindDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get advKindDeposit;
+
+  /// No description provided for @advKindApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to bill'**
+  String get advKindApplied;
+
+  /// No description provided for @advKindReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned from bill'**
+  String get advKindReturned;
+
+  /// No description provided for @advKindRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded to patient'**
+  String get advKindRefund;
 }
 
 class _AppLocalizationsDelegate

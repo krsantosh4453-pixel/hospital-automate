@@ -19,6 +19,8 @@ import '../../dashboard/dashboard_stats.dart';
 import '../../patient/data/record_models.dart';
 import '../../patient/record_loader.dart';
 import '../../patient/ui/patient_ui.dart';
+import '../data/billing_extras.dart' show billingDeskRoles;
+import 'advances_card.dart';
 import 'billing_ui.dart';
 
 enum _Tab { invoices, payments }
@@ -98,13 +100,12 @@ class _BillingScreenState extends State<BillingScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (const {
-          'Admin',
-          'Hospital Manager',
-          'Billing Staff',
-          'Receptionist',
-        }.contains(AppScope.of(context).session.state.activeRole)) ...[
+        if (billingDeskRoles.contains(
+          AppScope.of(context).session.state.activeRole,
+        )) ...[
           FinalBillSection(onBilled: _refresh),
+          const SizedBox(height: AppSpacing.x4),
+          AdvancesCard(onChanged: _refresh),
           const SizedBox(height: AppSpacing.x4),
         ],
         PageHeader(

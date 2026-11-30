@@ -7805,4 +7805,106 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invNoItems => 'No inventory items yet';
+
+  @override
+  String get advTitle => 'Advance payments';
+
+  @override
+  String get advIntro =>
+      'Deposits held for patients, adjusted against their bills.';
+
+  @override
+  String get advReceive => 'Receive advance';
+
+  @override
+  String get advNone => 'No advance payments yet';
+
+  @override
+  String advBalance(String amount) {
+    return 'Balance $amount';
+  }
+
+  @override
+  String get advAdjust => 'Adjust against bill';
+
+  @override
+  String get advRefund => 'Refund';
+
+  @override
+  String get advAdjustTitle => 'Adjust advance against a bill';
+
+  @override
+  String get advRefundTitle => 'Refund advance';
+
+  @override
+  String advAccountLine(String name, String amount) {
+    return '$name · Advance balance: $amount';
+  }
+
+  @override
+  String get advBill => 'Bill';
+
+  @override
+  String advDueOnBill(String due) {
+    return 'Due on this bill: $due';
+  }
+
+  @override
+  String get advNoBills => 'No unpaid bills for this patient';
+
+  @override
+  String advBillOption(String number, String amount) {
+    return '$number · due $amount';
+  }
+
+  @override
+  String get advAmount => 'Amount (₹)';
+
+  @override
+  String get advPaidBackBy => 'Paid back by';
+
+  @override
+  String get advReceivedBy => 'Received by';
+
+  @override
+  String get advReference => 'Reference (optional)';
+
+  @override
+  String get advReferenceHint => 'UPI or cheque reference';
+
+  @override
+  String get advReasonHint => 'e.g. Discharged, unused advance';
+
+  @override
+  String get advNeedAmount => 'Enter an amount greater than zero.';
+
+  @override
+  String get advNeedPatient => 'Choose the patient.';
+
+  @override
+  String get advNeedBill => 'Choose the bill.';
+
+  @override
+  String get advNeedReason => 'Enter the reason for the refund.';
+
+  @override
+  String get advReceived => 'Advance received.';
+
+  @override
+  String get advAdjusted => 'Advance adjusted against the bill.';
+
+  @override
+  String get advRefunded => 'Advance refunded.';
+
+  @override
+  String get advKindDeposit => 'Deposit';
+
+  @override
+  String get advKindApplied => 'Applied to bill';
+
+  @override
+  String get advKindReturned => 'Returned from bill';
+
+  @override
+  String get advKindRefund => 'Refunded to patient';
 }
