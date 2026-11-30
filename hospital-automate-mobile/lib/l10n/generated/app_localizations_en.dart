@@ -6696,4 +6696,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiReviewRecorded => 'Review recorded';
+
+  @override
+  String get wardAssessTitle => 'Patient Assessment';
+
+  @override
+  String get wardAssessHint => 'Nursing assessments';
+
+  @override
+  String get wardAssessNew => 'New assessment';
+
+  @override
+  String get wardAssessNewTitle => 'New Patient Assessment';
+
+  @override
+  String get wardAssessField => 'Assessment and plan of care';
+
+  @override
+  String get wardAssessRequired => 'Enter the assessment.';
+
+  @override
+  String get wardAssessNone => 'No shift assessments yet';
+
+  @override
+  String get wardAssessSaved => 'Assessment saved.';
+
+  @override
+  String wardAssessNotSaved(String reason) {
+    return 'Assessment was not saved: $reason';
+  }
+
+  @override
+  String get wardStartDischarge => 'Start Discharge';
+
+  @override
+  String wardStartDischargeAsk(String patient) {
+    return 'Start discharge process for $patient?';
+  }
+
+  @override
+  String get wardDischargeStarted => 'Discharge started.';
+
+  @override
+  String wardDischargeNotStarted(String reason) {
+    return 'Discharge was not started: $reason';
+  }
 }

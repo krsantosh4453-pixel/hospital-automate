@@ -6674,4 +6674,49 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get aiReviewRecorded => 'समीक्षा दर्ज हो गई';
+
+  @override
+  String get wardAssessTitle => 'मरीज़ का आकलन';
+
+  @override
+  String get wardAssessHint => 'नर्सिंग आकलन';
+
+  @override
+  String get wardAssessNew => 'नया आकलन';
+
+  @override
+  String get wardAssessNewTitle => 'नया मरीज़ आकलन';
+
+  @override
+  String get wardAssessField => 'आकलन और देखभाल की योजना';
+
+  @override
+  String get wardAssessRequired => 'आकलन लिखें।';
+
+  @override
+  String get wardAssessNone => 'अभी कोई शिफ़्ट आकलन नहीं';
+
+  @override
+  String get wardAssessSaved => 'आकलन सहेजा गया।';
+
+  @override
+  String wardAssessNotSaved(String reason) {
+    return 'आकलन सहेजा नहीं गया: $reason';
+  }
+
+  @override
+  String get wardStartDischarge => 'डिस्चार्ज शुरू करें';
+
+  @override
+  String wardStartDischargeAsk(String patient) {
+    return '$patient की डिस्चार्ज प्रक्रिया शुरू करें?';
+  }
+
+  @override
+  String get wardDischargeStarted => 'डिस्चार्ज शुरू हो गया।';
+
+  @override
+  String wardDischargeNotStarted(String reason) {
+    return 'डिस्चार्ज शुरू नहीं हुआ: $reason';
+  }
 }

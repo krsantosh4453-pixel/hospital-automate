@@ -2786,5 +2786,21 @@
   "@aiReviewAiValue": {"placeholders": {"value": {"type": "String"}}},
   "aiReviewDoctorValue": "Doctor value: {value}",
   "@aiReviewDoctorValue": {"placeholders": {"value": {"type": "String"}}},
-  "aiReviewRecorded": "Review recorded"
+  "aiReviewRecorded": "Review recorded",
+  "wardAssessTitle": "Patient Assessment",
+  "wardAssessHint": "Nursing assessments",
+  "wardAssessNew": "New assessment",
+  "wardAssessNewTitle": "New Patient Assessment",
+  "wardAssessField": "Assessment and plan of care",
+  "wardAssessRequired": "Enter the assessment.",
+  "wardAssessNone": "No shift assessments yet",
+  "wardAssessSaved": "Assessment saved.",
+  "wardAssessNotSaved": "Assessment was not saved: {reason}",
+  "@wardAssessNotSaved": {"placeholders": {"reason": {"type": "String"}}},
+  "wardStartDischarge": "Start Discharge",
+  "wardStartDischargeAsk": "Start discharge process for {patient}?",
+  "@wardStartDischargeAsk": {"placeholders": {"patient": {"type": "String"}}},
+  "wardDischargeStarted": "Discharge started.",
+  "wardDischargeNotStarted": "Discharge was not started: {reason}",
+  "@wardDischargeNotStarted": {"placeholders": {"reason": {"type": "String"}}}
 }

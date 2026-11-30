@@ -207,6 +207,9 @@ class NursingAssessment {
   /// `assessment_type` used for a vitals entry (as on the web).
   static const vitalsType = 'Focused';
 
+  /// `assessment_type` of a shift assessment (web "Patient Assessment").
+  static const shiftType = 'Shift';
+
   final int id;
   final String type;
   final int? patientId;

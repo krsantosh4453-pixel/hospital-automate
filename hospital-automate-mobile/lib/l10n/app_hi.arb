@@ -1982,5 +1982,18 @@
   "aiReviewLine": "{section} · {doctor} द्वारा",
   "aiReviewAiValue": "AI मान: {value}",
   "aiReviewDoctorValue": "डॉक्टर का मान: {value}",
-  "aiReviewRecorded": "समीक्षा दर्ज हो गई"
+  "aiReviewRecorded": "समीक्षा दर्ज हो गई",
+  "wardAssessTitle": "मरीज़ का आकलन",
+  "wardAssessHint": "नर्सिंग आकलन",
+  "wardAssessNew": "नया आकलन",
+  "wardAssessNewTitle": "नया मरीज़ आकलन",
+  "wardAssessField": "आकलन और देखभाल की योजना",
+  "wardAssessRequired": "आकलन लिखें।",
+  "wardAssessNone": "अभी कोई शिफ़्ट आकलन नहीं",
+  "wardAssessSaved": "आकलन सहेजा गया।",
+  "wardAssessNotSaved": "आकलन सहेजा नहीं गया: {reason}",
+  "wardStartDischarge": "डिस्चार्ज शुरू करें",
+  "wardStartDischargeAsk": "{patient} की डिस्चार्ज प्रक्रिया शुरू करें?",
+  "wardDischargeStarted": "डिस्चार्ज शुरू हो गया।",
+  "wardDischargeNotStarted": "डिस्चार्ज शुरू नहीं हुआ: {reason}"
 }

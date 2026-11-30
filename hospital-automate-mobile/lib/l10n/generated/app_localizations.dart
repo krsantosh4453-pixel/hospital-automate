@@ -12000,6 +12000,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Review recorded'**
   String get aiReviewRecorded;
+
+  /// No description provided for @wardAssessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Assessment'**
+  String get wardAssessTitle;
+
+  /// No description provided for @wardAssessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nursing assessments'**
+  String get wardAssessHint;
+
+  /// No description provided for @wardAssessNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New assessment'**
+  String get wardAssessNew;
+
+  /// No description provided for @wardAssessNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Patient Assessment'**
+  String get wardAssessNewTitle;
+
+  /// No description provided for @wardAssessField.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment and plan of care'**
+  String get wardAssessField;
+
+  /// No description provided for @wardAssessRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the assessment.'**
+  String get wardAssessRequired;
+
+  /// No description provided for @wardAssessNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No shift assessments yet'**
+  String get wardAssessNone;
+
+  /// No description provided for @wardAssessSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment saved.'**
+  String get wardAssessSaved;
+
+  /// No description provided for @wardAssessNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment was not saved: {reason}'**
+  String wardAssessNotSaved(String reason);
+
+  /// No description provided for @wardStartDischarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Discharge'**
+  String get wardStartDischarge;
+
+  /// No description provided for @wardStartDischargeAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Start discharge process for {patient}?'**
+  String wardStartDischargeAsk(String patient);
+
+  /// No description provided for @wardDischargeStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge started.'**
+  String get wardDischargeStarted;
+
+  /// No description provided for @wardDischargeNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge was not started: {reason}'**
+  String wardDischargeNotStarted(String reason);
 }
 
 class _AppLocalizationsDelegate
