@@ -267,7 +267,8 @@ void main() {
       expect(find.text('Test Ward Patient'), findsOneWidget);
     });
 
-    testWidgets('a receptionist keeps the placeholder at /nurses', (
+    // Web parity: other roles see the hospital's nurse list, not the ward.
+    testWidgets('a receptionist gets the nurse list at /nurses', (
       tester,
     ) async {
       await pumpNurse(
@@ -275,7 +276,8 @@ void main() {
         '/nurses',
         session: nurseSession(role: 'Receptionist'),
       );
-      expect(find.textContaining('not in the mobile app yet'), findsOneWidget);
+      expect(find.byKey(const ValueKey('roster-search')), findsOneWidget);
+      expect(find.textContaining('not in the mobile app yet'), findsNothing);
     });
   });
 

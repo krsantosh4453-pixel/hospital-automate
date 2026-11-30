@@ -12078,6 +12078,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discharge was not started: {reason}'**
   String wardDischargeNotStarted(String reason);
+
+  /// No description provided for @rosterNursesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The nurses of {hospital}.'**
+  String rosterNursesIntro(String hospital);
+
+  /// No description provided for @rosterCompoundersIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The compounders of {hospital}.'**
+  String rosterCompoundersIntro(String hospital);
+
+  /// No description provided for @rosterSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, department or phone'**
+  String get rosterSearchHint;
+
+  /// No description provided for @rosterOnDutyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'On duty: {onDuty} of {total}'**
+  String rosterOnDutyCount(String onDuty, String total);
+
+  /// No description provided for @rosterNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is listed yet'**
+  String get rosterNone;
+
+  /// No description provided for @rosterNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody matches this search'**
+  String get rosterNoMatch;
+
+  /// No description provided for @rosterAddNurse.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Nurse'**
+  String get rosterAddNurse;
+
+  /// No description provided for @rosterAddNurseTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add nurse to {hospital}'**
+  String rosterAddNurseTo(String hospital);
+
+  /// No description provided for @rosterNurseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Nurse Name'**
+  String get rosterNurseName;
+
+  /// No description provided for @rosterDepartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Department'**
+  String get rosterDepartment;
+
+  /// No description provided for @rosterShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift'**
+  String get rosterShift;
+
+  /// No description provided for @rosterQualification.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification'**
+  String get rosterQualification;
+
+  /// No description provided for @rosterJoiningDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining Date'**
+  String get rosterJoiningDate;
+
+  /// No description provided for @rosterNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the nurse\'s name.'**
+  String get rosterNameRequired;
+
+  /// No description provided for @rosterAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Nurse added.'**
+  String get rosterAdded;
+
+  /// No description provided for @rosterNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add nurse: {reason}'**
+  String rosterNotAdded(String reason);
+
+  /// No description provided for @rosterOnDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'On Duty'**
+  String get rosterOnDuty;
+
+  /// No description provided for @rosterOffDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Off Duty'**
+  String get rosterOffDuty;
+
+  /// No description provided for @rosterMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get rosterMorning;
+
+  /// No description provided for @rosterEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get rosterEvening;
+
+  /// No description provided for @rosterNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get rosterNight;
 }
 
 class _AppLocalizationsDelegate

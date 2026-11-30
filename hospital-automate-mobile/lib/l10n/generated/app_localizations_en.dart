@@ -6741,4 +6741,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String wardDischargeNotStarted(String reason) {
     return 'Discharge was not started: $reason';
   }
+
+  @override
+  String rosterNursesIntro(String hospital) {
+    return 'The nurses of $hospital.';
+  }
+
+  @override
+  String rosterCompoundersIntro(String hospital) {
+    return 'The compounders of $hospital.';
+  }
+
+  @override
+  String get rosterSearchHint => 'Name, department or phone';
+
+  @override
+  String rosterOnDutyCount(String onDuty, String total) {
+    return 'On duty: $onDuty of $total';
+  }
+
+  @override
+  String get rosterNone => 'Nobody is listed yet';
+
+  @override
+  String get rosterNoMatch => 'Nobody matches this search';
+
+  @override
+  String get rosterAddNurse => 'Add Nurse';
+
+  @override
+  String rosterAddNurseTo(String hospital) {
+    return 'Add nurse to $hospital';
+  }
+
+  @override
+  String get rosterNurseName => 'Nurse Name';
+
+  @override
+  String get rosterDepartment => 'Department';
+
+  @override
+  String get rosterShift => 'Shift';
+
+  @override
+  String get rosterQualification => 'Qualification';
+
+  @override
+  String get rosterJoiningDate => 'Joining Date';
+
+  @override
+  String get rosterNameRequired => 'Enter the nurse\'s name.';
+
+  @override
+  String get rosterAdded => 'Nurse added.';
+
+  @override
+  String rosterNotAdded(String reason) {
+    return 'Could not add nurse: $reason';
+  }
+
+  @override
+  String get rosterOnDuty => 'On Duty';
+
+  @override
+  String get rosterOffDuty => 'Off Duty';
+
+  @override
+  String get rosterMorning => 'Morning';
+
+  @override
+  String get rosterEvening => 'Evening';
+
+  @override
+  String get rosterNight => 'Night';
 }

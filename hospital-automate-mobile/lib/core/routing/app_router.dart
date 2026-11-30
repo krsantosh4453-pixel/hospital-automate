@@ -30,6 +30,8 @@ import '../../features/doctor/ui/doctor_ui.dart';
 import '../../features/doctor/ui/patient_records_screens.dart';
 import '../../features/doctor/ui/queue_board_screen.dart';
 import '../../features/doctors/ui/doctors_directory_screen.dart';
+import '../../features/nursing/data/staff_roster.dart';
+import '../../features/nursing/ui/staff_roster_screen.dart';
 import '../../features/emergency/ui/emergency_screen.dart';
 import '../../features/emergency/ui/emergency_ui.dart';
 import '../../features/emergency/ui/emergency_visit_screen.dart';
@@ -136,7 +138,10 @@ GoRouter buildAppRouter({
   // Nursing pages for the Nurse role, pharmacy pages for Pharmacist and
   // Compounder. Other roles keep ModuleScreen there.
   final nurseScreens = <String, Widget Function(GoRouterState)>{
-    NursingRoutes.ward: (_) => const WardPatientsScreen(),
+    // Web parity: other roles get the hospital's nurse list here.
+    NursingRoutes.ward: (_) => isNurse(session.state)
+        ? const WardPatientsScreen()
+        : const StaffRosterScreen(kind: RosterKind.nurses),
     '${NursingRoutes.ward}/patients/:id': (state) =>
         WardPatientScreen(patientId: _idOf(state)),
   };
@@ -153,6 +158,7 @@ GoRouter buildAppRouter({
   final opsScreens = <String, Widget Function(GoRouterState)>{
     // Web parity: the doctors directory for every role that may view it.
     '/doctors': (_) => const DoctorsDirectoryScreen(),
+    '/compounter': (_) => const StaffRosterScreen(kind: RosterKind.compounders),
     EmergencyRoutes.list: (_) => const EmergencyScreen(),
     '${EmergencyRoutes.list}/:id': (state) =>
         EmergencyVisitScreen(visitId: _idOf(state)),
@@ -246,7 +252,12 @@ GoRouter buildAppRouter({
           for (final entry in doctorScreens.entries)
             doctorPage(entry.key, entry.value),
           for (final entry in nurseScreens.entries)
-            rolePage(entry.key, isNurse, entry.value),
+            rolePage(
+              entry.key,
+              // The ward list path also serves the nurse list to others.
+              entry.key == NursingRoutes.ward ? (_) => true : isNurse,
+              entry.value,
+            ),
           for (final entry in pharmacyScreens.entries)
             rolePage(entry.key, isPharmacyStaff, entry.value),
           for (final entry in deskScreens.entries)

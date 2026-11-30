@@ -6719,4 +6719,77 @@ class AppLocalizationsHi extends AppLocalizations {
   String wardDischargeNotStarted(String reason) {
     return 'डिस्चार्ज शुरू नहीं हुआ: $reason';
   }
+
+  @override
+  String rosterNursesIntro(String hospital) {
+    return '$hospital की नर्सें।';
+  }
+
+  @override
+  String rosterCompoundersIntro(String hospital) {
+    return '$hospital के कंपाउंडर।';
+  }
+
+  @override
+  String get rosterSearchHint => 'नाम, विभाग या फ़ोन';
+
+  @override
+  String rosterOnDutyCount(String onDuty, String total) {
+    return 'ड्यूटी पर: $total में से $onDuty';
+  }
+
+  @override
+  String get rosterNone => 'अभी कोई सूची में नहीं';
+
+  @override
+  String get rosterNoMatch => 'इस खोज से कोई मेल नहीं';
+
+  @override
+  String get rosterAddNurse => 'नर्स जोड़ें';
+
+  @override
+  String rosterAddNurseTo(String hospital) {
+    return '$hospital में नर्स जोड़ें';
+  }
+
+  @override
+  String get rosterNurseName => 'नर्स का नाम';
+
+  @override
+  String get rosterDepartment => 'विभाग';
+
+  @override
+  String get rosterShift => 'शिफ़्ट';
+
+  @override
+  String get rosterQualification => 'योग्यता';
+
+  @override
+  String get rosterJoiningDate => 'जॉइन करने की तारीख़';
+
+  @override
+  String get rosterNameRequired => 'नर्स का नाम लिखें।';
+
+  @override
+  String get rosterAdded => 'नर्स जोड़ी गई।';
+
+  @override
+  String rosterNotAdded(String reason) {
+    return 'नर्स नहीं जोड़ी जा सकी: $reason';
+  }
+
+  @override
+  String get rosterOnDuty => 'ड्यूटी पर';
+
+  @override
+  String get rosterOffDuty => 'ड्यूटी से बाहर';
+
+  @override
+  String get rosterMorning => 'सुबह';
+
+  @override
+  String get rosterEvening => 'शाम';
+
+  @override
+  String get rosterNight => 'रात';
 }
