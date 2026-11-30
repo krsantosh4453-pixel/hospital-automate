@@ -6333,4 +6333,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drStatusOnLeave => 'On Leave';
+
+  @override
+  String get docTitle => 'Certificates & referrals';
+
+  @override
+  String docListHint(String patient) {
+    return 'All of $patient\'s, newest first';
+  }
+
+  @override
+  String get docNoneYet => 'None yet';
+
+  @override
+  String get docNoneYetHint => 'Issued certificates and referrals appear here.';
+
+  @override
+  String get docCertTitle => 'Issue medical certificate';
+
+  @override
+  String docCertIntro(String patient) {
+    return 'For $patient. Signed by you; cannot be edited later.';
+  }
+
+  @override
+  String get docType => 'Type';
+
+  @override
+  String get docKindSickLeave => 'Sick leave';
+
+  @override
+  String get docKindFitness => 'Fitness';
+
+  @override
+  String get docKindOther => 'Other';
+
+  @override
+  String get docDiagnosis => 'Diagnosis';
+
+  @override
+  String get docFrom => 'From';
+
+  @override
+  String get docTo => 'To';
+
+  @override
+  String get docNotSet => 'Not set';
+
+  @override
+  String get docRemarks => 'Remarks';
+
+  @override
+  String get docIssue => 'Issue certificate';
+
+  @override
+  String get docEndRequired => 'A sick-leave certificate needs an end date.';
+
+  @override
+  String get docEndBeforeStart =>
+      'The end date cannot be before the start date.';
+
+  @override
+  String get docIssued => 'Certificate issued.';
+
+  @override
+  String docCertificateRow(String kind) {
+    return 'Certificate: $kind';
+  }
+
+  @override
+  String get docReferTitle => 'Refer patient';
+
+  @override
+  String get docReferIntro =>
+      'To a colleague here, or to an outside doctor or facility.';
+
+  @override
+  String get docReferTo => 'Refer to';
+
+  @override
+  String get docInternal => 'A doctor at this hospital';
+
+  @override
+  String get docExternal => 'Outside doctor or facility';
+
+  @override
+  String get docChooseDoctor => 'Choose a doctor';
+
+  @override
+  String get docFacility => 'Doctor or facility';
+
+  @override
+  String get docSpecialty => 'Specialty';
+
+  @override
+  String get docUrgency => 'Urgency';
+
+  @override
+  String get docUrgencyRoutine => 'Routine';
+
+  @override
+  String get docUrgencyUrgent => 'Urgent';
+
+  @override
+  String get docUrgencyEmergency => 'Emergency';
+
+  @override
+  String get docReason => 'Reason';
+
+  @override
+  String get docSend => 'Send referral';
+
+  @override
+  String get docSent => 'Referral sent.';
+
+  @override
+  String docReferralRow(String to) {
+    return 'Referral to $to';
+  }
+
+  @override
+  String get docStatusPending => 'Pending';
+
+  @override
+  String get docStatusAccepted => 'Accepted';
+
+  @override
+  String get docStatusDeclined => 'Declined';
+
+  @override
+  String get docStatusCompleted => 'Completed';
+
+  @override
+  String docStatusMarked(String status) {
+    return 'Referral marked $status.';
+  }
+
+  @override
+  String docStatusOf(String id) {
+    return 'Status of referral $id';
+  }
 }

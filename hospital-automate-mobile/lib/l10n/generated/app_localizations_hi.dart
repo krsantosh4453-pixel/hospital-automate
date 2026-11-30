@@ -6311,4 +6311,145 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get drStatusOnLeave => 'छुट्टी पर';
+
+  @override
+  String get docTitle => 'प्रमाणपत्र और रेफ़रल';
+
+  @override
+  String docListHint(String patient) {
+    return '$patient के सभी, नए पहले';
+  }
+
+  @override
+  String get docNoneYet => 'अभी कोई नहीं';
+
+  @override
+  String get docNoneYetHint => 'जारी प्रमाणपत्र और रेफ़रल यहाँ दिखेंगे।';
+
+  @override
+  String get docCertTitle => 'मेडिकल प्रमाणपत्र जारी करें';
+
+  @override
+  String docCertIntro(String patient) {
+    return '$patient के लिए। आपके हस्ताक्षर से; बाद में संपादित नहीं हो सकता।';
+  }
+
+  @override
+  String get docType => 'प्रकार';
+
+  @override
+  String get docKindSickLeave => 'बीमारी की छुट्टी';
+
+  @override
+  String get docKindFitness => 'फ़िटनेस';
+
+  @override
+  String get docKindOther => 'अन्य';
+
+  @override
+  String get docDiagnosis => 'निदान';
+
+  @override
+  String get docFrom => 'से';
+
+  @override
+  String get docTo => 'तक';
+
+  @override
+  String get docNotSet => 'तय नहीं';
+
+  @override
+  String get docRemarks => 'टिप्पणी';
+
+  @override
+  String get docIssue => 'प्रमाणपत्र जारी करें';
+
+  @override
+  String get docEndRequired =>
+      'बीमारी की छुट्टी के प्रमाणपत्र में अंतिम तारीख ज़रूरी है।';
+
+  @override
+  String get docEndBeforeStart =>
+      'अंतिम तारीख शुरुआत की तारीख से पहले नहीं हो सकती।';
+
+  @override
+  String get docIssued => 'प्रमाणपत्र जारी हो गया।';
+
+  @override
+  String docCertificateRow(String kind) {
+    return 'प्रमाणपत्र: $kind';
+  }
+
+  @override
+  String get docReferTitle => 'मरीज़ को रेफ़र करें';
+
+  @override
+  String get docReferIntro =>
+      'यहाँ के किसी साथी को, या बाहर के डॉक्टर या संस्थान को।';
+
+  @override
+  String get docReferTo => 'किसे रेफ़र करें';
+
+  @override
+  String get docInternal => 'इसी अस्पताल के डॉक्टर';
+
+  @override
+  String get docExternal => 'बाहर के डॉक्टर या संस्थान';
+
+  @override
+  String get docChooseDoctor => 'डॉक्टर चुनें';
+
+  @override
+  String get docFacility => 'डॉक्टर या संस्थान';
+
+  @override
+  String get docSpecialty => 'विशेषज्ञता';
+
+  @override
+  String get docUrgency => 'तात्कालिकता';
+
+  @override
+  String get docUrgencyRoutine => 'सामान्य';
+
+  @override
+  String get docUrgencyUrgent => 'तत्काल';
+
+  @override
+  String get docUrgencyEmergency => 'आपातकालीन';
+
+  @override
+  String get docReason => 'कारण';
+
+  @override
+  String get docSend => 'रेफ़रल भेजें';
+
+  @override
+  String get docSent => 'रेफ़रल भेज दिया गया।';
+
+  @override
+  String docReferralRow(String to) {
+    return 'रेफ़रल: $to';
+  }
+
+  @override
+  String get docStatusPending => 'लंबित';
+
+  @override
+  String get docStatusAccepted => 'स्वीकार';
+
+  @override
+  String get docStatusDeclined => 'अस्वीकार';
+
+  @override
+  String get docStatusCompleted => 'पूरा';
+
+  @override
+  String docStatusMarked(String status) {
+    return 'रेफ़रल $status चिह्नित किया गया।';
+  }
+
+  @override
+  String docStatusOf(String id) {
+    return 'रेफ़रल $id की स्थिति';
+  }
 }

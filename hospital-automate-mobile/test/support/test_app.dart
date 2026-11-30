@@ -12,6 +12,7 @@ import 'package:hms_mobile/core/network/backend_health.dart';
 import 'package:hms_mobile/core/security/session_controller.dart';
 import 'package:hms_mobile/core/security/token_store.dart';
 import 'package:hms_mobile/features/admin/data/admin_repository.dart';
+import 'package:hms_mobile/features/doctor/data/visit_documents.dart';
 import 'package:hms_mobile/features/doctors/data/directory_repository.dart';
 import 'package:hms_mobile/features/ai/data/ai_repository.dart';
 import 'package:hms_mobile/features/ai/data/scribe_recorder.dart';
@@ -32,6 +33,7 @@ import 'package:hms_mobile/features/patient/data/patient_repository.dart';
 
 import 'fake_admin_repository.dart';
 import 'fake_directory_repository.dart';
+import 'fake_visit_documents_repository.dart';
 import 'fake_auth_repository.dart';
 import 'fake_doctor_repository.dart';
 import 'fake_patient_repository.dart';
@@ -52,6 +54,7 @@ export 'fake_lab_repository.dart';
 export 'fake_ops_repositories.dart';
 export 'fake_ai_repository.dart';
 export 'fake_directory_repository.dart';
+export 'fake_visit_documents_repository.dart';
 
 /// Answers every request with [respond] instead of touching the network.
 class FakeAdapter implements HttpClientAdapter {
@@ -124,6 +127,7 @@ AppServices testServices({
   ScribeRecorder Function()? scribeRecorder,
   AdminRepository? admin,
   DirectoryRepository? directory,
+  VisitDocumentsRepository? visitDocuments,
 }) {
   final store = tokenStore ?? InMemoryTokenStore();
   final controller = SessionController(tokenStore: store, initial: session);
@@ -170,6 +174,7 @@ AppServices testServices({
     clinicalWorkOverride: clinicalWork,
     adminOverride: admin ?? FakeAdminRepository(),
     directoryOverride: directory ?? FakeDirectoryRepository(),
+    visitDocumentsOverride: visitDocuments ?? FakeVisitDocumentsRepository(),
     scribeRecorderFactory: scribeRecorder ?? FakeScribeRecorder.new,
   );
 }

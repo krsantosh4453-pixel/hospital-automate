@@ -11340,6 +11340,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On Leave'**
   String get drStatusOnLeave;
+
+  /// No description provided for @docTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates & referrals'**
+  String get docTitle;
+
+  /// No description provided for @docListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All of {patient}\'s, newest first'**
+  String docListHint(String patient);
+
+  /// No description provided for @docNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get docNoneYet;
+
+  /// No description provided for @docNoneYetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued certificates and referrals appear here.'**
+  String get docNoneYetHint;
+
+  /// No description provided for @docCertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue medical certificate'**
+  String get docCertTitle;
+
+  /// No description provided for @docCertIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'For {patient}. Signed by you; cannot be edited later.'**
+  String docCertIntro(String patient);
+
+  /// No description provided for @docType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get docType;
+
+  /// No description provided for @docKindSickLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick leave'**
+  String get docKindSickLeave;
+
+  /// No description provided for @docKindFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness'**
+  String get docKindFitness;
+
+  /// No description provided for @docKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get docKindOther;
+
+  /// No description provided for @docDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis'**
+  String get docDiagnosis;
+
+  /// No description provided for @docFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get docFrom;
+
+  /// No description provided for @docTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get docTo;
+
+  /// No description provided for @docNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get docNotSet;
+
+  /// No description provided for @docRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks'**
+  String get docRemarks;
+
+  /// No description provided for @docIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue certificate'**
+  String get docIssue;
+
+  /// No description provided for @docEndRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A sick-leave certificate needs an end date.'**
+  String get docEndRequired;
+
+  /// No description provided for @docEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date cannot be before the start date.'**
+  String get docEndBeforeStart;
+
+  /// No description provided for @docIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate issued.'**
+  String get docIssued;
+
+  /// No description provided for @docCertificateRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate: {kind}'**
+  String docCertificateRow(String kind);
+
+  /// No description provided for @docReferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refer patient'**
+  String get docReferTitle;
+
+  /// No description provided for @docReferIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'To a colleague here, or to an outside doctor or facility.'**
+  String get docReferIntro;
+
+  /// No description provided for @docReferTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Refer to'**
+  String get docReferTo;
+
+  /// No description provided for @docInternal.
+  ///
+  /// In en, this message translates to:
+  /// **'A doctor at this hospital'**
+  String get docInternal;
+
+  /// No description provided for @docExternal.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside doctor or facility'**
+  String get docExternal;
+
+  /// No description provided for @docChooseDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a doctor'**
+  String get docChooseDoctor;
+
+  /// No description provided for @docFacility.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor or facility'**
+  String get docFacility;
+
+  /// No description provided for @docSpecialty.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialty'**
+  String get docSpecialty;
+
+  /// No description provided for @docUrgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgency'**
+  String get docUrgency;
+
+  /// No description provided for @docUrgencyRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get docUrgencyRoutine;
+
+  /// No description provided for @docUrgencyUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get docUrgencyUrgent;
+
+  /// No description provided for @docUrgencyEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency'**
+  String get docUrgencyEmergency;
+
+  /// No description provided for @docReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get docReason;
+
+  /// No description provided for @docSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send referral'**
+  String get docSend;
+
+  /// No description provided for @docSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral sent.'**
+  String get docSent;
+
+  /// No description provided for @docReferralRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral to {to}'**
+  String docReferralRow(String to);
+
+  /// No description provided for @docStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get docStatusPending;
+
+  /// No description provided for @docStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get docStatusAccepted;
+
+  /// No description provided for @docStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get docStatusDeclined;
+
+  /// No description provided for @docStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get docStatusCompleted;
+
+  /// No description provided for @docStatusMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral marked {status}.'**
+  String docStatusMarked(String status);
+
+  /// No description provided for @docStatusOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Status of referral {id}'**
+  String docStatusOf(String id);
 }
 
 class _AppLocalizationsDelegate

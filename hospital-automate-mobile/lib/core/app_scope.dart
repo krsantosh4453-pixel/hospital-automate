@@ -8,6 +8,7 @@ import '../features/billing/data/billing_repository.dart';
 import '../features/laboratory/data/lab_repository.dart';
 import '../features/dashboard/dashboard_repository.dart';
 import '../features/doctor/data/doctor_repository.dart';
+import '../features/doctor/data/visit_documents.dart';
 import '../features/emergency/data/emergency_repository.dart';
 import '../features/hospital/data/hospital_repository.dart';
 import '../features/ipd/data/clinical_work_repository.dart';
@@ -50,6 +51,7 @@ class AppServices {
     this.scribeRecorderFactory,
     this.adminOverride,
     this.directoryOverride,
+    this.visitDocumentsOverride,
   });
 
   final ApiConfig config;
@@ -125,6 +127,13 @@ class AppServices {
   /// The hospital's doctors (the `/doctors` directory).
   DirectoryRepository get directory =>
       directoryOverride ?? ApiDirectoryRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [visitDocuments]).
+  final VisitDocumentsRepository? visitDocumentsOverride;
+
+  /// Medical certificates and referrals (the consultation's documents).
+  VisitDocumentsRepository get visitDocuments =>
+      visitDocumentsOverride ?? ApiVisitDocumentsRepository(api);
 
   /// Tests pass a fake microphone here.
   final ScribeRecorder Function()? scribeRecorderFactory;
