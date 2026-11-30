@@ -3,10 +3,12 @@ import 'package:flutter/foundation.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paged_rows.dart';
 import '../../patient/data/json_read.dart';
+import 'inventory_items.dart';
 import 'purchase_orders.dart';
 import 'requisitions.dart';
 import 'stock_movements.dart';
 
+export 'inventory_items.dart';
 export 'purchase_orders.dart';
 export 'requisitions.dart';
 export 'stock_movements.dart';
@@ -160,6 +162,14 @@ abstract interface class InventoryRepository {
     required String reference,
     required int hospitalId,
   });
+
+  /// Adds an item ([id] null) or changes one (`pharmacy/`).
+  Future<void> saveItem(InventoryItemDraft draft, int hospitalId, {int? id});
+
+  Future<void> deleteItem(int id);
+
+  /// The hospital's stock ledger, newest first.
+  Future<List<StockTransaction>> stockHistory(int hospitalId);
 }
 
 class ApiInventoryRepository implements InventoryRepository {
@@ -388,4 +398,27 @@ class ApiInventoryRepository implements InventoryRepository {
     },
     decode: (_) {},
   );
+
+  @override
+  Future<void> saveItem(InventoryItemDraft draft, int hospitalId, {int? id}) =>
+      id == null
+      ? _api.post(
+          'pharmacy/',
+          body: {...draft.toJson(), 'hospital': hospitalId},
+          decode: (_) {},
+        )
+      : _api.patch('pharmacy/$id/', body: draft.toJson(), decode: (_) {});
+
+  @override
+  Future<void> deleteItem(int id) => _api.delete('pharmacy/$id/');
+
+  @override
+  Future<List<StockTransaction>> stockHistory(int hospitalId) async => [
+    for (final row in await getAllRows(
+      _api,
+      'procurement/stock-transactions/',
+      query: {'hospital': hospitalId},
+    ))
+      StockTransaction.fromJson(row),
+  ];
 }

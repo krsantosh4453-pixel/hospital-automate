@@ -9,7 +9,9 @@ class FakeInventoryRepository implements InventoryRepository {
     Map<int, List<Quotation>> quotations = const {},
     List<StockIssue> issues = const [],
     List<ReceivedLine> receivedLines = const [],
-  }) : issueRows = [...issues],
+    List<StockTransaction> history = const [],
+  }) : historyRows = [...history],
+       issueRows = [...issues],
        receivedRows = [...receivedLines],
        supplierRows = [...suppliers],
        purchaseRows = [...purchases],
@@ -24,6 +26,9 @@ class FakeInventoryRepository implements InventoryRepository {
   final List<QuotationDraft> savedQuotations = [];
   final List<int> acceptedQuotations = [];
   List<StockIssue> issueRows;
+  List<StockTransaction> historyRows;
+  final List<({InventoryItemDraft draft, int? id})> savedItems = [];
+  final List<int> deletedItems = [];
   List<ReceivedLine> receivedRows;
   final List<StockIssueDraft> issued = [];
   final List<({int line, int quantity, String reason})> supplierReturns = [];
@@ -210,4 +215,24 @@ class FakeInventoryRepository implements InventoryRepository {
     settlements.add((line: lineId, quantity: quantity, reference: reference));
     if (writeError != null) throw writeError!;
   }
+
+  @override
+  Future<void> saveItem(
+    InventoryItemDraft draft,
+    int hospitalId, {
+    int? id,
+  }) async {
+    savedItems.add((draft: draft, id: id));
+    if (writeError != null) throw writeError!;
+  }
+
+  @override
+  Future<void> deleteItem(int id) async {
+    deletedItems.add(id);
+    if (writeError != null) throw writeError!;
+  }
+
+  @override
+  Future<List<StockTransaction>> stockHistory(int hospitalId) async =>
+      historyRows;
 }

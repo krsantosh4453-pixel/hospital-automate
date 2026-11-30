@@ -13710,6 +13710,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Item'**
   String get mvItem;
+
+  /// No description provided for @itemAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add inventory item'**
+  String get itemAddTitle;
+
+  /// No description provided for @itemEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String itemEditTitle(String name);
+
+  /// No description provided for @itemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get itemName;
+
+  /// No description provided for @itemSalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt (generic name)'**
+  String get itemSalt;
+
+  /// No description provided for @itemSaltHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. ibuprofen, or paracetamol, caffeine for a combination. Used by the prescription safety check.'**
+  String get itemSaltHint;
+
+  /// No description provided for @itemSelectCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select category'**
+  String get itemSelectCategory;
+
+  /// No description provided for @catMedicalSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Supplies'**
+  String get catMedicalSupplies;
+
+  /// No description provided for @catSurgical.
+  ///
+  /// In en, this message translates to:
+  /// **'Surgical'**
+  String get catSurgical;
+
+  /// No description provided for @catEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get catEquipment;
+
+  /// No description provided for @catGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get catGeneral;
+
+  /// No description provided for @itemQtyInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity in stock'**
+  String get itemQtyInStock;
+
+  /// No description provided for @itemUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get itemUnit;
+
+  /// No description provided for @itemUnitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Tablet, Box, Bottle, Piece'**
+  String get itemUnitHint;
+
+  /// No description provided for @itemReorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged as low stock at or below this'**
+  String get itemReorderHint;
+
+  /// No description provided for @itemUsualSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual supplier'**
+  String get itemUsualSupplier;
+
+  /// No description provided for @itemExpiryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry (month)'**
+  String get itemExpiryMonth;
+
+  /// No description provided for @itemLedgerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “Adjust” on the list to add or remove stock with a reason, or receive a purchase order; both keep the stock ledger.'**
+  String get itemLedgerNote;
+
+  /// No description provided for @itemNeedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the item name.'**
+  String get itemNeedName;
+
+  /// No description provided for @itemNeedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category.'**
+  String get itemNeedCategory;
+
+  /// No description provided for @itemNeedQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the quantity in stock.'**
+  String get itemNeedQty;
+
+  /// No description provided for @itemDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this medicine?'**
+  String get itemDeleteConfirm;
+
+  /// No description provided for @itemViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory item'**
+  String get itemViewTitle;
+
+  /// No description provided for @itemId.
+  ///
+  /// In en, this message translates to:
+  /// **'Item ID'**
+  String get itemId;
+
+  /// No description provided for @itemView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get itemView;
+
+  /// No description provided for @invHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock history'**
+  String get invHistoryTitle;
+
+  /// No description provided for @invHistoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock movements recorded yet'**
+  String get invHistoryNone;
+
+  /// No description provided for @invHistoryUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown item'**
+  String get invHistoryUnknown;
+
+  /// No description provided for @invAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All Categories'**
+  String get invAllCategories;
+
+  /// No description provided for @invAllStock.
+  ///
+  /// In en, this message translates to:
+  /// **'All Stock'**
+  String get invAllStock;
+
+  /// No description provided for @invShown.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} items'**
+  String invShown(String shown, String total);
+
+  /// No description provided for @invNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No inventory items yet'**
+  String get invNoItems;
 }
 
 class _AppLocalizationsDelegate

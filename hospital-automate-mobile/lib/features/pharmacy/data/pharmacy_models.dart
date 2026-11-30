@@ -22,6 +22,7 @@ class Medicine {
     this.reorderLevel,
     this.drugSchedule,
     this.supplierName,
+    this.supplierId,
   });
 
   factory Medicine.fromJson(Map<String, Object?> json) => Medicine(
@@ -40,6 +41,7 @@ class Medicine {
     reorderLevel: readInt(json['reorder_level']),
     drugSchedule: readText(json['drug_schedule']),
     supplierName: readText(json['supplier_name']),
+    supplierId: readInt(json['supplier']),
   );
 
   final int id;
@@ -59,6 +61,9 @@ class Medicine {
   /// "", H, H1, X or NDPS (Drugs and Cosmetics Rules).
   final String? drugSchedule;
   final String? supplierName;
+
+  /// The usual supplier (`procurement/suppliers/`), when one is set.
+  final int? supplierId;
 
   /// The server refuses to dispense a batch that expired before [today].
   bool isExpired(DateTime today) =>

@@ -7678,4 +7678,103 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mvItem => 'सामान';
+
+  @override
+  String get itemAddTitle => 'भंडार वस्तु जोड़ें';
+
+  @override
+  String itemEditTitle(String name) {
+    return '$name बदलें';
+  }
+
+  @override
+  String get itemName => 'सामान का नाम';
+
+  @override
+  String get itemSalt => 'साल्ट (जेनेरिक नाम)';
+
+  @override
+  String get itemSaltHint =>
+      'जैसे ibuprofen, या मिश्रण के लिए paracetamol, caffeine। पर्चे की सुरक्षा जाँच में इस्तेमाल होता है।';
+
+  @override
+  String get itemSelectCategory => 'श्रेणी चुनें';
+
+  @override
+  String get catMedicalSupplies => 'चिकित्सा सामग्री';
+
+  @override
+  String get catSurgical => 'सर्जिकल';
+
+  @override
+  String get catEquipment => 'उपकरण';
+
+  @override
+  String get catGeneral => 'सामान्य';
+
+  @override
+  String get itemQtyInStock => 'स्टॉक में मात्रा';
+
+  @override
+  String get itemUnit => 'इकाई';
+
+  @override
+  String get itemUnitHint => 'जैसे टैबलेट, डिब्बा, बोतल, पीस';
+
+  @override
+  String get itemReorderHint => 'इतना या इससे कम होने पर कम स्टॉक दिखेगा';
+
+  @override
+  String get itemUsualSupplier => 'सामान्य आपूर्तिकर्ता';
+
+  @override
+  String get itemExpiryMonth => 'समाप्ति (महीना)';
+
+  @override
+  String get itemLedgerNote =>
+      'कारण के साथ स्टॉक जोड़ने या घटाने के लिए सूची में “समायोजित करें” का उपयोग करें, या खरीद ऑर्डर प्राप्त करें; दोनों स्टॉक खाते में दर्ज होते हैं।';
+
+  @override
+  String get itemNeedName => 'सामान का नाम लिखें।';
+
+  @override
+  String get itemNeedCategory => 'श्रेणी चुनें।';
+
+  @override
+  String get itemNeedQty => 'स्टॉक में मात्रा लिखें।';
+
+  @override
+  String get itemDeleteConfirm => 'क्या आप सच में यह दवा हटाना चाहते हैं?';
+
+  @override
+  String get itemViewTitle => 'स्टॉक का सामान';
+
+  @override
+  String get itemId => 'सामान आईडी';
+
+  @override
+  String get itemView => 'देखें';
+
+  @override
+  String get invHistoryTitle => 'स्टॉक इतिहास';
+
+  @override
+  String get invHistoryNone => 'अभी स्टॉक में कोई बदलाव दर्ज नहीं';
+
+  @override
+  String get invHistoryUnknown => 'अज्ञात वस्तु';
+
+  @override
+  String get invAllCategories => 'सभी श्रेणियाँ';
+
+  @override
+  String get invAllStock => 'सभी स्टॉक';
+
+  @override
+  String invShown(String shown, String total) {
+    return '$total में से $shown वस्तुएँ';
+  }
+
+  @override
+  String get invNoItems => 'अभी कोई भंडार वस्तु नहीं';
 }

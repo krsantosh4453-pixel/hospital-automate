@@ -7705,4 +7705,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mvItem => 'Item';
+
+  @override
+  String get itemAddTitle => 'Add inventory item';
+
+  @override
+  String itemEditTitle(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get itemName => 'Item name';
+
+  @override
+  String get itemSalt => 'Salt (generic name)';
+
+  @override
+  String get itemSaltHint =>
+      'e.g. ibuprofen, or paracetamol, caffeine for a combination. Used by the prescription safety check.';
+
+  @override
+  String get itemSelectCategory => 'Select category';
+
+  @override
+  String get catMedicalSupplies => 'Medical Supplies';
+
+  @override
+  String get catSurgical => 'Surgical';
+
+  @override
+  String get catEquipment => 'Equipment';
+
+  @override
+  String get catGeneral => 'General';
+
+  @override
+  String get itemQtyInStock => 'Quantity in stock';
+
+  @override
+  String get itemUnit => 'Unit';
+
+  @override
+  String get itemUnitHint => 'e.g. Tablet, Box, Bottle, Piece';
+
+  @override
+  String get itemReorderHint => 'Flagged as low stock at or below this';
+
+  @override
+  String get itemUsualSupplier => 'Usual supplier';
+
+  @override
+  String get itemExpiryMonth => 'Expiry (month)';
+
+  @override
+  String get itemLedgerNote =>
+      'Use “Adjust” on the list to add or remove stock with a reason, or receive a purchase order; both keep the stock ledger.';
+
+  @override
+  String get itemNeedName => 'Enter the item name.';
+
+  @override
+  String get itemNeedCategory => 'Choose a category.';
+
+  @override
+  String get itemNeedQty => 'Enter the quantity in stock.';
+
+  @override
+  String get itemDeleteConfirm =>
+      'Are you sure you want to delete this medicine?';
+
+  @override
+  String get itemViewTitle => 'Inventory item';
+
+  @override
+  String get itemId => 'Item ID';
+
+  @override
+  String get itemView => 'View';
+
+  @override
+  String get invHistoryTitle => 'Stock history';
+
+  @override
+  String get invHistoryNone => 'No stock movements recorded yet';
+
+  @override
+  String get invHistoryUnknown => 'Unknown item';
+
+  @override
+  String get invAllCategories => 'All Categories';
+
+  @override
+  String get invAllStock => 'All Stock';
+
+  @override
+  String invShown(String shown, String total) {
+    return '$shown of $total items';
+  }
+
+  @override
+  String get invNoItems => 'No inventory items yet';
 }
