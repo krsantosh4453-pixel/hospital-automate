@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paged_rows.dart';
 import '../../patient/data/json_read.dart';
+import 'purchase_orders.dart';
+
+export 'purchase_orders.dart';
 
 /// Roles that change the store (web STORE_ROLES; procurement/views.py).
 const storeRoles = {'Admin', 'Hospital Manager', 'Inventory Staff'};
@@ -86,6 +89,22 @@ abstract interface class InventoryRepository {
     required int quantity,
     required String reason,
   });
+
+  Future<List<PurchaseOrder>> purchases(int hospitalId);
+
+  Future<PurchaseOrder> createPurchase(
+    PurchaseOrderDraft draft,
+    int hospitalId,
+  );
+
+  /// Receives goods against an order: the server adds the stock.
+  Future<void> receivePurchase(
+    int id,
+    GoodsReceiptDraft receipt,
+    int hospitalId,
+  );
+
+  Future<void> cancelPurchase(int id, String reason, int hospitalId);
 }
 
 class ApiInventoryRepository implements InventoryRepository {
@@ -137,4 +156,45 @@ class ApiInventoryRepository implements InventoryRepository {
     },
     decode: (_) {},
   );
+
+  static const _purchases = 'procurement/purchases/';
+
+  @override
+  Future<List<PurchaseOrder>> purchases(int hospitalId) async => [
+    for (final row in await getAllRows(
+      _api,
+      _purchases,
+      query: {'hospital': hospitalId},
+    ))
+      PurchaseOrder.fromJson(row),
+  ];
+
+  @override
+  Future<PurchaseOrder> createPurchase(
+    PurchaseOrderDraft draft,
+    int hospitalId,
+  ) => _api.post(
+    _purchases,
+    body: draft.toJson(hospitalId),
+    decode: (json) => PurchaseOrder.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<void> receivePurchase(
+    int id,
+    GoodsReceiptDraft receipt,
+    int hospitalId,
+  ) => _api.post(
+    '$_purchases$id/receive/?hospital=$hospitalId',
+    body: receipt.toJson(),
+    decode: (_) {},
+  );
+
+  @override
+  Future<void> cancelPurchase(int id, String reason, int hospitalId) =>
+      _api.post(
+        '$_purchases$id/cancel/?hospital=$hospitalId',
+        body: {'reason': reason.trim()},
+        decode: (_) {},
+      );
 }

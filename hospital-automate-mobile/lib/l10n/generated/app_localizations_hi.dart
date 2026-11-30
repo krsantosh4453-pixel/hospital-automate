@@ -7360,4 +7360,137 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get supInactive => 'निष्क्रिय';
+
+  @override
+  String poTab(String count) {
+    return 'खरीद ऑर्डर ($count)';
+  }
+
+  @override
+  String get poNew => 'नया खरीद ऑर्डर';
+
+  @override
+  String get poNone => 'अभी कोई खरीद ऑर्डर नहीं';
+
+  @override
+  String get poNoneHint =>
+      'आपूर्तिकर्ता को ऑर्डर दें, फिर माल यहाँ प्राप्त करें।';
+
+  @override
+  String get poAddSupplierFirst => 'पहले आपूर्तिकर्ता जोड़ें।';
+
+  @override
+  String get poReference => 'ऑर्डर संदर्भ';
+
+  @override
+  String get poReferenceHint => 'जैसे PO-2026-014';
+
+  @override
+  String get poDate => 'ऑर्डर की तारीख';
+
+  @override
+  String get poConsignment => 'कंसाइनमेंट';
+
+  @override
+  String get poConsignmentHint =>
+      'कंसाइनमेंट: सप्लायर को सिर्फ़ इस्तेमाल हुए सामान का भुगतान';
+
+  @override
+  String poItem(String number) {
+    return 'आइटम $number';
+  }
+
+  @override
+  String get poSelectItem => 'वस्तु चुनें';
+
+  @override
+  String get poUnitCost => 'इकाई लागत (₹)';
+
+  @override
+  String get poAddItem => 'सामान जोड़ें';
+
+  @override
+  String poRemoveItem(String number) {
+    return 'आइटम $number हटाएँ';
+  }
+
+  @override
+  String get poRaise => 'ऑर्डर दें';
+
+  @override
+  String get poNeedBasics =>
+      'आपूर्तिकर्ता चुनें, संदर्भ दर्ज करें और कम से कम एक आइटम जोड़ें।';
+
+  @override
+  String get poNeedLineValues =>
+      'हर आइटम की मात्रा 0 से अधिक और इकाई लागत होनी चाहिए।';
+
+  @override
+  String poRaised(String reference) {
+    return 'खरीद ऑर्डर $reference बनाया गया।';
+  }
+
+  @override
+  String poTotal(String amount) {
+    return 'कुल $amount';
+  }
+
+  @override
+  String get poReceive => 'प्राप्त करें';
+
+  @override
+  String poReceiveTitle(String reference) {
+    return 'माल प्राप्त करें — $reference';
+  }
+
+  @override
+  String get poInvoiceNo => 'आपूर्तिकर्ता बिल / डिलीवरी नोट नं.';
+
+  @override
+  String get poInvoiceHint =>
+      'एक ही नंबर दो बार दर्ज नहीं होता, ताकि स्टॉक दो बार न जुड़े।';
+
+  @override
+  String get poReceivedBy => 'किसने प्राप्त किया';
+
+  @override
+  String poStillToReceive(String count) {
+    return '$count अभी प्राप्त होना बाकी';
+  }
+
+  @override
+  String get poQtyNow => 'अभी की मात्रा';
+
+  @override
+  String get poRecord => 'प्राप्ति दर्ज करें';
+
+  @override
+  String get poNeedInvoice =>
+      'आपूर्तिकर्ता का बिल या डिलीवरी नोट नंबर दर्ज करें।';
+
+  @override
+  String get poNeedQty => 'कम से कम एक आइटम की मात्रा दर्ज करें।';
+
+  @override
+  String poOverReceive(String name, String remaining) {
+    return '$name: केवल $remaining प्राप्त होना बाकी।';
+  }
+
+  @override
+  String poReceived(String reference) {
+    return '$reference के सामने माल प्राप्त हुआ। स्टॉक अपडेट हुआ।';
+  }
+
+  @override
+  String get poCancelOrder => 'ऑर्डर रद्द करें';
+
+  @override
+  String poCancelTitle(String reference) {
+    return '$reference रद्द करें';
+  }
+
+  @override
+  String poCancelled(String reference) {
+    return 'खरीद ऑर्डर $reference रद्द हो गया।';
+  }
 }

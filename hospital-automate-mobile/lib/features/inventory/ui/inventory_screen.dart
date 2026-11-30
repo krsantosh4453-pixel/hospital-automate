@@ -20,6 +20,7 @@ import '../../patient/ui/patient_ui.dart';
 import '../../pharmacy/data/pharmacy_models.dart';
 import '../../reception/ui/appointment_form.dart' show bookingErrorMessage;
 import '../data/inventory_repository.dart';
+import 'inventory_purchases.dart';
 import 'inventory_suppliers.dart';
 
 /// The server's Medicine.reorder_level default (web DEFAULT_REORDER_LEVEL).
@@ -27,7 +28,7 @@ const _defaultReorderLevel = 10;
 
 enum _StockFilter { all, low, out }
 
-enum _Tab { stock, suppliers }
+enum _Tab { stock, suppliers, purchases }
 
 int _reorderOf(Medicine m) => m.reorderLevel ?? _defaultReorderLevel;
 
@@ -57,6 +58,10 @@ class _InventoryScreenState extends State<InventoryScreen> {
     () =>
         _services.inventory.suppliers(_services.session.activeHospitalId ?? 0),
   );
+  late final RecordLoader<List<PurchaseOrder>> _purchases = RecordLoader(
+    () =>
+        _services.inventory.purchases(_services.session.activeHospitalId ?? 0),
+  );
   late final bool _canEdit = storeRoles.contains(
     _services.session.state.activeRole,
   );
@@ -70,12 +75,14 @@ class _InventoryScreenState extends State<InventoryScreen> {
     super.initState();
     _items.load();
     _suppliers.load();
+    _purchases.load();
   }
 
   @override
   void dispose() {
     _items.dispose();
     _suppliers.dispose();
+    _purchases.dispose();
     super.dispose();
   }
 
@@ -98,7 +105,7 @@ class _InventoryScreenState extends State<InventoryScreen> {
         PageHeader(title: t.navInventory, description: t.invIntro(hospital)),
         const SizedBox(height: AppSpacing.x4),
         ListenableBuilder(
-          listenable: _suppliers,
+          listenable: Listenable.merge([_suppliers, _purchases]),
           builder: (context, _) => Wrap(
             spacing: AppSpacing.x2,
             runSpacing: AppSpacing.x2,
@@ -114,6 +121,11 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 ),
                 selected: _tab == _Tab.suppliers,
                 onSelected: (_) => setState(() => _tab = _Tab.suppliers),
+              ),
+              ChoiceChip(
+                label: Text(t.poTab('${_purchases.data?.length ?? 0}')),
+                selected: _tab == _Tab.purchases,
+                onSelected: (_) => setState(() => _tab = _Tab.purchases),
               ),
             ],
           ),
@@ -131,6 +143,19 @@ class _InventoryScreenState extends State<InventoryScreen> {
           _Tab.suppliers => SuppliersPanel(
             loader: _suppliers,
             canEdit: _canEdit,
+          ),
+          _Tab.purchases => ListenableBuilder(
+            listenable: Listenable.merge([_suppliers, _items]),
+            builder: (context, _) => PurchasesPanel(
+              loader: _purchases,
+              suppliers: _suppliers.data ?? const [],
+              medicines: _items.data ?? const [],
+              canEdit: _canEdit,
+              canCancel: approverRoles.contains(
+                _services.session.state.activeRole,
+              ),
+              onStockChanged: _items.load,
+            ),
           ),
         },
       ],

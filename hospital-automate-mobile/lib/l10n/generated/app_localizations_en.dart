@@ -7386,4 +7386,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supInactive => 'Inactive';
+
+  @override
+  String poTab(String count) {
+    return 'Purchase orders ($count)';
+  }
+
+  @override
+  String get poNew => 'New purchase order';
+
+  @override
+  String get poNone => 'No purchase orders yet';
+
+  @override
+  String get poNoneHint =>
+      'Raise an order to a supplier, then receive the goods here.';
+
+  @override
+  String get poAddSupplierFirst => 'Add a supplier first.';
+
+  @override
+  String get poReference => 'Order reference';
+
+  @override
+  String get poReferenceHint => 'e.g. PO-2026-014';
+
+  @override
+  String get poDate => 'Order date';
+
+  @override
+  String get poConsignment => 'Consignment';
+
+  @override
+  String get poConsignmentHint =>
+      'Consignment: the supplier is paid only for what is used';
+
+  @override
+  String poItem(String number) {
+    return 'Item $number';
+  }
+
+  @override
+  String get poSelectItem => 'Select item';
+
+  @override
+  String get poUnitCost => 'Unit cost (₹)';
+
+  @override
+  String get poAddItem => 'Add item';
+
+  @override
+  String poRemoveItem(String number) {
+    return 'Remove item $number';
+  }
+
+  @override
+  String get poRaise => 'Raise order';
+
+  @override
+  String get poNeedBasics =>
+      'Choose a supplier, enter a reference and add at least one item.';
+
+  @override
+  String get poNeedLineValues =>
+      'Every item needs a quantity above 0 and a unit cost.';
+
+  @override
+  String poRaised(String reference) {
+    return 'Purchase order $reference raised.';
+  }
+
+  @override
+  String poTotal(String amount) {
+    return 'Total $amount';
+  }
+
+  @override
+  String get poReceive => 'Receive';
+
+  @override
+  String poReceiveTitle(String reference) {
+    return 'Receive goods — $reference';
+  }
+
+  @override
+  String get poInvoiceNo => 'Supplier invoice / delivery note no.';
+
+  @override
+  String get poInvoiceHint =>
+      'Recording the same number twice is refused, so stock is never added twice.';
+
+  @override
+  String get poReceivedBy => 'Received by';
+
+  @override
+  String poStillToReceive(String count) {
+    return '$count still to receive';
+  }
+
+  @override
+  String get poQtyNow => 'Qty now';
+
+  @override
+  String get poRecord => 'Record receipt';
+
+  @override
+  String get poNeedInvoice =>
+      'Enter the supplier\'s invoice or delivery note number.';
+
+  @override
+  String get poNeedQty => 'Enter a quantity for at least one item.';
+
+  @override
+  String poOverReceive(String name, String remaining) {
+    return '$name: only $remaining still to receive.';
+  }
+
+  @override
+  String poReceived(String reference) {
+    return 'Goods received against $reference. Stock updated.';
+  }
+
+  @override
+  String get poCancelOrder => 'Cancel order';
+
+  @override
+  String poCancelTitle(String reference) {
+    return 'Cancel $reference';
+  }
+
+  @override
+  String poCancelled(String reference) {
+    return 'Purchase order $reference cancelled.';
+  }
 }

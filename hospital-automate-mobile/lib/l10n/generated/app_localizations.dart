@@ -13176,6 +13176,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Inactive'**
   String get supInactive;
+
+  /// No description provided for @poTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase orders ({count})'**
+  String poTab(String count);
+
+  /// No description provided for @poNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New purchase order'**
+  String get poNew;
+
+  /// No description provided for @poNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase orders yet'**
+  String get poNone;
+
+  /// No description provided for @poNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise an order to a supplier, then receive the goods here.'**
+  String get poNoneHint;
+
+  /// No description provided for @poAddSupplierFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a supplier first.'**
+  String get poAddSupplierFirst;
+
+  /// No description provided for @poReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Order reference'**
+  String get poReference;
+
+  /// No description provided for @poReferenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. PO-2026-014'**
+  String get poReferenceHint;
+
+  /// No description provided for @poDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Order date'**
+  String get poDate;
+
+  /// No description provided for @poConsignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Consignment'**
+  String get poConsignment;
+
+  /// No description provided for @poConsignmentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Consignment: the supplier is paid only for what is used'**
+  String get poConsignmentHint;
+
+  /// No description provided for @poItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item {number}'**
+  String poItem(String number);
+
+  /// No description provided for @poSelectItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Select item'**
+  String get poSelectItem;
+
+  /// No description provided for @poUnitCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit cost (₹)'**
+  String get poUnitCost;
+
+  /// No description provided for @poAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get poAddItem;
+
+  /// No description provided for @poRemoveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item {number}'**
+  String poRemoveItem(String number);
+
+  /// No description provided for @poRaise.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise order'**
+  String get poRaise;
+
+  /// No description provided for @poNeedBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a supplier, enter a reference and add at least one item.'**
+  String get poNeedBasics;
+
+  /// No description provided for @poNeedLineValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item needs a quantity above 0 and a unit cost.'**
+  String get poNeedLineValues;
+
+  /// No description provided for @poRaised.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase order {reference} raised.'**
+  String poRaised(String reference);
+
+  /// No description provided for @poTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {amount}'**
+  String poTotal(String amount);
+
+  /// No description provided for @poReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get poReceive;
+
+  /// No description provided for @poReceiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive goods — {reference}'**
+  String poReceiveTitle(String reference);
+
+  /// No description provided for @poInvoiceNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier invoice / delivery note no.'**
+  String get poInvoiceNo;
+
+  /// No description provided for @poInvoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording the same number twice is refused, so stock is never added twice.'**
+  String get poInvoiceHint;
+
+  /// No description provided for @poReceivedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by'**
+  String get poReceivedBy;
+
+  /// No description provided for @poStillToReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} still to receive'**
+  String poStillToReceive(String count);
+
+  /// No description provided for @poQtyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty now'**
+  String get poQtyNow;
+
+  /// No description provided for @poRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record receipt'**
+  String get poRecord;
+
+  /// No description provided for @poNeedInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the supplier\'s invoice or delivery note number.'**
+  String get poNeedInvoice;
+
+  /// No description provided for @poNeedQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity for at least one item.'**
+  String get poNeedQty;
+
+  /// No description provided for @poOverReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: only {remaining} still to receive.'**
+  String poOverReceive(String name, String remaining);
+
+  /// No description provided for @poReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods received against {reference}. Stock updated.'**
+  String poReceived(String reference);
+
+  /// No description provided for @poCancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get poCancelOrder;
+
+  /// No description provided for @poCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {reference}'**
+  String poCancelTitle(String reference);
+
+  /// No description provided for @poCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase order {reference} cancelled.'**
+  String poCancelled(String reference);
 }
 
 class _AppLocalizationsDelegate
