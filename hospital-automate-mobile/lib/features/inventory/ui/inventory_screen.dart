@@ -20,6 +20,7 @@ import '../../patient/ui/patient_ui.dart';
 import '../../pharmacy/data/pharmacy_models.dart';
 import '../../reception/ui/appointment_form.dart' show bookingErrorMessage;
 import '../data/inventory_repository.dart';
+import 'inventory_movements.dart';
 import 'inventory_purchases.dart';
 import 'inventory_requisitions.dart';
 import 'inventory_suppliers.dart';
@@ -29,7 +30,7 @@ const _defaultReorderLevel = 10;
 
 enum _StockFilter { all, low, out }
 
-enum _Tab { stock, suppliers, purchases, requisitions }
+enum _Tab { stock, suppliers, purchases, requisitions, movements }
 
 int _reorderOf(Medicine m) => m.reorderLevel ?? _defaultReorderLevel;
 
@@ -136,9 +137,14 @@ class _InventoryScreenState extends State<InventoryScreen> {
                 onSelected: (_) => setState(() => _tab = _Tab.purchases),
               ),
               ChoiceChip(
-                label: Text(t.reqTab('${_requisitions.data?.length ?? 0}')),
+                label: Text(t.reqTab),
                 selected: _tab == _Tab.requisitions,
                 onSelected: (_) => setState(() => _tab = _Tab.requisitions),
+              ),
+              ChoiceChip(
+                label: Text(t.mvTab),
+                selected: _tab == _Tab.movements,
+                onSelected: (_) => setState(() => _tab = _Tab.movements),
               ),
             ],
           ),
@@ -184,6 +190,14 @@ class _InventoryScreenState extends State<InventoryScreen> {
               ),
               canOrder: _canEdit,
               onOrdered: _purchases.load,
+            ),
+          ),
+          _Tab.movements => ListenableBuilder(
+            listenable: _items,
+            builder: (context, _) => MovementsPanel(
+              medicines: _items.data ?? const [],
+              canEdit: _canEdit,
+              onStockChanged: _items.load,
             ),
           ),
         },

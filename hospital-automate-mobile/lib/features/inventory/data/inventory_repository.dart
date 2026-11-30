@@ -5,9 +5,11 @@ import '../../../core/network/paged_rows.dart';
 import '../../patient/data/json_read.dart';
 import 'purchase_orders.dart';
 import 'requisitions.dart';
+import 'stock_movements.dart';
 
 export 'purchase_orders.dart';
 export 'requisitions.dart';
+export 'stock_movements.dart';
 
 /// Roles that change the store (web STORE_ROLES; procurement/views.py).
 const storeRoles = {'Admin', 'Hospital Manager', 'Inventory Staff'};
@@ -137,6 +139,27 @@ abstract interface class InventoryRepository {
 
   /// Accepting a quotation places its purchase order.
   Future<void> acceptQuotation(int id, int hospitalId);
+
+  Future<List<StockIssue>> stockIssues(int hospitalId);
+
+  Future<void> issueStock(StockIssueDraft draft, int hospitalId);
+
+  /// Received lines with stock still open for return or settling.
+  Future<List<ReceivedLine>> receivedLines(int hospitalId);
+
+  Future<void> returnToSupplier({
+    required int lineId,
+    required int quantity,
+    required String reason,
+    required int hospitalId,
+  });
+
+  Future<void> settleConsignment({
+    required int lineId,
+    required int quantity,
+    required String reference,
+    required int hospitalId,
+  });
 }
 
 class ApiInventoryRepository implements InventoryRepository {
@@ -303,6 +326,66 @@ class ApiInventoryRepository implements InventoryRepository {
   Future<void> acceptQuotation(int id, int hospitalId) => _api.post(
     '$_quotations$id/accept/?hospital=$hospitalId',
     body: const <String, Object?>{},
+    decode: (_) {},
+  );
+
+  @override
+  Future<List<StockIssue>> stockIssues(int hospitalId) async => [
+    for (final row in await getAllRows(
+      _api,
+      'procurement/stock-issues/',
+      query: {'hospital': hospitalId},
+    ))
+      StockIssue.fromJson(row),
+  ];
+
+  @override
+  Future<void> issueStock(StockIssueDraft draft, int hospitalId) => _api.post(
+    'procurement/stock-issues/?hospital=$hospitalId',
+    body: draft.toJson(),
+    decode: (_) {},
+  );
+
+  @override
+  Future<List<ReceivedLine>> receivedLines(int hospitalId) async => [
+    for (final row in await getAllRows(
+      _api,
+      'procurement/grn-items/',
+      query: {'hospital': hospitalId},
+    ))
+      if (ReceivedLine.fromJson(row) case final line when line.openQuantity > 0)
+        line,
+  ];
+
+  @override
+  Future<void> returnToSupplier({
+    required int lineId,
+    required int quantity,
+    required String reason,
+    required int hospitalId,
+  }) => _api.post(
+    'procurement/supplier-returns/?hospital=$hospitalId',
+    body: {
+      'receipt_item': lineId,
+      'quantity': quantity,
+      'reason': reason.trim(),
+    },
+    decode: (_) {},
+  );
+
+  @override
+  Future<void> settleConsignment({
+    required int lineId,
+    required int quantity,
+    required String reference,
+    required int hospitalId,
+  }) => _api.post(
+    'procurement/consignment-settlements/?hospital=$hospitalId',
+    body: {
+      'receipt_item': lineId,
+      'quantity': quantity,
+      'reference': reference.trim(),
+    },
     decode: (_) {},
   );
 }

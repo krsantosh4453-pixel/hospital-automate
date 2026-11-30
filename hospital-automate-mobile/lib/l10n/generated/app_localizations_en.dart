@@ -7521,9 +7521,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String reqTab(String count) {
-    return 'Requisitions ($count)';
-  }
+  String get reqTab => 'Requisitions';
 
   @override
   String get reqIntro =>
@@ -7625,4 +7623,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reqChoose => 'Choose…';
+
+  @override
+  String get mvTab => 'Issues & returns';
+
+  @override
+  String get mvIssueTitle => 'Issue to a department';
+
+  @override
+  String get mvIssue => 'Issue';
+
+  @override
+  String get mvNeedIssue =>
+      'Choose the department and item and enter a quantity.';
+
+  @override
+  String get mvIssued => 'Stock issued.';
+
+  @override
+  String get mvNoIssues => 'Nothing issued yet';
+
+  @override
+  String mvIssueLine(String quantity, String item, String department) {
+    return '$quantity $item → $department';
+  }
+
+  @override
+  String mvIssuedBy(String name) {
+    return 'Issued by $name';
+  }
+
+  @override
+  String get mvReceivedTitle => 'Received stock: return or settle';
+
+  @override
+  String get mvNoReceived => 'No received stock open for return';
+
+  @override
+  String mvOpen(String open, String received) {
+    return 'Open $open / $received';
+  }
+
+  @override
+  String get mvReturn => 'Return to supplier';
+
+  @override
+  String get mvRecordUse => 'Record use';
+
+  @override
+  String get mvSettleTitle => 'Record consignment use';
+
+  @override
+  String mvUpTo(String left) {
+    return 'up to $left';
+  }
+
+  @override
+  String mvEach(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String get mvReasonHint => 'e.g. Damaged packs';
+
+  @override
+  String get mvBillRef => 'Supplier bill reference';
+
+  @override
+  String mvNeedQty(String left) {
+    return 'Enter a quantity from 1 to $left.';
+  }
+
+  @override
+  String get mvNeedReason => 'Enter the reason for the return.';
+
+  @override
+  String get mvReturned => 'Returned to the supplier.';
+
+  @override
+  String get mvSettled => 'Consignment use recorded.';
+
+  @override
+  String get mvItem => 'Item';
 }

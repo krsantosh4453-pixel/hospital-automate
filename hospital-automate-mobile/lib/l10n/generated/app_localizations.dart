@@ -13390,8 +13390,8 @@ abstract class AppLocalizations {
   /// No description provided for @reqTab.
   ///
   /// In en, this message translates to:
-  /// **'Requisitions ({count})'**
-  String reqTab(String count);
+  /// **'Requisitions'**
+  String get reqTab;
 
   /// No description provided for @reqIntro.
   ///
@@ -13572,6 +13572,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose…'**
   String get reqChoose;
+
+  /// No description provided for @mvTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Issues & returns'**
+  String get mvTab;
+
+  /// No description provided for @mvIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue to a department'**
+  String get mvIssueTitle;
+
+  /// No description provided for @mvIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get mvIssue;
+
+  /// No description provided for @mvNeedIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the department and item and enter a quantity.'**
+  String get mvNeedIssue;
+
+  /// No description provided for @mvIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock issued.'**
+  String get mvIssued;
+
+  /// No description provided for @mvNoIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing issued yet'**
+  String get mvNoIssues;
+
+  /// No description provided for @mvIssueLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} {item} → {department}'**
+  String mvIssueLine(String quantity, String item, String department);
+
+  /// No description provided for @mvIssuedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued by {name}'**
+  String mvIssuedBy(String name);
+
+  /// No description provided for @mvReceivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Received stock: return or settle'**
+  String get mvReceivedTitle;
+
+  /// No description provided for @mvNoReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'No received stock open for return'**
+  String get mvNoReceived;
+
+  /// No description provided for @mvOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {open} / {received}'**
+  String mvOpen(String open, String received);
+
+  /// No description provided for @mvReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to supplier'**
+  String get mvReturn;
+
+  /// No description provided for @mvRecordUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Record use'**
+  String get mvRecordUse;
+
+  /// No description provided for @mvSettleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record consignment use'**
+  String get mvSettleTitle;
+
+  /// No description provided for @mvUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'up to {left}'**
+  String mvUpTo(String left);
+
+  /// No description provided for @mvEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each'**
+  String mvEach(String amount);
+
+  /// No description provided for @mvReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Damaged packs'**
+  String get mvReasonHint;
+
+  /// No description provided for @mvBillRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier bill reference'**
+  String get mvBillRef;
+
+  /// No description provided for @mvNeedQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity from 1 to {left}.'**
+  String mvNeedQty(String left);
+
+  /// No description provided for @mvNeedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reason for the return.'**
+  String get mvNeedReason;
+
+  /// No description provided for @mvReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned to the supplier.'**
+  String get mvReturned;
+
+  /// No description provided for @mvSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Consignment use recorded.'**
+  String get mvSettled;
+
+  /// No description provided for @mvItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get mvItem;
 }
 
 class _AppLocalizationsDelegate

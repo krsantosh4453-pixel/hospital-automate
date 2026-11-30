@@ -7495,9 +7495,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String reqTab(String count) {
-    return 'माँग पत्र ($count)';
-  }
+  String get reqTab => 'माँग पत्र';
 
   @override
   String get reqIntro =>
@@ -7599,4 +7597,85 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get reqChoose => 'चुनें…';
+
+  @override
+  String get mvTab => 'जारी और वापसी';
+
+  @override
+  String get mvIssueTitle => 'विभाग को जारी करें';
+
+  @override
+  String get mvIssue => 'जारी करें';
+
+  @override
+  String get mvNeedIssue => 'विभाग और सामान चुनें और मात्रा लिखें।';
+
+  @override
+  String get mvIssued => 'स्टॉक जारी हो गया।';
+
+  @override
+  String get mvNoIssues => 'अभी कुछ जारी नहीं हुआ';
+
+  @override
+  String mvIssueLine(String quantity, String item, String department) {
+    return '$quantity $item → $department';
+  }
+
+  @override
+  String mvIssuedBy(String name) {
+    return 'जारी करने वाले: $name';
+  }
+
+  @override
+  String get mvReceivedTitle => 'प्राप्त स्टॉक: वापसी या भुगतान';
+
+  @override
+  String get mvNoReceived => 'वापसी के लिए कोई प्राप्त स्टॉक नहीं';
+
+  @override
+  String mvOpen(String open, String received) {
+    return 'खुला $open / $received';
+  }
+
+  @override
+  String get mvReturn => 'सप्लायर को लौटाएँ';
+
+  @override
+  String get mvRecordUse => 'उपयोग दर्ज करें';
+
+  @override
+  String get mvSettleTitle => 'कंसाइनमेंट उपयोग दर्ज करें';
+
+  @override
+  String mvUpTo(String left) {
+    return 'अधिकतम $left';
+  }
+
+  @override
+  String mvEach(String amount) {
+    return '$amount प्रति';
+  }
+
+  @override
+  String get mvReasonHint => 'जैसे: खराब पैक';
+
+  @override
+  String get mvBillRef => 'सप्लायर बिल संदर्भ';
+
+  @override
+  String mvNeedQty(String left) {
+    return '1 से $left तक मात्रा लिखें।';
+  }
+
+  @override
+  String get mvNeedReason => 'वापसी का कारण लिखें।';
+
+  @override
+  String get mvReturned => 'सप्लायर को लौटा दिया गया।';
+
+  @override
+  String get mvSettled => 'कंसाइनमेंट उपयोग दर्ज हो गया।';
+
+  @override
+  String get mvItem => 'सामान';
 }

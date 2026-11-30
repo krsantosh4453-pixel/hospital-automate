@@ -7,7 +7,11 @@ class FakeInventoryRepository implements InventoryRepository {
     List<PurchaseOrder> purchases = const [],
     List<Requisition> requisitions = const [],
     Map<int, List<Quotation>> quotations = const {},
-  }) : supplierRows = [...suppliers],
+    List<StockIssue> issues = const [],
+    List<ReceivedLine> receivedLines = const [],
+  }) : issueRows = [...issues],
+       receivedRows = [...receivedLines],
+       supplierRows = [...suppliers],
        purchaseRows = [...purchases],
        requisitionRows = [...requisitions],
        quotationRows = {...quotations};
@@ -19,6 +23,11 @@ class FakeInventoryRepository implements InventoryRepository {
   final List<({int id, int supplier, LineCosts costs})> requisitionOrders = [];
   final List<QuotationDraft> savedQuotations = [];
   final List<int> acceptedQuotations = [];
+  List<StockIssue> issueRows;
+  List<ReceivedLine> receivedRows;
+  final List<StockIssueDraft> issued = [];
+  final List<({int line, int quantity, String reason})> supplierReturns = [];
+  final List<({int line, int quantity, String reference})> settlements = [];
 
   List<Supplier> supplierRows;
   List<PurchaseOrder> purchaseRows;
@@ -164,6 +173,41 @@ class FakeInventoryRepository implements InventoryRepository {
   @override
   Future<void> acceptQuotation(int id, int hospitalId) async {
     acceptedQuotations.add(id);
+    if (writeError != null) throw writeError!;
+  }
+
+  @override
+  Future<List<StockIssue>> stockIssues(int hospitalId) async => issueRows;
+
+  @override
+  Future<void> issueStock(StockIssueDraft draft, int hospitalId) async {
+    issued.add(draft);
+    if (writeError != null) throw writeError!;
+  }
+
+  @override
+  Future<List<ReceivedLine>> receivedLines(int hospitalId) async =>
+      receivedRows;
+
+  @override
+  Future<void> returnToSupplier({
+    required int lineId,
+    required int quantity,
+    required String reason,
+    required int hospitalId,
+  }) async {
+    supplierReturns.add((line: lineId, quantity: quantity, reason: reason));
+    if (writeError != null) throw writeError!;
+  }
+
+  @override
+  Future<void> settleConsignment({
+    required int lineId,
+    required int quantity,
+    required String reference,
+    required int hospitalId,
+  }) async {
+    settlements.add((line: lineId, quantity: quantity, reference: reference));
     if (writeError != null) throw writeError!;
   }
 }

@@ -61,7 +61,7 @@ Future<FakeInventoryRepository> openRequisitions(
     size: size,
     location: '/inventory',
   );
-  await tapVisible(tester, find.text('Requisitions (${rows.length})'));
+  await tapVisible(tester, find.text('Requisitions'));
   return repo;
 }
 
