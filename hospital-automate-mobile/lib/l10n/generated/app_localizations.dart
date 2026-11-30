@@ -14734,6 +14734,810 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blood request deleted'**
   String get bbDeleted;
+
+  /// No description provided for @svTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital services'**
+  String get svTitle;
+
+  /// No description provided for @svTabOt.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation theatre'**
+  String get svTabOt;
+
+  /// No description provided for @svTabAmbulance.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambulance'**
+  String get svTabAmbulance;
+
+  /// No description provided for @svTabMortuary.
+  ///
+  /// In en, this message translates to:
+  /// **'Mortuary'**
+  String get svTabMortuary;
+
+  /// No description provided for @svTabCssd.
+  ///
+  /// In en, this message translates to:
+  /// **'CSSD'**
+  String get svTabCssd;
+
+  /// No description provided for @svTabLaundry.
+  ///
+  /// In en, this message translates to:
+  /// **'Laundry'**
+  String get svTabLaundry;
+
+  /// No description provided for @svTabLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get svTabLeave;
+
+  /// No description provided for @svTabFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get svTabFeedback;
+
+  /// No description provided for @svTabTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get svTabTemplates;
+
+  /// No description provided for @svOtIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre schedule. A theatre cannot be booked twice for the same time.'**
+  String get svOtIntro;
+
+  /// No description provided for @svTheatresIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatres and procedure rooms of this hospital.'**
+  String get svTheatresIntro;
+
+  /// No description provided for @svTripsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls for an ambulance. One ambulance goes on one trip at a time.'**
+  String get svTripsIntro;
+
+  /// No description provided for @svAmbulancesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital\'s ambulances.'**
+  String get svAmbulancesIntro;
+
+  /// No description provided for @svMortuaryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Bodies in the hospital\'s custody. Release needs a doctor or manager and, in a police case, the clearance reference.'**
+  String get svMortuaryIntro;
+
+  /// No description provided for @svCyclesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sterilization cycles. Only sterile, unexpired sets with a passed indicator are issued.'**
+  String get svCyclesIntro;
+
+  /// No description provided for @svSetsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Instrument sets.'**
+  String get svSetsIntro;
+
+  /// No description provided for @svLaundryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Linen sent to the laundry and what came back.'**
+  String get svLaundryIntro;
+
+  /// No description provided for @svLeaveIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leave requests. Administrators and managers see everyone\'s and decide.'**
+  String get svLeaveIntro;
+
+  /// No description provided for @svFeedbackIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients\' feedback, answered by an administrator or manager.'**
+  String get svFeedbackIntro;
+
+  /// No description provided for @svBookTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'Book theatre'**
+  String get svBookTheatre;
+
+  /// No description provided for @svAddTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'Add theatre'**
+  String get svAddTheatre;
+
+  /// No description provided for @svNewCall.
+  ///
+  /// In en, this message translates to:
+  /// **'New call'**
+  String get svNewCall;
+
+  /// No description provided for @svAddAmbulance.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ambulance'**
+  String get svAddAmbulance;
+
+  /// No description provided for @svReceiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive body'**
+  String get svReceiveBody;
+
+  /// No description provided for @svRecordCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record cycle'**
+  String get svRecordCycle;
+
+  /// No description provided for @svAddSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add set'**
+  String get svAddSet;
+
+  /// No description provided for @svSendLinen.
+  ///
+  /// In en, this message translates to:
+  /// **'Send linen'**
+  String get svSendLinen;
+
+  /// No description provided for @svApplyLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for leave'**
+  String get svApplyLeave;
+
+  /// No description provided for @svRecordFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Record feedback'**
+  String get svRecordFeedback;
+
+  /// No description provided for @svNewTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'New template'**
+  String get svNewTemplate;
+
+  /// No description provided for @svStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get svStarts;
+
+  /// No description provided for @svEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get svEnds;
+
+  /// No description provided for @svTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre'**
+  String get svTheatre;
+
+  /// No description provided for @svPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get svPatient;
+
+  /// No description provided for @svProcedure.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedure'**
+  String get svProcedure;
+
+  /// No description provided for @svSurgeon.
+  ///
+  /// In en, this message translates to:
+  /// **'Surgeon'**
+  String get svSurgeon;
+
+  /// No description provided for @svAnaesthesia.
+  ///
+  /// In en, this message translates to:
+  /// **'Anaesthesia'**
+  String get svAnaesthesia;
+
+  /// No description provided for @svNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get svNotes;
+
+  /// No description provided for @svInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get svInUse;
+
+  /// No description provided for @svName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get svName;
+
+  /// No description provided for @svCalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Called'**
+  String get svCalled;
+
+  /// No description provided for @svCaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Caller'**
+  String get svCaller;
+
+  /// No description provided for @svCallerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Caller name'**
+  String get svCallerName;
+
+  /// No description provided for @svCallerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Caller phone'**
+  String get svCallerPhone;
+
+  /// No description provided for @svPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get svPickup;
+
+  /// No description provided for @svPickupAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup address'**
+  String get svPickupAddress;
+
+  /// No description provided for @svDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get svDestination;
+
+  /// No description provided for @svCrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew'**
+  String get svCrew;
+
+  /// No description provided for @svVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get svVehicle;
+
+  /// No description provided for @svVehicleNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle number'**
+  String get svVehicleNumber;
+
+  /// No description provided for @svType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get svType;
+
+  /// No description provided for @svDeceasedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the deceased'**
+  String get svDeceasedName;
+
+  /// No description provided for @svTimeOfDeath.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of death'**
+  String get svTimeOfDeath;
+
+  /// No description provided for @svStorageUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage unit'**
+  String get svStorageUnit;
+
+  /// No description provided for @svUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get svUnit;
+
+  /// No description provided for @svCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Cause as certified'**
+  String get svCause;
+
+  /// No description provided for @svMedicoLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Medico-legal (police) case'**
+  String get svMedicoLegal;
+
+  /// No description provided for @svPoliceCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Police case'**
+  String get svPoliceCase;
+
+  /// No description provided for @svPoliceReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Police reference'**
+  String get svPoliceReference;
+
+  /// No description provided for @svReleasedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Released to'**
+  String get svReleasedTo;
+
+  /// No description provided for @svRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation'**
+  String get svRelation;
+
+  /// No description provided for @svIdLast4.
+  ///
+  /// In en, this message translates to:
+  /// **'ID last 4 digits'**
+  String get svIdLast4;
+
+  /// No description provided for @svPoliceClearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Police clearance reference'**
+  String get svPoliceClearance;
+
+  /// No description provided for @svSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get svSet;
+
+  /// No description provided for @svMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get svMethod;
+
+  /// No description provided for @svLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get svLoad;
+
+  /// No description provided for @svLoadNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Load number'**
+  String get svLoadNumber;
+
+  /// No description provided for @svSterilizedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sterilized at'**
+  String get svSterilizedAt;
+
+  /// No description provided for @svSterileUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Sterile until'**
+  String get svSterileUntil;
+
+  /// No description provided for @svIndicatorPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Indicator passed'**
+  String get svIndicatorPassed;
+
+  /// No description provided for @svIssuedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued to'**
+  String get svIssuedTo;
+
+  /// No description provided for @svIssueTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue to'**
+  String get svIssueTo;
+
+  /// No description provided for @svCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get svCode;
+
+  /// No description provided for @svSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get svSent;
+
+  /// No description provided for @svDepartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Department'**
+  String get svDepartment;
+
+  /// No description provided for @svItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get svItem;
+
+  /// No description provided for @svItemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Bedsheets'**
+  String get svItemHint;
+
+  /// No description provided for @svQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get svQuantity;
+
+  /// No description provided for @svReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get svReturned;
+
+  /// No description provided for @svShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get svShort;
+
+  /// No description provided for @svQuantityBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity back'**
+  String get svQuantityBack;
+
+  /// No description provided for @svNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get svNote;
+
+  /// No description provided for @svStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get svStaff;
+
+  /// No description provided for @svFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get svFrom;
+
+  /// No description provided for @svTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get svTo;
+
+  /// No description provided for @svReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get svReason;
+
+  /// No description provided for @svWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get svWhen;
+
+  /// No description provided for @svRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get svRating;
+
+  /// No description provided for @svRatingField.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating (1–5)'**
+  String get svRatingField;
+
+  /// No description provided for @svAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get svAbout;
+
+  /// No description provided for @svComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get svComments;
+
+  /// No description provided for @svResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Response'**
+  String get svResponse;
+
+  /// No description provided for @svResponseField.
+  ///
+  /// In en, this message translates to:
+  /// **'Response or action taken'**
+  String get svResponseField;
+
+  /// No description provided for @svCloseIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Close it'**
+  String get svCloseIt;
+
+  /// No description provided for @svKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get svKind;
+
+  /// No description provided for @svText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get svText;
+
+  /// No description provided for @svStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get svStart;
+
+  /// No description provided for @svComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get svComplete;
+
+  /// No description provided for @svCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get svCancel;
+
+  /// No description provided for @svDispatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispatch'**
+  String get svDispatch;
+
+  /// No description provided for @svRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get svRelease;
+
+  /// No description provided for @svIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get svIssue;
+
+  /// No description provided for @svReceivedBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Received back'**
+  String get svReceivedBack;
+
+  /// No description provided for @svApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get svApprove;
+
+  /// No description provided for @svReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get svReject;
+
+  /// No description provided for @svRespond.
+  ///
+  /// In en, this message translates to:
+  /// **'Respond'**
+  String get svRespond;
+
+  /// No description provided for @svOptGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get svOptGeneral;
+
+  /// No description provided for @svOptSpinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Spinal'**
+  String get svOptSpinal;
+
+  /// No description provided for @svOptRegional.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional'**
+  String get svOptRegional;
+
+  /// No description provided for @svOptLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get svOptLocal;
+
+  /// No description provided for @svOptSedation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sedation'**
+  String get svOptSedation;
+
+  /// No description provided for @svOptAutoclave.
+  ///
+  /// In en, this message translates to:
+  /// **'Autoclave'**
+  String get svOptAutoclave;
+
+  /// No description provided for @svOptPlasma.
+  ///
+  /// In en, this message translates to:
+  /// **'Plasma'**
+  String get svOptPlasma;
+
+  /// No description provided for @svOptCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual'**
+  String get svOptCasual;
+
+  /// No description provided for @svOptSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick'**
+  String get svOptSick;
+
+  /// No description provided for @svOptEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get svOptEarned;
+
+  /// No description provided for @svOptOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get svOptOther;
+
+  /// No description provided for @svOptCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Care'**
+  String get svOptCare;
+
+  /// No description provided for @svOptCleanliness.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleanliness'**
+  String get svOptCleanliness;
+
+  /// No description provided for @svOptWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting time'**
+  String get svOptWaiting;
+
+  /// No description provided for @svOptStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff behaviour'**
+  String get svOptStaff;
+
+  /// No description provided for @svOptBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing'**
+  String get svOptBilling;
+
+  /// No description provided for @svOptClinicalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical note'**
+  String get svOptClinicalNote;
+
+  /// No description provided for @svOptDischarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge advice'**
+  String get svOptDischarge;
+
+  /// No description provided for @svOptLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get svOptLetter;
+
+  /// No description provided for @svOptMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get svOptMessage;
+
+  /// No description provided for @svYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get svYes;
+
+  /// No description provided for @svNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get svNo;
+
+  /// No description provided for @svNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet'**
+  String get svNothing;
+
+  /// No description provided for @svNotForRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available for your role.'**
+  String get svNotForRole;
+
+  /// No description provided for @svSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get svSaved;
+
+  /// No description provided for @svIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre, ambulance, mortuary, CSSD, laundry, leave, feedback and templates at {hospital}.'**
+  String svIntro(String hospital);
+
+  /// No description provided for @svTemplatesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reusable text: notes, discharge advice, letters and messages. {token} are filled in when used.'**
+  String svTemplatesIntro(String token);
+
+  /// No description provided for @svNeedField.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in {field}.'**
+  String svNeedField(String field);
 }
 
 class _AppLocalizationsDelegate

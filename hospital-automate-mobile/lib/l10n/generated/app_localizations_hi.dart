@@ -8256,4 +8256,418 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get bbDeleted => 'रक्त अनुरोध हटाया गया';
+
+  @override
+  String get svTitle => 'अस्पताल सेवाएँ';
+
+  @override
+  String get svTabOt => 'ऑपरेशन थिएटर';
+
+  @override
+  String get svTabAmbulance => 'एम्बुलेंस';
+
+  @override
+  String get svTabMortuary => 'शवगृह';
+
+  @override
+  String get svTabCssd => 'CSSD';
+
+  @override
+  String get svTabLaundry => 'लॉन्ड्री';
+
+  @override
+  String get svTabLeave => 'छुट्टी';
+
+  @override
+  String get svTabFeedback => 'प्रतिक्रिया';
+
+  @override
+  String get svTabTemplates => 'टेम्पलेट';
+
+  @override
+  String get svOtIntro =>
+      'थिएटर का शेड्यूल। एक थिएटर एक ही समय के लिए दो बार बुक नहीं हो सकता।';
+
+  @override
+  String get svTheatresIntro => 'इस अस्पताल के थिएटर और प्रोसीजर रूम।';
+
+  @override
+  String get svTripsIntro =>
+      'एम्बुलेंस की कॉल। एक एम्बुलेंस एक समय में एक ही यात्रा पर जाती है।';
+
+  @override
+  String get svAmbulancesIntro => 'अस्पताल की एम्बुलेंस।';
+
+  @override
+  String get svMortuaryIntro =>
+      'अस्पताल की अभिरक्षा में शव। सौंपने के लिए डॉक्टर या मैनेजर, और पुलिस केस में मंज़ूरी संदर्भ ज़रूरी है।';
+
+  @override
+  String get svCyclesIntro =>
+      'स्टेरिलाइज़ेशन साइकिल। सिर्फ़ स्टेराइल, बिना एक्सपायरी और पास इंडिकेटर वाले सेट ही जारी होते हैं।';
+
+  @override
+  String get svSetsIntro => 'उपकरण सेट।';
+
+  @override
+  String get svLaundryIntro => 'लॉन्ड्री भेजी गई चादरें और जो वापस आईं।';
+
+  @override
+  String get svLeaveIntro =>
+      'आपके छुट्टी के आवेदन। एडमिन और मैनेजर सबके आवेदन देखते और तय करते हैं।';
+
+  @override
+  String get svFeedbackIntro =>
+      'मरीज़ों की प्रतिक्रिया, जिसका उत्तर एडमिन या मैनेजर देते हैं।';
+
+  @override
+  String get svBookTheatre => 'थिएटर बुक करें';
+
+  @override
+  String get svAddTheatre => 'थिएटर जोड़ें';
+
+  @override
+  String get svNewCall => 'नई कॉल';
+
+  @override
+  String get svAddAmbulance => 'एम्बुलेंस जोड़ें';
+
+  @override
+  String get svReceiveBody => 'शव प्राप्त करें';
+
+  @override
+  String get svRecordCycle => 'साइकिल दर्ज करें';
+
+  @override
+  String get svAddSet => 'सेट जोड़ें';
+
+  @override
+  String get svSendLinen => 'चादरें भेजें';
+
+  @override
+  String get svApplyLeave => 'छुट्टी का आवेदन';
+
+  @override
+  String get svRecordFeedback => 'प्रतिक्रिया दर्ज करें';
+
+  @override
+  String get svNewTemplate => 'नया टेम्पलेट';
+
+  @override
+  String get svStarts => 'शुरुआत';
+
+  @override
+  String get svEnds => 'समाप्ति';
+
+  @override
+  String get svTheatre => 'थिएटर';
+
+  @override
+  String get svPatient => 'मरीज़';
+
+  @override
+  String get svProcedure => 'प्रक्रिया';
+
+  @override
+  String get svSurgeon => 'सर्जन';
+
+  @override
+  String get svAnaesthesia => 'एनेस्थीसिया';
+
+  @override
+  String get svNotes => 'नोट्स';
+
+  @override
+  String get svInUse => 'उपयोग में';
+
+  @override
+  String get svName => 'नाम';
+
+  @override
+  String get svCalled => 'कॉल का समय';
+
+  @override
+  String get svCaller => 'कॉल करने वाले';
+
+  @override
+  String get svCallerName => 'कॉल करने वाले का नाम';
+
+  @override
+  String get svCallerPhone => 'कॉल करने वाले का फ़ोन';
+
+  @override
+  String get svPickup => 'पिकअप';
+
+  @override
+  String get svPickupAddress => 'पिकअप पता';
+
+  @override
+  String get svDestination => 'गंतव्य';
+
+  @override
+  String get svCrew => 'दल';
+
+  @override
+  String get svVehicle => 'वाहन';
+
+  @override
+  String get svVehicleNumber => 'वाहन नंबर';
+
+  @override
+  String get svType => 'प्रकार';
+
+  @override
+  String get svDeceasedName => 'मृतक का नाम';
+
+  @override
+  String get svTimeOfDeath => 'मृत्यु का समय';
+
+  @override
+  String get svStorageUnit => 'भंडारण इकाई';
+
+  @override
+  String get svUnit => 'इकाई';
+
+  @override
+  String get svCause => 'प्रमाणित कारण';
+
+  @override
+  String get svMedicoLegal => 'मेडिको-लीगल (पुलिस) केस';
+
+  @override
+  String get svPoliceCase => 'पुलिस केस';
+
+  @override
+  String get svPoliceReference => 'पुलिस संदर्भ';
+
+  @override
+  String get svReleasedTo => 'किसे सौंपा';
+
+  @override
+  String get svRelation => 'संबंध';
+
+  @override
+  String get svIdLast4 => 'पहचान पत्र के आखिरी 4 अंक';
+
+  @override
+  String get svPoliceClearance => 'पुलिस मंज़ूरी संदर्भ';
+
+  @override
+  String get svSet => 'सेट';
+
+  @override
+  String get svMethod => 'विधि';
+
+  @override
+  String get svLoad => 'लोड';
+
+  @override
+  String get svLoadNumber => 'लोड नंबर';
+
+  @override
+  String get svSterilizedAt => 'स्टेरिलाइज़ करने का समय';
+
+  @override
+  String get svSterileUntil => 'कब तक स्टेराइल';
+
+  @override
+  String get svIndicatorPassed => 'इंडिकेटर पास';
+
+  @override
+  String get svIssuedTo => 'किसे जारी';
+
+  @override
+  String get svIssueTo => 'किसे जारी करें';
+
+  @override
+  String get svCode => 'कोड';
+
+  @override
+  String get svSent => 'भेजा';
+
+  @override
+  String get svDepartment => 'विभाग';
+
+  @override
+  String get svItem => 'सामान';
+
+  @override
+  String get svItemHint => 'जैसे: चादरें';
+
+  @override
+  String get svQuantity => 'मात्रा';
+
+  @override
+  String get svReturned => 'लौटाया';
+
+  @override
+  String get svShort => 'कम';
+
+  @override
+  String get svQuantityBack => 'वापस आई मात्रा';
+
+  @override
+  String get svNote => 'नोट';
+
+  @override
+  String get svStaff => 'स्टाफ़';
+
+  @override
+  String get svFrom => 'से';
+
+  @override
+  String get svTo => 'तक';
+
+  @override
+  String get svReason => 'कारण';
+
+  @override
+  String get svWhen => 'कब';
+
+  @override
+  String get svRating => 'रेटिंग';
+
+  @override
+  String get svRatingField => 'रेटिंग (1–5)';
+
+  @override
+  String get svAbout => 'विषय';
+
+  @override
+  String get svComments => 'टिप्पणी';
+
+  @override
+  String get svResponse => 'उत्तर';
+
+  @override
+  String get svResponseField => 'उत्तर या की गई कार्रवाई';
+
+  @override
+  String get svCloseIt => 'बंद करें';
+
+  @override
+  String get svKind => 'प्रकार';
+
+  @override
+  String get svText => 'टेक्स्ट';
+
+  @override
+  String get svStart => 'शुरू करें';
+
+  @override
+  String get svComplete => 'पूरा करें';
+
+  @override
+  String get svCancel => 'रद्द करें';
+
+  @override
+  String get svDispatch => 'रवाना करें';
+
+  @override
+  String get svRelease => 'सौंपें';
+
+  @override
+  String get svIssue => 'जारी करें';
+
+  @override
+  String get svReceivedBack => 'वापस मिला';
+
+  @override
+  String get svApprove => 'स्वीकृत करें';
+
+  @override
+  String get svReject => 'अस्वीकार करें';
+
+  @override
+  String get svRespond => 'उत्तर दें';
+
+  @override
+  String get svOptGeneral => 'जनरल';
+
+  @override
+  String get svOptSpinal => 'स्पाइनल';
+
+  @override
+  String get svOptRegional => 'रीजनल';
+
+  @override
+  String get svOptLocal => 'लोकल';
+
+  @override
+  String get svOptSedation => 'सेडेशन';
+
+  @override
+  String get svOptAutoclave => 'ऑटोक्लेव';
+
+  @override
+  String get svOptPlasma => 'प्लाज़्मा';
+
+  @override
+  String get svOptCasual => 'आकस्मिक';
+
+  @override
+  String get svOptSick => 'बीमारी';
+
+  @override
+  String get svOptEarned => 'अर्जित';
+
+  @override
+  String get svOptOther => 'अन्य';
+
+  @override
+  String get svOptCare => 'देखभाल';
+
+  @override
+  String get svOptCleanliness => 'साफ़-सफ़ाई';
+
+  @override
+  String get svOptWaiting => 'इंतज़ार का समय';
+
+  @override
+  String get svOptStaff => 'स्टाफ़ का व्यवहार';
+
+  @override
+  String get svOptBilling => 'बिलिंग';
+
+  @override
+  String get svOptClinicalNote => 'क्लिनिकल नोट';
+
+  @override
+  String get svOptDischarge => 'डिस्चार्ज सलाह';
+
+  @override
+  String get svOptLetter => 'पत्र';
+
+  @override
+  String get svOptMessage => 'संदेश';
+
+  @override
+  String get svYes => 'हाँ';
+
+  @override
+  String get svNo => 'नहीं';
+
+  @override
+  String get svNothing => 'अभी कुछ दर्ज नहीं';
+
+  @override
+  String get svNotForRole => 'आपकी भूमिका के लिए उपलब्ध नहीं।';
+
+  @override
+  String get svSaved => 'सेव हो गया।';
+
+  @override
+  String svIntro(String hospital) {
+    return '$hospital में थिएटर, एम्बुलेंस, शवगृह, CSSD, लॉन्ड्री, छुट्टी, प्रतिक्रिया और टेम्पलेट।';
+  }
+
+  @override
+  String svTemplatesIntro(String token) {
+    return 'दोबारा इस्तेमाल होने वाला टेक्स्ट: नोट, डिस्चार्ज सलाह, पत्र और संदेश। इस्तेमाल के समय $token भरे जाते हैं।';
+  }
+
+  @override
+  String svNeedField(String field) {
+    return '$field भरें।';
+  }
 }

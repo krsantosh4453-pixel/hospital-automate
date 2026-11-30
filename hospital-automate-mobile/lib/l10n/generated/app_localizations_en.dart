@@ -8284,4 +8284,419 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bbDeleted => 'Blood request deleted';
+
+  @override
+  String get svTitle => 'Hospital services';
+
+  @override
+  String get svTabOt => 'Operation theatre';
+
+  @override
+  String get svTabAmbulance => 'Ambulance';
+
+  @override
+  String get svTabMortuary => 'Mortuary';
+
+  @override
+  String get svTabCssd => 'CSSD';
+
+  @override
+  String get svTabLaundry => 'Laundry';
+
+  @override
+  String get svTabLeave => 'Leave';
+
+  @override
+  String get svTabFeedback => 'Feedback';
+
+  @override
+  String get svTabTemplates => 'Templates';
+
+  @override
+  String get svOtIntro =>
+      'Theatre schedule. A theatre cannot be booked twice for the same time.';
+
+  @override
+  String get svTheatresIntro =>
+      'Theatres and procedure rooms of this hospital.';
+
+  @override
+  String get svTripsIntro =>
+      'Calls for an ambulance. One ambulance goes on one trip at a time.';
+
+  @override
+  String get svAmbulancesIntro => 'The hospital\'s ambulances.';
+
+  @override
+  String get svMortuaryIntro =>
+      'Bodies in the hospital\'s custody. Release needs a doctor or manager and, in a police case, the clearance reference.';
+
+  @override
+  String get svCyclesIntro =>
+      'Sterilization cycles. Only sterile, unexpired sets with a passed indicator are issued.';
+
+  @override
+  String get svSetsIntro => 'Instrument sets.';
+
+  @override
+  String get svLaundryIntro => 'Linen sent to the laundry and what came back.';
+
+  @override
+  String get svLeaveIntro =>
+      'Your leave requests. Administrators and managers see everyone\'s and decide.';
+
+  @override
+  String get svFeedbackIntro =>
+      'Patients\' feedback, answered by an administrator or manager.';
+
+  @override
+  String get svBookTheatre => 'Book theatre';
+
+  @override
+  String get svAddTheatre => 'Add theatre';
+
+  @override
+  String get svNewCall => 'New call';
+
+  @override
+  String get svAddAmbulance => 'Add ambulance';
+
+  @override
+  String get svReceiveBody => 'Receive body';
+
+  @override
+  String get svRecordCycle => 'Record cycle';
+
+  @override
+  String get svAddSet => 'Add set';
+
+  @override
+  String get svSendLinen => 'Send linen';
+
+  @override
+  String get svApplyLeave => 'Apply for leave';
+
+  @override
+  String get svRecordFeedback => 'Record feedback';
+
+  @override
+  String get svNewTemplate => 'New template';
+
+  @override
+  String get svStarts => 'Starts';
+
+  @override
+  String get svEnds => 'Ends';
+
+  @override
+  String get svTheatre => 'Theatre';
+
+  @override
+  String get svPatient => 'Patient';
+
+  @override
+  String get svProcedure => 'Procedure';
+
+  @override
+  String get svSurgeon => 'Surgeon';
+
+  @override
+  String get svAnaesthesia => 'Anaesthesia';
+
+  @override
+  String get svNotes => 'Notes';
+
+  @override
+  String get svInUse => 'In use';
+
+  @override
+  String get svName => 'Name';
+
+  @override
+  String get svCalled => 'Called';
+
+  @override
+  String get svCaller => 'Caller';
+
+  @override
+  String get svCallerName => 'Caller name';
+
+  @override
+  String get svCallerPhone => 'Caller phone';
+
+  @override
+  String get svPickup => 'Pickup';
+
+  @override
+  String get svPickupAddress => 'Pickup address';
+
+  @override
+  String get svDestination => 'Destination';
+
+  @override
+  String get svCrew => 'Crew';
+
+  @override
+  String get svVehicle => 'Vehicle';
+
+  @override
+  String get svVehicleNumber => 'Vehicle number';
+
+  @override
+  String get svType => 'Type';
+
+  @override
+  String get svDeceasedName => 'Name of the deceased';
+
+  @override
+  String get svTimeOfDeath => 'Time of death';
+
+  @override
+  String get svStorageUnit => 'Storage unit';
+
+  @override
+  String get svUnit => 'Unit';
+
+  @override
+  String get svCause => 'Cause as certified';
+
+  @override
+  String get svMedicoLegal => 'Medico-legal (police) case';
+
+  @override
+  String get svPoliceCase => 'Police case';
+
+  @override
+  String get svPoliceReference => 'Police reference';
+
+  @override
+  String get svReleasedTo => 'Released to';
+
+  @override
+  String get svRelation => 'Relation';
+
+  @override
+  String get svIdLast4 => 'ID last 4 digits';
+
+  @override
+  String get svPoliceClearance => 'Police clearance reference';
+
+  @override
+  String get svSet => 'Set';
+
+  @override
+  String get svMethod => 'Method';
+
+  @override
+  String get svLoad => 'Load';
+
+  @override
+  String get svLoadNumber => 'Load number';
+
+  @override
+  String get svSterilizedAt => 'Sterilized at';
+
+  @override
+  String get svSterileUntil => 'Sterile until';
+
+  @override
+  String get svIndicatorPassed => 'Indicator passed';
+
+  @override
+  String get svIssuedTo => 'Issued to';
+
+  @override
+  String get svIssueTo => 'Issue to';
+
+  @override
+  String get svCode => 'Code';
+
+  @override
+  String get svSent => 'Sent';
+
+  @override
+  String get svDepartment => 'Department';
+
+  @override
+  String get svItem => 'Item';
+
+  @override
+  String get svItemHint => 'e.g. Bedsheets';
+
+  @override
+  String get svQuantity => 'Quantity';
+
+  @override
+  String get svReturned => 'Returned';
+
+  @override
+  String get svShort => 'Short';
+
+  @override
+  String get svQuantityBack => 'Quantity back';
+
+  @override
+  String get svNote => 'Note';
+
+  @override
+  String get svStaff => 'Staff';
+
+  @override
+  String get svFrom => 'From';
+
+  @override
+  String get svTo => 'To';
+
+  @override
+  String get svReason => 'Reason';
+
+  @override
+  String get svWhen => 'When';
+
+  @override
+  String get svRating => 'Rating';
+
+  @override
+  String get svRatingField => 'Rating (1–5)';
+
+  @override
+  String get svAbout => 'About';
+
+  @override
+  String get svComments => 'Comments';
+
+  @override
+  String get svResponse => 'Response';
+
+  @override
+  String get svResponseField => 'Response or action taken';
+
+  @override
+  String get svCloseIt => 'Close it';
+
+  @override
+  String get svKind => 'Kind';
+
+  @override
+  String get svText => 'Text';
+
+  @override
+  String get svStart => 'Start';
+
+  @override
+  String get svComplete => 'Complete';
+
+  @override
+  String get svCancel => 'Cancel';
+
+  @override
+  String get svDispatch => 'Dispatch';
+
+  @override
+  String get svRelease => 'Release';
+
+  @override
+  String get svIssue => 'Issue';
+
+  @override
+  String get svReceivedBack => 'Received back';
+
+  @override
+  String get svApprove => 'Approve';
+
+  @override
+  String get svReject => 'Reject';
+
+  @override
+  String get svRespond => 'Respond';
+
+  @override
+  String get svOptGeneral => 'General';
+
+  @override
+  String get svOptSpinal => 'Spinal';
+
+  @override
+  String get svOptRegional => 'Regional';
+
+  @override
+  String get svOptLocal => 'Local';
+
+  @override
+  String get svOptSedation => 'Sedation';
+
+  @override
+  String get svOptAutoclave => 'Autoclave';
+
+  @override
+  String get svOptPlasma => 'Plasma';
+
+  @override
+  String get svOptCasual => 'Casual';
+
+  @override
+  String get svOptSick => 'Sick';
+
+  @override
+  String get svOptEarned => 'Earned';
+
+  @override
+  String get svOptOther => 'Other';
+
+  @override
+  String get svOptCare => 'Care';
+
+  @override
+  String get svOptCleanliness => 'Cleanliness';
+
+  @override
+  String get svOptWaiting => 'Waiting time';
+
+  @override
+  String get svOptStaff => 'Staff behaviour';
+
+  @override
+  String get svOptBilling => 'Billing';
+
+  @override
+  String get svOptClinicalNote => 'Clinical note';
+
+  @override
+  String get svOptDischarge => 'Discharge advice';
+
+  @override
+  String get svOptLetter => 'Letter';
+
+  @override
+  String get svOptMessage => 'Message';
+
+  @override
+  String get svYes => 'Yes';
+
+  @override
+  String get svNo => 'No';
+
+  @override
+  String get svNothing => 'Nothing recorded yet';
+
+  @override
+  String get svNotForRole => 'Not available for your role.';
+
+  @override
+  String get svSaved => 'Saved.';
+
+  @override
+  String svIntro(String hospital) {
+    return 'Theatre, ambulance, mortuary, CSSD, laundry, leave, feedback and templates at $hospital.';
+  }
+
+  @override
+  String svTemplatesIntro(String token) {
+    return 'Reusable text: notes, discharge advice, letters and messages. $token are filled in when used.';
+  }
+
+  @override
+  String svNeedField(String field) {
+    return 'Fill in $field.';
+  }
 }
