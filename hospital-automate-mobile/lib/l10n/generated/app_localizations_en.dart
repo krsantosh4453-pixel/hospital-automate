@@ -6029,4 +6029,179 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get apptPastDate => 'A new booking cannot be on a past date.';
+
+  @override
+  String get ptListTitle => 'Patients at this hospital';
+
+  @override
+  String ptPageOf(String page, String pages, String count) {
+    return 'Page $page of $pages · $count patients';
+  }
+
+  @override
+  String get ptNoneYet => 'No patients registered yet';
+
+  @override
+  String get ptNoneYetHint =>
+      'Registered patients for this hospital will appear here.';
+
+  @override
+  String get ptClearSearch => 'Clear search';
+
+  @override
+  String get ptDetails => 'Patient details';
+
+  @override
+  String get ptEditTitle => 'Edit patient';
+
+  @override
+  String get ptEdit => 'Edit';
+
+  @override
+  String get ptRemove => 'Remove';
+
+  @override
+  String get ptUpdated => 'Patient updated successfully.';
+
+  @override
+  String get ptNotIssued => 'Not issued';
+
+  @override
+  String get ptMaritalStatus => 'Marital status';
+
+  @override
+  String get ptIdLabel => 'ID';
+
+  @override
+  String ptIdEnding(String type, String last4) {
+    return '$type ending $last4';
+  }
+
+  @override
+  String get ptPayer => 'Payer';
+
+  @override
+  String get ptRemoveTitle => 'Remove patient?';
+
+  @override
+  String ptRemoveMessage(String patient, String uhid) {
+    return 'Deleting $patient ($uhid) removes them from patient lists and search. Use it only for a registration made in error.';
+  }
+
+  @override
+  String get ptRemoveKept =>
+      'The record is hidden, not erased. Your name, the time and the reason are kept.';
+
+  @override
+  String get ptRemoveReason => 'Why was this entered in error?';
+
+  @override
+  String get ptRemoveReasonHint => 'e.g. Recorded for the wrong patient';
+
+  @override
+  String get ptRemoveTypeName => 'Type the patient\'s name to confirm';
+
+  @override
+  String get ptRemoved =>
+      'Patient removed. The record is kept with your name and the reason.';
+
+  @override
+  String ptNotRemoved(String reason) {
+    return 'Not removed: $reason';
+  }
+
+  @override
+  String ptNotSaved(String reason) {
+    return 'Not saved: $reason';
+  }
+
+  @override
+  String get ptNameHint => 'As on ID document';
+
+  @override
+  String get ptPhoneHint =>
+      '10-digit number; used for appointment and token updates.';
+
+  @override
+  String get ptConditionHint => 'e.g. fever for 3 days';
+
+  @override
+  String get ptEmergencySection => 'Emergency contact (optional)';
+
+  @override
+  String get ptRelation => 'Relation';
+
+  @override
+  String get ptRelationHint => 'e.g. spouse';
+
+  @override
+  String get ptPhone => 'Phone';
+
+  @override
+  String get ptMoreDetails => 'More details (optional)';
+
+  @override
+  String get ptNotRecorded => 'Not recorded';
+
+  @override
+  String get ptAddressHint => 'House, street, locality';
+
+  @override
+  String get ptCityVillage => 'City / village';
+
+  @override
+  String get ptDistrict => 'District';
+
+  @override
+  String get ptState => 'State';
+
+  @override
+  String get ptPincode => 'PIN code';
+
+  @override
+  String get ptIdType => 'ID type';
+
+  @override
+  String get ptIdLast4 => 'Last 4 of ID';
+
+  @override
+  String get ptIdLast4Hint =>
+      'Only the last 4 characters are kept, never the full number.';
+
+  @override
+  String get ptWhoPays => 'Who pays';
+
+  @override
+  String get ptPayerName => 'Insurer / scheme / company';
+
+  @override
+  String get ptPolicy => 'Policy / card number';
+
+  @override
+  String get ptErrName => 'Patient name is required.';
+
+  @override
+  String get ptErrAge => 'Enter an age between 0 and 130.';
+
+  @override
+  String get ptErrGender => 'Please select a gender.';
+
+  @override
+  String get ptErrPhone => 'Phone number must have at least 10 digits.';
+
+  @override
+  String get ptErrEmergencyPhone =>
+      'Add a phone number for the emergency contact.';
+
+  @override
+  String get ptErrPincode => 'A PIN code has 6 digits.';
+
+  @override
+  String get ptErrIdLast4 => 'Enter only the last 4 characters.';
+
+  @override
+  String get ptErrIdType => 'Choose the type of ID.';
+
+  @override
+  String get ptErrPayerName => 'Name the insurer, scheme or company.';
 }

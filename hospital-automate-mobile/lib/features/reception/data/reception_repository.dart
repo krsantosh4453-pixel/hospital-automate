@@ -7,6 +7,7 @@ import '../../emergency/data/emergency_models.dart' show DoctorOption;
 import '../../patient/data/appointment_models.dart';
 import '../../patient/data/json_read.dart';
 import '../../patient/data/record_models.dart';
+import 'patient_record.dart';
 
 /// A new patient registered at the front desk (`POST patients/`).
 @immutable
@@ -125,7 +126,24 @@ abstract interface class ReceptionRepository {
 
   /// Removes the booking.
   Future<void> deleteAppointment(int id);
+
+  /// Page [page] (from 1) of the acting hospital's patients.
+  Future<PatientListPage> patientPage(int page);
+
+  /// The patient's full record (the details sheet and the edit form).
+  Future<PatientRecord> patientRecord(int id);
+
+  /// Saves the edited record (web Patients form, every field sent).
+  Future<PatientRecord> updatePatient(PatientRecord record, int hospitalId);
+
+  /// Removes a registration made in error; the server keeps it, with who
+  /// removed it, when and [reason] (at least [minRemovalReason] letters).
+  Future<void> removePatient(int id, String reason);
 }
+
+/// The shortest removal reason the server accepts
+/// (backend/audit/entered_in_error.py `MIN_REASON_LENGTH`).
+const minRemovalReason = 5;
 
 class ApiReceptionRepository implements ReceptionRepository {
   ApiReceptionRepository(this._api);
@@ -214,4 +232,38 @@ class ApiReceptionRepository implements ReceptionRepository {
 
   @override
   Future<void> deleteAppointment(int id) => _api.delete('appointments/$id/');
+
+  @override
+  Future<PatientListPage> patientPage(int page) => _api.get(
+    'patients/',
+    query: {'page': page},
+    decode: (json) {
+      final rows = [
+        for (final row in readRows(json)) PatientSummary.fromJson(row),
+      ];
+      return PatientListPage(
+        rows: List.unmodifiable(rows),
+        count: (json is Map ? readInt(json['count']) : null) ?? rows.length,
+        hasNext: hasNextPage(json),
+      );
+    },
+  );
+
+  @override
+  Future<PatientRecord> patientRecord(int id) => _api.get(
+    'patients/$id/',
+    decode: (json) => PatientRecord.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<PatientRecord> updatePatient(PatientRecord record, int hospitalId) =>
+      _api.patch(
+        'patients/${record.id}/',
+        body: record.toJson(hospitalId),
+        decode: (json) => PatientRecord.fromJson(asMap(json)),
+      );
+
+  @override
+  Future<void> removePatient(int id, String reason) =>
+      _api.delete('patients/$id/', body: {'reason': reason.trim()});
 }

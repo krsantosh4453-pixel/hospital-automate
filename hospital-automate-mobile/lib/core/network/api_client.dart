@@ -134,8 +134,10 @@ class ApiClient {
     required JsonDecoder<T> decode,
   }) => _send(() => dio.patch<Object?>(_relative(path), data: body), decode);
 
-  Future<void> delete(String path) =>
-      _send(() => dio.delete<Object?>(_relative(path)), (_) {});
+  /// DELETE [path]; [body] carries what the server asks for (a removal
+  /// reason, for records kept as entered in error).
+  Future<void> delete(String path, {Object? body}) =>
+      _send(() => dio.delete<Object?>(_relative(path), data: body), (_) {});
 
   /// A fresh key for `Idempotency-Key` (32 hex characters; the backend accepts up to 80).
   static String newIdempotencyKey([Random? random]) =>

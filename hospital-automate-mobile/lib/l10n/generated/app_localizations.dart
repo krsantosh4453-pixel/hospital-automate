@@ -10800,6 +10800,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new booking cannot be on a past date.'**
   String get apptPastDate;
+
+  /// No description provided for @ptListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients at this hospital'**
+  String get ptListTitle;
+
+  /// No description provided for @ptPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages} · {count} patients'**
+  String ptPageOf(String page, String pages, String count);
+
+  /// No description provided for @ptNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No patients registered yet'**
+  String get ptNoneYet;
+
+  /// No description provided for @ptNoneYetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered patients for this hospital will appear here.'**
+  String get ptNoneYetHint;
+
+  /// No description provided for @ptClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get ptClearSearch;
+
+  /// No description provided for @ptDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient details'**
+  String get ptDetails;
+
+  /// No description provided for @ptEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit patient'**
+  String get ptEditTitle;
+
+  /// No description provided for @ptEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get ptEdit;
+
+  /// No description provided for @ptRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get ptRemove;
+
+  /// No description provided for @ptUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient updated successfully.'**
+  String get ptUpdated;
+
+  /// No description provided for @ptNotIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Not issued'**
+  String get ptNotIssued;
+
+  /// No description provided for @ptMaritalStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Marital status'**
+  String get ptMaritalStatus;
+
+  /// No description provided for @ptIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID'**
+  String get ptIdLabel;
+
+  /// No description provided for @ptIdEnding.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} ending {last4}'**
+  String ptIdEnding(String type, String last4);
+
+  /// No description provided for @ptPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Payer'**
+  String get ptPayer;
+
+  /// No description provided for @ptRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove patient?'**
+  String get ptRemoveTitle;
+
+  /// No description provided for @ptRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting {patient} ({uhid}) removes them from patient lists and search. Use it only for a registration made in error.'**
+  String ptRemoveMessage(String patient, String uhid);
+
+  /// No description provided for @ptRemoveKept.
+  ///
+  /// In en, this message translates to:
+  /// **'The record is hidden, not erased. Your name, the time and the reason are kept.'**
+  String get ptRemoveKept;
+
+  /// No description provided for @ptRemoveReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why was this entered in error?'**
+  String get ptRemoveReason;
+
+  /// No description provided for @ptRemoveReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Recorded for the wrong patient'**
+  String get ptRemoveReasonHint;
+
+  /// No description provided for @ptRemoveTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the patient\'s name to confirm'**
+  String get ptRemoveTypeName;
+
+  /// No description provided for @ptRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient removed. The record is kept with your name and the reason.'**
+  String get ptRemoved;
+
+  /// No description provided for @ptNotRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not removed: {reason}'**
+  String ptNotRemoved(String reason);
+
+  /// No description provided for @ptNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: {reason}'**
+  String ptNotSaved(String reason);
+
+  /// No description provided for @ptNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'As on ID document'**
+  String get ptNameHint;
+
+  /// No description provided for @ptPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'10-digit number; used for appointment and token updates.'**
+  String get ptPhoneHint;
+
+  /// No description provided for @ptConditionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. fever for 3 days'**
+  String get ptConditionHint;
+
+  /// No description provided for @ptEmergencySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contact (optional)'**
+  String get ptEmergencySection;
+
+  /// No description provided for @ptRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation'**
+  String get ptRelation;
+
+  /// No description provided for @ptRelationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. spouse'**
+  String get ptRelationHint;
+
+  /// No description provided for @ptPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get ptPhone;
+
+  /// No description provided for @ptMoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details (optional)'**
+  String get ptMoreDetails;
+
+  /// No description provided for @ptNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get ptNotRecorded;
+
+  /// No description provided for @ptAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'House, street, locality'**
+  String get ptAddressHint;
+
+  /// No description provided for @ptCityVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'City / village'**
+  String get ptCityVillage;
+
+  /// No description provided for @ptDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get ptDistrict;
+
+  /// No description provided for @ptState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get ptState;
+
+  /// No description provided for @ptPincode.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code'**
+  String get ptPincode;
+
+  /// No description provided for @ptIdType.
+  ///
+  /// In en, this message translates to:
+  /// **'ID type'**
+  String get ptIdType;
+
+  /// No description provided for @ptIdLast4.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 4 of ID'**
+  String get ptIdLast4;
+
+  /// No description provided for @ptIdLast4Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the last 4 characters are kept, never the full number.'**
+  String get ptIdLast4Hint;
+
+  /// No description provided for @ptWhoPays.
+  ///
+  /// In en, this message translates to:
+  /// **'Who pays'**
+  String get ptWhoPays;
+
+  /// No description provided for @ptPayerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurer / scheme / company'**
+  String get ptPayerName;
+
+  /// No description provided for @ptPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy / card number'**
+  String get ptPolicy;
+
+  /// No description provided for @ptErrName.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient name is required.'**
+  String get ptErrName;
+
+  /// No description provided for @ptErrAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an age between 0 and 130.'**
+  String get ptErrAge;
+
+  /// No description provided for @ptErrGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a gender.'**
+  String get ptErrGender;
+
+  /// No description provided for @ptErrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number must have at least 10 digits.'**
+  String get ptErrPhone;
+
+  /// No description provided for @ptErrEmergencyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a phone number for the emergency contact.'**
+  String get ptErrEmergencyPhone;
+
+  /// No description provided for @ptErrPincode.
+  ///
+  /// In en, this message translates to:
+  /// **'A PIN code has 6 digits.'**
+  String get ptErrPincode;
+
+  /// No description provided for @ptErrIdLast4.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter only the last 4 characters.'**
+  String get ptErrIdLast4;
+
+  /// No description provided for @ptErrIdType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the type of ID.'**
+  String get ptErrIdType;
+
+  /// No description provided for @ptErrPayerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the insurer, scheme or company.'**
+  String get ptErrPayerName;
 }
 
 class _AppLocalizationsDelegate

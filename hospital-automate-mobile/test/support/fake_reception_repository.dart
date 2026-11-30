@@ -4,6 +4,7 @@ import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
 import 'package:hms_mobile/features/emergency/data/emergency_models.dart';
 import 'package:hms_mobile/features/patient/data/appointment_models.dart';
 import 'package:hms_mobile/features/patient/data/record_models.dart';
+import 'package:hms_mobile/features/reception/data/patient_record.dart';
 import 'package:hms_mobile/features/reception/data/reception_repository.dart';
 
 // Synthetic data only. Shared by the front-desk screen tests.
@@ -39,6 +40,15 @@ class FakeReceptionRepository implements ReceptionRepository {
   final List<({AppointmentDraft draft, int? id, String? status})> saved = [];
   final List<int> cancelled = [];
   final List<int> deleted = [];
+
+  // Patients (web Patients page).
+  Map<int, PatientListPage> pages = const {};
+  Map<int, PatientRecord> records = const {};
+  Object? updateError;
+  Object? removeError;
+  final List<int> pagesAsked = [];
+  final List<PatientRecord> updated = [];
+  final List<(int, String)> removed = [];
 
   @override
   Future<PatientSummary> registerPatient(
@@ -136,5 +146,31 @@ class FakeReceptionRepository implements ReceptionRepository {
   Future<void> deleteAppointment(int id) async {
     deleted.add(id);
     if (deleteError != null) throw deleteError!;
+  }
+
+  @override
+  Future<PatientListPage> patientPage(int page) async {
+    pagesAsked.add(page);
+    return pages[page] ??
+        const PatientListPage(rows: [], count: 0, hasNext: false);
+  }
+
+  @override
+  Future<PatientRecord> patientRecord(int id) async => records[id]!;
+
+  @override
+  Future<PatientRecord> updatePatient(
+    PatientRecord record,
+    int hospitalId,
+  ) async {
+    updated.add(record);
+    if (updateError != null) throw updateError!;
+    return record;
+  }
+
+  @override
+  Future<void> removePatient(int id, String reason) async {
+    removed.add((id, reason));
+    if (removeError != null) throw removeError!;
   }
 }

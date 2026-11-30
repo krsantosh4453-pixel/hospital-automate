@@ -6009,4 +6009,177 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get apptPastDate => 'नई बुकिंग पिछली तारीख की नहीं हो सकती।';
+
+  @override
+  String get ptListTitle => 'इस अस्पताल के मरीज़';
+
+  @override
+  String ptPageOf(String page, String pages, String count) {
+    return 'पेज $page / $pages · $count मरीज़';
+  }
+
+  @override
+  String get ptNoneYet => 'अभी तक कोई मरीज़ पंजीकृत नहीं';
+
+  @override
+  String get ptNoneYetHint => 'इस अस्पताल के पंजीकृत मरीज़ यहाँ दिखेंगे।';
+
+  @override
+  String get ptClearSearch => 'खोज साफ़ करें';
+
+  @override
+  String get ptDetails => 'मरीज़ का विवरण';
+
+  @override
+  String get ptEditTitle => 'मरीज़ संपादित करें';
+
+  @override
+  String get ptEdit => 'संपादित करें';
+
+  @override
+  String get ptRemove => 'हटाएँ';
+
+  @override
+  String get ptUpdated => 'मरीज़ की जानकारी अपडेट हो गई।';
+
+  @override
+  String get ptNotIssued => 'जारी नहीं';
+
+  @override
+  String get ptMaritalStatus => 'वैवाहिक स्थिति';
+
+  @override
+  String get ptIdLabel => 'पहचान पत्र';
+
+  @override
+  String ptIdEnding(String type, String last4) {
+    return '$type, आख़िरी अंक $last4';
+  }
+
+  @override
+  String get ptPayer => 'भुगतानकर्ता';
+
+  @override
+  String get ptRemoveTitle => 'मरीज़ को हटाएँ?';
+
+  @override
+  String ptRemoveMessage(String patient, String uhid) {
+    return '$patient ($uhid) को मरीज़ों की सूची और खोज से हटा देगा। इसका इस्तेमाल सिर्फ़ गलती से हुए रजिस्ट्रेशन के लिए करें।';
+  }
+
+  @override
+  String get ptRemoveKept =>
+      'रिकॉर्ड छिपाया जाता है, मिटाया नहीं जाता। आपका नाम, समय और कारण सुरक्षित रहते हैं।';
+
+  @override
+  String get ptRemoveReason => 'यह गलती से क्यों दर्ज हुआ?';
+
+  @override
+  String get ptRemoveReasonHint => 'जैसे: गलत मरीज़ के लिए दर्ज हुआ';
+
+  @override
+  String get ptRemoveTypeName => 'पुष्टि के लिए मरीज़ का नाम लिखें';
+
+  @override
+  String get ptRemoved =>
+      'मरीज़ हटाया गया। रिकॉर्ड आपके नाम और कारण के साथ सुरक्षित है।';
+
+  @override
+  String ptNotRemoved(String reason) {
+    return 'नहीं हटाया गया: $reason';
+  }
+
+  @override
+  String ptNotSaved(String reason) {
+    return 'सहेजा नहीं गया: $reason';
+  }
+
+  @override
+  String get ptNameHint => 'पहचान पत्र के अनुसार';
+
+  @override
+  String get ptPhoneHint =>
+      '10 अंकों का नंबर; अपॉइंटमेंट और टोकन की सूचना के लिए।';
+
+  @override
+  String get ptConditionHint => 'जैसे 3 दिन से बुखार';
+
+  @override
+  String get ptEmergencySection => 'आपातकालीन संपर्क (वैकल्पिक)';
+
+  @override
+  String get ptRelation => 'रिश्ता';
+
+  @override
+  String get ptRelationHint => 'जैसे पति/पत्नी';
+
+  @override
+  String get ptPhone => 'फ़ोन';
+
+  @override
+  String get ptMoreDetails => 'और विवरण (वैकल्पिक)';
+
+  @override
+  String get ptNotRecorded => 'दर्ज नहीं';
+
+  @override
+  String get ptAddressHint => 'मकान, गली, मोहल्ला';
+
+  @override
+  String get ptCityVillage => 'शहर / गाँव';
+
+  @override
+  String get ptDistrict => 'ज़िला';
+
+  @override
+  String get ptState => 'राज्य';
+
+  @override
+  String get ptPincode => 'पिन कोड';
+
+  @override
+  String get ptIdType => 'पहचान पत्र का प्रकार';
+
+  @override
+  String get ptIdLast4 => 'पहचान पत्र के आख़िरी 4 अंक';
+
+  @override
+  String get ptIdLast4Hint =>
+      'केवल आख़िरी 4 अक्षर रखे जाते हैं, पूरा नंबर कभी नहीं।';
+
+  @override
+  String get ptWhoPays => 'भुगतान कौन करेगा';
+
+  @override
+  String get ptPayerName => 'बीमा कंपनी / योजना / संस्था';
+
+  @override
+  String get ptPolicy => 'पॉलिसी / कार्ड नंबर';
+
+  @override
+  String get ptErrName => 'मरीज़ का नाम ज़रूरी है।';
+
+  @override
+  String get ptErrAge => '0 से 130 के बीच उम्र लिखें।';
+
+  @override
+  String get ptErrGender => 'कृपया लिंग चुनें।';
+
+  @override
+  String get ptErrPhone => 'फ़ोन नंबर में कम से कम 10 अंक होने चाहिए।';
+
+  @override
+  String get ptErrEmergencyPhone => 'आपातकालीन संपर्क का फ़ोन नंबर जोड़ें।';
+
+  @override
+  String get ptErrPincode => 'पिन कोड 6 अंकों का होता है।';
+
+  @override
+  String get ptErrIdLast4 => 'सिर्फ़ आख़िरी 4 अक्षर लिखें।';
+
+  @override
+  String get ptErrIdType => 'पहचान पत्र का प्रकार चुनें।';
+
+  @override
+  String get ptErrPayerName => 'बीमा कंपनी, योजना या संस्था का नाम लिखें।';
 }
