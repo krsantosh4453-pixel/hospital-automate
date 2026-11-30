@@ -16,6 +16,10 @@ class FakeVisitDocumentsRepository implements VisitDocumentsRepository {
   List<ImmunizationDose> doseRows = const [];
   final List<DoseDraft> recorded = [];
   final List<(int, DoseDraft)> corrected = [];
+  List<ServiceOrder> orderRows = const [];
+  List<CatalogueService> catalogue = const [];
+  final List<({ServiceOrderDraft draft, int? id})> savedOrders = [];
+  final List<(int, String)> removedOrders = [];
 
   @override
   Future<List<MedicalCertificate>> certificates(int patientId) async =>
@@ -106,4 +110,43 @@ class FakeVisitDocumentsRepository implements VisitDocumentsRepository {
     batchNumber: d.batchNumber,
     nextDueOn: d.nextDueOn,
   );
+
+  @override
+  Future<List<ServiceOrder>> serviceOrders(int visitId) async => orderRows;
+
+  @override
+  Future<ServiceOrder> saveServiceOrder(
+    ServiceOrderDraft draft, {
+    int? id,
+  }) async {
+    savedOrders.add((draft: draft, id: id));
+    if (writeError != null) throw writeError!;
+    final order = ServiceOrder(
+      id: id ?? 60 + savedOrders.length,
+      serviceName: draft.serviceName,
+      quantity: draft.quantity,
+      status: draft.status,
+      remarks: draft.remarks,
+    );
+    orderRows = [
+      order,
+      for (final o in orderRows)
+        if (o.id != order.id) o,
+    ];
+    return order;
+  }
+
+  @override
+  Future<void> removeServiceOrder(int id, String reason) async {
+    removedOrders.add((id, reason));
+    if (writeError != null) throw writeError!;
+    orderRows = [
+      for (final o in orderRows)
+        if (o.id != id) o,
+    ];
+  }
+
+  @override
+  Future<List<CatalogueService>> serviceCatalogue(int hospitalId) async =>
+      catalogue;
 }

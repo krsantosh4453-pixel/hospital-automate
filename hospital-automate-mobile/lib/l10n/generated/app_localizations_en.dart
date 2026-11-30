@@ -6594,4 +6594,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vacOverdue => 'Overdue';
+
+  @override
+  String get soTitle => 'Service orders';
+
+  @override
+  String get soNone => 'No service orders for this visit';
+
+  @override
+  String get soAddTitle => 'Add service order';
+
+  @override
+  String get soEditTitle => 'Edit service order';
+
+  @override
+  String get soService => 'Service';
+
+  @override
+  String get soServiceHint => 'e.g. CBC blood test';
+
+  @override
+  String get soQuantity => 'Quantity';
+
+  @override
+  String get soRemarks => 'Remarks';
+
+  @override
+  String get soAdd => 'Add order';
+
+  @override
+  String soQtyLine(String quantity) {
+    return 'Qty $quantity';
+  }
+
+  @override
+  String get soNameRequired => 'Service name is required.';
+
+  @override
+  String get soQuantityInvalid => 'Quantity must be at least 1.';
+
+  @override
+  String get soAdded => 'Service order added.';
+
+  @override
+  String get soUpdated => 'Service order updated.';
+
+  @override
+  String get soDeleted => 'Service order deleted.';
+
+  @override
+  String get soRemoveTitle => 'Remove this service order?';
+
+  @override
+  String get soRemoveMessage =>
+      'This removes the record from the patient\'s visit.';
+
+  @override
+  String get soStatusPending => 'Pending';
+
+  @override
+  String get soStatusCompleted => 'Completed';
+
+  @override
+  String get soStatusCancelled => 'Cancelled';
 }

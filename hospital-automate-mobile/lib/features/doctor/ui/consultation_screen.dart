@@ -26,6 +26,7 @@ import 'consultation_sections.dart';
 import 'doctor_ui.dart';
 import 'immunizations_section.dart';
 import 'order_sections.dart';
+import 'service_orders_section.dart';
 import 'visit_documents_section.dart';
 
 /// `/consultation`: the doctor's visits, open ones first (the server returns
@@ -400,6 +401,9 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
         PrescriptionSection(context: sectionContext),
         sectionGap,
         LabOrderSection(context: sectionContext),
+        // Web parity: the consultation's "Service orders" tab.
+        sectionGap,
+        ServiceOrdersSection(context: sectionContext),
         // Web parity: the consultation's "Certificates & referrals" tab.
         sectionGap,
         VisitDocumentsSection(context: sectionContext),

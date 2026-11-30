@@ -6573,4 +6573,66 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vacOverdue => 'समय निकल गया';
+
+  @override
+  String get soTitle => 'सेवा ऑर्डर';
+
+  @override
+  String get soNone => 'इस विज़िट के लिए कोई सेवा ऑर्डर नहीं';
+
+  @override
+  String get soAddTitle => 'सेवा ऑर्डर जोड़ें';
+
+  @override
+  String get soEditTitle => 'सेवा ऑर्डर संपादित करें';
+
+  @override
+  String get soService => 'सेवा';
+
+  @override
+  String get soServiceHint => 'जैसे CBC खून जाँच';
+
+  @override
+  String get soQuantity => 'मात्रा';
+
+  @override
+  String get soRemarks => 'टिप्पणी';
+
+  @override
+  String get soAdd => 'ऑर्डर जोड़ें';
+
+  @override
+  String soQtyLine(String quantity) {
+    return 'मात्रा $quantity';
+  }
+
+  @override
+  String get soNameRequired => 'सेवा का नाम ज़रूरी है।';
+
+  @override
+  String get soQuantityInvalid => 'मात्रा कम से कम 1 होनी चाहिए।';
+
+  @override
+  String get soAdded => 'सेवा ऑर्डर जोड़ा गया।';
+
+  @override
+  String get soUpdated => 'सेवा ऑर्डर अपडेट हो गया।';
+
+  @override
+  String get soDeleted => 'सेवा ऑर्डर हटाया गया।';
+
+  @override
+  String get soRemoveTitle => 'यह सेवा ऑर्डर हटाएँ?';
+
+  @override
+  String get soRemoveMessage => 'यह रिकॉर्ड मरीज़ की विज़िट से हट जाएगा।';
+
+  @override
+  String get soStatusPending => 'लंबित';
+
+  @override
+  String get soStatusCompleted => 'पूरा';
+
+  @override
+  String get soStatusCancelled => 'रद्द';
 }

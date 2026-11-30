@@ -252,6 +252,88 @@ void main() {
     });
   });
 
+  group('service orders (web Consultation "Service orders")', () {
+    testWidgets('an order needs a service and a quantity of at least 1', (
+      tester,
+    ) async {
+      final repo = await openConsultation(tester);
+
+      await tapVisible(tester, find.byKey(const ValueKey('so-new')));
+      await tapVisible(tester, find.byKey(const ValueKey('so-save')));
+      expect(find.text('Service name is required.'), findsOneWidget);
+
+      await typeInto(tester, 'so-service', 'Synthetic dressing');
+      await typeInto(tester, 'so-quantity', '0');
+      await tapVisible(tester, find.byKey(const ValueKey('so-save')));
+      expect(find.text('Quantity must be at least 1.'), findsOneWidget);
+      expect(repo.savedOrders, isEmpty);
+
+      await typeInto(tester, 'so-quantity', '2');
+      await tapVisible(tester, find.byKey(const ValueKey('so-save')));
+
+      final sent = repo.savedOrders.single;
+      expect(sent.id, isNull);
+      expect(sent.draft.toJson(), {
+        'visit': 5,
+        'service_name': 'Synthetic dressing',
+        'quantity': 2,
+        'status': 'Pending',
+        'remarks': '',
+      });
+      expect(find.text('Service order added.'), findsOneWidget);
+      expect(find.text('Synthetic dressing'), findsOneWidget);
+    });
+
+    testWidgets('the price list suggests services while typing', (
+      tester,
+    ) async {
+      final documents = FakeVisitDocumentsRepository()
+        ..catalogue = const [
+          (name: 'Synthetic X-ray chest', category: 'Radiology'),
+          (name: 'Synthetic ECG', category: 'Cardiology'),
+        ];
+      final repo = await openConsultation(tester, documents: documents);
+
+      await tapVisible(tester, find.byKey(const ValueKey('so-new')));
+      await typeInto(tester, 'so-service', 'x-ray');
+      expect(find.text('Synthetic ECG'), findsNothing);
+      await tapVisible(tester, find.text('Synthetic X-ray chest'));
+      await tapVisible(tester, find.byKey(const ValueKey('so-save')));
+
+      expect(
+        repo.savedOrders.single.draft.serviceName,
+        'Synthetic X-ray chest',
+      );
+    });
+
+    testWidgets('an order is edited, or removed with a reason', (tester) async {
+      final documents = FakeVisitDocumentsRepository()
+        ..orderRows = const [
+          ServiceOrder(id: 11, serviceName: 'Synthetic ECG'),
+        ];
+      final repo = await openConsultation(tester, documents: documents);
+
+      await tapVisible(tester, find.byKey(const ValueKey('so-edit-11')));
+      expect(find.text('Edit service order'), findsOneWidget);
+      await choose(tester, 'so-status', 'Completed');
+      await tapVisible(tester, find.byKey(const ValueKey('so-save')));
+      expect(repo.savedOrders.single.id, 11);
+      expect(repo.savedOrders.single.draft.status, 'Completed');
+      expect(find.text('Service order updated.'), findsOneWidget);
+
+      await tapVisible(tester, find.byKey(const ValueKey('so-remove-11')));
+      expect(find.text('Remove this service order?'), findsOneWidget);
+      await typeInto(tester, 'so-reason', 'Typo');
+      await tapVisible(tester, find.byKey(const ValueKey('so-remove-confirm')));
+      expect(repo.removedOrders, isEmpty);
+      await typeInto(tester, 'so-reason', 'Ordered for the wrong visit');
+      await tapVisible(tester, find.byKey(const ValueKey('so-remove-confirm')));
+
+      expect(repo.removedOrders.single, (11, 'Ordered for the wrong visit'));
+      expect(find.text('Service order deleted.'), findsOneWidget);
+    });
+  });
+
   testWidgets('the section and its sheets lay out at the suite standards', (
     tester,
   ) async {

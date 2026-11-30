@@ -251,8 +251,65 @@ class DoseDraft {
   String toString() => 'DoseDraft(<redacted>)';
 }
 
-/// Certificates, referrals and vaccinations of a patient (web consultation
-/// tabs "Certificates & referrals" and "Vaccinations").
+/// Service order statuses (web Consultation `ORDER_STATUSES`).
+const serviceOrderStatuses = ['Pending', 'Completed', 'Cancelled'];
+
+/// `clinical/service-orders/`: a service ordered on a visit.
+@immutable
+class ServiceOrder {
+  const ServiceOrder({
+    required this.id,
+    required this.serviceName,
+    this.quantity = 1,
+    this.status = 'Pending',
+    this.remarks = '',
+  });
+
+  factory ServiceOrder.fromJson(Map<String, Object?> json) => ServiceOrder(
+    id: readInt(json['id']) ?? 0,
+    serviceName: readText(json['service_name']) ?? '',
+    quantity: readInt(json['quantity']) ?? 1,
+    status: readText(json['status']) ?? 'Pending',
+    remarks: readText(json['remarks']) ?? '',
+  );
+
+  final int id;
+  final String serviceName;
+  final int quantity;
+  final String status;
+  final String remarks;
+}
+
+@immutable
+class ServiceOrderDraft {
+  const ServiceOrderDraft({
+    required this.visitId,
+    required this.serviceName,
+    this.quantity = 1,
+    this.status = 'Pending',
+    this.remarks = '',
+  });
+
+  final int visitId;
+  final String serviceName;
+  final int quantity;
+  final String status;
+  final String remarks;
+
+  Map<String, Object?> toJson() => {
+    'visit': visitId,
+    'service_name': serviceName.trim(),
+    'quantity': quantity,
+    'status': status.isEmpty ? 'Pending' : status,
+    'remarks': remarks.trim(),
+  };
+}
+
+/// One orderable service from the hospital's price list (MF-007).
+typedef CatalogueService = ({String name, String category});
+
+/// Certificates, referrals, vaccinations and service orders (web consultation
+/// tabs "Certificates & referrals", "Vaccinations" and "Service orders").
 abstract interface class VisitDocumentsRepository {
   Future<List<MedicalCertificate>> certificates(int patientId);
   Future<MedicalCertificate> issueCertificate(CertificateDraft draft);
@@ -266,6 +323,18 @@ abstract interface class VisitDocumentsRepository {
 
   /// Corrects a recorded dose (audited on the server).
   Future<ImmunizationDose> correctDose(int id, DoseDraft draft);
+
+  /// The visit's service orders (web consultation tab "Service orders").
+  Future<List<ServiceOrder>> serviceOrders(int visitId);
+
+  /// Adds ([id] null) or changes a service order.
+  Future<ServiceOrder> saveServiceOrder(ServiceOrderDraft draft, {int? id});
+
+  /// Removes an order entered in error; the server keeps it with [reason].
+  Future<void> removeServiceOrder(int id, String reason);
+
+  /// Services the hospital prices, offered as names while typing.
+  Future<List<CatalogueService>> serviceCatalogue(int hospitalId);
 }
 
 class ApiVisitDocumentsRepository implements VisitDocumentsRepository {
@@ -338,5 +407,50 @@ class ApiVisitDocumentsRepository implements VisitDocumentsRepository {
     'clinical/immunizations/$id/',
     body: draft.toJson(),
     decode: (json) => ImmunizationDose.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<List<ServiceOrder>> serviceOrders(int visitId) async => [
+    for (final row in await getAllRows(
+      _api,
+      'clinical/service-orders/',
+      query: {'visit': visitId},
+    ))
+      ServiceOrder.fromJson(row),
+  ];
+
+  @override
+  Future<ServiceOrder> saveServiceOrder(ServiceOrderDraft draft, {int? id}) {
+    ServiceOrder decode(Object? json) => ServiceOrder.fromJson(asMap(json));
+    return id == null
+        ? _api.post(
+            'clinical/service-orders/',
+            body: draft.toJson(),
+            decode: decode,
+          )
+        : _api.patch(
+            'clinical/service-orders/$id/',
+            body: draft.toJson(),
+            decode: decode,
+          );
+  }
+
+  @override
+  Future<void> removeServiceOrder(int id, String reason) => _api.delete(
+    'clinical/service-orders/$id/',
+    body: {'reason': reason.trim()},
+  );
+
+  @override
+  Future<List<CatalogueService>> serviceCatalogue(int hospitalId) => _api.get(
+    'billing/price-list/catalogue/',
+    query: {'hospital': hospitalId},
+    decode: (json) => [
+      for (final row in readRows(json))
+        (
+          name: readText(row['name']) ?? '',
+          category: readText(row['category']) ?? '',
+        ),
+    ],
   );
 }

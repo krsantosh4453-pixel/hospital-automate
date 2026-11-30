@@ -11814,6 +11814,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Overdue'**
   String get vacOverdue;
+
+  /// No description provided for @soTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Service orders'**
+  String get soTitle;
+
+  /// No description provided for @soNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No service orders for this visit'**
+  String get soNone;
+
+  /// No description provided for @soAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add service order'**
+  String get soAddTitle;
+
+  /// No description provided for @soEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit service order'**
+  String get soEditTitle;
+
+  /// No description provided for @soService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get soService;
+
+  /// No description provided for @soServiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. CBC blood test'**
+  String get soServiceHint;
+
+  /// No description provided for @soQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get soQuantity;
+
+  /// No description provided for @soRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks'**
+  String get soRemarks;
+
+  /// No description provided for @soAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add order'**
+  String get soAdd;
+
+  /// No description provided for @soQtyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty {quantity}'**
+  String soQtyLine(String quantity);
+
+  /// No description provided for @soNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Service name is required.'**
+  String get soNameRequired;
+
+  /// No description provided for @soQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be at least 1.'**
+  String get soQuantityInvalid;
+
+  /// No description provided for @soAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Service order added.'**
+  String get soAdded;
+
+  /// No description provided for @soUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Service order updated.'**
+  String get soUpdated;
+
+  /// No description provided for @soDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Service order deleted.'**
+  String get soDeleted;
+
+  /// No description provided for @soRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this service order?'**
+  String get soRemoveTitle;
+
+  /// No description provided for @soRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the record from the patient\'s visit.'**
+  String get soRemoveMessage;
+
+  /// No description provided for @soStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get soStatusPending;
+
+  /// No description provided for @soStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get soStatusCompleted;
+
+  /// No description provided for @soStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get soStatusCancelled;
 }
 
 class _AppLocalizationsDelegate
