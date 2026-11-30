@@ -3421,7 +3421,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prescriptionFreeTextNote =>
-      'Write each medicine as on the web form. Nothing is suggested by the app.';
+      'Write each medicine as on the web form. Medicines the hospital keeps are suggested as you type; any other name can still be written.';
 
   @override
   String get prescriptionMaybeSaved =>

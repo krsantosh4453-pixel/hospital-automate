@@ -6190,7 +6190,7 @@ abstract class AppLocalizations {
   /// No description provided for @prescriptionFreeTextNote.
   ///
   /// In en, this message translates to:
-  /// **'Write each medicine as on the web form. Nothing is suggested by the app.'**
+  /// **'Write each medicine as on the web form. Medicines the hospital keeps are suggested as you type; any other name can still be written.'**
   String get prescriptionFreeTextNote;
 
   /// No description provided for @prescriptionMaybeSaved.

@@ -356,4 +356,43 @@ void main() {
     }
     tester.platformDispatcher.clearTextScaleFactorTestValue();
   });
+
+  testWidgets('stocked medicines are suggested while writing a prescription', (
+    tester,
+  ) async {
+    final documents = FakeVisitDocumentsRepository()
+      ..formularyRows = const [
+        (
+          name: 'Synthetic Paracetamol 500',
+          genericName: 'paracetamol',
+          inStock: true,
+        ),
+        (
+          name: 'Synthetic Ibuprofen 400',
+          genericName: 'ibuprofen',
+          inStock: false,
+        ),
+      ];
+    await openConsultation(tester, documents: documents);
+
+    await typeInto(tester, 'medicine-name-0', 'i');
+    expect(find.text('Synthetic Ibuprofen 400'), findsNothing, reason: '<2');
+
+    await typeInto(tester, 'medicine-name-0', 'ibup');
+    expect(find.text('ibuprofen · Out of Stock'), findsOneWidget);
+    expect(find.text('Synthetic Paracetamol 500'), findsNothing);
+
+    await typeInto(tester, 'medicine-name-0', 'paracet');
+    expect(find.text('paracetamol · In Stock'), findsOneWidget);
+    await tapVisible(tester, find.text('Synthetic Paracetamol 500'));
+
+    final field = tester.widget<EditableText>(
+      find.descendant(
+        of: find.byKey(const ValueKey('medicine-name-0')),
+        matching: find.byType(EditableText),
+      ),
+    );
+    expect(field.controller.text, 'Synthetic Paracetamol 500');
+    expect(find.text('paracetamol · In Stock'), findsNothing, reason: 'picked');
+  });
 }

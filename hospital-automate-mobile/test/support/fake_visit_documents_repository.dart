@@ -18,6 +18,7 @@ class FakeVisitDocumentsRepository implements VisitDocumentsRepository {
   final List<(int, DoseDraft)> corrected = [];
   List<ServiceOrder> orderRows = const [];
   List<CatalogueService> catalogue = const [];
+  List<FormularyMedicine> formularyRows = const [];
   final List<({ServiceOrderDraft draft, int? id})> savedOrders = [];
   final List<(int, String)> removedOrders = [];
 
@@ -149,4 +150,8 @@ class FakeVisitDocumentsRepository implements VisitDocumentsRepository {
   @override
   Future<List<CatalogueService>> serviceCatalogue(int hospitalId) async =>
       catalogue;
+
+  @override
+  Future<List<FormularyMedicine>> formulary(int hospitalId) async =>
+      formularyRows;
 }

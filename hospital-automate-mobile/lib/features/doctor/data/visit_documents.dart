@@ -308,6 +308,10 @@ class ServiceOrderDraft {
 /// One orderable service from the hospital's price list (MF-007).
 typedef CatalogueService = ({String name, String category});
 
+/// One medicine name the hospital keeps (MF-007 `pharmacy/formulary/`):
+/// no prices, batches or counts, only whether any is in stock.
+typedef FormularyMedicine = ({String name, String genericName, bool inStock});
+
 /// Certificates, referrals, vaccinations and service orders (web consultation
 /// tabs "Certificates & referrals", "Vaccinations" and "Service orders").
 abstract interface class VisitDocumentsRepository {
@@ -335,6 +339,9 @@ abstract interface class VisitDocumentsRepository {
 
   /// Services the hospital prices, offered as names while typing.
   Future<List<CatalogueService>> serviceCatalogue(int hospitalId);
+
+  /// Medicine names the hospital keeps, offered while writing a prescription.
+  Future<List<FormularyMedicine>> formulary(int hospitalId);
 }
 
 class ApiVisitDocumentsRepository implements VisitDocumentsRepository {
@@ -450,6 +457,20 @@ class ApiVisitDocumentsRepository implements VisitDocumentsRepository {
         (
           name: readText(row['name']) ?? '',
           category: readText(row['category']) ?? '',
+        ),
+    ],
+  );
+
+  @override
+  Future<List<FormularyMedicine>> formulary(int hospitalId) => _api.get(
+    'pharmacy/formulary/',
+    query: {'hospital': hospitalId},
+    decode: (json) => [
+      for (final row in readRows(json))
+        (
+          name: readText(row['name']) ?? '',
+          genericName: readText(row['generic_name']) ?? '',
+          inStock: row['in_stock'] == true,
         ),
     ],
   );

@@ -1553,7 +1553,7 @@
       }
     }
   },
-  "prescriptionFreeTextNote": "Write each medicine as on the web form. Nothing is suggested by the app.",
+  "prescriptionFreeTextNote": "Write each medicine as on the web form. Medicines the hospital keeps are suggested as you type; any other name can still be written.",
   "prescriptionMaybeSaved": "This prescription may already be saved. Check the list below before saving again.",
   "prescriptionNeedsVerification": "This paper prescription must be verified by a second pharmacist or an Admin before it is dispensed.",
   "prescriptionQueue": "Prescriptions",

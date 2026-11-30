@@ -1014,7 +1014,7 @@
   "prescription": "पर्चा",
   "prescriptionCancelledNoDispense": "यह पर्चा रद्द किया गया; इसे नहीं दिया जा सकता।",
   "prescriptionCode": "RX-{id}",
-  "prescriptionFreeTextNote": "हर दवा वेब फ़ॉर्म की तरह लिखें। ऐप कुछ सुझाता नहीं है।",
+  "prescriptionFreeTextNote": "हर दवा वेब फ़ॉर्म की तरह लिखें। लिखते समय अस्पताल में रखी दवाएँ सुझाई जाती हैं; कोई और नाम भी लिखा जा सकता है।",
   "prescriptionMaybeSaved": "यह पर्चा शायद पहले ही सहेजा जा चुका है। दोबारा सहेजने से पहले नीचे की सूची देखें।",
   "prescriptionNeedsVerification": "यह कागज़ी पर्चा देने से पहले दूसरे फ़ार्मासिस्ट या एडमिन द्वारा सत्यापित होना चाहिए।",
   "prescriptionQueue": "पर्चे",

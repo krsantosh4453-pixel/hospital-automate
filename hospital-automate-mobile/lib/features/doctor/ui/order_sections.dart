@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../core/app_scope.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_exception.dart';
@@ -17,9 +18,13 @@ import '../../patient/ui/clinical_records_screens.dart' show PrescriptionCard;
 import '../../patient/ui/patient_ui.dart';
 import '../data/doctor_models.dart';
 import '../data/doctor_repository.dart';
+import '../data/visit_documents.dart' show FormularyMedicine;
 import 'consultation_sections.dart';
 import 'doctor_ui.dart';
 import 'patient_records_screens.dart' show LabTestRow;
+
+/// Most formulary suggestions shown under a medicine name.
+const _maxSuggestions = 6;
 
 /// Controllers for one medicine line of the form.
 class _LineControllers {
@@ -29,6 +34,9 @@ class _LineControllers {
   final duration = TextEditingController();
   final quantity = TextEditingController(text: '1');
   final instructions = TextEditingController();
+
+  /// The name last taken from the suggestions (none are shown for it).
+  String picked = '';
 
   List<TextEditingController> get all => [
     name,
@@ -67,7 +75,8 @@ String? checkLines(AppLocalizations t, List<MedicineLine> lines) {
 
 /// Prescriptions of this visit and, while it is open, a new one. The server
 /// writes it in the signed-in doctor's name and re-checks medication safety;
-/// a high-severity alert needs the doctor's reason. Nothing is suggested.
+/// a high-severity alert needs the doctor's reason. Names the hospital
+/// keeps are suggested as the doctor types (web formulary datalist).
 class PrescriptionSection extends StatefulWidget {
   const PrescriptionSection({super.key, required this.context});
 
@@ -89,6 +98,7 @@ class _PrescriptionSectionState extends State<PrescriptionSection> {
   );
   final List<_LineControllers> _lines = [_LineControllers()];
   final _overrideReason = TextEditingController();
+  List<FormularyMedicine> _formulary = const [];
   bool _saving = false;
   String? _error;
   String? _saved;
@@ -101,6 +111,20 @@ class _PrescriptionSectionState extends State<PrescriptionSection> {
   void initState() {
     super.initState();
     _loader.load();
+    if (_c.canWrite) _loadFormulary();
+  }
+
+  /// Like the web, a list that cannot be read simply offers nothing.
+  Future<void> _loadFormulary() async {
+    final hospital = _c.visit.hospitalId;
+    if (hospital == null) return;
+    try {
+      final rows = await AppScope.read(context).visitDocuments
+          .formulary(hospital);
+      if (mounted) setState(() => _formulary = rows);
+    } on Object {
+      if (mounted) setState(() => _formulary = const []);
+    }
   }
 
   @override
@@ -296,6 +320,10 @@ class _PrescriptionSectionState extends State<PrescriptionSection> {
             controller: line.name,
             enabled: !_saving,
           ),
+          ListenableBuilder(
+            listenable: line.name,
+            builder: (context, _) => _suggestions(t, line),
+          ),
           ClinicalField(
             label: t.dosage,
             controller: line.dosage,
@@ -325,6 +353,44 @@ class _PrescriptionSectionState extends State<PrescriptionSection> {
           ),
         ],
       ),
+    );
+  }
+
+  /// Web datalist: up to [_maxSuggestions] stocked names matching what is
+  /// typed, each with its salt and whether any is in stock.
+  Widget _suggestions(AppLocalizations t, _LineControllers line) {
+    final typed = line.name.text;
+    final query = typed.trim().toLowerCase();
+    if (query.length < 2 || typed == line.picked || _saving) {
+      return const SizedBox.shrink();
+    }
+    final matches = [
+      for (final m in _formulary)
+        if (m.name.toLowerCase().contains(query) ||
+            m.genericName.toLowerCase().contains(query))
+          m,
+    ].take(_maxSuggestions);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final m in matches)
+          ListTile(
+            key: ValueKey('formulary-${m.name}'),
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            title: Text(m.name),
+            subtitle: Text(
+              [
+                if (m.genericName.isNotEmpty) m.genericName,
+                m.inStock ? t.invInStock : t.invOutOfStock,
+              ].join(' · '),
+            ),
+            onTap: () {
+              line.picked = m.name;
+              line.name.text = m.name;
+            },
+          ),
+      ],
     );
   }
 }

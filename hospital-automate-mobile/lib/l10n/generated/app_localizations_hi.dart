@@ -3409,7 +3409,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get prescriptionFreeTextNote =>
-      'हर दवा वेब फ़ॉर्म की तरह लिखें। ऐप कुछ सुझाता नहीं है।';
+      'हर दवा वेब फ़ॉर्म की तरह लिखें। लिखते समय अस्पताल में रखी दवाएँ सुझाई जाती हैं; कोई और नाम भी लिखा जा सकता है।';
 
   @override
   String get prescriptionMaybeSaved =>
