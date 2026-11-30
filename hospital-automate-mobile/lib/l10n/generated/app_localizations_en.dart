@@ -6814,4 +6814,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rosterNight => 'Night';
+
+  @override
+  String labCriticalTitle(String count) {
+    return 'Critical results awaiting a doctor ($count)';
+  }
+
+  @override
+  String labCriticalLoadFailed(String reason) {
+    return 'Critical results could not be loaded: $reason';
+  }
+
+  @override
+  String labCriticalOrderedBy(String doctor) {
+    return 'Ordered by $doctor';
+  }
+
+  @override
+  String get labAcknowledge => 'Acknowledge';
+
+  @override
+  String get labAcknowledgeAsk => 'What was done about this critical value?';
+
+  @override
+  String get labAcknowledged => 'Critical value acknowledged.';
+
+  @override
+  String labNotAcknowledged(String reason) {
+    return 'Not acknowledged: $reason';
+  }
+
+  @override
+  String labRangesFailed(String reason) {
+    return 'Reference ranges could not be loaded, so values will not be flagged: $reason';
+  }
+
+  @override
+  String labParamLabel(String parameter, String unit) {
+    return '$parameter ($unit)';
+  }
+
+  @override
+  String labParamRange(String low, String high) {
+    return 'Range $low–$high; empty if not measured';
+  }
+
+  @override
+  String get labParamNotMeasured => 'Empty if not measured';
+
+  @override
+  String get labResultComment => 'Comment (optional)';
+
+  @override
+  String get labResultOneValue => 'Enter at least one value or a comment.';
 }

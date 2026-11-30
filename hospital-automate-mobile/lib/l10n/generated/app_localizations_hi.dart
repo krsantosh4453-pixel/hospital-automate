@@ -6792,4 +6792,57 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rosterNight => 'रात';
+
+  @override
+  String labCriticalTitle(String count) {
+    return 'डॉक्टर की प्रतीक्षा में गंभीर परिणाम ($count)';
+  }
+
+  @override
+  String labCriticalLoadFailed(String reason) {
+    return 'गंभीर परिणाम लोड नहीं हो सके: $reason';
+  }
+
+  @override
+  String labCriticalOrderedBy(String doctor) {
+    return 'ऑर्डर देने वाले $doctor';
+  }
+
+  @override
+  String get labAcknowledge => 'स्वीकार करें';
+
+  @override
+  String get labAcknowledgeAsk => 'इस गंभीर मान पर क्या किया गया?';
+
+  @override
+  String get labAcknowledged => 'गंभीर मान स्वीकार किया गया।';
+
+  @override
+  String labNotAcknowledged(String reason) {
+    return 'स्वीकार नहीं हुआ: $reason';
+  }
+
+  @override
+  String labRangesFailed(String reason) {
+    return 'संदर्भ सीमाएँ लोड नहीं हो सकीं, इसलिए मानों पर निशान नहीं लगेगा: $reason';
+  }
+
+  @override
+  String labParamLabel(String parameter, String unit) {
+    return '$parameter ($unit)';
+  }
+
+  @override
+  String labParamRange(String low, String high) {
+    return 'सीमा $low–$high; न मापा हो तो खाली छोड़ें';
+  }
+
+  @override
+  String get labParamNotMeasured => 'न मापा हो तो खाली छोड़ें';
+
+  @override
+  String get labResultComment => 'टिप्पणी (वैकल्पिक)';
+
+  @override
+  String get labResultOneValue => 'कम से कम एक मान या टिप्पणी लिखें।';
 }

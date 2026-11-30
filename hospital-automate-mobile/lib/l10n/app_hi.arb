@@ -2016,5 +2016,18 @@
   "rosterOffDuty": "ड्यूटी से बाहर",
   "rosterMorning": "सुबह",
   "rosterEvening": "शाम",
-  "rosterNight": "रात"
+  "rosterNight": "रात",
+  "labCriticalTitle": "डॉक्टर की प्रतीक्षा में गंभीर परिणाम ({count})",
+  "labCriticalLoadFailed": "गंभीर परिणाम लोड नहीं हो सके: {reason}",
+  "labCriticalOrderedBy": "ऑर्डर देने वाले {doctor}",
+  "labAcknowledge": "स्वीकार करें",
+  "labAcknowledgeAsk": "इस गंभीर मान पर क्या किया गया?",
+  "labAcknowledged": "गंभीर मान स्वीकार किया गया।",
+  "labNotAcknowledged": "स्वीकार नहीं हुआ: {reason}",
+  "labRangesFailed": "संदर्भ सीमाएँ लोड नहीं हो सकीं, इसलिए मानों पर निशान नहीं लगेगा: {reason}",
+  "labParamLabel": "{parameter} ({unit})",
+  "labParamRange": "सीमा {low}–{high}; न मापा हो तो खाली छोड़ें",
+  "labParamNotMeasured": "न मापा हो तो खाली छोड़ें",
+  "labResultComment": "टिप्पणी (वैकल्पिक)",
+  "labResultOneValue": "कम से कम एक मान या टिप्पणी लिखें।"
 }

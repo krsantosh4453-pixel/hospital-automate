@@ -15,8 +15,9 @@ import 'lab_ui.dart';
 Future<Map<String, Object?>?> askForLabStep(
   BuildContext context,
   LabTest test,
-  LabStep step,
-) {
+  LabStep step, {
+  List<ReferenceRange> ranges = const [],
+}) {
   final t = context.l10n;
   final title = labStepLabel(t, step);
   return switch (step) {
@@ -36,7 +37,7 @@ Future<Map<String, Object?>?> askForLabStep(
       context,
       title: title,
       description: '${test.name} · ${test.patientName ?? ''}',
-      body: const _ResultForm(),
+      body: _ResultForm(ranges: ranges),
     ),
     LabStep.reject => showHmsModal<Map<String, Object?>>(
       context,
@@ -244,8 +245,14 @@ class _DispatchFormState extends State<_DispatchForm> {
 
 /// The result as the laboratory reports it, typed by authorised lab staff.
 /// It is saved as entered and stays unverified until a separate verify step.
+///
+/// H-14 (web `askForResult`): when the hospital has reference ranges for the
+/// test, each parameter gets its own value (empty means not measured) so the
+/// server can flag it; the text is then an optional comment.
 class _ResultForm extends StatefulWidget {
-  const _ResultForm();
+  const _ResultForm({this.ranges = const []});
+
+  final List<ReferenceRange> ranges;
 
   @override
   State<_ResultForm> createState() => _ResultFormState();
@@ -253,12 +260,45 @@ class _ResultForm extends StatefulWidget {
 
 class _ResultFormState extends State<_ResultForm> {
   final _text = TextEditingController();
+
+  /// One range per parameter (the first of each; sexes differ only in limits).
+  late final List<ReferenceRange> _parameters = [
+    for (final (i, r) in widget.ranges.indexed)
+      if (widget.ranges.indexWhere((x) => x.parameter == r.parameter) == i) r,
+  ];
+  late final Map<String, TextEditingController> _values = {
+    for (final r in _parameters) r.parameter: TextEditingController(),
+  };
   String? _error;
 
   @override
   void dispose() {
     _text.dispose();
+    for (final c in _values.values) {
+      c.dispose();
+    }
     super.dispose();
+  }
+
+  void _submit(AppLocalizations t) {
+    final text = _text.text.trim();
+    final data = {
+      for (final MapEntry(:key, :value) in _values.entries)
+        if (value.text.trim().isNotEmpty) key: value.text.trim(),
+    };
+    if (_parameters.isEmpty) {
+      if (text.isEmpty) {
+        setState(() => _error = t.labResultRequired);
+        return;
+      }
+      Navigator.of(context).pop({'result_text': text});
+      return;
+    }
+    if (text.isEmpty && data.isEmpty) {
+      setState(() => _error = t.labResultOneValue);
+      return;
+    }
+    Navigator.of(context).pop({'result_text': text, 'result_data': data});
   }
 
   @override
@@ -268,13 +308,34 @@ class _ResultFormState extends State<_ResultForm> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        for (final r in _parameters)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.x3),
+            child: TextField(
+              key: Key('result-param-${r.parameter}'),
+              controller: _values[r.parameter],
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: InputDecoration(
+                labelText: r.unit.isEmpty
+                    ? r.parameter
+                    : t.labParamLabel(r.parameter, r.unit),
+                helperText: r.low != null || r.high != null
+                    ? t.labParamRange(r.low ?? '—', r.high ?? '—')
+                    : t.labParamNotMeasured,
+              ),
+            ),
+          ),
         TextField(
           key: const Key('result-text'),
           controller: _text,
-          minLines: 4,
+          minLines: _parameters.isEmpty ? 4 : 2,
           maxLines: 10,
           decoration: InputDecoration(
-            labelText: '${t.labResultText} *',
+            labelText: _parameters.isEmpty
+                ? '${t.labResultText} *'
+                : t.labResultComment,
             helperText: t.labResultNotVerifiedYet,
             helperMaxLines: 3,
             errorText: _error,
@@ -282,14 +343,7 @@ class _ResultFormState extends State<_ResultForm> {
         ),
         _FormButtons(
           submitLabel: t.labStepEnterResult,
-          onSubmit: () {
-            final text = _text.text.trim();
-            if (text.isEmpty) {
-              setState(() => _error = t.labResultRequired);
-              return;
-            }
-            Navigator.of(context).pop({'result_text': text});
-          },
+          onSubmit: () => _submit(t),
         ),
       ],
     );

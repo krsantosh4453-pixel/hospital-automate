@@ -19,6 +19,7 @@ import '../../patient/data/record_models.dart';
 import '../../patient/record_loader.dart';
 import '../../patient/ui/patient_ui.dart';
 import '../data/lab_workflow.dart';
+import 'critical_results_card.dart';
 import 'lab_ui.dart';
 
 /// `/laboratory` for the lab desk (Lab Staff, Nurse, Admin, Hospital
@@ -104,6 +105,9 @@ class _LaboratoryScreenState extends State<LaboratoryScreen> {
               ),
           ],
         ),
+        const SizedBox(height: AppSpacing.x4),
+        // Web parity (H-14): critical values awaiting a doctor, above all.
+        CriticalResultsCard(onChange: _refresh),
         const SizedBox(height: AppSpacing.x4),
         _LabCounts(loader: _stats),
         const SizedBox(height: AppSpacing.x4),

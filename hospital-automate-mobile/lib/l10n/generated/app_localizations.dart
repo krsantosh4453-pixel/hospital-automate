@@ -12204,6 +12204,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Night'**
   String get rosterNight;
+
+  /// No description provided for @labCriticalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical results awaiting a doctor ({count})'**
+  String labCriticalTitle(String count);
+
+  /// No description provided for @labCriticalLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical results could not be loaded: {reason}'**
+  String labCriticalLoadFailed(String reason);
+
+  /// No description provided for @labCriticalOrderedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered by {doctor}'**
+  String labCriticalOrderedBy(String doctor);
+
+  /// No description provided for @labAcknowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledge'**
+  String get labAcknowledge;
+
+  /// No description provided for @labAcknowledgeAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What was done about this critical value?'**
+  String get labAcknowledgeAsk;
+
+  /// No description provided for @labAcknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical value acknowledged.'**
+  String get labAcknowledged;
+
+  /// No description provided for @labNotAcknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Not acknowledged: {reason}'**
+  String labNotAcknowledged(String reason);
+
+  /// No description provided for @labRangesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference ranges could not be loaded, so values will not be flagged: {reason}'**
+  String labRangesFailed(String reason);
+
+  /// No description provided for @labParamLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{parameter} ({unit})'**
+  String labParamLabel(String parameter, String unit);
+
+  /// No description provided for @labParamRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range {low}–{high}; empty if not measured'**
+  String labParamRange(String low, String high);
+
+  /// No description provided for @labParamNotMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty if not measured'**
+  String get labParamNotMeasured;
+
+  /// No description provided for @labResultComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get labResultComment;
+
+  /// No description provided for @labResultOneValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least one value or a comment.'**
+  String get labResultOneValue;
 }
 
 class _AppLocalizationsDelegate
