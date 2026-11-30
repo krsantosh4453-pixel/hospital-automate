@@ -7519,4 +7519,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String poCancelled(String reference) {
     return 'Purchase order $reference cancelled.';
   }
+
+  @override
+  String reqTab(String count) {
+    return 'Requisitions ($count)';
+  }
+
+  @override
+  String get reqIntro =>
+      'Requests for stock, approved by an administrator or manager before ordering.';
+
+  @override
+  String get reqNew => 'New requisition';
+
+  @override
+  String get reqRaise => 'Raise requisition';
+
+  @override
+  String get reqRaised => 'Requisition raised for approval.';
+
+  @override
+  String get reqStore => 'Store';
+
+  @override
+  String get reqStoreNone => 'Store (no department)';
+
+  @override
+  String get reqReasonHint => 'e.g. Monthly ward stock';
+
+  @override
+  String get reqNeedLine => 'Add at least one item with a quantity.';
+
+  @override
+  String get reqRemoveLine => 'Remove line';
+
+  @override
+  String get reqNone => 'No requisitions yet';
+
+  @override
+  String reqRequestedBy(String name) {
+    return 'Requested by $name';
+  }
+
+  @override
+  String get reqApprove => 'Approve';
+
+  @override
+  String get reqReject => 'Reject';
+
+  @override
+  String reqRejectTitle(String reference) {
+    return 'Reject $reference';
+  }
+
+  @override
+  String get reqApproved => 'Requisition approved.';
+
+  @override
+  String get reqRejected => 'Requisition rejected.';
+
+  @override
+  String get reqOrder => 'Order';
+
+  @override
+  String reqOrderTitle(String reference) {
+    return 'Order $reference';
+  }
+
+  @override
+  String get reqValidUntil => 'Valid until';
+
+  @override
+  String reqValidUntilValue(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get reqDirect => 'Order directly';
+
+  @override
+  String get reqQuote => 'Record a quotation';
+
+  @override
+  String get reqQuoteRef => 'Quotation reference';
+
+  @override
+  String reqLineCost(String name, String quantity) {
+    return '$name × $quantity: unit cost (₹)';
+  }
+
+  @override
+  String get reqPlaceOrder => 'Place purchase order';
+
+  @override
+  String get reqSaveQuote => 'Save quotation';
+
+  @override
+  String get reqOrdered => 'Purchase order placed.';
+
+  @override
+  String get reqQuoteAccepted => 'Quotation accepted; purchase order placed.';
+
+  @override
+  String get reqAccept => 'Accept';
+
+  @override
+  String get reqChoose => 'Choose…';
 }

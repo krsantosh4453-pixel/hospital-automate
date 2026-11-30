@@ -13386,6 +13386,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Purchase order {reference} cancelled.'**
   String poCancelled(String reference);
+
+  /// No description provided for @reqTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Requisitions ({count})'**
+  String reqTab(String count);
+
+  /// No description provided for @reqIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests for stock, approved by an administrator or manager before ordering.'**
+  String get reqIntro;
+
+  /// No description provided for @reqNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New requisition'**
+  String get reqNew;
+
+  /// No description provided for @reqRaise.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise requisition'**
+  String get reqRaise;
+
+  /// No description provided for @reqRaised.
+  ///
+  /// In en, this message translates to:
+  /// **'Requisition raised for approval.'**
+  String get reqRaised;
+
+  /// No description provided for @reqStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get reqStore;
+
+  /// No description provided for @reqStoreNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Store (no department)'**
+  String get reqStoreNone;
+
+  /// No description provided for @reqReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Monthly ward stock'**
+  String get reqReasonHint;
+
+  /// No description provided for @reqNeedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one item with a quantity.'**
+  String get reqNeedLine;
+
+  /// No description provided for @reqRemoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove line'**
+  String get reqRemoveLine;
+
+  /// No description provided for @reqNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No requisitions yet'**
+  String get reqNone;
+
+  /// No description provided for @reqRequestedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested by {name}'**
+  String reqRequestedBy(String name);
+
+  /// No description provided for @reqApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get reqApprove;
+
+  /// No description provided for @reqReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reqReject;
+
+  /// No description provided for @reqRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject {reference}'**
+  String reqRejectTitle(String reference);
+
+  /// No description provided for @reqApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Requisition approved.'**
+  String get reqApproved;
+
+  /// No description provided for @reqRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Requisition rejected.'**
+  String get reqRejected;
+
+  /// No description provided for @reqOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get reqOrder;
+
+  /// No description provided for @reqOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {reference}'**
+  String reqOrderTitle(String reference);
+
+  /// No description provided for @reqValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get reqValidUntil;
+
+  /// No description provided for @reqValidUntilValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String reqValidUntilValue(String date);
+
+  /// No description provided for @reqDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Order directly'**
+  String get reqDirect;
+
+  /// No description provided for @reqQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a quotation'**
+  String get reqQuote;
+
+  /// No description provided for @reqQuoteRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotation reference'**
+  String get reqQuoteRef;
+
+  /// No description provided for @reqLineCost.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} × {quantity}: unit cost (₹)'**
+  String reqLineCost(String name, String quantity);
+
+  /// No description provided for @reqPlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place purchase order'**
+  String get reqPlaceOrder;
+
+  /// No description provided for @reqSaveQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Save quotation'**
+  String get reqSaveQuote;
+
+  /// No description provided for @reqOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase order placed.'**
+  String get reqOrdered;
+
+  /// No description provided for @reqQuoteAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotation accepted; purchase order placed.'**
+  String get reqQuoteAccepted;
+
+  /// No description provided for @reqAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get reqAccept;
+
+  /// No description provided for @reqChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose…'**
+  String get reqChoose;
 }
 
 class _AppLocalizationsDelegate

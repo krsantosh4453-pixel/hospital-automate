@@ -215,7 +215,11 @@ class _OrderFormState extends State<_OrderForm> {
           title: Text(t.poConsignmentHint),
           onChanged: (v) => setState(() => _consignment = v ?? false),
         ),
-        for (final (index, line) in _lines.indexed) _lineFields(t, index, line),
+        for (final (index, line) in _lines.indexed)
+          KeyedSubtree(
+            key: ObjectKey(line),
+            child: _lineFields(t, index, line),
+          ),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: HmsButton(
@@ -477,13 +481,28 @@ class _ReceiptFormState extends State<_ReceiptForm> {
 }
 
 /// The web prompt before cancelling an order. Null when kept.
-Future<String?> askCancelReason(BuildContext context, PurchaseOrder order) {
+Future<String?> askCancelReason(BuildContext context, PurchaseOrder order) =>
+    askReason(
+      context,
+      title: context.l10n.poCancelTitle(order.reference),
+      confirmLabel: context.l10n.poCancelOrder,
+      keyPrefix: 'po-cancel',
+    );
+
+/// The web usePrompt: a required reason, then a danger button. Null when
+/// kept. Keys: `<keyPrefix>-reason` and `<keyPrefix>-confirm`.
+Future<String?> askReason(
+  BuildContext context, {
+  required String title,
+  required String confirmLabel,
+  required String keyPrefix,
+}) {
   final t = context.l10n;
   final ready = ValueNotifier<String?>(null);
   return showHmsModal<String>(
     context,
-    title: t.poCancelTitle(order.reference),
-    body: _CancelReason(ready: ready),
+    title: title,
+    body: _CancelReason(ready: ready, fieldKey: '$keyPrefix-reason'),
     actions: (dialogContext) => [
       HmsButton(
         label: t.cancel,
@@ -494,8 +513,8 @@ Future<String?> askCancelReason(BuildContext context, PurchaseOrder order) {
       ValueListenableBuilder<String?>(
         valueListenable: ready,
         builder: (_, reason, _) => HmsButton(
-          key: const ValueKey('po-cancel-confirm'),
-          label: t.poCancelOrder,
+          key: ValueKey('$keyPrefix-confirm'),
+          label: confirmLabel,
           variant: HmsButtonVariant.danger,
           surface: HmsSurface.card,
           onPressed: reason == null
@@ -509,9 +528,10 @@ Future<String?> askCancelReason(BuildContext context, PurchaseOrder order) {
 
 /// Owns its controller, so it lives exactly as long as the sheet.
 class _CancelReason extends StatefulWidget {
-  const _CancelReason({required this.ready});
+  const _CancelReason({required this.ready, required this.fieldKey});
 
   final ValueNotifier<String?> ready;
+  final String fieldKey;
 
   @override
   State<_CancelReason> createState() => _CancelReasonState();
@@ -537,7 +557,7 @@ class _CancelReasonState extends State<_CancelReason> {
 
   @override
   Widget build(BuildContext context) => HmsTextField(
-    key: const ValueKey('po-cancel-reason'),
+    key: ValueKey(widget.fieldKey),
     label: context.l10n.invReason,
     controller: _controller,
     required: true,

@@ -7493,4 +7493,110 @@ class AppLocalizationsHi extends AppLocalizations {
   String poCancelled(String reference) {
     return 'खरीद ऑर्डर $reference रद्द हो गया।';
   }
+
+  @override
+  String reqTab(String count) {
+    return 'माँग पत्र ($count)';
+  }
+
+  @override
+  String get reqIntro =>
+      'स्टॉक की माँग, जिसे ऑर्डर से पहले एडमिन या मैनेजर स्वीकृत करते हैं।';
+
+  @override
+  String get reqNew => 'नया माँग पत्र';
+
+  @override
+  String get reqRaise => 'माँग पत्र भेजें';
+
+  @override
+  String get reqRaised => 'माँग पत्र स्वीकृति के लिए भेज दिया गया।';
+
+  @override
+  String get reqStore => 'स्टोर';
+
+  @override
+  String get reqStoreNone => 'स्टोर (कोई विभाग नहीं)';
+
+  @override
+  String get reqReasonHint => 'जैसे: वार्ड का मासिक स्टॉक';
+
+  @override
+  String get reqNeedLine => 'कम से कम एक सामान मात्रा के साथ जोड़ें।';
+
+  @override
+  String get reqRemoveLine => 'पंक्ति हटाएँ';
+
+  @override
+  String get reqNone => 'अभी कोई माँग पत्र नहीं';
+
+  @override
+  String reqRequestedBy(String name) {
+    return 'माँगने वाले: $name';
+  }
+
+  @override
+  String get reqApprove => 'स्वीकृत करें';
+
+  @override
+  String get reqReject => 'अस्वीकार करें';
+
+  @override
+  String reqRejectTitle(String reference) {
+    return '$reference अस्वीकार करें';
+  }
+
+  @override
+  String get reqApproved => 'माँग पत्र स्वीकृत।';
+
+  @override
+  String get reqRejected => 'माँग पत्र अस्वीकृत।';
+
+  @override
+  String get reqOrder => 'ऑर्डर करें';
+
+  @override
+  String reqOrderTitle(String reference) {
+    return '$reference का ऑर्डर';
+  }
+
+  @override
+  String get reqValidUntil => 'मान्य तक';
+
+  @override
+  String reqValidUntilValue(String date) {
+    return '$date तक मान्य';
+  }
+
+  @override
+  String get reqDirect => 'सीधे ऑर्डर करें';
+
+  @override
+  String get reqQuote => 'कोटेशन दर्ज करें';
+
+  @override
+  String get reqQuoteRef => 'कोटेशन संदर्भ';
+
+  @override
+  String reqLineCost(String name, String quantity) {
+    return '$name × $quantity: इकाई लागत (₹)';
+  }
+
+  @override
+  String get reqPlaceOrder => 'खरीद ऑर्डर दें';
+
+  @override
+  String get reqSaveQuote => 'कोटेशन सेव करें';
+
+  @override
+  String get reqOrdered => 'खरीद ऑर्डर दे दिया गया।';
+
+  @override
+  String get reqQuoteAccepted => 'कोटेशन स्वीकार; खरीद ऑर्डर दे दिया गया।';
+
+  @override
+  String get reqAccept => 'स्वीकार करें';
+
+  @override
+  String get reqChoose => 'चुनें…';
 }

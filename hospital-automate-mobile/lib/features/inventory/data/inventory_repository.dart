@@ -4,11 +4,16 @@ import '../../../core/network/api_client.dart';
 import '../../../core/network/paged_rows.dart';
 import '../../patient/data/json_read.dart';
 import 'purchase_orders.dart';
+import 'requisitions.dart';
 
 export 'purchase_orders.dart';
+export 'requisitions.dart';
 
 /// Roles that change the store (web STORE_ROLES; procurement/views.py).
 const storeRoles = {'Admin', 'Hospital Manager', 'Inventory Staff'};
+
+/// Roles that raise requisitions (web REQUESTER_ROLES).
+const requesterRoles = {...storeRoles, 'Pharmacist', 'Nurse'};
 
 /// A supplier of the hospital (`procurement/suppliers/`).
 @immutable
@@ -105,6 +110,33 @@ abstract interface class InventoryRepository {
   );
 
   Future<void> cancelPurchase(int id, String reason, int hospitalId);
+
+  Future<List<Requisition>> requisitions(int hospitalId);
+
+  Future<void> raiseRequisition(RequisitionDraft draft, int hospitalId);
+
+  /// Approves, or rejects with [note]. The server refuses the requester.
+  Future<void> decideRequisition(
+    int id, {
+    required bool approve,
+    String note = '',
+    required int hospitalId,
+  });
+
+  /// Orders an approved requisition from [supplierId] at [costs].
+  Future<void> orderRequisition(
+    int id, {
+    required int supplierId,
+    required LineCosts costs,
+    required int hospitalId,
+  });
+
+  Future<List<Quotation>> quotations(int hospitalId, int requisitionId);
+
+  Future<void> saveQuotation(QuotationDraft draft, int hospitalId);
+
+  /// Accepting a quotation places its purchase order.
+  Future<void> acceptQuotation(int id, int hospitalId);
 }
 
 class ApiInventoryRepository implements InventoryRepository {
@@ -197,4 +229,80 @@ class ApiInventoryRepository implements InventoryRepository {
         body: {'reason': reason.trim()},
         decode: (_) {},
       );
+
+  static const _requisitions = 'procurement/requisitions/';
+  static const _quotations = 'procurement/quotations/';
+
+  @override
+  Future<List<Requisition>> requisitions(int hospitalId) async => [
+    for (final row in await getAllRows(
+      _api,
+      _requisitions,
+      query: {'hospital': hospitalId},
+    ))
+      Requisition.fromJson(row),
+  ];
+
+  @override
+  Future<void> raiseRequisition(RequisitionDraft draft, int hospitalId) =>
+      _api.post(
+        '$_requisitions?hospital=$hospitalId',
+        body: draft.toJson(),
+        decode: (_) {},
+      );
+
+  @override
+  Future<void> decideRequisition(
+    int id, {
+    required bool approve,
+    String note = '',
+    required int hospitalId,
+  }) => _api.post(
+    '$_requisitions$id/${approve ? 'approve' : 'reject'}/?hospital=$hospitalId',
+    body: {'note': note.trim()},
+    decode: (_) {},
+  );
+
+  @override
+  Future<void> orderRequisition(
+    int id, {
+    required int supplierId,
+    required LineCosts costs,
+    required int hospitalId,
+  }) => _api.post(
+    '$_requisitions$id/order/?hospital=$hospitalId',
+    body: {
+      'supplier': supplierId,
+      'unit_costs': [
+        for (final MapEntry(:key, :value) in costs.entries)
+          {'item': key, 'unit_cost': value.toStringAsFixed(2)},
+      ],
+    },
+    decode: (_) {},
+  );
+
+  @override
+  Future<List<Quotation>> quotations(int hospitalId, int requisitionId) async =>
+      [
+        for (final row in await getAllRows(
+          _api,
+          _quotations,
+          query: {'hospital': hospitalId, 'requisition': requisitionId},
+        ))
+          Quotation.fromJson(row),
+      ];
+
+  @override
+  Future<void> saveQuotation(QuotationDraft draft, int hospitalId) => _api.post(
+    '$_quotations?hospital=$hospitalId',
+    body: draft.toJson(),
+    decode: (_) {},
+  );
+
+  @override
+  Future<void> acceptQuotation(int id, int hospitalId) => _api.post(
+    '$_quotations$id/accept/?hospital=$hospitalId',
+    body: const <String, Object?>{},
+    decode: (_) {},
+  );
 }

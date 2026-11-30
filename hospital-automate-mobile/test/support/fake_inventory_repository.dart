@@ -5,8 +5,20 @@ class FakeInventoryRepository implements InventoryRepository {
   FakeInventoryRepository({
     List<Supplier> suppliers = const [],
     List<PurchaseOrder> purchases = const [],
+    List<Requisition> requisitions = const [],
+    Map<int, List<Quotation>> quotations = const {},
   }) : supplierRows = [...suppliers],
-       purchaseRows = [...purchases];
+       purchaseRows = [...purchases],
+       requisitionRows = [...requisitions],
+       quotationRows = {...quotations};
+
+  List<Requisition> requisitionRows;
+  Map<int, List<Quotation>> quotationRows;
+  final List<RequisitionDraft> raised = [];
+  final List<({int id, bool approve, String note})> decisions = [];
+  final List<({int id, int supplier, LineCosts costs})> requisitionOrders = [];
+  final List<QuotationDraft> savedQuotations = [];
+  final List<int> acceptedQuotations = [];
 
   List<Supplier> supplierRows;
   List<PurchaseOrder> purchaseRows;
@@ -93,6 +105,65 @@ class FakeInventoryRepository implements InventoryRepository {
   @override
   Future<void> cancelPurchase(int id, String reason, int hospitalId) async {
     cancellations.add((id: id, reason: reason));
+    if (writeError != null) throw writeError!;
+  }
+
+  @override
+  Future<List<Requisition>> requisitions(int hospitalId) async =>
+      requisitionRows;
+
+  @override
+  Future<void> raiseRequisition(RequisitionDraft draft, int hospitalId) async {
+    raised.add(draft);
+    if (writeError != null) throw writeError!;
+  }
+
+  @override
+  Future<void> decideRequisition(
+    int id, {
+    required bool approve,
+    String note = '',
+    required int hospitalId,
+  }) async {
+    decisions.add((id: id, approve: approve, note: note));
+    if (writeError != null) throw writeError!;
+  }
+
+  @override
+  Future<void> orderRequisition(
+    int id, {
+    required int supplierId,
+    required LineCosts costs,
+    required int hospitalId,
+  }) async {
+    requisitionOrders.add((id: id, supplier: supplierId, costs: costs));
+    if (writeError != null) throw writeError!;
+  }
+
+  @override
+  Future<List<Quotation>> quotations(int hospitalId, int requisitionId) async =>
+      quotationRows[requisitionId] ?? const [];
+
+  @override
+  Future<void> saveQuotation(QuotationDraft draft, int hospitalId) async {
+    savedQuotations.add(draft);
+    if (writeError != null) throw writeError!;
+    quotationRows = {
+      ...quotationRows,
+      draft.requisitionId: [
+        ...?quotationRows[draft.requisitionId],
+        Quotation(
+          id: 700 + savedQuotations.length,
+          status: 'Received',
+          supplierName: 'Supplier ${draft.supplierId}',
+        ),
+      ],
+    };
+  }
+
+  @override
+  Future<void> acceptQuotation(int id, int hospitalId) async {
+    acceptedQuotations.add(id);
     if (writeError != null) throw writeError!;
   }
 }
