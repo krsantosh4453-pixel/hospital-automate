@@ -8093,4 +8093,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plCatOther => 'Other service';
+
+  @override
+  String get psTitle => 'Services from the price list';
+
+  @override
+  String get psService => 'Service';
+
+  @override
+  String get psAdd => 'Add service';
+
+  @override
+  String get psNone => 'No other services are on the price list yet.';
+
+  @override
+  String psEach(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String psGst(String rate) {
+    return '+ GST $rate%';
+  }
+
+  @override
+  String get psNeedLine => 'Add a line or a service from the price list.';
 }

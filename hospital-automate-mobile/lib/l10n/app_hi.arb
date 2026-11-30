@@ -2383,5 +2383,12 @@
   "plCatBed": "प्रति दिन बेड शुल्क",
   "plCatInpatient": "भर्ती सेवा",
   "plCatProcedure": "प्रक्रिया",
-  "plCatOther": "अन्य सेवा"
+  "plCatOther": "अन्य सेवा",
+  "psTitle": "मूल्य सूची से सेवाएँ",
+  "psService": "सेवा",
+  "psAdd": "सेवा जोड़ें",
+  "psNone": "मूल्य सूची में अभी कोई और सेवा नहीं है।",
+  "psEach": "{amount} प्रति",
+  "psGst": "+ GST {rate}%",
+  "psNeedLine": "कोई पंक्ति या मूल्य सूची से सेवा जोड़ें।"
 }

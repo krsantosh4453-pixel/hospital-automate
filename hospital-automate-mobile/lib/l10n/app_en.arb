@@ -3267,5 +3267,14 @@
   "plCatBed": "Bed charge per day",
   "plCatInpatient": "Inpatient service",
   "plCatProcedure": "Procedure",
-  "plCatOther": "Other service"
+  "plCatOther": "Other service",
+  "psTitle": "Services from the price list",
+  "psService": "Service",
+  "psAdd": "Add service",
+  "psNone": "No other services are on the price list yet.",
+  "psEach": "{amount} each",
+  "@psEach": {"placeholders": {"amount": {"type": "String"}}},
+  "psGst": "+ GST {rate}%",
+  "@psGst": {"placeholders": {"rate": {"type": "String"}}},
+  "psNeedLine": "Add a line or a service from the price list."
 }

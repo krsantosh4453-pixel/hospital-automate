@@ -8065,4 +8065,29 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get plCatOther => 'अन्य सेवा';
+
+  @override
+  String get psTitle => 'मूल्य सूची से सेवाएँ';
+
+  @override
+  String get psService => 'सेवा';
+
+  @override
+  String get psAdd => 'सेवा जोड़ें';
+
+  @override
+  String get psNone => 'मूल्य सूची में अभी कोई और सेवा नहीं है।';
+
+  @override
+  String psEach(String amount) {
+    return '$amount प्रति';
+  }
+
+  @override
+  String psGst(String rate) {
+    return '+ GST $rate%';
+  }
+
+  @override
+  String get psNeedLine => 'कोई पंक्ति या मूल्य सूची से सेवा जोड़ें।';
 }

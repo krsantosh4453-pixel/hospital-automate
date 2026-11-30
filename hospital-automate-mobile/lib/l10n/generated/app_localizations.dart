@@ -14406,6 +14406,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other service'**
   String get plCatOther;
+
+  /// No description provided for @psTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services from the price list'**
+  String get psTitle;
+
+  /// No description provided for @psService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get psService;
+
+  /// No description provided for @psAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add service'**
+  String get psAdd;
+
+  /// No description provided for @psNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No other services are on the price list yet.'**
+  String get psNone;
+
+  /// No description provided for @psEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each'**
+  String psEach(String amount);
+
+  /// No description provided for @psGst.
+  ///
+  /// In en, this message translates to:
+  /// **'+ GST {rate}%'**
+  String psGst(String rate);
+
+  /// No description provided for @psNeedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a line or a service from the price list.'**
+  String get psNeedLine;
 }
 
 class _AppLocalizationsDelegate
