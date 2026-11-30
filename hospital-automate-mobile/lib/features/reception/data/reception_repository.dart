@@ -53,6 +53,11 @@ abstract interface class ReceptionRepository {
   /// Checks the appointment in: the server makes the visit and the queue
   /// token, or returns the token it already made.
   Future<QueueToken> checkIn(int appointmentId);
+
+  /// Calls the next waiting token at [hospitalId] (web "Call next patient").
+  /// 404 when nobody waits; 409 while that patient's doctor still has one in
+  /// consultation, or when another desk called the same token a moment ago.
+  Future<QueueToken> callNext(int hospitalId);
 }
 
 class ApiReceptionRepository implements ReceptionRepository {
@@ -83,6 +88,14 @@ class ApiReceptionRepository implements ReceptionRepository {
   Future<QueueToken> checkIn(int appointmentId) => _api.post(
     'encounters/queue-tokens/issue/',
     body: {'appointment': appointmentId},
+    decode: (json) => QueueToken.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<QueueToken> callNext(int hospitalId) => _api.post(
+    // The server reads the hospital from the query or the body.
+    'encounters/queue-tokens/call-next/',
+    body: {'hospital': hospitalId},
     decode: (json) => QueueToken.fromJson(asMap(json)),
   );
 }

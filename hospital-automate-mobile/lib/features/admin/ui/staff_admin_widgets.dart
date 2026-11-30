@@ -113,7 +113,15 @@ class FilterMenu<T> extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(label, style: AppTypography.small(color: AppColors.ink900)),
+            // Shrinks with "…" at large text sizes instead of overflowing.
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.small(color: AppColors.ink900),
+              ),
+            ),
             const SizedBox(width: AppSpacing.x1),
             const Icon(
               LucideIcons.chevronDown,

@@ -213,6 +213,119 @@ void main() {
       expect(find.text('Called (1)'), findsOneWidget);
     });
 
+    testWidgets('a doctor calls a chosen token: no desk Call next or issue', (
+      tester,
+    ) async {
+      await pumpDoctor(
+        tester,
+        '/queue',
+        repository: FakeDoctorRepository(tokens: const [waitingToken]),
+      );
+
+      expect(find.byKey(const ValueKey('queue-call-next')), findsNothing);
+      expect(find.byKey(const ValueKey('queue-issue-token')), findsNothing);
+    });
+
+    group('tiles, search and department filter (web parity)', () {
+      const board = [
+        QueueToken(
+          id: 21,
+          tokenNumber: 1,
+          status: 'Waiting',
+          patientName: 'Asha Rao',
+          doctorName: 'Dr Rohan',
+          department: 'Cardiology',
+        ),
+        QueueToken(
+          id: 22,
+          tokenNumber: 2,
+          status: 'Waiting',
+          patientName: 'Bina Shah',
+          doctorName: 'Dr Meera',
+          department: 'Orthopaedics',
+        ),
+        QueueToken(
+          id: 23,
+          tokenNumber: 3,
+          status: 'Completed',
+          patientName: 'Chetan Das',
+          department: 'Cardiology',
+        ),
+      ];
+
+      Future<void> openBoard(WidgetTester tester) => pumpDoctor(
+        tester,
+        '/queue',
+        repository: FakeDoctorRepository(tokens: board),
+      );
+
+      Finder tile(String label) => find.byKey(ValueKey('queue-tile-$label'));
+
+      testWidgets('tiles count each status; a tile lists only that status', (
+        tester,
+      ) async {
+        await openBoard(tester);
+
+        expect(
+          find.descendant(of: tile('Waiting'), matching: find.text('2')),
+          findsOneWidget,
+        );
+        await tapVisible(tester, tile('Completed'));
+        expect(find.text('Chetan Das'), findsOneWidget);
+        expect(find.text('Asha Rao'), findsNothing);
+
+        await tapVisible(tester, tile('Completed'));
+        expect(find.text('Asha Rao'), findsOneWidget);
+      });
+
+      testWidgets('search finds a patient, doctor or token', (tester) async {
+        await openBoard(tester);
+
+        final search = find.byKey(const ValueKey('queue-search'));
+        await tester.ensureVisible(search);
+        await tester.enterText(
+          find.descendant(of: search, matching: find.byType(EditableText)),
+          'meera',
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Bina Shah'), findsOneWidget);
+        expect(find.text('Asha Rao'), findsNothing);
+      });
+
+      testWidgets('the department filter narrows the board', (tester) async {
+        await openBoard(tester);
+
+        await tapVisible(tester, find.text('All Departments'));
+        await tapVisible(tester, find.text('Orthopaedics').last);
+
+        expect(find.text('Bina Shah'), findsOneWidget);
+        expect(find.text('Asha Rao'), findsNothing);
+      });
+    });
+
+    testWidgets('a skipped token goes back to the queue (web parity)', (
+      tester,
+    ) async {
+      const skipped = QueueToken(
+        id: 12,
+        tokenNumber: 8,
+        status: 'Skipped',
+        patientName: 'Test Patient Three',
+      );
+      final repo = await pumpDoctor(
+        tester,
+        '/queue',
+        repository: FakeDoctorRepository(tokens: const [skipped]),
+      );
+
+      expect(find.text('Skipped or no-show (1)'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('queue-12-requeue')));
+
+      expect(repo.moves.single.action, QueueAction.requeue);
+      expect(find.text('Waiting (1)'), findsOneWidget);
+    });
+
     testWidgets('a second tap while a move is running sends nothing more', (
       tester,
     ) async {

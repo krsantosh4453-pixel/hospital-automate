@@ -184,11 +184,12 @@ GoRouter buildAppRouter({
     },
   );
   // Front desk pages at the same staff paths (BUG-01): find, register and
-  // link patients, check appointments in, and see the queue read-only.
+  // link patients, check appointments in, and run the queue (web queue.jsx:
+  // moves, Call next, Issue token).
   final receptionScreens = <String, Widget Function()>{
     DoctorRoutes.patients: () => const ReceptionPatientsScreen(),
     DoctorRoutes.appointments: () => const ReceptionAppointmentsScreen(),
-    DoctorRoutes.queue: () => const QueueBoardScreen(readOnly: true),
+    DoctorRoutes.queue: () => const QueueBoardScreen(desk: true),
   };
   GoRoute doctorPage(String path, Widget Function(GoRouterState) build) =>
       GoRoute(

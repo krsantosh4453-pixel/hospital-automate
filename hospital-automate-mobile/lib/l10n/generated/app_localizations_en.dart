@@ -5805,4 +5805,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String bgReviewedBy(String name) {
     return 'Reviewed by $name';
   }
+
+  @override
+  String get queueRequeue => 'Back to queue';
+
+  @override
+  String get queueMissedGroup => 'Skipped or no-show';
+
+  @override
+  String get queueSearchHint => 'Patient, doctor or token';
+
+  @override
+  String get queueAllDepartments => 'All Departments';
+
+  @override
+  String get queueTileWaiting => 'Waiting';
+
+  @override
+  String get queueTileCalled => 'Called';
+
+  @override
+  String get queueTileInConsultation => 'In consultation';
+
+  @override
+  String get queueTileCompleted => 'Completed';
+
+  @override
+  String get queueNoMatch => 'No tokens match these filters';
+
+  @override
+  String deskQueueIntro(String hospital) {
+    return 'Tokens and consultation flow at $hospital.';
+  }
+
+  @override
+  String get queueCallNext => 'Call next patient';
+
+  @override
+  String get queueIssueToken => 'Issue token';
+
+  @override
+  String queueIssueTokenCount(String count) {
+    return 'Issue token ($count)';
+  }
+
+  @override
+  String get queueIssueTitle => 'Check in a booked appointment';
+
+  @override
+  String get queueIssueIntro =>
+      'Choose the patient at the desk. Each appointment gets one token.';
+
+  @override
+  String queueIssueFor(String patient) {
+    return 'Issue token for $patient';
+  }
+
+  @override
+  String get queueNoBooked => 'No booked appointment is waiting for a token.';
+
+  @override
+  String queueTokenIssued(String tokenNumber, String patient) {
+    return 'Token #$tokenNumber generated for $patient.';
+  }
+
+  @override
+  String queueCalledNext(String token) {
+    return 'Called token #$token. Start the consultation when the patient comes in.';
+  }
+
+  @override
+  String get queueBookedFailed =>
+      'Booked appointments could not be loaded, so tokens cannot be issued now.';
+
+  @override
+  String get queueNobodyToCall => 'No patient is waiting in the queue.';
 }

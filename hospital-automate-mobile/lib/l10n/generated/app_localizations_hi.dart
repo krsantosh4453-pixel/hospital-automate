@@ -5784,4 +5784,80 @@ class AppLocalizationsHi extends AppLocalizations {
   String bgReviewedBy(String name) {
     return '$name ने समीक्षा की';
   }
+
+  @override
+  String get queueRequeue => 'वापस कतार में';
+
+  @override
+  String get queueMissedGroup => 'छोड़े गए या नहीं आए';
+
+  @override
+  String get queueSearchHint => 'मरीज़, डॉक्टर या टोकन';
+
+  @override
+  String get queueAllDepartments => 'सभी विभाग';
+
+  @override
+  String get queueTileWaiting => 'प्रतीक्षा में';
+
+  @override
+  String get queueTileCalled => 'बुलाए गए';
+
+  @override
+  String get queueTileInConsultation => 'परामर्श में';
+
+  @override
+  String get queueTileCompleted => 'पूरे हुए';
+
+  @override
+  String get queueNoMatch => 'इन फ़िल्टर से कोई टोकन नहीं मिला';
+
+  @override
+  String deskQueueIntro(String hospital) {
+    return '$hospital में टोकन और परामर्श प्रवाह।';
+  }
+
+  @override
+  String get queueCallNext => 'अगले मरीज़ को बुलाएँ';
+
+  @override
+  String get queueIssueToken => 'टोकन जारी करें';
+
+  @override
+  String queueIssueTokenCount(String count) {
+    return 'टोकन जारी करें ($count)';
+  }
+
+  @override
+  String get queueIssueTitle => 'बुक की गई अपॉइंटमेंट की हाज़िरी';
+
+  @override
+  String get queueIssueIntro =>
+      'डेस्क पर मौजूद मरीज़ चुनें। हर अपॉइंटमेंट को एक टोकन मिलता है।';
+
+  @override
+  String queueIssueFor(String patient) {
+    return '$patient को टोकन दें';
+  }
+
+  @override
+  String get queueNoBooked =>
+      'कोई बुक अपॉइंटमेंट टोकन की प्रतीक्षा में नहीं है।';
+
+  @override
+  String queueTokenIssued(String tokenNumber, String patient) {
+    return '$patient के लिए टोकन #$tokenNumber बनाया गया।';
+  }
+
+  @override
+  String queueCalledNext(String token) {
+    return 'टोकन #$token बुलाया गया। मरीज़ के आने पर परामर्श शुरू करें।';
+  }
+
+  @override
+  String get queueBookedFailed =>
+      'बुक अपॉइंटमेंट लोड नहीं हो सकीं, इसलिए अभी टोकन जारी नहीं हो सकते।';
+
+  @override
+  String get queueNobodyToCall => 'कतार में कोई मरीज़ प्रतीक्षा में नहीं है।';
 }

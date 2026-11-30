@@ -71,7 +71,9 @@ void main() {
       QueueAction.skip,
     ]);
     expect(actionsFor('Completed'), isEmpty);
-    expect(actionsFor('No Show'), isEmpty);
+    // encounters/views.py requeue: only Skipped or No Show go back.
+    expect(actionsFor('No Show'), [QueueAction.requeue]);
+    expect(actionsFor('Skipped'), [QueueAction.requeue]);
   });
 
   test('medicine lines need a name and a quantity of at least 1', () {

@@ -10416,6 +10416,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reviewed by {name}'**
   String bgReviewedBy(String name);
+
+  /// No description provided for @queueRequeue.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to queue'**
+  String get queueRequeue;
+
+  /// No description provided for @queueMissedGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped or no-show'**
+  String get queueMissedGroup;
+
+  /// No description provided for @queueSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient, doctor or token'**
+  String get queueSearchHint;
+
+  /// No description provided for @queueAllDepartments.
+  ///
+  /// In en, this message translates to:
+  /// **'All Departments'**
+  String get queueAllDepartments;
+
+  /// No description provided for @queueTileWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get queueTileWaiting;
+
+  /// No description provided for @queueTileCalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Called'**
+  String get queueTileCalled;
+
+  /// No description provided for @queueTileInConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'In consultation'**
+  String get queueTileInConsultation;
+
+  /// No description provided for @queueTileCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get queueTileCompleted;
+
+  /// No description provided for @queueNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No tokens match these filters'**
+  String get queueNoMatch;
+
+  /// No description provided for @deskQueueIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokens and consultation flow at {hospital}.'**
+  String deskQueueIntro(String hospital);
+
+  /// No description provided for @queueCallNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Call next patient'**
+  String get queueCallNext;
+
+  /// No description provided for @queueIssueToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue token'**
+  String get queueIssueToken;
+
+  /// No description provided for @queueIssueTokenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue token ({count})'**
+  String queueIssueTokenCount(String count);
+
+  /// No description provided for @queueIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in a booked appointment'**
+  String get queueIssueTitle;
+
+  /// No description provided for @queueIssueIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient at the desk. Each appointment gets one token.'**
+  String get queueIssueIntro;
+
+  /// No description provided for @queueIssueFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue token for {patient}'**
+  String queueIssueFor(String patient);
+
+  /// No description provided for @queueNoBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'No booked appointment is waiting for a token.'**
+  String get queueNoBooked;
+
+  /// No description provided for @queueTokenIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Token #{tokenNumber} generated for {patient}.'**
+  String queueTokenIssued(String tokenNumber, String patient);
+
+  /// No description provided for @queueCalledNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Called token #{token}. Start the consultation when the patient comes in.'**
+  String queueCalledNext(String token);
+
+  /// No description provided for @queueBookedFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked appointments could not be loaded, so tokens cannot be issued now.'**
+  String get queueBookedFailed;
+
+  /// No description provided for @queueNobodyToCall.
+  ///
+  /// In en, this message translates to:
+  /// **'No patient is waiting in the queue.'**
+  String get queueNobodyToCall;
 }
 
 class _AppLocalizationsDelegate
