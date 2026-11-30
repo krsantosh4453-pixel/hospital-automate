@@ -7,6 +7,7 @@ import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../shared/widgets/hms_button.dart';
 import '../../../shared/widgets/hms_card.dart';
 import '../../../shared/widgets/hms_search_field.dart';
 import '../../../shared/widgets/page_header.dart';
@@ -21,6 +22,7 @@ import '../data/pharmacy_repository.dart';
 import 'pharmacy_home_panel.dart';
 import 'pharmacy_records_view.dart';
 import 'pharmacy_ui.dart';
+import 'transcribe_form.dart';
 
 enum PharmacyView { prescriptions, medicines, activity, records }
 
@@ -135,9 +137,29 @@ class _QueueViewState extends State<_QueueView> {
       QueueTab.awaitingVerification => t.awaitingVerification,
       QueueTab.dispensed => t.statusDispensed,
     };
+    final role = AppScope.read(context).session.state.activeRole;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // F13: a signed paper prescription is copied in for verification.
+        if (transcribeRoles.contains(role)) ...[
+          Align(
+            alignment: Alignment.centerLeft,
+            child: HmsButton(
+              key: const ValueKey('rx-transcribe'),
+              label: t.phTranscribe,
+              icon: LucideIcons.plus,
+              variant: HmsButtonVariant.secondary,
+              onPressed: () async {
+                final saved = await showTranscribeForm(context);
+                if (saved != null && context.mounted) {
+                  context.go(PharmacyRoutes.prescription(saved.id));
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: AppSpacing.x3),
+        ],
         HmsSearchField(
           hint: t.searchPrescriptionsHint,
           onChanged: (value) => _search = value,

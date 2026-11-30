@@ -313,3 +313,70 @@ class H1RegisterRow {
   final String batch;
   final int quantity;
 }
+
+/// One medicine line copied from a paper prescription (F13).
+@immutable
+class PaperLine {
+  const PaperLine({
+    required this.name,
+    this.dosage = '',
+    this.frequency = '',
+    this.duration = '',
+    this.instructions = '',
+    this.quantity = 1,
+  });
+
+  final String name;
+  final String dosage;
+  final String frequency;
+  final String duration;
+  final String instructions;
+  final int quantity;
+
+  Map<String, Object?> toJson() => {
+    'name': name.trim(),
+    'dosage': dosage.trim(),
+    'frequency': frequency.trim(),
+    'duration': duration.trim(),
+    'instructions': instructions.trim(),
+    'quantity': quantity,
+  };
+}
+
+/// Web TranscribeDialog: a signed paper prescription copied exactly. The
+/// server saves it Pending Verification; someone else must release it.
+@immutable
+class PaperPrescriptionDraft {
+  const PaperPrescriptionDraft({
+    required this.patientId,
+    required this.paperDate,
+    required this.lines,
+    this.doctorId,
+    this.prescriberName = '',
+    this.prescriberRegistration = '',
+  });
+
+  final int patientId;
+
+  /// A doctor of this hospital, or null for an outside prescriber.
+  final int? doctorId;
+  final String prescriberName;
+  final String prescriberRegistration;
+  final DateTime paperDate;
+  final List<PaperLine> lines;
+
+  Map<String, Object?> toJson(int hospitalId) => {
+    'hospital': hospitalId,
+    'patient': patientId,
+    'doctor': doctorId,
+    'original_prescriber_name': doctorId == null ? prescriberName.trim() : '',
+    'original_prescriber_registration': doctorId == null
+        ? prescriberRegistration.trim()
+        : '',
+    'original_prescription_date': isoDay(paperDate),
+    'items': [for (final line in lines) line.toJson()],
+  };
+
+  @override
+  String toString() => 'PaperPrescriptionDraft(<redacted>)';
+}

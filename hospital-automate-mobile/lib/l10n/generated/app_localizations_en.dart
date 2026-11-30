@@ -7140,4 +7140,128 @@ class AppLocalizationsEn extends AppLocalizations {
   String phH1Batch(String batch, String quantity, String sale) {
     return 'Batch $batch · Qty $quantity · $sale';
   }
+
+  @override
+  String get phTranscribe => 'Transcribe paper prescription';
+
+  @override
+  String get phTranscribeIntro =>
+      'Copy the signed paper exactly. Another pharmacist or an Admin must verify it before it is dispensed.';
+
+  @override
+  String get phTranscribeSave => 'Save for verification';
+
+  @override
+  String get phTpPatient => 'Patient';
+
+  @override
+  String get phTpFindHint => 'Name, phone or UHID (3+ characters)';
+
+  @override
+  String get phTpFind => 'Find';
+
+  @override
+  String get phTpChange => 'Change';
+
+  @override
+  String get phTpMinChars =>
+      'Type at least 3 characters of a name, phone or UHID.';
+
+  @override
+  String get phTpSignedBy => 'Signed by';
+
+  @override
+  String get phTpOutside => 'Outside doctor';
+
+  @override
+  String get phTpStaff => 'Doctor of this hospital';
+
+  @override
+  String get phTpDoctorName => 'Doctor\'s name';
+
+  @override
+  String get phTpRegistration => 'Registration number';
+
+  @override
+  String get phTpDoctor => 'Doctor';
+
+  @override
+  String get phTpChooseDoctor => 'Choose a doctor';
+
+  @override
+  String phTpPaperDate(String date) {
+    return 'Date on the paper: $date';
+  }
+
+  @override
+  String get phTpMedicines => 'Medicines';
+
+  @override
+  String get phTpMedicine => 'Medicine';
+
+  @override
+  String get phTpDose => 'Dose';
+
+  @override
+  String get phTpFrequency => 'Frequency';
+
+  @override
+  String get phTpDuration => 'Duration';
+
+  @override
+  String get phTpInstructions => 'Instructions';
+
+  @override
+  String get phTpQty => 'Qty';
+
+  @override
+  String get phTpAddMedicine => 'Add medicine';
+
+  @override
+  String get phTpRemove => 'Remove';
+
+  @override
+  String get phTpNeedPatient =>
+      'Choose the patient named on the paper prescription.';
+
+  @override
+  String get phTpNeedMedicine => 'Add at least one medicine.';
+
+  @override
+  String get phTpNeedPrescriber =>
+      'Name the doctor who signed it and their registration number.';
+
+  @override
+  String get phTpNeedDoctor => 'Choose the doctor who signed it.';
+
+  @override
+  String phTpNotSaved(String reason) {
+    return 'Not saved: $reason';
+  }
+
+  @override
+  String phPaperSigned(String doctor, String date, String by) {
+    return 'Paper prescription signed by $doctor, dated $date. Transcribed by $by.';
+  }
+
+  @override
+  String phPaperVerifiedBy(String name) {
+    return 'Verified by $name.';
+  }
+
+  @override
+  String get phPaperNotVerified =>
+      'Not verified yet: it cannot be dispensed until someone else checks it against the paper.';
+
+  @override
+  String get phVerifyPaper => 'Verify against the paper';
+
+  @override
+  String get phVerifyNotSelf =>
+      'Someone other than the person who transcribed it must verify it.';
+
+  @override
+  String phVerified(String rx) {
+    return '$rx verified; it can now be dispensed.';
+  }
 }

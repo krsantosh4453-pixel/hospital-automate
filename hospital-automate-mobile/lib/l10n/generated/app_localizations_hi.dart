@@ -7117,4 +7117,125 @@ class AppLocalizationsHi extends AppLocalizations {
   String phH1Batch(String batch, String quantity, String sale) {
     return 'बैच $batch · मात्रा $quantity · $sale';
   }
+
+  @override
+  String get phTranscribe => 'पर्चे की नकल दर्ज करें';
+
+  @override
+  String get phTranscribeIntro =>
+      'हस्ताक्षरित पर्चे को हूबहू उतारें। दवा देने से पहले कोई दूसरा फ़ार्मासिस्ट या एडमिन इसे जाँचेगा।';
+
+  @override
+  String get phTranscribeSave => 'जाँच के लिए सहेजें';
+
+  @override
+  String get phTpPatient => 'मरीज़';
+
+  @override
+  String get phTpFindHint => 'नाम, फ़ोन या UHID (कम से कम 3 अक्षर)';
+
+  @override
+  String get phTpFind => 'खोजें';
+
+  @override
+  String get phTpChange => 'बदलें';
+
+  @override
+  String get phTpMinChars => 'नाम, फ़ोन या UHID के कम से कम 3 अक्षर लिखें।';
+
+  @override
+  String get phTpSignedBy => 'हस्ताक्षर करने वाले';
+
+  @override
+  String get phTpOutside => 'बाहर के डॉक्टर';
+
+  @override
+  String get phTpStaff => 'इस अस्पताल के डॉक्टर';
+
+  @override
+  String get phTpDoctorName => 'डॉक्टर का नाम';
+
+  @override
+  String get phTpRegistration => 'पंजीकरण संख्या';
+
+  @override
+  String get phTpDoctor => 'डॉक्टर';
+
+  @override
+  String get phTpChooseDoctor => 'डॉक्टर चुनें';
+
+  @override
+  String phTpPaperDate(String date) {
+    return 'पर्चे की तारीख़: $date';
+  }
+
+  @override
+  String get phTpMedicines => 'दवाएँ';
+
+  @override
+  String get phTpMedicine => 'दवा';
+
+  @override
+  String get phTpDose => 'खुराक';
+
+  @override
+  String get phTpFrequency => 'कितनी बार';
+
+  @override
+  String get phTpDuration => 'अवधि';
+
+  @override
+  String get phTpInstructions => 'निर्देश';
+
+  @override
+  String get phTpQty => 'मात्रा';
+
+  @override
+  String get phTpAddMedicine => 'दवा जोड़ें';
+
+  @override
+  String get phTpRemove => 'हटाएँ';
+
+  @override
+  String get phTpNeedPatient => 'पर्चे पर लिखे मरीज़ को चुनें।';
+
+  @override
+  String get phTpNeedMedicine => 'कम से कम एक दवा जोड़ें।';
+
+  @override
+  String get phTpNeedPrescriber =>
+      'हस्ताक्षर करने वाले डॉक्टर का नाम और पंजीकरण संख्या लिखें।';
+
+  @override
+  String get phTpNeedDoctor => 'हस्ताक्षर करने वाले डॉक्टर को चुनें।';
+
+  @override
+  String phTpNotSaved(String reason) {
+    return 'सहेजा नहीं गया: $reason';
+  }
+
+  @override
+  String phPaperSigned(String doctor, String date, String by) {
+    return 'कागज़ी पर्चा: $doctor के हस्ताक्षर, तारीख़ $date। नकल: $by।';
+  }
+
+  @override
+  String phPaperVerifiedBy(String name) {
+    return 'जाँच: $name।';
+  }
+
+  @override
+  String get phPaperNotVerified =>
+      'अभी जाँच नहीं हुई: कोई दूसरा पर्चे से मिलान करे, तब तक दवा नहीं दी जा सकती।';
+
+  @override
+  String get phVerifyPaper => 'पर्चे से मिलान करके जाँचें';
+
+  @override
+  String get phVerifyNotSelf => 'नकल करने वाले के अलावा कोई और इसे जाँचे।';
+
+  @override
+  String phVerified(String rx) {
+    return '$rx जाँचा गया; अब दवा दी जा सकती है।';
+  }
 }

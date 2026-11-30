@@ -12744,6 +12744,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Batch {batch} · Qty {quantity} · {sale}'**
   String phH1Batch(String batch, String quantity, String sale);
+
+  /// No description provided for @phTranscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcribe paper prescription'**
+  String get phTranscribe;
+
+  /// No description provided for @phTranscribeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the signed paper exactly. Another pharmacist or an Admin must verify it before it is dispensed.'**
+  String get phTranscribeIntro;
+
+  /// No description provided for @phTranscribeSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for verification'**
+  String get phTranscribeSave;
+
+  /// No description provided for @phTpPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get phTpPatient;
+
+  /// No description provided for @phTpFindHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, phone or UHID (3+ characters)'**
+  String get phTpFindHint;
+
+  /// No description provided for @phTpFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get phTpFind;
+
+  /// No description provided for @phTpChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get phTpChange;
+
+  /// No description provided for @phTpMinChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 characters of a name, phone or UHID.'**
+  String get phTpMinChars;
+
+  /// No description provided for @phTpSignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by'**
+  String get phTpSignedBy;
+
+  /// No description provided for @phTpOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside doctor'**
+  String get phTpOutside;
+
+  /// No description provided for @phTpStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor of this hospital'**
+  String get phTpStaff;
+
+  /// No description provided for @phTpDoctorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor\'s name'**
+  String get phTpDoctorName;
+
+  /// No description provided for @phTpRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration number'**
+  String get phTpRegistration;
+
+  /// No description provided for @phTpDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get phTpDoctor;
+
+  /// No description provided for @phTpChooseDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a doctor'**
+  String get phTpChooseDoctor;
+
+  /// No description provided for @phTpPaperDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date on the paper: {date}'**
+  String phTpPaperDate(String date);
+
+  /// No description provided for @phTpMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get phTpMedicines;
+
+  /// No description provided for @phTpMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get phTpMedicine;
+
+  /// No description provided for @phTpDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose'**
+  String get phTpDose;
+
+  /// No description provided for @phTpFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get phTpFrequency;
+
+  /// No description provided for @phTpDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get phTpDuration;
+
+  /// No description provided for @phTpInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions'**
+  String get phTpInstructions;
+
+  /// No description provided for @phTpQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get phTpQty;
+
+  /// No description provided for @phTpAddMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medicine'**
+  String get phTpAddMedicine;
+
+  /// No description provided for @phTpRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get phTpRemove;
+
+  /// No description provided for @phTpNeedPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient named on the paper prescription.'**
+  String get phTpNeedPatient;
+
+  /// No description provided for @phTpNeedMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one medicine.'**
+  String get phTpNeedMedicine;
+
+  /// No description provided for @phTpNeedPrescriber.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the doctor who signed it and their registration number.'**
+  String get phTpNeedPrescriber;
+
+  /// No description provided for @phTpNeedDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the doctor who signed it.'**
+  String get phTpNeedDoctor;
+
+  /// No description provided for @phTpNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: {reason}'**
+  String phTpNotSaved(String reason);
+
+  /// No description provided for @phPaperSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper prescription signed by {doctor}, dated {date}. Transcribed by {by}.'**
+  String phPaperSigned(String doctor, String date, String by);
+
+  /// No description provided for @phPaperVerifiedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified by {name}.'**
+  String phPaperVerifiedBy(String name);
+
+  /// No description provided for @phPaperNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified yet: it cannot be dispensed until someone else checks it against the paper.'**
+  String get phPaperNotVerified;
+
+  /// No description provided for @phVerifyPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify against the paper'**
+  String get phVerifyPaper;
+
+  /// No description provided for @phVerifyNotSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone other than the person who transcribed it must verify it.'**
+  String get phVerifyNotSelf;
+
+  /// No description provided for @phVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'{rx} verified; it can now be dispensed.'**
+  String phVerified(String rx);
 }
 
 class _AppLocalizationsDelegate

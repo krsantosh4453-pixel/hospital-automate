@@ -1,5 +1,6 @@
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paged_rows.dart';
+import '../../doctor/data/doctor_models.dart';
 import '../../patient/data/json_read.dart';
 import '../../patient/data/record_models.dart';
 import 'pharmacy_models.dart';
@@ -38,6 +39,15 @@ abstract interface class PharmacyRepository {
 
   /// Issues medicines in one server transaction: every line, or none.
   Future<DispenseResult> dispense(Map<String, Object?> body);
+
+  /// F13: saves a paper prescription Pending Verification.
+  Future<Prescription> transcribe(PaperPrescriptionDraft draft, int hospitalId);
+
+  /// F13: someone other than the transcriber releases it for dispensing.
+  Future<Prescription> verifyPrescription(int id);
+
+  /// `patients/lookup/`: three or more characters, at most 20 matches.
+  Future<List<PatientSummary>> lookupPatients(String query);
 
   /// Medicine handed back (F5): the server caps it at what was sold and
   /// restocks only when [restock] (sealed, unexpired).
@@ -171,6 +181,32 @@ class ApiPharmacyRepository implements PharmacyRepository {
     query: {'hospital': hospitalId, 'from': isoDay(from), 'to': isoDay(to)},
     decode: (json) => [
       for (final row in readRows(json)) H1RegisterRow.fromJson(row),
+    ],
+  );
+
+  @override
+  Future<Prescription> transcribe(
+    PaperPrescriptionDraft draft,
+    int hospitalId,
+  ) => _api.post(
+    'clinical/prescriptions/transcribe/',
+    body: draft.toJson(hospitalId),
+    decode: (json) => Prescription.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<Prescription> verifyPrescription(int id) => _api.post(
+    'clinical/prescriptions/$id/verify/',
+    body: const <String, Object?>{},
+    decode: (json) => Prescription.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<List<PatientSummary>> lookupPatients(String query) => _api.get(
+    'patients/lookup/',
+    query: {'search': query.trim()},
+    decode: (json) => [
+      for (final row in readRows(json)) PatientSummary.fromJson(row),
     ],
   );
 }
