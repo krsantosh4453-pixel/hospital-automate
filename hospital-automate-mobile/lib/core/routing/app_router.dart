@@ -5,6 +5,7 @@ import '../../features/ipd/ui/clinical_work_sections.dart'
 
 import 'package:go_router/go_router.dart';
 
+import '../../features/bloodbank/ui/blood_bank_screen.dart';
 import '../../features/inventory/ui/inventory_screen.dart';
 import '../../features/radiology/ui/radiology_screen.dart';
 import '../../features/reception/ui/reception_screens.dart';
@@ -163,6 +164,7 @@ GoRouter buildAppRouter({
     '/compounter': (_) => const StaffRosterScreen(kind: RosterKind.compounders),
     '/radiology': (_) => const RadiologyScreen(),
     '/inventory': (_) => const InventoryScreen(),
+    '/blood-bank': (_) => const BloodBankScreen(),
     EmergencyRoutes.list: (_) => const EmergencyScreen(),
     '${EmergencyRoutes.list}/:id': (state) =>
         EmergencyVisitScreen(visitId: _idOf(state)),

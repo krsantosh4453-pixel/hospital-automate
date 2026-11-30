@@ -12,6 +12,7 @@ import '../features/doctor/data/visit_documents.dart';
 import '../features/emergency/data/emergency_repository.dart';
 import '../features/hospital/data/hospital_repository.dart';
 import '../features/billing/data/billing_extras.dart';
+import '../features/bloodbank/data/blood_bank_repository.dart';
 import '../features/inventory/data/inventory_repository.dart';
 import '../features/ipd/data/clinical_work_repository.dart';
 import '../features/ipd/data/ipd_repository.dart';
@@ -60,6 +61,7 @@ class AppServices {
     this.imagingOverride,
     this.inventoryOverride,
     this.billingExtrasOverride,
+    this.bloodBankOverride,
   });
 
   final ApiConfig config;
@@ -168,6 +170,13 @@ class AppServices {
   /// Billing desk work beyond invoices: advances (web billing page cards).
   BillingExtrasRepository get billingExtras =>
       billingExtrasOverride ?? ApiBillingExtrasRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [bloodBank]).
+  final BloodBankRepository? bloodBankOverride;
+
+  /// Blood stock and requests (web Blood bank page).
+  BloodBankRepository get bloodBank =>
+      bloodBankOverride ?? ApiBloodBankRepository(api);
 
   /// Tests pass a fake microphone here.
   final ScribeRecorder Function()? scribeRecorderFactory;

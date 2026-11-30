@@ -8090,4 +8090,170 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get psNeedLine => 'कोई पंक्ति या मूल्य सूची से सेवा जोड़ें।';
+
+  @override
+  String bbIntro(String hospital) {
+    return '$hospital में स्टॉक और अनुरोध।';
+  }
+
+  @override
+  String get bbNewRequest => 'नया अनुरोध';
+
+  @override
+  String get bbStockTitle => 'ब्लड ग्रुप के अनुसार स्टॉक';
+
+  @override
+  String get bbStockIntro =>
+      'सभी घटक, यूनिट में। 7 दिन में समाप्त होने वाले स्टॉक वाले ग्रुप चिह्नित हैं।';
+
+  @override
+  String get bbExpiringSoon => 'जल्द समाप्त';
+
+  @override
+  String get bbNoneInStock => 'स्टॉक में कुछ नहीं';
+
+  @override
+  String get bbUnits => 'यूनिट';
+
+  @override
+  String get bbRequests => 'अनुरोध';
+
+  @override
+  String bbOpenCount(String count) {
+    return '$count खुले';
+  }
+
+  @override
+  String get bbNoRequests => 'अभी कोई रक्त अनुरोध नहीं';
+
+  @override
+  String bbRequestLine(String group, String component, String units) {
+    return '$group · $component · $units यूनिट';
+  }
+
+  @override
+  String get bbApprove => 'स्वीकृत करें';
+
+  @override
+  String get bbReject => 'अस्वीकार करें';
+
+  @override
+  String get bbIssue => 'जारी करें';
+
+  @override
+  String get bbEditRequest => 'अनुरोध बदलें';
+
+  @override
+  String get bbDeleteRequest => 'अनुरोध हटाएँ';
+
+  @override
+  String get bbLots => 'स्टॉक लॉट';
+
+  @override
+  String get bbNoLots => 'कोई स्टॉक दर्ज नहीं';
+
+  @override
+  String get bbExpired => ' (समाप्त)';
+
+  @override
+  String bbLotLine(String group, String component, String units, String date) {
+    return '$group · $component · $units यूनिट · समाप्ति $date';
+  }
+
+  @override
+  String get bbNewTitle => 'नया रक्त अनुरोध';
+
+  @override
+  String get bbEditTitle => 'रक्त अनुरोध संपादित करें';
+
+  @override
+  String get bbCreate => 'अनुरोध बनाएँ';
+
+  @override
+  String get bbBloodGroup => 'ब्लड ग्रुप';
+
+  @override
+  String get bbComponent => 'घटक';
+
+  @override
+  String get bbUnitsLabel => 'यूनिट';
+
+  @override
+  String get bbCompWhole => 'संपूर्ण रक्त';
+
+  @override
+  String get bbCompPrbc => 'पैक्ड रेड सेल्स';
+
+  @override
+  String get bbCompPlatelets => 'प्लेटलेट्स';
+
+  @override
+  String get bbCompFfp => 'फ्रेश फ्रोज़न प्लाज़्मा';
+
+  @override
+  String get bbCompCryo => 'क्रायोप्रेसिपिटेट';
+
+  @override
+  String get bbNeedFields =>
+      'मरीज़ और ब्लड ग्रुप चुनें और कम से कम 1 यूनिट लिखें।';
+
+  @override
+  String get bbDeleteTitle => 'रक्त अनुरोध हटाएँ?';
+
+  @override
+  String bbDeleteMsg(String patient) {
+    return '$patient का अनुरोध हटाएँ? इसे पूर्ववत नहीं किया जा सकता।';
+  }
+
+  @override
+  String get bbApproveTitle => 'अनुरोध स्वीकृत करें?';
+
+  @override
+  String bbApproveMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  ) {
+    return '$patient के लिए $bloodGroup $component की $units यूनिट स्वीकृत करें? स्टॉक जाँचा गया है पर अभी घटाया नहीं गया।';
+  }
+
+  @override
+  String get bbIssueTitle => 'रक्त जारी करें?';
+
+  @override
+  String bbIssueMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  ) {
+    return '$patient को $bloodGroup $component की $units यूनिट जारी करें? इससे यूनिट स्टॉक से घट जाएँगी।';
+  }
+
+  @override
+  String get bbRejectTitle => 'अनुरोध अस्वीकार करें?';
+
+  @override
+  String bbRejectMsg(String patient) {
+    return '$patient का अनुरोध अस्वीकार करें?';
+  }
+
+  @override
+  String get bbApproved => 'अनुरोध स्वीकृत';
+
+  @override
+  String get bbIssued => 'रक्त जारी हुआ और स्टॉक अपडेट हुआ';
+
+  @override
+  String get bbRejected => 'अनुरोध अस्वीकृत';
+
+  @override
+  String get bbCreated => 'रक्त अनुरोध बनाया गया';
+
+  @override
+  String get bbUpdated => 'रक्त अनुरोध अपडेट हुआ';
+
+  @override
+  String get bbDeleted => 'रक्त अनुरोध हटाया गया';
 }

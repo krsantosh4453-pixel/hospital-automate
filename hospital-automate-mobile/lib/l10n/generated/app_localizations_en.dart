@@ -8118,4 +8118,170 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get psNeedLine => 'Add a line or a service from the price list.';
+
+  @override
+  String bbIntro(String hospital) {
+    return 'Stock and requests at $hospital.';
+  }
+
+  @override
+  String get bbNewRequest => 'New request';
+
+  @override
+  String get bbStockTitle => 'Stock by blood group';
+
+  @override
+  String get bbStockIntro =>
+      'All components, in units. Groups with stock expiring within 7 days are flagged.';
+
+  @override
+  String get bbExpiringSoon => 'Expiring soon';
+
+  @override
+  String get bbNoneInStock => 'None in stock';
+
+  @override
+  String get bbUnits => 'units';
+
+  @override
+  String get bbRequests => 'Requests';
+
+  @override
+  String bbOpenCount(String count) {
+    return '$count open';
+  }
+
+  @override
+  String get bbNoRequests => 'No blood requests yet';
+
+  @override
+  String bbRequestLine(String group, String component, String units) {
+    return '$group · $component · $units units';
+  }
+
+  @override
+  String get bbApprove => 'Approve';
+
+  @override
+  String get bbReject => 'Reject';
+
+  @override
+  String get bbIssue => 'Issue';
+
+  @override
+  String get bbEditRequest => 'Edit request';
+
+  @override
+  String get bbDeleteRequest => 'Delete request';
+
+  @override
+  String get bbLots => 'Inventory lots';
+
+  @override
+  String get bbNoLots => 'No inventory recorded';
+
+  @override
+  String get bbExpired => ' (expired)';
+
+  @override
+  String bbLotLine(String group, String component, String units, String date) {
+    return '$group · $component · $units units · expires $date';
+  }
+
+  @override
+  String get bbNewTitle => 'New blood request';
+
+  @override
+  String get bbEditTitle => 'Edit blood request';
+
+  @override
+  String get bbCreate => 'Create request';
+
+  @override
+  String get bbBloodGroup => 'Blood group';
+
+  @override
+  String get bbComponent => 'Component';
+
+  @override
+  String get bbUnitsLabel => 'Units';
+
+  @override
+  String get bbCompWhole => 'Whole Blood';
+
+  @override
+  String get bbCompPrbc => 'Packed Red Cells';
+
+  @override
+  String get bbCompPlatelets => 'Platelets';
+
+  @override
+  String get bbCompFfp => 'Fresh Frozen Plasma';
+
+  @override
+  String get bbCompCryo => 'Cryoprecipitate';
+
+  @override
+  String get bbNeedFields =>
+      'Choose the patient and blood group and enter at least 1 unit.';
+
+  @override
+  String get bbDeleteTitle => 'Delete blood request?';
+
+  @override
+  String bbDeleteMsg(String patient) {
+    return 'Delete the request for $patient? This cannot be undone.';
+  }
+
+  @override
+  String get bbApproveTitle => 'Approve request?';
+
+  @override
+  String bbApproveMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  ) {
+    return 'Approve $units unit(s) of $bloodGroup $component for $patient? Stock is checked but not yet deducted.';
+  }
+
+  @override
+  String get bbIssueTitle => 'Issue blood?';
+
+  @override
+  String bbIssueMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  ) {
+    return 'Issue $units unit(s) of $bloodGroup $component to $patient? This deducts the units from stock.';
+  }
+
+  @override
+  String get bbRejectTitle => 'Reject request?';
+
+  @override
+  String bbRejectMsg(String patient) {
+    return 'Reject the request for $patient?';
+  }
+
+  @override
+  String get bbApproved => 'Request approved';
+
+  @override
+  String get bbIssued => 'Blood issued and stock updated';
+
+  @override
+  String get bbRejected => 'Request rejected';
+
+  @override
+  String get bbCreated => 'Blood request created';
+
+  @override
+  String get bbUpdated => 'Blood request updated';
+
+  @override
+  String get bbDeleted => 'Blood request deleted';
 }

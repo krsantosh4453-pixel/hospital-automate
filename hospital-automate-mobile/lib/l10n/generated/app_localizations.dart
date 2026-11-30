@@ -14448,6 +14448,292 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a line or a service from the price list.'**
   String get psNeedLine;
+
+  /// No description provided for @bbIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock and requests at {hospital}.'**
+  String bbIntro(String hospital);
+
+  /// No description provided for @bbNewRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New request'**
+  String get bbNewRequest;
+
+  /// No description provided for @bbStockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock by blood group'**
+  String get bbStockTitle;
+
+  /// No description provided for @bbStockIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'All components, in units. Groups with stock expiring within 7 days are flagged.'**
+  String get bbStockIntro;
+
+  /// No description provided for @bbExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get bbExpiringSoon;
+
+  /// No description provided for @bbNoneInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'None in stock'**
+  String get bbNoneInStock;
+
+  /// No description provided for @bbUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'units'**
+  String get bbUnits;
+
+  /// No description provided for @bbRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get bbRequests;
+
+  /// No description provided for @bbOpenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open'**
+  String bbOpenCount(String count);
+
+  /// No description provided for @bbNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No blood requests yet'**
+  String get bbNoRequests;
+
+  /// No description provided for @bbRequestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} · {component} · {units} units'**
+  String bbRequestLine(String group, String component, String units);
+
+  /// No description provided for @bbApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get bbApprove;
+
+  /// No description provided for @bbReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get bbReject;
+
+  /// No description provided for @bbIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get bbIssue;
+
+  /// No description provided for @bbEditRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit request'**
+  String get bbEditRequest;
+
+  /// No description provided for @bbDeleteRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete request'**
+  String get bbDeleteRequest;
+
+  /// No description provided for @bbLots.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory lots'**
+  String get bbLots;
+
+  /// No description provided for @bbNoLots.
+  ///
+  /// In en, this message translates to:
+  /// **'No inventory recorded'**
+  String get bbNoLots;
+
+  /// No description provided for @bbExpired.
+  ///
+  /// In en, this message translates to:
+  /// **' (expired)'**
+  String get bbExpired;
+
+  /// No description provided for @bbLotLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} · {component} · {units} units · expires {date}'**
+  String bbLotLine(String group, String component, String units, String date);
+
+  /// No description provided for @bbNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New blood request'**
+  String get bbNewTitle;
+
+  /// No description provided for @bbEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit blood request'**
+  String get bbEditTitle;
+
+  /// No description provided for @bbCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create request'**
+  String get bbCreate;
+
+  /// No description provided for @bbBloodGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood group'**
+  String get bbBloodGroup;
+
+  /// No description provided for @bbComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Component'**
+  String get bbComponent;
+
+  /// No description provided for @bbUnitsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get bbUnitsLabel;
+
+  /// No description provided for @bbCompWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Blood'**
+  String get bbCompWhole;
+
+  /// No description provided for @bbCompPrbc.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed Red Cells'**
+  String get bbCompPrbc;
+
+  /// No description provided for @bbCompPlatelets.
+  ///
+  /// In en, this message translates to:
+  /// **'Platelets'**
+  String get bbCompPlatelets;
+
+  /// No description provided for @bbCompFfp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh Frozen Plasma'**
+  String get bbCompFfp;
+
+  /// No description provided for @bbCompCryo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cryoprecipitate'**
+  String get bbCompCryo;
+
+  /// No description provided for @bbNeedFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient and blood group and enter at least 1 unit.'**
+  String get bbNeedFields;
+
+  /// No description provided for @bbDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete blood request?'**
+  String get bbDeleteTitle;
+
+  /// No description provided for @bbDeleteMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the request for {patient}? This cannot be undone.'**
+  String bbDeleteMsg(String patient);
+
+  /// No description provided for @bbApproveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve request?'**
+  String get bbApproveTitle;
+
+  /// No description provided for @bbApproveMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {units} unit(s) of {bloodGroup} {component} for {patient}? Stock is checked but not yet deducted.'**
+  String bbApproveMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  );
+
+  /// No description provided for @bbIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue blood?'**
+  String get bbIssueTitle;
+
+  /// No description provided for @bbIssueMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue {units} unit(s) of {bloodGroup} {component} to {patient}? This deducts the units from stock.'**
+  String bbIssueMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  );
+
+  /// No description provided for @bbRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject request?'**
+  String get bbRejectTitle;
+
+  /// No description provided for @bbRejectMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject the request for {patient}?'**
+  String bbRejectMsg(String patient);
+
+  /// No description provided for @bbApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Request approved'**
+  String get bbApproved;
+
+  /// No description provided for @bbIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood issued and stock updated'**
+  String get bbIssued;
+
+  /// No description provided for @bbRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rejected'**
+  String get bbRejected;
+
+  /// No description provided for @bbCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood request created'**
+  String get bbCreated;
+
+  /// No description provided for @bbUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood request updated'**
+  String get bbUpdated;
+
+  /// No description provided for @bbDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood request deleted'**
+  String get bbDeleted;
 }
 
 class _AppLocalizationsDelegate
