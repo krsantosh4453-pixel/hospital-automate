@@ -327,4 +327,122 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group('F5 returns and the P1-10 H1 register (web parity)', () {
+    FakePharmacyRepository withSales() => pharmacyRepo()
+      ..saleRows = const [
+        PharmacySale(
+          id: 31,
+          quantity: 10,
+          returnedQuantity: 2,
+          medicineName: 'Synthetic Amoxicillin',
+          patientName: 'Synthetic Patient',
+        ),
+        PharmacySale(
+          id: 32,
+          quantity: 5,
+          returnedQuantity: 5,
+          medicineName: 'Synthetic Cetirizine',
+          patientName: 'Synthetic Patient',
+        ),
+      ]
+      ..h1Rows = const [
+        H1RegisterRow(
+          sale: 'SALE-40',
+          date: '2026-11-28',
+          patient: 'Synthetic H1 Patient',
+          prescriber: 'Dr Synthetic',
+          prescriberRegistration: 'REG-SYN-1',
+          medicine: 'Synthetic Tramadol',
+          schedule: 'H1',
+          batch: 'B-SYN',
+          quantity: 10,
+        ),
+      ];
+
+    Future<FakePharmacyRepository> openRecords(
+      WidgetTester tester, {
+      String role = 'Pharmacist',
+    }) async {
+      final repo = await pumpPharmacy(
+        tester,
+        '/pharmacy',
+        repository: withSales(),
+        session: pharmacySession(role: role),
+      );
+      await tapVisible(tester, find.text('Returns & register'));
+      return repo;
+    }
+
+    Finder field(String key) => find.descendant(
+      of: find.byKey(ValueKey(key)),
+      matching: find.byType(EditableText),
+    );
+
+    testWidgets('a sold medicine is returned within what is left', (
+      tester,
+    ) async {
+      final repo = await openRecords(tester);
+
+      expect(find.text('SALE-31 · Synthetic Amoxicillin'), findsOneWidget);
+      expect(find.byKey(const ValueKey('sale-return-32')), findsNothing);
+      await tapVisible(tester, find.byKey(const ValueKey('sale-return-31')));
+      await tester.enterText(field('return-qty'), '9');
+      await tester.enterText(field('return-reason'), 'Course stopped');
+      await tester.pump();
+      await tapVisible(tester, find.byKey(const ValueKey('return-save')));
+      expect(find.text('Enter a quantity from 1 to 8.'), findsOneWidget);
+      expect(repo.returns, isEmpty);
+
+      await tester.enterText(field('return-qty'), '3');
+      await tapVisible(tester, find.byKey(const ValueKey('return-restock')));
+      await tapVisible(tester, find.byKey(const ValueKey('return-save')));
+
+      expect(repo.returns.single, (
+        sale: 31,
+        quantity: 3,
+        reason: 'Course stopped',
+        restock: true,
+      ));
+      expect(find.textContaining('Return recorded. Refund'), findsOneWidget);
+    });
+
+    testWidgets('the H1 register lists scheduled sales', (tester) async {
+      await openRecords(tester);
+
+      expect(find.text('Schedule H1 register'), findsOneWidget);
+      expect(find.text('Synthetic Tramadol (H1)'), findsOneWidget);
+      expect(find.textContaining('REG-SYN-1'), findsOneWidget);
+    });
+
+    testWidgets('the four views and the records lay out at the standards', (
+      tester,
+    ) async {
+      for (final (size, scale) in [(phoneSize, 2.0), (smallPhoneSize, 1.0)]) {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        await pumpApp(
+          tester,
+          testServices(session: pharmacySession(), pharmacy: withSales()),
+          size: size,
+          location: '/pharmacy',
+        );
+        expect(tester.takeException(), isNull, reason: 'tabs $size ×$scale');
+        await tapVisible(tester, find.text('Returns & register'));
+        expect(tester.takeException(), isNull, reason: 'records $size ×$scale');
+        await tapVisible(tester, find.byKey(const ValueKey('sale-return-31')));
+        expect(tester.takeException(), isNull, reason: 'form $size ×$scale');
+      }
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+
+    testWidgets('a compounder sees sales but neither returns nor H1', (
+      tester,
+    ) async {
+      await openRecords(tester, role: 'Compounder');
+
+      expect(find.text('SALE-31 · Synthetic Amoxicillin'), findsOneWidget);
+      expect(find.byKey(const ValueKey('sale-return-31')), findsNothing);
+      expect(find.text('Schedule H1 register'), findsNothing);
+    });
+  });
 }

@@ -246,3 +246,70 @@ abstract final class PharmacyQueue {
   /// Statuses the server refuses to dispense (pharmacy/dispensing.py).
   static const blocked = {'Cancelled', 'Pending Verification'};
 }
+
+/// What `pharmacy-sales/:id/return/` answers (F5/F9): the refund, and the
+/// bill it was taken off when the sale was billed.
+@immutable
+class SaleReturnResult {
+  const SaleReturnResult({
+    this.refundAmount,
+    this.invoiceRefund,
+    this.invoiceNumber,
+  });
+
+  factory SaleReturnResult.fromJson(Map<String, Object?> json) {
+    final invoice = json['invoice'];
+    return SaleReturnResult(
+      refundAmount: readMoney(json['refund_amount']),
+      invoiceRefund: readMoney(json['invoice_refund']),
+      invoiceNumber: invoice is Map
+          ? readText(invoice['invoice_number'])
+          : null,
+    );
+  }
+
+  final double? refundAmount;
+  final double? invoiceRefund;
+  final String? invoiceNumber;
+}
+
+/// One line of the Schedule H1 register (P1-10; Schedule H1, X and NDPS).
+@immutable
+class H1RegisterRow {
+  const H1RegisterRow({
+    required this.sale,
+    this.date = '',
+    this.patient = '',
+    this.patientUhid = '',
+    this.prescriber = '',
+    this.prescriberRegistration = '',
+    this.medicine = '',
+    this.schedule = '',
+    this.batch = '',
+    this.quantity = 0,
+  });
+
+  factory H1RegisterRow.fromJson(Map<String, Object?> json) => H1RegisterRow(
+    sale: readText(json['sale']) ?? '',
+    date: readText(json['date']) ?? '',
+    patient: readText(json['patient']) ?? '',
+    patientUhid: readText(json['patient_uhid']) ?? '',
+    prescriber: readText(json['prescriber']) ?? '',
+    prescriberRegistration: readText(json['prescriber_registration']) ?? '',
+    medicine: readText(json['medicine']) ?? '',
+    schedule: readText(json['schedule']) ?? '',
+    batch: readText(json['batch']) ?? '',
+    quantity: readInt(json['quantity']) ?? 0,
+  );
+
+  final String sale;
+  final String date;
+  final String patient;
+  final String patientUhid;
+  final String prescriber;
+  final String prescriberRegistration;
+  final String medicine;
+  final String schedule;
+  final String batch;
+  final int quantity;
+}

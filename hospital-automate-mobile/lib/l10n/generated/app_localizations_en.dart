@@ -7029,4 +7029,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imgLoadFailed => 'Imaging could not be loaded';
+
+  @override
+  String get phRecordsTab => 'Returns & register';
+
+  @override
+  String get phReturnsTitle => 'Medicine returns';
+
+  @override
+  String get phReturnsHint =>
+      'Medicine handed back by a patient. Only sealed, unexpired stock goes back on the shelf.';
+
+  @override
+  String get phReturnsSearch => 'Search patient, medicine or SALE-number';
+
+  @override
+  String get phNoSales => 'No sales to show';
+
+  @override
+  String phSaleLine(String sold, String returned) {
+    return 'Sold $sold · Returned $returned';
+  }
+
+  @override
+  String phInsteadOf(String name) {
+    return 'Instead of $name';
+  }
+
+  @override
+  String get phReturn => 'Return';
+
+  @override
+  String get phReturnTitle => 'Return medicine';
+
+  @override
+  String phReturnUpTo(String medicine, String patient, String left) {
+    return '$medicine · $patient · up to $left';
+  }
+
+  @override
+  String get phReturnQty => 'Quantity returned';
+
+  @override
+  String get phReturnReason => 'Reason';
+
+  @override
+  String get phReturnReasonHint => 'e.g. Course stopped by doctor';
+
+  @override
+  String get phReturnRestock =>
+      'Sealed and fit to give again: put back in stock';
+
+  @override
+  String get phRecordReturn => 'Record return';
+
+  @override
+  String phReturnQtyRange(String left) {
+    return 'Enter a quantity from 1 to $left.';
+  }
+
+  @override
+  String get phReturnReasonRequired => 'Give the reason for the return.';
+
+  @override
+  String phReturnRefund(String amount) {
+    return 'Return recorded. Refund $amount.';
+  }
+
+  @override
+  String phReturnOffBill(String invoice) {
+    return 'Return recorded and taken off bill $invoice.';
+  }
+
+  @override
+  String phReturnBillRefund(String amount, String invoice) {
+    return 'Return recorded. $amount refunded on bill $invoice.';
+  }
+
+  @override
+  String get phH1Title => 'Schedule H1 register';
+
+  @override
+  String get phH1Hint =>
+      'Schedule H1, X and NDPS sales with prescriber, patient, batch and quantity. Keep for three years.';
+
+  @override
+  String phH1From(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String phH1To(String date) {
+    return 'To $date';
+  }
+
+  @override
+  String get phH1None => 'No scheduled sales in these dates';
+
+  @override
+  String phH1Medicine(String medicine, String schedule) {
+    return '$medicine ($schedule)';
+  }
+
+  @override
+  String phH1Line(String date, String patient, String prescriber) {
+    return '$date · $patient · $prescriber';
+  }
+
+  @override
+  String phH1Batch(String batch, String quantity, String sale) {
+    return 'Batch $batch · Qty $quantity · $sale';
+  }
 }

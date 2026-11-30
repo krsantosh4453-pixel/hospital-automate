@@ -19,9 +19,10 @@ import '../../patient/ui/patient_ui.dart';
 import '../data/pharmacy_models.dart';
 import '../data/pharmacy_repository.dart';
 import 'pharmacy_home_panel.dart';
+import 'pharmacy_records_view.dart';
 import 'pharmacy_ui.dart';
 
-enum PharmacyView { prescriptions, medicines, activity }
+enum PharmacyView { prescriptions, medicines, activity, records }
 
 enum QueueTab { toDispense, awaitingVerification, dispensed }
 
@@ -57,6 +58,7 @@ class _PharmacyScreenState extends State<PharmacyScreen> {
       PharmacyView.prescriptions => t.prescriptionQueue,
       PharmacyView.medicines => t.medicineStock,
       PharmacyView.activity => t.pharmacyActivity,
+      PharmacyView.records => t.phRecordsTab,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -77,6 +79,8 @@ class _PharmacyScreenState extends State<PharmacyScreen> {
           PharmacyView.prescriptions => const _QueueView(),
           PharmacyView.medicines => _StockView(now: widget.now),
           PharmacyView.activity => const _ActivityView(),
+          // Web parity: medicine returns (F5) and the H1 register (P1-10).
+          PharmacyView.records => const PharmacyRecordsView(),
         },
       ],
     );

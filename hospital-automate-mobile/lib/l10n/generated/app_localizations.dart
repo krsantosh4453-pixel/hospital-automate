@@ -12576,6 +12576,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Imaging could not be loaded'**
   String get imgLoadFailed;
+
+  /// No description provided for @phRecordsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns & register'**
+  String get phRecordsTab;
+
+  /// No description provided for @phReturnsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine returns'**
+  String get phReturnsTitle;
+
+  /// No description provided for @phReturnsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine handed back by a patient. Only sealed, unexpired stock goes back on the shelf.'**
+  String get phReturnsHint;
+
+  /// No description provided for @phReturnsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search patient, medicine or SALE-number'**
+  String get phReturnsSearch;
+
+  /// No description provided for @phNoSales.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales to show'**
+  String get phNoSales;
+
+  /// No description provided for @phSaleLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold {sold} · Returned {returned}'**
+  String phSaleLine(String sold, String returned);
+
+  /// No description provided for @phInsteadOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of {name}'**
+  String phInsteadOf(String name);
+
+  /// No description provided for @phReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get phReturn;
+
+  /// No description provided for @phReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Return medicine'**
+  String get phReturnTitle;
+
+  /// No description provided for @phReturnUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} · {patient} · up to {left}'**
+  String phReturnUpTo(String medicine, String patient, String left);
+
+  /// No description provided for @phReturnQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity returned'**
+  String get phReturnQty;
+
+  /// No description provided for @phReturnReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get phReturnReason;
+
+  /// No description provided for @phReturnReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Course stopped by doctor'**
+  String get phReturnReasonHint;
+
+  /// No description provided for @phReturnRestock.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed and fit to give again: put back in stock'**
+  String get phReturnRestock;
+
+  /// No description provided for @phRecordReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Record return'**
+  String get phRecordReturn;
+
+  /// No description provided for @phReturnQtyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity from 1 to {left}.'**
+  String phReturnQtyRange(String left);
+
+  /// No description provided for @phReturnReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason for the return.'**
+  String get phReturnReasonRequired;
+
+  /// No description provided for @phReturnRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Return recorded. Refund {amount}.'**
+  String phReturnRefund(String amount);
+
+  /// No description provided for @phReturnOffBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Return recorded and taken off bill {invoice}.'**
+  String phReturnOffBill(String invoice);
+
+  /// No description provided for @phReturnBillRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Return recorded. {amount} refunded on bill {invoice}.'**
+  String phReturnBillRefund(String amount, String invoice);
+
+  /// No description provided for @phH1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule H1 register'**
+  String get phH1Title;
+
+  /// No description provided for @phH1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule H1, X and NDPS sales with prescriber, patient, batch and quantity. Keep for three years.'**
+  String get phH1Hint;
+
+  /// No description provided for @phH1From.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String phH1From(String date);
+
+  /// No description provided for @phH1To.
+  ///
+  /// In en, this message translates to:
+  /// **'To {date}'**
+  String phH1To(String date);
+
+  /// No description provided for @phH1None.
+  ///
+  /// In en, this message translates to:
+  /// **'No scheduled sales in these dates'**
+  String get phH1None;
+
+  /// No description provided for @phH1Medicine.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} ({schedule})'**
+  String phH1Medicine(String medicine, String schedule);
+
+  /// No description provided for @phH1Line.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {patient} · {prescriber}'**
+  String phH1Line(String date, String patient, String prescriber);
+
+  /// No description provided for @phH1Batch.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch {batch} · Qty {quantity} · {sale}'**
+  String phH1Batch(String batch, String quantity, String sale);
 }
 
 class _AppLocalizationsDelegate

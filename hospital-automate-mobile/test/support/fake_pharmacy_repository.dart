@@ -37,6 +37,12 @@ class FakePharmacyRepository implements PharmacyRepository {
   final List<Map<String, Object?>> dispensed = [];
   final List<List<String>> queueRequests = [];
 
+  // F5 returns and the P1-10 H1 register.
+  SaleReturnResult returnResult = const SaleReturnResult(refundAmount: 25);
+  List<H1RegisterRow> h1Rows = const [];
+  final List<({int sale, int quantity, String reason, bool restock})> returns =
+      [];
+
   Future<T> _read<T>(T value) async {
     if (readError != null) throw readError!;
     return value;
@@ -97,4 +103,28 @@ class FakePharmacyRepository implements PharmacyRepository {
     if (writeError != null) throw writeError!;
     return dispenseResult!;
   }
+
+  @override
+  Future<SaleReturnResult> returnSale(
+    int saleId, {
+    required int quantity,
+    required String reason,
+    required bool restock,
+  }) async {
+    returns.add((
+      sale: saleId,
+      quantity: quantity,
+      reason: reason,
+      restock: restock,
+    ));
+    if (writeError != null) throw writeError!;
+    return returnResult;
+  }
+
+  @override
+  Future<List<H1RegisterRow>> h1Register(
+    int hospitalId, {
+    required DateTime from,
+    required DateTime to,
+  }) => _read(h1Rows);
 }

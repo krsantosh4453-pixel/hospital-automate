@@ -7006,4 +7006,115 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get imgLoadFailed => 'इमेजिंग लोड नहीं हो सकी';
+
+  @override
+  String get phRecordsTab => 'वापसी और रजिस्टर';
+
+  @override
+  String get phReturnsTitle => 'दवा वापसी';
+
+  @override
+  String get phReturnsHint =>
+      'मरीज़ द्वारा लौटाई गई दवा। सिर्फ़ सील बंद और बिना एक्सपायरी वाली दवा ही स्टॉक में वापस जाती है।';
+
+  @override
+  String get phReturnsSearch => 'मरीज़, दवा या SALE-नंबर खोजें';
+
+  @override
+  String get phNoSales => 'दिखाने के लिए कोई बिक्री नहीं';
+
+  @override
+  String phSaleLine(String sold, String returned) {
+    return 'बेचा $sold · लौटाया $returned';
+  }
+
+  @override
+  String phInsteadOf(String name) {
+    return '$name की जगह';
+  }
+
+  @override
+  String get phReturn => 'वापसी';
+
+  @override
+  String get phReturnTitle => 'दवा वापस लें';
+
+  @override
+  String phReturnUpTo(String medicine, String patient, String left) {
+    return '$medicine · $patient · अधिकतम $left';
+  }
+
+  @override
+  String get phReturnQty => 'लौटाई गई मात्रा';
+
+  @override
+  String get phReturnReason => 'कारण';
+
+  @override
+  String get phReturnReasonHint => 'जैसे: डॉक्टर ने दवा बंद की';
+
+  @override
+  String get phReturnRestock =>
+      'सील बंद और फिर से देने लायक: स्टॉक में वापस रखें';
+
+  @override
+  String get phRecordReturn => 'वापसी दर्ज करें';
+
+  @override
+  String phReturnQtyRange(String left) {
+    return '1 से $left तक की मात्रा लिखें।';
+  }
+
+  @override
+  String get phReturnReasonRequired => 'वापसी का कारण लिखें।';
+
+  @override
+  String phReturnRefund(String amount) {
+    return 'वापसी दर्ज हो गई। लौटाने की राशि $amount।';
+  }
+
+  @override
+  String phReturnOffBill(String invoice) {
+    return 'वापसी दर्ज हुई और बिल $invoice से घटाई गई।';
+  }
+
+  @override
+  String phReturnBillRefund(String amount, String invoice) {
+    return 'वापसी दर्ज हुई। बिल $invoice पर $amount लौटाए गए।';
+  }
+
+  @override
+  String get phH1Title => 'शेड्यूल H1 रजिस्टर';
+
+  @override
+  String get phH1Hint =>
+      'शेड्यूल H1, X और NDPS दवाओं की बिक्री: लिखने वाले डॉक्टर, मरीज़, बैच और मात्रा सहित। तीन साल तक रखें।';
+
+  @override
+  String phH1From(String date) {
+    return '$date से';
+  }
+
+  @override
+  String phH1To(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String get phH1None => 'इन तारीखों में शेड्यूल दवाओं की कोई बिक्री नहीं';
+
+  @override
+  String phH1Medicine(String medicine, String schedule) {
+    return '$medicine ($schedule)';
+  }
+
+  @override
+  String phH1Line(String date, String patient, String prescriber) {
+    return '$date · $patient · $prescriber';
+  }
+
+  @override
+  String phH1Batch(String batch, String quantity, String sale) {
+    return 'बैच $batch · मात्रा $quantity · $sale';
+  }
 }

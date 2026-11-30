@@ -38,6 +38,22 @@ abstract interface class PharmacyRepository {
 
   /// Issues medicines in one server transaction: every line, or none.
   Future<DispenseResult> dispense(Map<String, Object?> body);
+
+  /// Medicine handed back (F5): the server caps it at what was sold and
+  /// restocks only when [restock] (sealed, unexpired).
+  Future<SaleReturnResult> returnSale(
+    int saleId, {
+    required int quantity,
+    required String reason,
+    required bool restock,
+  });
+
+  /// The Schedule H1 / X / NDPS register between two days (P1-10).
+  Future<List<H1RegisterRow>> h1Register(
+    int hospitalId, {
+    required DateTime from,
+    required DateTime to,
+  });
 }
 
 class ApiPharmacyRepository implements PharmacyRepository {
@@ -131,5 +147,30 @@ class ApiPharmacyRepository implements PharmacyRepository {
     'pharmacy-sales/dispense-prescription/',
     body: body,
     decode: (json) => DispenseResult.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<SaleReturnResult> returnSale(
+    int saleId, {
+    required int quantity,
+    required String reason,
+    required bool restock,
+  }) => _api.post(
+    'pharmacy-sales/$saleId/return/',
+    body: {'quantity': quantity, 'reason': reason.trim(), 'restock': restock},
+    decode: (json) => SaleReturnResult.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<List<H1RegisterRow>> h1Register(
+    int hospitalId, {
+    required DateTime from,
+    required DateTime to,
+  }) => _api.get(
+    'pharmacy-sales/h1-register/',
+    query: {'hospital': hospitalId, 'from': isoDay(from), 'to': isoDay(to)},
+    decode: (json) => [
+      for (final row in readRows(json)) H1RegisterRow.fromJson(row),
+    ],
   );
 }
