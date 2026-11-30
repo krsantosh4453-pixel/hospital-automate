@@ -7879,4 +7879,190 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get advKindRefund => 'मरीज़ को लौटाया';
+
+  @override
+  String unbTitle(String count) {
+    return 'बिना बिल का काम ($count)';
+  }
+
+  @override
+  String get unbIntro =>
+      'जिन परामर्श और लैब जाँचों का दाम न होने से बिल नहीं बना, और रद्द बिलों के शुल्क।';
+
+  @override
+  String get unbSince => 'कब से (अधिकतम 90 दिन पहले)';
+
+  @override
+  String unbBillPriced(String count) {
+    return 'दाम वाला काम बिल करें ($count)';
+  }
+
+  @override
+  String get unbConsultation => 'परामर्श';
+
+  @override
+  String get unbImaging => 'इमेजिंग जाँच';
+
+  @override
+  String get unbLab => 'लैब जाँच';
+
+  @override
+  String unbOnCancelled(String invoice, String reason) {
+    return 'रद्द बिल $invoice पर: $reason';
+  }
+
+  @override
+  String get unbNoReason => 'कोई कारण दर्ज नहीं';
+
+  @override
+  String get unbPriced => 'दाम तय';
+
+  @override
+  String get unbNeedsPrice => 'पहले दाम जोड़ें';
+
+  @override
+  String get unbBill => 'बिल करें';
+
+  @override
+  String get unbBillAgainTitle => 'इसे फिर से बिल करें?';
+
+  @override
+  String unbBillAgainMsg(String invoice, String reason) {
+    return 'यह बिल $invoice पर था, जो इस कारण रद्द हुआ: $reason';
+  }
+
+  @override
+  String get unbBillIt => 'बिल करें';
+
+  @override
+  String unbBillAllTitle(String count) {
+    return '$count सेवाएँ बिल करें?';
+  }
+
+  @override
+  String get unbBillAllMsg =>
+      'हर सेवा आज के दाम पर मरीज़ के खुले बिल में जुड़ेगी। बिना दाम वाली सेवाएँ इसी सूची में रहेंगी।';
+
+  @override
+  String get unbBillThem => 'इन्हें बिल करें';
+
+  @override
+  String unbBilled(String count) {
+    return '$count सेवाएँ बिल हुईं।';
+  }
+
+  @override
+  String get plTitle => 'मूल्य सूची';
+
+  @override
+  String get plIntro =>
+      'आज लागू दाम। परामर्श, लैब जाँच और बेड के दिन यहीं से अपने-आप जुड़ते हैं।';
+
+  @override
+  String get plShow => 'दिखाएँ';
+
+  @override
+  String get plHide => 'छिपाएँ';
+
+  @override
+  String get plNone =>
+      'अभी कोई दाम नहीं। जब तक किसी सेवा का दाम न हो, उसका काम बिना बिल के दर्ज होता है।';
+
+  @override
+  String get plForAll => 'सभी';
+
+  @override
+  String plRowLine(String category, String who, String tax, String from) {
+    return '$category · $who · GST $tax% · $from से';
+  }
+
+  @override
+  String get plRetire => 'बंद करें';
+
+  @override
+  String plRetireTitle(String name) {
+    return '$name का शुल्क बंद करें?';
+  }
+
+  @override
+  String get plRetireMsg =>
+      'आज इसका आखिरी दिन है। बन चुके बिलों में यही दाम रहेगा।';
+
+  @override
+  String get plRetirePrice => 'दाम बंद करें';
+
+  @override
+  String get plRetired => 'दाम बंद किया गया।';
+
+  @override
+  String get plAdd => 'दाम जोड़ें';
+
+  @override
+  String get plCode => 'कोड';
+
+  @override
+  String get plName => 'नाम';
+
+  @override
+  String get plNameHint => 'OPD परामर्श';
+
+  @override
+  String get plAppliesTo => 'किस पर लागू';
+
+  @override
+  String get plOptional => 'वैकल्पिक';
+
+  @override
+  String get plHintConsultation =>
+      'विज़िट का प्रकार, जैसे OPD; हर विज़िट के लिए खाली छोड़ें';
+
+  @override
+  String get plHintLaboratory =>
+      'जाँच का नाम ठीक वैसा जैसा ऑर्डर होता है, जैसे Lipid Profile';
+
+  @override
+  String get plHintImaging =>
+      'मोडैलिटी और अंग, जैसे X-ray Chest PA; या केवल मोडैलिटी, जैसे X-ray';
+
+  @override
+  String get plHintBed => 'बेड का प्रकार, जैसे ICU; हर बेड के लिए खाली छोड़ें';
+
+  @override
+  String get plPrice => 'दाम (₹)';
+
+  @override
+  String get plGst => 'GST %';
+
+  @override
+  String get plAddPrice => 'दाम जोड़ें';
+
+  @override
+  String get plNeed => 'कोड, नाम और ₹0 से अधिक दाम दें।';
+
+  @override
+  String get plGstInvalid => 'GST 0 से 100 के बीच होना चाहिए।';
+
+  @override
+  String get plAdded => 'दाम जोड़ा गया।';
+
+  @override
+  String get plCatConsultation => 'परामर्श';
+
+  @override
+  String get plCatLaboratory => 'लैब जाँच';
+
+  @override
+  String get plCatImaging => 'इमेजिंग / रेडियोलॉजी';
+
+  @override
+  String get plCatBed => 'प्रति दिन बेड शुल्क';
+
+  @override
+  String get plCatInpatient => 'भर्ती सेवा';
+
+  @override
+  String get plCatProcedure => 'प्रक्रिया';
+
+  @override
+  String get plCatOther => 'अन्य सेवा';
 }

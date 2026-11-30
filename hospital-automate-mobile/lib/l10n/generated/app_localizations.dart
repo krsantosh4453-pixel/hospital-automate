@@ -14082,6 +14082,330 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Refunded to patient'**
   String get advKindRefund;
+
+  /// No description provided for @unbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbilled work ({count})'**
+  String unbTitle(String count);
+
+  /// No description provided for @unbIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultations and laboratory tests that could not be billed because they had no price, and charges from cancelled bills.'**
+  String get unbIntro;
+
+  /// No description provided for @unbSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since (at most 90 days back)'**
+  String get unbSince;
+
+  /// No description provided for @unbBillPriced.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill priced work ({count})'**
+  String unbBillPriced(String count);
+
+  /// No description provided for @unbConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation'**
+  String get unbConsultation;
+
+  /// No description provided for @unbImaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging study'**
+  String get unbImaging;
+
+  /// No description provided for @unbLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory test'**
+  String get unbLab;
+
+  /// No description provided for @unbOnCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'On cancelled bill {invoice}: {reason}'**
+  String unbOnCancelled(String invoice, String reason);
+
+  /// No description provided for @unbNoReason.
+  ///
+  /// In en, this message translates to:
+  /// **'no reason recorded'**
+  String get unbNoReason;
+
+  /// No description provided for @unbPriced.
+  ///
+  /// In en, this message translates to:
+  /// **'Priced'**
+  String get unbPriced;
+
+  /// No description provided for @unbNeedsPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a price first'**
+  String get unbNeedsPrice;
+
+  /// No description provided for @unbBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get unbBill;
+
+  /// No description provided for @unbBillAgainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill this again?'**
+  String get unbBillAgainTitle;
+
+  /// No description provided for @unbBillAgainMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'It was on bill {invoice}, cancelled because: {reason}'**
+  String unbBillAgainMsg(String invoice, String reason);
+
+  /// No description provided for @unbBillIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill it'**
+  String get unbBillIt;
+
+  /// No description provided for @unbBillAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {count} services?'**
+  String unbBillAllTitle(String count);
+
+  /// No description provided for @unbBillAllMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Each goes on the patient\'s open bill at today\'s price. Services without a price stay on this list.'**
+  String get unbBillAllMsg;
+
+  /// No description provided for @unbBillThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill them'**
+  String get unbBillThem;
+
+  /// No description provided for @unbBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} services billed.'**
+  String unbBilled(String count);
+
+  /// No description provided for @plTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Price list'**
+  String get plTitle;
+
+  /// No description provided for @plIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices in force today. Consultations, laboratory tests and bed days are charged from here automatically.'**
+  String get plIntro;
+
+  /// No description provided for @plShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get plShow;
+
+  /// No description provided for @plHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get plHide;
+
+  /// No description provided for @plNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices yet. Until a service has a price, its work is recorded as unbilled.'**
+  String get plNone;
+
+  /// No description provided for @plForAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get plForAll;
+
+  /// No description provided for @plRowLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · {who} · GST {tax}% · from {from}'**
+  String plRowLine(String category, String who, String tax, String from);
+
+  /// No description provided for @plRetire.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get plRetire;
+
+  /// No description provided for @plRetireTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop charging {name}?'**
+  String plRetireTitle(String name);
+
+  /// No description provided for @plRetireMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Its last day is today. Bills already made keep this price.'**
+  String get plRetireMsg;
+
+  /// No description provided for @plRetirePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire price'**
+  String get plRetirePrice;
+
+  /// No description provided for @plRetired.
+  ///
+  /// In en, this message translates to:
+  /// **'Price retired.'**
+  String get plRetired;
+
+  /// No description provided for @plAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a price'**
+  String get plAdd;
+
+  /// No description provided for @plCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get plCode;
+
+  /// No description provided for @plName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get plName;
+
+  /// No description provided for @plNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'OPD consultation'**
+  String get plNameHint;
+
+  /// No description provided for @plAppliesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to'**
+  String get plAppliesTo;
+
+  /// No description provided for @plOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get plOptional;
+
+  /// No description provided for @plHintConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit type, e.g. OPD; empty for every visit'**
+  String get plHintConsultation;
+
+  /// No description provided for @plHintLaboratory.
+  ///
+  /// In en, this message translates to:
+  /// **'Test name exactly as ordered, e.g. Lipid Profile'**
+  String get plHintLaboratory;
+
+  /// No description provided for @plHintImaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Modality and body part, e.g. X-ray Chest PA; or the modality alone, e.g. X-ray'**
+  String get plHintImaging;
+
+  /// No description provided for @plHintBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed type, e.g. ICU; empty for every bed'**
+  String get plHintBed;
+
+  /// No description provided for @plPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (₹)'**
+  String get plPrice;
+
+  /// No description provided for @plGst.
+  ///
+  /// In en, this message translates to:
+  /// **'GST %'**
+  String get plGst;
+
+  /// No description provided for @plAddPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add price'**
+  String get plAddPrice;
+
+  /// No description provided for @plNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a code, a name and a price above ₹0.'**
+  String get plNeed;
+
+  /// No description provided for @plGstInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'GST must be between 0 and 100.'**
+  String get plGstInvalid;
+
+  /// No description provided for @plAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Price added.'**
+  String get plAdded;
+
+  /// No description provided for @plCatConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation'**
+  String get plCatConsultation;
+
+  /// No description provided for @plCatLaboratory.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory investigation'**
+  String get plCatLaboratory;
+
+  /// No description provided for @plCatImaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging / radiology'**
+  String get plCatImaging;
+
+  /// No description provided for @plCatBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed charge per day'**
+  String get plCatBed;
+
+  /// No description provided for @plCatInpatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Inpatient service'**
+  String get plCatInpatient;
+
+  /// No description provided for @plCatProcedure.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedure'**
+  String get plCatProcedure;
+
+  /// No description provided for @plCatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other service'**
+  String get plCatOther;
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paged_rows.dart';
 import '../../patient/data/json_read.dart';
+import 'price_list.dart';
+
+export 'price_list.dart';
 
 /// Roles that refund an advance (web REFUND_ROLES).
 const advanceRefundRoles = {'Admin', 'Hospital Manager', 'Billing Staff'};
@@ -118,6 +121,24 @@ abstract interface class BillingExtrasRepository {
   Future<void> applyAdvance(AdvanceApplication application);
 
   Future<void> refundAdvance(AdvanceRefund refund);
+
+  /// Prices in force today.
+  Future<List<PriceEntry>> prices(int hospitalId);
+
+  Future<void> addPrice(PriceDraft draft, int hospitalId);
+
+  /// Closes a price today; bills already made keep it.
+  Future<void> retirePrice(int id);
+
+  /// Work not billed since [since] (the server looks at most 90 days back).
+  Future<List<UnbilledWork>> unbilled(int hospitalId, {DateTime? since});
+
+  /// Bills priced work, or exactly [items] (kind, id); how many were billed.
+  Future<int> chargeUnbilled(
+    int hospitalId, {
+    DateTime? since,
+    List<({String kind, int id})>? items,
+  });
 }
 
 class ApiBillingExtrasRepository implements BillingExtrasRepository {
@@ -171,5 +192,59 @@ class ApiBillingExtrasRepository implements BillingExtrasRepository {
       'idempotency_key': refund.idempotencyKey,
     },
     decode: (_) {},
+  );
+
+  static const _prices = 'billing/price-list/';
+
+  @override
+  Future<List<PriceEntry>> prices(int hospitalId) async => [
+    for (final row in await getAllRows(
+      _api,
+      _prices,
+      query: {'hospital': hospitalId, 'current': 1},
+    ))
+      PriceEntry.fromJson(row),
+  ];
+
+  @override
+  Future<void> addPrice(PriceDraft draft, int hospitalId) =>
+      _api.post(_prices, body: draft.toJson(hospitalId), decode: (_) {});
+
+  @override
+  Future<void> retirePrice(int id) => _api.post(
+    '$_prices$id/retire/',
+    body: const <String, Object?>{},
+    decode: (_) {},
+  );
+
+  @override
+  Future<List<UnbilledWork>> unbilled(int hospitalId, {DateTime? since}) =>
+      _api.get(
+        '${_prices}unbilled/',
+        query: {
+          'hospital': hospitalId,
+          if (since != null) 'since': isoDay(since),
+        },
+        decode: (json) => [
+          for (final row in readRows(asMap(json)['results']))
+            UnbilledWork.fromJson(row),
+        ],
+      );
+
+  @override
+  Future<int> chargeUnbilled(
+    int hospitalId, {
+    DateTime? since,
+    List<({String kind, int id})>? items,
+  }) => _api.post(
+    '${_prices}charge-unbilled/?hospital=$hospitalId',
+    body: {
+      if (since != null) 'since': isoDay(since),
+      if (items != null)
+        'items': [
+          for (final item in items) {'kind': item.kind, 'id': item.id},
+        ],
+    },
+    decode: (json) => readRows(asMap(json)['charged']).length,
   );
 }

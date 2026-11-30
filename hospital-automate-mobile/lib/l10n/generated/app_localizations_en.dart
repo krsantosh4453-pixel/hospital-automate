@@ -7907,4 +7907,190 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get advKindRefund => 'Refunded to patient';
+
+  @override
+  String unbTitle(String count) {
+    return 'Unbilled work ($count)';
+  }
+
+  @override
+  String get unbIntro =>
+      'Consultations and laboratory tests that could not be billed because they had no price, and charges from cancelled bills.';
+
+  @override
+  String get unbSince => 'Since (at most 90 days back)';
+
+  @override
+  String unbBillPriced(String count) {
+    return 'Bill priced work ($count)';
+  }
+
+  @override
+  String get unbConsultation => 'Consultation';
+
+  @override
+  String get unbImaging => 'Imaging study';
+
+  @override
+  String get unbLab => 'Laboratory test';
+
+  @override
+  String unbOnCancelled(String invoice, String reason) {
+    return 'On cancelled bill $invoice: $reason';
+  }
+
+  @override
+  String get unbNoReason => 'no reason recorded';
+
+  @override
+  String get unbPriced => 'Priced';
+
+  @override
+  String get unbNeedsPrice => 'Add a price first';
+
+  @override
+  String get unbBill => 'Bill';
+
+  @override
+  String get unbBillAgainTitle => 'Bill this again?';
+
+  @override
+  String unbBillAgainMsg(String invoice, String reason) {
+    return 'It was on bill $invoice, cancelled because: $reason';
+  }
+
+  @override
+  String get unbBillIt => 'Bill it';
+
+  @override
+  String unbBillAllTitle(String count) {
+    return 'Bill $count services?';
+  }
+
+  @override
+  String get unbBillAllMsg =>
+      'Each goes on the patient\'s open bill at today\'s price. Services without a price stay on this list.';
+
+  @override
+  String get unbBillThem => 'Bill them';
+
+  @override
+  String unbBilled(String count) {
+    return '$count services billed.';
+  }
+
+  @override
+  String get plTitle => 'Price list';
+
+  @override
+  String get plIntro =>
+      'Prices in force today. Consultations, laboratory tests and bed days are charged from here automatically.';
+
+  @override
+  String get plShow => 'Show';
+
+  @override
+  String get plHide => 'Hide';
+
+  @override
+  String get plNone =>
+      'No prices yet. Until a service has a price, its work is recorded as unbilled.';
+
+  @override
+  String get plForAll => 'All';
+
+  @override
+  String plRowLine(String category, String who, String tax, String from) {
+    return '$category · $who · GST $tax% · from $from';
+  }
+
+  @override
+  String get plRetire => 'Retire';
+
+  @override
+  String plRetireTitle(String name) {
+    return 'Stop charging $name?';
+  }
+
+  @override
+  String get plRetireMsg =>
+      'Its last day is today. Bills already made keep this price.';
+
+  @override
+  String get plRetirePrice => 'Retire price';
+
+  @override
+  String get plRetired => 'Price retired.';
+
+  @override
+  String get plAdd => 'Add a price';
+
+  @override
+  String get plCode => 'Code';
+
+  @override
+  String get plName => 'Name';
+
+  @override
+  String get plNameHint => 'OPD consultation';
+
+  @override
+  String get plAppliesTo => 'Applies to';
+
+  @override
+  String get plOptional => 'Optional';
+
+  @override
+  String get plHintConsultation =>
+      'Visit type, e.g. OPD; empty for every visit';
+
+  @override
+  String get plHintLaboratory =>
+      'Test name exactly as ordered, e.g. Lipid Profile';
+
+  @override
+  String get plHintImaging =>
+      'Modality and body part, e.g. X-ray Chest PA; or the modality alone, e.g. X-ray';
+
+  @override
+  String get plHintBed => 'Bed type, e.g. ICU; empty for every bed';
+
+  @override
+  String get plPrice => 'Price (₹)';
+
+  @override
+  String get plGst => 'GST %';
+
+  @override
+  String get plAddPrice => 'Add price';
+
+  @override
+  String get plNeed => 'Give a code, a name and a price above ₹0.';
+
+  @override
+  String get plGstInvalid => 'GST must be between 0 and 100.';
+
+  @override
+  String get plAdded => 'Price added.';
+
+  @override
+  String get plCatConsultation => 'Consultation';
+
+  @override
+  String get plCatLaboratory => 'Laboratory investigation';
+
+  @override
+  String get plCatImaging => 'Imaging / radiology';
+
+  @override
+  String get plCatBed => 'Bed charge per day';
+
+  @override
+  String get plCatInpatient => 'Inpatient service';
+
+  @override
+  String get plCatProcedure => 'Procedure';
+
+  @override
+  String get plCatOther => 'Other service';
 }

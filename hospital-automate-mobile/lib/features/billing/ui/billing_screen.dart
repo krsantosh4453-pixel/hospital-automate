@@ -22,6 +22,8 @@ import '../../patient/ui/patient_ui.dart';
 import '../data/billing_extras.dart' show billingDeskRoles;
 import 'advances_card.dart';
 import 'billing_ui.dart';
+import 'price_list_card.dart';
+import 'unbilled_card.dart';
 
 enum _Tab { invoices, payments }
 
@@ -106,6 +108,9 @@ class _BillingScreenState extends State<BillingScreen> {
           FinalBillSection(onBilled: _refresh),
           const SizedBox(height: AppSpacing.x4),
           AdvancesCard(onChanged: _refresh),
+          const SizedBox(height: AppSpacing.x4),
+          UnbilledCard(onCharged: _refresh),
+          const PriceListCard(),
           const SizedBox(height: AppSpacing.x4),
         ],
         PageHeader(
