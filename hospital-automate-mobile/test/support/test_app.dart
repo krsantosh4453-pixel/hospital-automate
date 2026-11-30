@@ -17,6 +17,7 @@ import 'package:hms_mobile/features/doctors/data/directory_repository.dart';
 import 'package:hms_mobile/features/billing/data/billing_extras.dart';
 import 'package:hms_mobile/features/bloodbank/data/blood_bank_repository.dart';
 import 'package:hms_mobile/features/inventory/data/inventory_repository.dart';
+import 'package:hms_mobile/features/reports/data/reports_repository.dart';
 import 'package:hms_mobile/features/services/data/hospital_services_repository.dart';
 import 'package:hms_mobile/features/nursing/data/staff_roster.dart';
 import 'package:hms_mobile/features/radiology/data/imaging_repository.dart';
@@ -43,6 +44,7 @@ import 'fake_imaging_repository.dart';
 import 'fake_billing_extras_repository.dart';
 import 'fake_blood_bank_repository.dart';
 import 'fake_hospital_services_repository.dart';
+import 'fake_reports_repository.dart';
 import 'fake_inventory_repository.dart';
 import 'fake_roster_repository.dart';
 import 'fake_visit_documents_repository.dart';
@@ -70,6 +72,7 @@ export 'fake_imaging_repository.dart';
 export 'fake_billing_extras_repository.dart';
 export 'fake_blood_bank_repository.dart';
 export 'fake_hospital_services_repository.dart';
+export 'fake_reports_repository.dart';
 export 'fake_inventory_repository.dart';
 export 'fake_roster_repository.dart';
 export 'fake_visit_documents_repository.dart';
@@ -152,6 +155,7 @@ AppServices testServices({
   BillingExtrasRepository? billingExtras,
   BloodBankRepository? bloodBank,
   HospitalServicesRepository? hospitalServices,
+  ReportsRepository? reports,
 }) {
   final store = tokenStore ?? InMemoryTokenStore();
   final controller = SessionController(tokenStore: store, initial: session);
@@ -206,6 +210,7 @@ AppServices testServices({
     bloodBankOverride: bloodBank ?? FakeBloodBankRepository(),
     hospitalServicesOverride:
         hospitalServices ?? FakeHospitalServicesRepository(),
+    reportsOverride: reports ?? FakeReportsRepository(),
     scribeRecorderFactory: scribeRecorder ?? FakeScribeRecorder.new,
   );
 }

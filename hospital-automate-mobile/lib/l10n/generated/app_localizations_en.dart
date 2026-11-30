@@ -8699,4 +8699,160 @@ class AppLocalizationsEn extends AppLocalizations {
   String svNeedField(String field) {
     return 'Fill in $field.';
   }
+
+  @override
+  String rpIntro(String hospital) {
+    return 'Operational and financial figures for $hospital, counted on the server.';
+  }
+
+  @override
+  String get rpToday => 'Today';
+
+  @override
+  String get rpWeek => 'This Week';
+
+  @override
+  String get rpMonth => 'This Month';
+
+  @override
+  String get rpYear => 'This Year';
+
+  @override
+  String get rpLoading => 'Loading report figures…';
+
+  @override
+  String get rpPartial => 'Some report data could not be loaded.';
+
+  @override
+  String get rpOverview => 'Overview';
+
+  @override
+  String get rpPatients => 'Patients';
+
+  @override
+  String get rpPatientsSub => 'Registered patients';
+
+  @override
+  String get rpDoctors => 'Doctors';
+
+  @override
+  String get rpDoctorsSub => 'Active doctors';
+
+  @override
+  String get rpAppointments => 'Appointments';
+
+  @override
+  String rpInPeriod(String period) {
+    return 'In $period';
+  }
+
+  @override
+  String get rpPrescriptions => 'Prescriptions';
+
+  @override
+  String get rpPrescriptionsSub => 'Doctor prescriptions';
+
+  @override
+  String get rpFinancial => 'Financial Report';
+
+  @override
+  String get rpTotalRevenue => 'Total Revenue';
+
+  @override
+  String get rpTotalRevenueSub => 'Overall revenue';
+
+  @override
+  String get rpPharmacy => 'Pharmacy';
+
+  @override
+  String get rpPharmacySub => 'Medicine sales';
+
+  @override
+  String get rpLaboratory => 'Laboratory';
+
+  @override
+  String get rpLaboratorySub => 'Laboratory revenue';
+
+  @override
+  String get rpNotTracked => 'Not tracked';
+
+  @override
+  String get rpRestricted => 'Restricted';
+
+  @override
+  String get rpBills => 'Bills';
+
+  @override
+  String rpBillsSub(String paid, String pending) {
+    return '$paid paid • $pending pending';
+  }
+
+  @override
+  String get rpAppointmentReport => 'Appointment Report';
+
+  @override
+  String get rpAppointmentIntro => 'Current appointment status.';
+
+  @override
+  String get rpCompleted => 'Completed';
+
+  @override
+  String get rpWaiting => 'Waiting';
+
+  @override
+  String get rpConfirmed => 'Confirmed';
+
+  @override
+  String get rpBedReport => 'Bed Report';
+
+  @override
+  String get rpBedIntro => 'Current hospital bed occupancy.';
+
+  @override
+  String get rpTotal => 'Total';
+
+  @override
+  String get rpAvailable => 'Available';
+
+  @override
+  String get rpOccupied => 'Occupied';
+
+  @override
+  String rpOccupancy(String percent) {
+    return 'Occupancy $percent%';
+  }
+
+  @override
+  String get rpDoctorDepartments => 'Doctor Departments';
+
+  @override
+  String get rpDoctorDepartmentsIntro => 'Doctors working in this hospital.';
+
+  @override
+  String get rpLabReport => 'Laboratory Report';
+
+  @override
+  String get rpLabIntro => 'Laboratory activity for this hospital.';
+
+  @override
+  String rpLabLine(String id, String patient) {
+    return 'LAB-$id · $patient';
+  }
+
+  @override
+  String get rpActivity => 'Recent Hospital Activity';
+
+  @override
+  String rpActivityFor(String hospital) {
+    return 'Latest activities for $hospital.';
+  }
+
+  @override
+  String get rpPeriod => 'Report Period';
+
+  @override
+  String get rpIsolated => 'Hospital data is isolated using hospital ID.';
+
+  @override
+  String get rpNone => 'Nothing to show';
 }

@@ -14,6 +14,7 @@ import '../features/hospital/data/hospital_repository.dart';
 import '../features/billing/data/billing_extras.dart';
 import '../features/bloodbank/data/blood_bank_repository.dart';
 import '../features/inventory/data/inventory_repository.dart';
+import '../features/reports/data/reports_repository.dart';
 import '../features/services/data/hospital_services_repository.dart';
 import '../features/ipd/data/clinical_work_repository.dart';
 import '../features/ipd/data/ipd_repository.dart';
@@ -64,6 +65,7 @@ class AppServices {
     this.billingExtrasOverride,
     this.bloodBankOverride,
     this.hospitalServicesOverride,
+    this.reportsOverride,
   });
 
   final ApiConfig config;
@@ -186,6 +188,12 @@ class AppServices {
   /// OT, ambulance, mortuary, CSSD, laundry, leave, feedback, templates.
   HospitalServicesRepository get hospitalServices =>
       hospitalServicesOverride ?? ApiHospitalServicesRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [reports]).
+  final ReportsRepository? reportsOverride;
+
+  /// The Reports page figures (web reports.jsx).
+  ReportsRepository get reports => reportsOverride ?? ApiReportsRepository(api);
 
   /// Tests pass a fake microphone here.
   final ScribeRecorder Function()? scribeRecorderFactory;

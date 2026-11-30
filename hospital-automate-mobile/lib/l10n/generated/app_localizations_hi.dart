@@ -8670,4 +8670,161 @@ class AppLocalizationsHi extends AppLocalizations {
   String svNeedField(String field) {
     return '$field भरें।';
   }
+
+  @override
+  String rpIntro(String hospital) {
+    return '$hospital के संचालन और वित्तीय आँकड़े, सर्वर पर गिने गए।';
+  }
+
+  @override
+  String get rpToday => 'आज';
+
+  @override
+  String get rpWeek => 'इस सप्ताह';
+
+  @override
+  String get rpMonth => 'इस महीने';
+
+  @override
+  String get rpYear => 'इस वर्ष';
+
+  @override
+  String get rpLoading => 'रिपोर्ट के आँकड़े लोड हो रहे हैं…';
+
+  @override
+  String get rpPartial => 'रिपोर्ट का कुछ डेटा लोड नहीं हो सका।';
+
+  @override
+  String get rpOverview => 'सारांश';
+
+  @override
+  String get rpPatients => 'मरीज़';
+
+  @override
+  String get rpPatientsSub => 'पंजीकृत मरीज़';
+
+  @override
+  String get rpDoctors => 'डॉक्टर';
+
+  @override
+  String get rpDoctorsSub => 'सक्रिय डॉक्टर';
+
+  @override
+  String get rpAppointments => 'अपॉइंटमेंट';
+
+  @override
+  String rpInPeriod(String period) {
+    return '$period में';
+  }
+
+  @override
+  String get rpPrescriptions => 'पर्चे';
+
+  @override
+  String get rpPrescriptionsSub => 'डॉक्टर के पर्चे';
+
+  @override
+  String get rpFinancial => 'वित्तीय रिपोर्ट';
+
+  @override
+  String get rpTotalRevenue => 'कुल आय';
+
+  @override
+  String get rpTotalRevenueSub => 'कुल आय';
+
+  @override
+  String get rpPharmacy => 'फ़ार्मेसी';
+
+  @override
+  String get rpPharmacySub => 'दवा बिक्री';
+
+  @override
+  String get rpLaboratory => 'लैब';
+
+  @override
+  String get rpLaboratorySub => 'लैब आय';
+
+  @override
+  String get rpNotTracked => 'दर्ज नहीं किया जाता';
+
+  @override
+  String get rpRestricted => 'प्रतिबंधित';
+
+  @override
+  String get rpBills => 'बिल';
+
+  @override
+  String rpBillsSub(String paid, String pending) {
+    return '$paid भुगतान हुए • $pending लंबित';
+  }
+
+  @override
+  String get rpAppointmentReport => 'अपॉइंटमेंट रिपोर्ट';
+
+  @override
+  String get rpAppointmentIntro => 'अपॉइंटमेंट की मौजूदा स्थिति।';
+
+  @override
+  String get rpCompleted => 'पूरे हुए';
+
+  @override
+  String get rpWaiting => 'प्रतीक्षा में';
+
+  @override
+  String get rpConfirmed => 'पक्के';
+
+  @override
+  String get rpBedReport => 'बेड रिपोर्ट';
+
+  @override
+  String get rpBedIntro => 'अस्पताल में बेड की मौजूदा भराई।';
+
+  @override
+  String get rpTotal => 'कुल';
+
+  @override
+  String get rpAvailable => 'उपलब्ध';
+
+  @override
+  String get rpOccupied => 'भरे हुए';
+
+  @override
+  String rpOccupancy(String percent) {
+    return 'भराई $percent%';
+  }
+
+  @override
+  String get rpDoctorDepartments => 'डॉक्टरों के विभाग';
+
+  @override
+  String get rpDoctorDepartmentsIntro => 'इस अस्पताल में काम करने वाले डॉक्टर।';
+
+  @override
+  String get rpLabReport => 'लैब रिपोर्ट';
+
+  @override
+  String get rpLabIntro => 'इस अस्पताल की लैब गतिविधि।';
+
+  @override
+  String rpLabLine(String id, String patient) {
+    return 'LAB-$id · $patient';
+  }
+
+  @override
+  String get rpActivity => 'अस्पताल की हाल की गतिविधि';
+
+  @override
+  String rpActivityFor(String hospital) {
+    return 'हाल की गतिविधियाँ: $hospital।';
+  }
+
+  @override
+  String get rpPeriod => 'रिपोर्ट की अवधि';
+
+  @override
+  String get rpIsolated =>
+      'हर अस्पताल का डेटा अस्पताल आईडी से अलग रखा जाता है।';
+
+  @override
+  String get rpNone => 'दिखाने को कुछ नहीं';
 }

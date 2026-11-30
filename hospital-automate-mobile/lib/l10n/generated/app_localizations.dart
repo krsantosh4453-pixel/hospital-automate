@@ -15538,6 +15538,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fill in {field}.'**
   String svNeedField(String field);
+
+  /// No description provided for @rpIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Operational and financial figures for {hospital}, counted on the server.'**
+  String rpIntro(String hospital);
+
+  /// No description provided for @rpToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get rpToday;
+
+  /// No description provided for @rpWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get rpWeek;
+
+  /// No description provided for @rpMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get rpMonth;
+
+  /// No description provided for @rpYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This Year'**
+  String get rpYear;
+
+  /// No description provided for @rpLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading report figures…'**
+  String get rpLoading;
+
+  /// No description provided for @rpPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Some report data could not be loaded.'**
+  String get rpPartial;
+
+  /// No description provided for @rpOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get rpOverview;
+
+  /// No description provided for @rpPatients.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients'**
+  String get rpPatients;
+
+  /// No description provided for @rpPatientsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered patients'**
+  String get rpPatientsSub;
+
+  /// No description provided for @rpDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors'**
+  String get rpDoctors;
+
+  /// No description provided for @rpDoctorsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Active doctors'**
+  String get rpDoctorsSub;
+
+  /// No description provided for @rpAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get rpAppointments;
+
+  /// No description provided for @rpInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'In {period}'**
+  String rpInPeriod(String period);
+
+  /// No description provided for @rpPrescriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions'**
+  String get rpPrescriptions;
+
+  /// No description provided for @rpPrescriptionsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor prescriptions'**
+  String get rpPrescriptionsSub;
+
+  /// No description provided for @rpFinancial.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial Report'**
+  String get rpFinancial;
+
+  /// No description provided for @rpTotalRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Revenue'**
+  String get rpTotalRevenue;
+
+  /// No description provided for @rpTotalRevenueSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall revenue'**
+  String get rpTotalRevenueSub;
+
+  /// No description provided for @rpPharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get rpPharmacy;
+
+  /// No description provided for @rpPharmacySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine sales'**
+  String get rpPharmacySub;
+
+  /// No description provided for @rpLaboratory.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory'**
+  String get rpLaboratory;
+
+  /// No description provided for @rpLaboratorySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory revenue'**
+  String get rpLaboratorySub;
+
+  /// No description provided for @rpNotTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tracked'**
+  String get rpNotTracked;
+
+  /// No description provided for @rpRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted'**
+  String get rpRestricted;
+
+  /// No description provided for @rpBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get rpBills;
+
+  /// No description provided for @rpBillsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid • {pending} pending'**
+  String rpBillsSub(String paid, String pending);
+
+  /// No description provided for @rpAppointmentReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment Report'**
+  String get rpAppointmentReport;
+
+  /// No description provided for @rpAppointmentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Current appointment status.'**
+  String get rpAppointmentIntro;
+
+  /// No description provided for @rpCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get rpCompleted;
+
+  /// No description provided for @rpWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get rpWaiting;
+
+  /// No description provided for @rpConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get rpConfirmed;
+
+  /// No description provided for @rpBedReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed Report'**
+  String get rpBedReport;
+
+  /// No description provided for @rpBedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Current hospital bed occupancy.'**
+  String get rpBedIntro;
+
+  /// No description provided for @rpTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get rpTotal;
+
+  /// No description provided for @rpAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get rpAvailable;
+
+  /// No description provided for @rpOccupied.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupied'**
+  String get rpOccupied;
+
+  /// No description provided for @rpOccupancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupancy {percent}%'**
+  String rpOccupancy(String percent);
+
+  /// No description provided for @rpDoctorDepartments.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor Departments'**
+  String get rpDoctorDepartments;
+
+  /// No description provided for @rpDoctorDepartmentsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors working in this hospital.'**
+  String get rpDoctorDepartmentsIntro;
+
+  /// No description provided for @rpLabReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory Report'**
+  String get rpLabReport;
+
+  /// No description provided for @rpLabIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory activity for this hospital.'**
+  String get rpLabIntro;
+
+  /// No description provided for @rpLabLine.
+  ///
+  /// In en, this message translates to:
+  /// **'LAB-{id} · {patient}'**
+  String rpLabLine(String id, String patient);
+
+  /// No description provided for @rpActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Hospital Activity'**
+  String get rpActivity;
+
+  /// No description provided for @rpActivityFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest activities for {hospital}.'**
+  String rpActivityFor(String hospital);
+
+  /// No description provided for @rpPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Period'**
+  String get rpPeriod;
+
+  /// No description provided for @rpIsolated.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital data is isolated using hospital ID.'**
+  String get rpIsolated;
+
+  /// No description provided for @rpNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show'**
+  String get rpNone;
 }
 
 class _AppLocalizationsDelegate
