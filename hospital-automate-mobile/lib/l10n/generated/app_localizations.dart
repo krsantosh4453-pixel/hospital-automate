@@ -10542,6 +10542,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No patient is waiting in the queue.'**
   String get queueNobodyToCall;
+
+  /// No description provided for @apptNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New appointment'**
+  String get apptNew;
+
+  /// No description provided for @apptIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings at {hospital}.'**
+  String apptIntro(String hospital);
+
+  /// No description provided for @apptSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient, phone or appointment ID'**
+  String get apptSearchHint;
+
+  /// No description provided for @apptAllDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'All Doctors'**
+  String get apptAllDoctors;
+
+  /// No description provided for @apptAllDates.
+  ///
+  /// In en, this message translates to:
+  /// **'All dates'**
+  String get apptAllDates;
+
+  /// No description provided for @apptStatusCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} ({count})'**
+  String apptStatusCount(String status, String count);
+
+  /// No description provided for @apptNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments match these filters'**
+  String get apptNoMatch;
+
+  /// No description provided for @apptNoMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the status, doctor or date filter.'**
+  String get apptNoMatchHint;
+
+  /// No description provided for @apptShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} appointments'**
+  String apptShowing(String shown, String total);
+
+  /// No description provided for @apptEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit appointment {appointmentId}'**
+  String apptEditTitle(String appointmentId);
+
+  /// No description provided for @apptSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get apptSaveChanges;
+
+  /// No description provided for @apptBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book appointment'**
+  String get apptBook;
+
+  /// No description provided for @apptNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get apptNotSaved;
+
+  /// No description provided for @apptNoDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors registered'**
+  String get apptNoDoctors;
+
+  /// No description provided for @apptNoDoctorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a doctor for this hospital before booking.'**
+  String get apptNoDoctorsHint;
+
+  /// No description provided for @apptDoctorsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital\'s doctors could not be loaded. Close this form and try again.'**
+  String get apptDoctorsFailed;
+
+  /// No description provided for @apptPatientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start typing to pick an existing patient; a new record is created only if none matches.'**
+  String get apptPatientHint;
+
+  /// No description provided for @apptPatientName.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient name'**
+  String get apptPatientName;
+
+  /// No description provided for @apptTenDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'10 digits'**
+  String get apptTenDigits;
+
+  /// No description provided for @apptVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'Village / locality'**
+  String get apptVillage;
+
+  /// No description provided for @apptVisitSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit'**
+  String get apptVisitSection;
+
+  /// No description provided for @apptTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'HH:MM, 24-hour'**
+  String get apptTimeHint;
+
+  /// No description provided for @apptPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get apptPickTime;
+
+  /// No description provided for @apptDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment details'**
+  String get apptDetails;
+
+  /// No description provided for @apptDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get apptDelete;
+
+  /// No description provided for @apptCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel appointment'**
+  String get apptCancel;
+
+  /// No description provided for @apptEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get apptEdit;
+
+  /// No description provided for @apptMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get apptMobile;
+
+  /// No description provided for @apptDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete appointment?'**
+  String get apptDeleteTitle;
+
+  /// No description provided for @apptCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel appointment?'**
+  String get apptCancelTitle;
+
+  /// No description provided for @apptKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get apptKeep;
+
+  /// No description provided for @apptDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the appointment for {patient} on {date} at {time}. It cannot be undone.'**
+  String apptDeleteMessage(String patient, String date, String time);
+
+  /// No description provided for @apptCancelMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This cancels the appointment for {patient} on {date} at {time}.'**
+  String apptCancelMessage(String patient, String date, String time);
+
+  /// No description provided for @apptBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment booked.'**
+  String get apptBooked;
+
+  /// No description provided for @apptUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment updated.'**
+  String get apptUpdated;
+
+  /// No description provided for @apptDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment deleted.'**
+  String get apptDeleted;
+
+  /// No description provided for @apptCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment cancelled.'**
+  String get apptCancelled;
+
+  /// No description provided for @apptNotDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not deleted: {reason}'**
+  String apptNotDeleted(String reason);
+
+  /// No description provided for @apptNotCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not cancelled: {reason}'**
+  String apptNotCancelled(String reason);
+
+  /// No description provided for @apptContactInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid 10 digit contact number.'**
+  String get apptContactInvalid;
+
+  /// No description provided for @apptFillRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in every field marked *.'**
+  String get apptFillRequired;
+
+  /// No description provided for @apptTimeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the time as HH:MM (24-hour).'**
+  String get apptTimeInvalid;
+
+  /// No description provided for @apptPastDate.
+  ///
+  /// In en, this message translates to:
+  /// **'A new booking cannot be on a past date.'**
+  String get apptPastDate;
 }
 
 class _AppLocalizationsDelegate

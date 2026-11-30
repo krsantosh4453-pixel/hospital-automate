@@ -5860,4 +5860,153 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get queueNobodyToCall => 'कतार में कोई मरीज़ प्रतीक्षा में नहीं है।';
+
+  @override
+  String get apptNew => 'नया अपॉइंटमेंट';
+
+  @override
+  String apptIntro(String hospital) {
+    return '$hospital में बुकिंग।';
+  }
+
+  @override
+  String get apptSearchHint => 'मरीज़, फ़ोन या अपॉइंटमेंट आईडी';
+
+  @override
+  String get apptAllDoctors => 'सभी डॉक्टर';
+
+  @override
+  String get apptAllDates => 'सभी तारीखें';
+
+  @override
+  String apptStatusCount(String status, String count) {
+    return '$status ($count)';
+  }
+
+  @override
+  String get apptNoMatch => 'इन फ़िल्टर से कोई अपॉइंटमेंट मेल नहीं खाता';
+
+  @override
+  String get apptNoMatchHint => 'स्थिति, डॉक्टर या तारीख फ़िल्टर बदलें।';
+
+  @override
+  String apptShowing(String shown, String total) {
+    return '$total में से $shown अपॉइंटमेंट दिख रहे हैं';
+  }
+
+  @override
+  String apptEditTitle(String appointmentId) {
+    return 'अपॉइंटमेंट $appointmentId संपादित करें';
+  }
+
+  @override
+  String get apptSaveChanges => 'बदलाव सहेजें';
+
+  @override
+  String get apptBook => 'अपॉइंटमेंट बुक करें';
+
+  @override
+  String get apptNotSaved => 'सहेजा नहीं गया';
+
+  @override
+  String get apptNoDoctors => 'कोई डॉक्टर पंजीकृत नहीं';
+
+  @override
+  String get apptNoDoctorsHint =>
+      'बुकिंग से पहले इस अस्पताल के लिए डॉक्टर जोड़ें।';
+
+  @override
+  String get apptDoctorsFailed =>
+      'अस्पताल के डॉक्टर लोड नहीं हो सके। यह फ़ॉर्म बंद करके फिर से कोशिश करें।';
+
+  @override
+  String get apptPatientHint =>
+      'मौजूदा मरीज़ चुनने के लिए टाइप करें; कोई मेल न मिले तभी नया रिकॉर्ड बनता है।';
+
+  @override
+  String get apptPatientName => 'मरीज़ का नाम';
+
+  @override
+  String get apptTenDigits => '10 अंक';
+
+  @override
+  String get apptVillage => 'गाँव / मोहल्ला';
+
+  @override
+  String get apptVisitSection => 'विज़िट';
+
+  @override
+  String get apptTimeHint => 'HH:MM, 24 घंटे';
+
+  @override
+  String get apptPickTime => 'समय चुनें';
+
+  @override
+  String get apptDetails => 'अपॉइंटमेंट का विवरण';
+
+  @override
+  String get apptDelete => 'हटाएँ';
+
+  @override
+  String get apptCancel => 'अपॉइंटमेंट रद्द करें';
+
+  @override
+  String get apptEdit => 'संपादित करें';
+
+  @override
+  String get apptMobile => 'मोबाइल';
+
+  @override
+  String get apptDeleteTitle => 'अपॉइंटमेंट हटाएँ?';
+
+  @override
+  String get apptCancelTitle => 'अपॉइंटमेंट रद्द करें?';
+
+  @override
+  String get apptKeep => 'रहने दें';
+
+  @override
+  String apptDeleteMessage(String patient, String date, String time) {
+    return '$date को $time बजे $patient का अपॉइंटमेंट हमेशा के लिए हट जाएगा। इसे वापस नहीं किया जा सकता।';
+  }
+
+  @override
+  String apptCancelMessage(String patient, String date, String time) {
+    return '$date को $time बजे $patient का अपॉइंटमेंट रद्द हो जाएगा।';
+  }
+
+  @override
+  String get apptBooked => 'अपॉइंटमेंट बुक हो गया।';
+
+  @override
+  String get apptUpdated => 'अपॉइंटमेंट अपडेट हो गया।';
+
+  @override
+  String get apptDeleted => 'अपॉइंटमेंट हटा दिया गया।';
+
+  @override
+  String get apptCancelled => 'अपॉइंटमेंट रद्द हो गया।';
+
+  @override
+  String apptNotDeleted(String reason) {
+    return 'हटाया नहीं गया: $reason';
+  }
+
+  @override
+  String apptNotCancelled(String reason) {
+    return 'रद्द नहीं हुआ: $reason';
+  }
+
+  @override
+  String get apptContactInvalid =>
+      'कृपया 10 अंकों का सही संपर्क नंबर दर्ज करें।';
+
+  @override
+  String get apptFillRequired => '* वाले सभी फ़ील्ड भरें।';
+
+  @override
+  String get apptTimeInvalid => 'समय HH:MM (24 घंटे) में लिखें।';
+
+  @override
+  String get apptPastDate => 'नई बुकिंग पिछली तारीख की नहीं हो सकती।';
 }

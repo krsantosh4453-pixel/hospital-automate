@@ -1,7 +1,10 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../core/network/api_client.dart';
+import '../../../core/network/paged_rows.dart';
 import '../../doctor/data/doctor_models.dart';
+import '../../emergency/data/emergency_models.dart' show DoctorOption;
+import '../../patient/data/appointment_models.dart';
 import '../../patient/data/json_read.dart';
 import '../../patient/data/record_models.dart';
 
@@ -33,6 +36,45 @@ class NewPatientDraft {
   String toString() => 'NewPatientDraft(<redacted>)';
 }
 
+/// A booking made or changed at the front desk (web Appointments form).
+@immutable
+class AppointmentDraft {
+  const AppointmentDraft({
+    required this.patientId,
+    required this.doctorId,
+    required this.date,
+    required this.time,
+    this.reason = '',
+    this.village = '',
+    this.contact = '',
+  });
+
+  final int patientId;
+  final int doctorId;
+  final DateTime date;
+
+  /// `HH:MM`.
+  final String time;
+  final String reason;
+  final String village;
+  final String contact;
+
+  Map<String, Object?> toJson(int hospitalId, {String? status}) => {
+    'hospital': hospitalId,
+    'patient': patientId,
+    'doctor': doctorId,
+    'appointment_date': isoDay(date),
+    'appointment_time': time,
+    'reason': reason.trim(),
+    'village': village.trim(),
+    'contact': contact.trim(),
+    'status': ?status,
+  };
+
+  @override
+  String toString() => 'AppointmentDraft(<redacted>)';
+}
+
 /// The front desk's writes. Reads (patient search, appointments, queue) use
 /// the same API calls as the doctor's screens (`DoctorRepository`); the
 /// server limits each to what the Receptionist role may see.
@@ -58,6 +100,31 @@ abstract interface class ReceptionRepository {
   /// 404 when nobody waits; 409 while that patient's doctor still has one in
   /// consultation, or when another desk called the same token a moment ago.
   Future<QueueToken> callNext(int hospitalId);
+
+  /// The acting hospital's registered doctors (the booking form's choices).
+  Future<List<DoctorOption>> doctors();
+
+  /// A minimal record for a name the desk books that matches no patient
+  /// (web Appointments `resolvePatientId`: age 0, gender not specified).
+  Future<PatientSummary> createBookingPatient(
+    String name,
+    String phone,
+    int hospitalId,
+  );
+
+  /// Books ([id] null) or changes a booking; changing keeps [status].
+  Future<Appointment> saveAppointment(
+    AppointmentDraft draft,
+    int hospitalId, {
+    int? id,
+    String? status,
+  });
+
+  /// Sets the booking's status to Cancelled.
+  Future<Appointment> cancelAppointment(int id);
+
+  /// Removes the booking.
+  Future<void> deleteAppointment(int id);
 }
 
 class ApiReceptionRepository implements ReceptionRepository {
@@ -98,4 +165,53 @@ class ApiReceptionRepository implements ReceptionRepository {
     body: {'hospital': hospitalId},
     decode: (json) => QueueToken.fromJson(asMap(json)),
   );
+
+  @override
+  Future<List<DoctorOption>> doctors() async => [
+    for (final row in await getAllRows(_api, 'doctors/'))
+      DoctorOption.fromJson(row),
+  ];
+
+  @override
+  Future<PatientSummary> createBookingPatient(
+    String name,
+    String phone,
+    int hospitalId,
+  ) => _api.post(
+    'patients/',
+    body: {
+      'name': name.trim(),
+      'age': 0,
+      'gender': 'Not specified',
+      'phone': phone.trim(),
+      'condition': 'Appointment booking',
+      'status': 'Active',
+      'hospital': hospitalId,
+    },
+    decode: (json) => PatientSummary.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<Appointment> saveAppointment(
+    AppointmentDraft draft,
+    int hospitalId, {
+    int? id,
+    String? status,
+  }) {
+    final body = draft.toJson(hospitalId, status: status);
+    Appointment decode(Object? json) => Appointment.fromJson(asMap(json));
+    return id == null
+        ? _api.post('appointments/', body: body, decode: decode)
+        : _api.patch('appointments/$id/', body: body, decode: decode);
+  }
+
+  @override
+  Future<Appointment> cancelAppointment(int id) => _api.patch(
+    'appointments/$id/',
+    body: {'status': AppointmentStatus.cancelled},
+    decode: (json) => Appointment.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<void> deleteAppointment(int id) => _api.delete('appointments/$id/');
 }

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
+import 'package:hms_mobile/features/emergency/data/emergency_models.dart';
+import 'package:hms_mobile/features/patient/data/appointment_models.dart';
 import 'package:hms_mobile/features/patient/data/record_models.dart';
 import 'package:hms_mobile/features/reception/data/reception_repository.dart';
 
@@ -26,6 +28,17 @@ class FakeReceptionRepository implements ReceptionRepository {
   final List<(String, DateTime)> linked = [];
   final List<int> checkedIn = [];
   final List<int> calledNext = [];
+
+  // Appointments (web Appointments page).
+  List<DoctorOption> doctorRows = const [];
+  Object? doctorsError;
+  Object? saveError;
+  Object? cancelError;
+  Object? deleteError;
+  final List<(String, String, int)> createdPatients = [];
+  final List<({AppointmentDraft draft, int? id, String? status})> saved = [];
+  final List<int> cancelled = [];
+  final List<int> deleted = [];
 
   @override
   Future<PatientSummary> registerPatient(
@@ -71,5 +84,57 @@ class FakeReceptionRepository implements ReceptionRepository {
     await gate?.future;
     if (callNextError != null) throw callNextError!;
     return calledToken;
+  }
+
+  @override
+  Future<List<DoctorOption>> doctors() async {
+    if (doctorsError != null) throw doctorsError!;
+    return doctorRows;
+  }
+
+  @override
+  Future<PatientSummary> createBookingPatient(
+    String name,
+    String phone,
+    int hospitalId,
+  ) async {
+    createdPatients.add((name, phone, hospitalId));
+    return PatientSummary(id: 60, name: name, phone: phone);
+  }
+
+  @override
+  Future<Appointment> saveAppointment(
+    AppointmentDraft draft,
+    int hospitalId, {
+    int? id,
+    String? status,
+  }) async {
+    saved.add((draft: draft, id: id, status: status));
+    await gate?.future;
+    if (saveError != null) throw saveError!;
+    return Appointment(
+      id: id ?? 90,
+      status: status ?? AppointmentStatus.scheduled,
+      patientId: draft.patientId,
+      doctorId: draft.doctorId,
+      date: draft.date,
+      time: draft.time,
+      reason: draft.reason,
+      contact: draft.contact,
+      village: draft.village,
+    );
+  }
+
+  @override
+  Future<Appointment> cancelAppointment(int id) async {
+    cancelled.add(id);
+    if (cancelError != null) throw cancelError!;
+    return Appointment(id: id, status: AppointmentStatus.cancelled);
+  }
+
+  @override
+  Future<void> deleteAppointment(int id) async {
+    deleted.add(id);
+    if (deleteError != null) throw deleteError!;
   }
 }

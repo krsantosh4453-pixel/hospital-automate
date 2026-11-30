@@ -5880,4 +5880,153 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get queueNobodyToCall => 'No patient is waiting in the queue.';
+
+  @override
+  String get apptNew => 'New appointment';
+
+  @override
+  String apptIntro(String hospital) {
+    return 'Bookings at $hospital.';
+  }
+
+  @override
+  String get apptSearchHint => 'Patient, phone or appointment ID';
+
+  @override
+  String get apptAllDoctors => 'All Doctors';
+
+  @override
+  String get apptAllDates => 'All dates';
+
+  @override
+  String apptStatusCount(String status, String count) {
+    return '$status ($count)';
+  }
+
+  @override
+  String get apptNoMatch => 'No appointments match these filters';
+
+  @override
+  String get apptNoMatchHint => 'Change the status, doctor or date filter.';
+
+  @override
+  String apptShowing(String shown, String total) {
+    return 'Showing $shown of $total appointments';
+  }
+
+  @override
+  String apptEditTitle(String appointmentId) {
+    return 'Edit appointment $appointmentId';
+  }
+
+  @override
+  String get apptSaveChanges => 'Save changes';
+
+  @override
+  String get apptBook => 'Book appointment';
+
+  @override
+  String get apptNotSaved => 'Not saved';
+
+  @override
+  String get apptNoDoctors => 'No doctors registered';
+
+  @override
+  String get apptNoDoctorsHint =>
+      'Add a doctor for this hospital before booking.';
+
+  @override
+  String get apptDoctorsFailed =>
+      'The hospital\'s doctors could not be loaded. Close this form and try again.';
+
+  @override
+  String get apptPatientHint =>
+      'Start typing to pick an existing patient; a new record is created only if none matches.';
+
+  @override
+  String get apptPatientName => 'Patient name';
+
+  @override
+  String get apptTenDigits => '10 digits';
+
+  @override
+  String get apptVillage => 'Village / locality';
+
+  @override
+  String get apptVisitSection => 'Visit';
+
+  @override
+  String get apptTimeHint => 'HH:MM, 24-hour';
+
+  @override
+  String get apptPickTime => 'Choose a time';
+
+  @override
+  String get apptDetails => 'Appointment details';
+
+  @override
+  String get apptDelete => 'Delete';
+
+  @override
+  String get apptCancel => 'Cancel appointment';
+
+  @override
+  String get apptEdit => 'Edit';
+
+  @override
+  String get apptMobile => 'Mobile';
+
+  @override
+  String get apptDeleteTitle => 'Delete appointment?';
+
+  @override
+  String get apptCancelTitle => 'Cancel appointment?';
+
+  @override
+  String get apptKeep => 'Keep';
+
+  @override
+  String apptDeleteMessage(String patient, String date, String time) {
+    return 'This permanently removes the appointment for $patient on $date at $time. It cannot be undone.';
+  }
+
+  @override
+  String apptCancelMessage(String patient, String date, String time) {
+    return 'This cancels the appointment for $patient on $date at $time.';
+  }
+
+  @override
+  String get apptBooked => 'Appointment booked.';
+
+  @override
+  String get apptUpdated => 'Appointment updated.';
+
+  @override
+  String get apptDeleted => 'Appointment deleted.';
+
+  @override
+  String get apptCancelled => 'Appointment cancelled.';
+
+  @override
+  String apptNotDeleted(String reason) {
+    return 'Not deleted: $reason';
+  }
+
+  @override
+  String apptNotCancelled(String reason) {
+    return 'Not cancelled: $reason';
+  }
+
+  @override
+  String get apptContactInvalid =>
+      'Please enter a valid 10 digit contact number.';
+
+  @override
+  String get apptFillRequired => 'Fill in every field marked *.';
+
+  @override
+  String get apptTimeInvalid => 'Enter the time as HH:MM (24-hour).';
+
+  @override
+  String get apptPastDate => 'A new booking cannot be on a past date.';
 }
