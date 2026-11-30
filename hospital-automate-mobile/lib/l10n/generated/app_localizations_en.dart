@@ -6204,4 +6204,133 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ptErrPayerName => 'Name the insurer, scheme or company.';
+
+  @override
+  String drIntro(String hospital) {
+    return 'Doctors, specialities and availability at $hospital.';
+  }
+
+  @override
+  String get drWritePrescription => 'Write prescription';
+
+  @override
+  String get drAdd => 'Add doctor';
+
+  @override
+  String get drSearchHint => 'Name, speciality or ID';
+
+  @override
+  String drAllCount(String count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String drAvailableCount(String count) {
+    return 'Available ($count)';
+  }
+
+  @override
+  String drOnLeaveCount(String count) {
+    return 'On leave ($count)';
+  }
+
+  @override
+  String get drNoneYet => 'No doctors yet';
+
+  @override
+  String get drNoneYetHint => 'Add the doctors who practise at this hospital.';
+
+  @override
+  String get drNoMatch => 'No doctors match';
+
+  @override
+  String get drNoMatchHint => 'Try a different name, speciality or filter.';
+
+  @override
+  String get drSpecialityNotSet => 'Speciality not set';
+
+  @override
+  String get drHoursNotSet => 'Hours not set';
+
+  @override
+  String get drDetails => 'Doctor details';
+
+  @override
+  String get drId => 'Doctor ID';
+
+  @override
+  String get drExperience => 'Experience';
+
+  @override
+  String get drExperienceHint => 'e.g. 8 years';
+
+  @override
+  String get drOpdHours => 'OPD hours';
+
+  @override
+  String get drOpdHoursHint => 'e.g. Mon–Sat, 10:00–14:00';
+
+  @override
+  String get drDeleteTitle => 'Delete doctor?';
+
+  @override
+  String get drDeleteConfirm => 'Delete doctor';
+
+  @override
+  String drDeleteMessage(String name) {
+    return 'Deleting $name also permanently deletes all of their appointments and schedules. This cannot be undone. To stop new bookings while keeping history, edit the doctor and set the status to On Leave instead.';
+  }
+
+  @override
+  String get drAdded => 'Doctor added.';
+
+  @override
+  String get drUpdated => 'Doctor updated.';
+
+  @override
+  String get drDeleted => 'Doctor deleted.';
+
+  @override
+  String drNotDeleted(String reason) {
+    return 'Not deleted: $reason';
+  }
+
+  @override
+  String drEditTitle(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String drAt(String hospital) {
+    return 'At $hospital';
+  }
+
+  @override
+  String get drNameHint => 'Dr. …';
+
+  @override
+  String get drSpeciality => 'Speciality';
+
+  @override
+  String get drRegistration => 'Registration number';
+
+  @override
+  String get drRegistrationHint =>
+      'Medical council registration; printed in the Schedule H1 register';
+
+  @override
+  String get drLoginEmail => 'Login email';
+
+  @override
+  String get drLoginLinked => 'Linked to this doctor\'s staff login.';
+
+  @override
+  String get drLoginHint =>
+      'The doctor\'s staff login email. Links the login so the doctor sees their own patients.';
+
+  @override
+  String get drStatusAvailable => 'Available';
+
+  @override
+  String get drStatusOnLeave => 'On Leave';
 }

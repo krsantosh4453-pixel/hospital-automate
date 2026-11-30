@@ -11118,6 +11118,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name the insurer, scheme or company.'**
   String get ptErrPayerName;
+
+  /// No description provided for @drIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors, specialities and availability at {hospital}.'**
+  String drIntro(String hospital);
+
+  /// No description provided for @drWritePrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Write prescription'**
+  String get drWritePrescription;
+
+  /// No description provided for @drAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add doctor'**
+  String get drAdd;
+
+  /// No description provided for @drSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, speciality or ID'**
+  String get drSearchHint;
+
+  /// No description provided for @drAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String drAllCount(String count);
+
+  /// No description provided for @drAvailableCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Available ({count})'**
+  String drAvailableCount(String count);
+
+  /// No description provided for @drOnLeaveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'On leave ({count})'**
+  String drOnLeaveCount(String count);
+
+  /// No description provided for @drNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors yet'**
+  String get drNoneYet;
+
+  /// No description provided for @drNoneYetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the doctors who practise at this hospital.'**
+  String get drNoneYetHint;
+
+  /// No description provided for @drNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors match'**
+  String get drNoMatch;
+
+  /// No description provided for @drNoMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different name, speciality or filter.'**
+  String get drNoMatchHint;
+
+  /// No description provided for @drSpecialityNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Speciality not set'**
+  String get drSpecialityNotSet;
+
+  /// No description provided for @drHoursNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours not set'**
+  String get drHoursNotSet;
+
+  /// No description provided for @drDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor details'**
+  String get drDetails;
+
+  /// No description provided for @drId.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor ID'**
+  String get drId;
+
+  /// No description provided for @drExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get drExperience;
+
+  /// No description provided for @drExperienceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 8 years'**
+  String get drExperienceHint;
+
+  /// No description provided for @drOpdHours.
+  ///
+  /// In en, this message translates to:
+  /// **'OPD hours'**
+  String get drOpdHours;
+
+  /// No description provided for @drOpdHoursHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Mon–Sat, 10:00–14:00'**
+  String get drOpdHoursHint;
+
+  /// No description provided for @drDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete doctor?'**
+  String get drDeleteTitle;
+
+  /// No description provided for @drDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete doctor'**
+  String get drDeleteConfirm;
+
+  /// No description provided for @drDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting {name} also permanently deletes all of their appointments and schedules. This cannot be undone. To stop new bookings while keeping history, edit the doctor and set the status to On Leave instead.'**
+  String drDeleteMessage(String name);
+
+  /// No description provided for @drAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor added.'**
+  String get drAdded;
+
+  /// No description provided for @drUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor updated.'**
+  String get drUpdated;
+
+  /// No description provided for @drDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor deleted.'**
+  String get drDeleted;
+
+  /// No description provided for @drNotDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not deleted: {reason}'**
+  String drNotDeleted(String reason);
+
+  /// No description provided for @drEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String drEditTitle(String name);
+
+  /// No description provided for @drAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At {hospital}'**
+  String drAt(String hospital);
+
+  /// No description provided for @drNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dr. …'**
+  String get drNameHint;
+
+  /// No description provided for @drSpeciality.
+  ///
+  /// In en, this message translates to:
+  /// **'Speciality'**
+  String get drSpeciality;
+
+  /// No description provided for @drRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration number'**
+  String get drRegistration;
+
+  /// No description provided for @drRegistrationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical council registration; printed in the Schedule H1 register'**
+  String get drRegistrationHint;
+
+  /// No description provided for @drLoginEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Login email'**
+  String get drLoginEmail;
+
+  /// No description provided for @drLoginLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to this doctor\'s staff login.'**
+  String get drLoginLinked;
+
+  /// No description provided for @drLoginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor\'s staff login email. Links the login so the doctor sees their own patients.'**
+  String get drLoginHint;
+
+  /// No description provided for @drStatusAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get drStatusAvailable;
+
+  /// No description provided for @drStatusOnLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'On Leave'**
+  String get drStatusOnLeave;
 }
 
 class _AppLocalizationsDelegate

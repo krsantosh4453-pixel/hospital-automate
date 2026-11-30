@@ -15,6 +15,7 @@ import '../features/ipd/data/ipd_repository.dart';
 import '../features/nursing/data/nursing_repository.dart';
 import '../features/patient/data/patient_repository.dart';
 import '../features/pharmacy/data/pharmacy_repository.dart';
+import '../features/doctors/data/directory_repository.dart';
 import '../features/reception/data/reception_repository.dart';
 import 'config/api_config.dart';
 import 'localization/locale_controller.dart';
@@ -48,6 +49,7 @@ class AppServices {
     this.clinicalWorkOverride,
     this.scribeRecorderFactory,
     this.adminOverride,
+    this.directoryOverride,
   });
 
   final ApiConfig config;
@@ -116,6 +118,13 @@ class AppServices {
   /// Audit trail, message logs and data requests (Administration pages).
   /// Optional for the same reason as [ai]; the repository holds no state.
   AdminRepository get admin => adminOverride ?? ApiAdminRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [directory]).
+  final DirectoryRepository? directoryOverride;
+
+  /// The hospital's doctors (the `/doctors` directory).
+  DirectoryRepository get directory =>
+      directoryOverride ?? ApiDirectoryRepository(api);
 
   /// Tests pass a fake microphone here.
   final ScribeRecorder Function()? scribeRecorderFactory;

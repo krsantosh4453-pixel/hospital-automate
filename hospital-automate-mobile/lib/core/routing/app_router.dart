@@ -29,6 +29,7 @@ import '../../features/doctor/ui/doctor_lists_screens.dart';
 import '../../features/doctor/ui/doctor_ui.dart';
 import '../../features/doctor/ui/patient_records_screens.dart';
 import '../../features/doctor/ui/queue_board_screen.dart';
+import '../../features/doctors/ui/doctors_directory_screen.dart';
 import '../../features/emergency/ui/emergency_screen.dart';
 import '../../features/emergency/ui/emergency_ui.dart';
 import '../../features/emergency/ui/emergency_visit_screen.dart';
@@ -150,6 +151,8 @@ GoRouter buildAppRouter({
   // the module (redirectFor). Each page offers only what the role may do;
   // the server checks every request.
   final opsScreens = <String, Widget Function(GoRouterState)>{
+    // Web parity: the doctors directory for every role that may view it.
+    '/doctors': (_) => const DoctorsDirectoryScreen(),
     EmergencyRoutes.list: (_) => const EmergencyScreen(),
     '${EmergencyRoutes.list}/:id': (state) =>
         EmergencyVisitScreen(visitId: _idOf(state)),

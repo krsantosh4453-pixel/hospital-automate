@@ -6182,4 +6182,133 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ptErrPayerName => 'बीमा कंपनी, योजना या संस्था का नाम लिखें।';
+
+  @override
+  String drIntro(String hospital) {
+    return '$hospital में डॉक्टर, विशेषज्ञता और उपलब्धता।';
+  }
+
+  @override
+  String get drWritePrescription => 'पर्चा लिखें';
+
+  @override
+  String get drAdd => 'डॉक्टर जोड़ें';
+
+  @override
+  String get drSearchHint => 'नाम, विशेषज्ञता या आईडी';
+
+  @override
+  String drAllCount(String count) {
+    return 'सभी ($count)';
+  }
+
+  @override
+  String drAvailableCount(String count) {
+    return 'उपलब्ध ($count)';
+  }
+
+  @override
+  String drOnLeaveCount(String count) {
+    return 'छुट्टी पर ($count)';
+  }
+
+  @override
+  String get drNoneYet => 'अभी कोई डॉक्टर नहीं';
+
+  @override
+  String get drNoneYetHint => 'इस अस्पताल में काम करने वाले डॉक्टर जोड़ें।';
+
+  @override
+  String get drNoMatch => 'कोई डॉक्टर मेल नहीं खाता';
+
+  @override
+  String get drNoMatchHint => 'कोई दूसरा नाम, विशेषज्ञता या फ़िल्टर आज़माएँ।';
+
+  @override
+  String get drSpecialityNotSet => 'विशेषज्ञता तय नहीं';
+
+  @override
+  String get drHoursNotSet => 'समय तय नहीं';
+
+  @override
+  String get drDetails => 'डॉक्टर का विवरण';
+
+  @override
+  String get drId => 'डॉक्टर आईडी';
+
+  @override
+  String get drExperience => 'अनुभव';
+
+  @override
+  String get drExperienceHint => 'जैसे 8 साल';
+
+  @override
+  String get drOpdHours => 'ओपीडी समय';
+
+  @override
+  String get drOpdHoursHint => 'जैसे सोम–शनि, 10:00–14:00';
+
+  @override
+  String get drDeleteTitle => 'डॉक्टर को हटाएँ?';
+
+  @override
+  String get drDeleteConfirm => 'डॉक्टर हटाएँ';
+
+  @override
+  String drDeleteMessage(String name) {
+    return '$name को हटाने से उनके सभी अपॉइंटमेंट और शेड्यूल भी हमेशा के लिए हट जाएँगे। इसे वापस नहीं किया जा सकता। इतिहास रखते हुए नई बुकिंग रोकनी हो तो डॉक्टर को संपादित करके स्थिति “छुट्टी पर” (On Leave) करें।';
+  }
+
+  @override
+  String get drAdded => 'डॉक्टर जोड़ा गया।';
+
+  @override
+  String get drUpdated => 'डॉक्टर की जानकारी अपडेट हो गई।';
+
+  @override
+  String get drDeleted => 'डॉक्टर हटाया गया।';
+
+  @override
+  String drNotDeleted(String reason) {
+    return 'हटाया नहीं गया: $reason';
+  }
+
+  @override
+  String drEditTitle(String name) {
+    return '$name संपादित करें';
+  }
+
+  @override
+  String drAt(String hospital) {
+    return '$hospital में';
+  }
+
+  @override
+  String get drNameHint => 'डॉ. …';
+
+  @override
+  String get drSpeciality => 'विशेषज्ञता';
+
+  @override
+  String get drRegistration => 'पंजीकरण संख्या';
+
+  @override
+  String get drRegistrationHint =>
+      'मेडिकल काउंसिल पंजीकरण; शेड्यूल H1 रजिस्टर में छपता है';
+
+  @override
+  String get drLoginEmail => 'लॉगिन ईमेल';
+
+  @override
+  String get drLoginLinked => 'इस डॉक्टर के स्टाफ़ लॉगिन से जुड़ा है।';
+
+  @override
+  String get drLoginHint =>
+      'डॉक्टर का स्टाफ़ लॉगिन ईमेल। इससे लॉगिन जुड़ता है ताकि डॉक्टर अपने मरीज़ देख सकें।';
+
+  @override
+  String get drStatusAvailable => 'उपलब्ध';
+
+  @override
+  String get drStatusOnLeave => 'छुट्टी पर';
 }
