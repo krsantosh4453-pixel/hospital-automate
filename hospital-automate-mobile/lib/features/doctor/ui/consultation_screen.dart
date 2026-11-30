@@ -24,6 +24,7 @@ import '../data/doctor_models.dart';
 import '../data/doctor_repository.dart';
 import 'consultation_sections.dart';
 import 'doctor_ui.dart';
+import 'immunizations_section.dart';
 import 'order_sections.dart';
 import 'visit_documents_section.dart';
 
@@ -402,6 +403,9 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
         // Web parity: the consultation's "Certificates & referrals" tab.
         sectionGap,
         VisitDocumentsSection(context: sectionContext),
+        // Web parity: the consultation's "Vaccinations" tab.
+        sectionGap,
+        ImmunizationsSection(context: sectionContext),
         const SizedBox(height: AppSpacing.x4),
         Text(t.consultationQueueHint, style: AppTypography.caption()),
       ],

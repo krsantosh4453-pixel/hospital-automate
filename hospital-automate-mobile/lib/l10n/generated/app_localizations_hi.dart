@@ -6452,4 +6452,125 @@ class AppLocalizationsHi extends AppLocalizations {
   String docStatusOf(String id) {
     return 'रेफ़रल $id की स्थिति';
   }
+
+  @override
+  String get vacTitle => 'टीकाकरण का इतिहास';
+
+  @override
+  String vacListHint(String patient) {
+    return '$patient की सभी खुराकें, नई पहले';
+  }
+
+  @override
+  String get vacNone => 'अभी कोई टीकाकरण दर्ज नहीं';
+
+  @override
+  String get vacRecordTitle => 'टीकाकरण दर्ज करें';
+
+  @override
+  String get vacCorrectTitle => 'खुराक सुधारें';
+
+  @override
+  String vacFor(String patient) {
+    return '$patient के लिए।';
+  }
+
+  @override
+  String get vacCorrectIntro => 'सुधार ऑडिट लॉग में रखे जाते हैं।';
+
+  @override
+  String get vacVaccine => 'टीका';
+
+  @override
+  String get vacVaccineHint => 'जैसे हेपेटाइटिस B';
+
+  @override
+  String get vacDoseNo => 'खुराक नं.';
+
+  @override
+  String get vacGivenOn => 'दिया गया';
+
+  @override
+  String get vacRoute => 'तरीका';
+
+  @override
+  String get vacSite => 'जगह';
+
+  @override
+  String get vacSiteHint => 'जैसे बायाँ कंधा';
+
+  @override
+  String get vacBatch => 'बैच नं.';
+
+  @override
+  String get vacManufacturer => 'निर्माता';
+
+  @override
+  String get vacNextDue => 'अगली खुराक';
+
+  @override
+  String get vacNotes => 'टिप्पणी';
+
+  @override
+  String get vacClear => 'हटाएँ';
+
+  @override
+  String get vacSaveCorrection => 'सुधार सहेजें';
+
+  @override
+  String get vacRecordDose => 'खुराक दर्ज करें';
+
+  @override
+  String get vacCorrect => 'सुधारें';
+
+  @override
+  String vacDoseLine(String number, String date) {
+    return 'खुराक $number · $date';
+  }
+
+  @override
+  String vacBatchLine(String batch) {
+    return 'बैच $batch';
+  }
+
+  @override
+  String vacNextLine(String date) {
+    return 'अगली बार $date';
+  }
+
+  @override
+  String get vacRouteIM => 'मांसपेशी में';
+
+  @override
+  String get vacRouteSC => 'त्वचा के नीचे';
+
+  @override
+  String get vacRouteID => 'त्वचा में';
+
+  @override
+  String get vacRouteOral => 'मुँह से';
+
+  @override
+  String get vacRouteNasal => 'नाक से';
+
+  @override
+  String get vacNameRequired => 'टीके का नाम लिखें।';
+
+  @override
+  String get vacDoseInvalid => 'खुराक नंबर कम से कम 1 है।';
+
+  @override
+  String get vacNextAfter => 'अगली खुराक इस खुराक के बाद की होनी चाहिए।';
+
+  @override
+  String get vacRecorded => 'खुराक दर्ज हो गई।';
+
+  @override
+  String get vacCorrected => 'खुराक सुधार दी गई।';
+
+  @override
+  String get vacDue => 'बाकी';
+
+  @override
+  String get vacOverdue => 'समय निकल गया';
 }

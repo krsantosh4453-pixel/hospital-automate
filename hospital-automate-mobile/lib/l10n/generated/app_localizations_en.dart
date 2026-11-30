@@ -6473,4 +6473,125 @@ class AppLocalizationsEn extends AppLocalizations {
   String docStatusOf(String id) {
     return 'Status of referral $id';
   }
+
+  @override
+  String get vacTitle => 'Vaccination history';
+
+  @override
+  String vacListHint(String patient) {
+    return 'All of $patient\'s doses, newest first';
+  }
+
+  @override
+  String get vacNone => 'No vaccinations recorded yet';
+
+  @override
+  String get vacRecordTitle => 'Record vaccination';
+
+  @override
+  String get vacCorrectTitle => 'Correct dose';
+
+  @override
+  String vacFor(String patient) {
+    return 'For $patient.';
+  }
+
+  @override
+  String get vacCorrectIntro => 'Corrections are kept in the audit log.';
+
+  @override
+  String get vacVaccine => 'Vaccine';
+
+  @override
+  String get vacVaccineHint => 'e.g. Hepatitis B';
+
+  @override
+  String get vacDoseNo => 'Dose no.';
+
+  @override
+  String get vacGivenOn => 'Given on';
+
+  @override
+  String get vacRoute => 'Route';
+
+  @override
+  String get vacSite => 'Site';
+
+  @override
+  String get vacSiteHint => 'e.g. Left deltoid';
+
+  @override
+  String get vacBatch => 'Batch no.';
+
+  @override
+  String get vacManufacturer => 'Manufacturer';
+
+  @override
+  String get vacNextDue => 'Next dose due';
+
+  @override
+  String get vacNotes => 'Notes';
+
+  @override
+  String get vacClear => 'Clear';
+
+  @override
+  String get vacSaveCorrection => 'Save correction';
+
+  @override
+  String get vacRecordDose => 'Record dose';
+
+  @override
+  String get vacCorrect => 'Correct';
+
+  @override
+  String vacDoseLine(String number, String date) {
+    return 'Dose $number · $date';
+  }
+
+  @override
+  String vacBatchLine(String batch) {
+    return 'Batch $batch';
+  }
+
+  @override
+  String vacNextLine(String date) {
+    return 'Next due $date';
+  }
+
+  @override
+  String get vacRouteIM => 'Intramuscular';
+
+  @override
+  String get vacRouteSC => 'Subcutaneous';
+
+  @override
+  String get vacRouteID => 'Intradermal';
+
+  @override
+  String get vacRouteOral => 'Oral';
+
+  @override
+  String get vacRouteNasal => 'Intranasal';
+
+  @override
+  String get vacNameRequired => 'Name the vaccine.';
+
+  @override
+  String get vacDoseInvalid => 'The dose number is at least 1.';
+
+  @override
+  String get vacNextAfter => 'The next dose must be due after this one.';
+
+  @override
+  String get vacRecorded => 'Dose recorded.';
+
+  @override
+  String get vacCorrected => 'Dose corrected.';
+
+  @override
+  String get vacDue => 'Due';
+
+  @override
+  String get vacOverdue => 'Overdue';
 }

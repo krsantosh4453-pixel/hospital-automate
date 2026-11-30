@@ -11592,6 +11592,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status of referral {id}'**
   String docStatusOf(String id);
+
+  /// No description provided for @vacTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccination history'**
+  String get vacTitle;
+
+  /// No description provided for @vacListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All of {patient}\'s doses, newest first'**
+  String vacListHint(String patient);
+
+  /// No description provided for @vacNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No vaccinations recorded yet'**
+  String get vacNone;
+
+  /// No description provided for @vacRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record vaccination'**
+  String get vacRecordTitle;
+
+  /// No description provided for @vacCorrectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct dose'**
+  String get vacCorrectTitle;
+
+  /// No description provided for @vacFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {patient}.'**
+  String vacFor(String patient);
+
+  /// No description provided for @vacCorrectIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrections are kept in the audit log.'**
+  String get vacCorrectIntro;
+
+  /// No description provided for @vacVaccine.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccine'**
+  String get vacVaccine;
+
+  /// No description provided for @vacVaccineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Hepatitis B'**
+  String get vacVaccineHint;
+
+  /// No description provided for @vacDoseNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose no.'**
+  String get vacDoseNo;
+
+  /// No description provided for @vacGivenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Given on'**
+  String get vacGivenOn;
+
+  /// No description provided for @vacRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get vacRoute;
+
+  /// No description provided for @vacSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Site'**
+  String get vacSite;
+
+  /// No description provided for @vacSiteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Left deltoid'**
+  String get vacSiteHint;
+
+  /// No description provided for @vacBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch no.'**
+  String get vacBatch;
+
+  /// No description provided for @vacManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get vacManufacturer;
+
+  /// No description provided for @vacNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next dose due'**
+  String get vacNextDue;
+
+  /// No description provided for @vacNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get vacNotes;
+
+  /// No description provided for @vacClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get vacClear;
+
+  /// No description provided for @vacSaveCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Save correction'**
+  String get vacSaveCorrection;
+
+  /// No description provided for @vacRecordDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Record dose'**
+  String get vacRecordDose;
+
+  /// No description provided for @vacCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get vacCorrect;
+
+  /// No description provided for @vacDoseLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose {number} · {date}'**
+  String vacDoseLine(String number, String date);
+
+  /// No description provided for @vacBatchLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch {batch}'**
+  String vacBatchLine(String batch);
+
+  /// No description provided for @vacNextLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due {date}'**
+  String vacNextLine(String date);
+
+  /// No description provided for @vacRouteIM.
+  ///
+  /// In en, this message translates to:
+  /// **'Intramuscular'**
+  String get vacRouteIM;
+
+  /// No description provided for @vacRouteSC.
+  ///
+  /// In en, this message translates to:
+  /// **'Subcutaneous'**
+  String get vacRouteSC;
+
+  /// No description provided for @vacRouteID.
+  ///
+  /// In en, this message translates to:
+  /// **'Intradermal'**
+  String get vacRouteID;
+
+  /// No description provided for @vacRouteOral.
+  ///
+  /// In en, this message translates to:
+  /// **'Oral'**
+  String get vacRouteOral;
+
+  /// No description provided for @vacRouteNasal.
+  ///
+  /// In en, this message translates to:
+  /// **'Intranasal'**
+  String get vacRouteNasal;
+
+  /// No description provided for @vacNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the vaccine.'**
+  String get vacNameRequired;
+
+  /// No description provided for @vacDoseInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The dose number is at least 1.'**
+  String get vacDoseInvalid;
+
+  /// No description provided for @vacNextAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'The next dose must be due after this one.'**
+  String get vacNextAfter;
+
+  /// No description provided for @vacRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose recorded.'**
+  String get vacRecorded;
+
+  /// No description provided for @vacCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose corrected.'**
+  String get vacCorrected;
+
+  /// No description provided for @vacDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get vacDue;
+
+  /// No description provided for @vacOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get vacOverdue;
 }
 
 class _AppLocalizationsDelegate

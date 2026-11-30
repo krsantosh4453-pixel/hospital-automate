@@ -156,14 +156,116 @@ class ReferralDraft {
   String toString() => 'ReferralDraft(<redacted>)';
 }
 
-/// Certificates and referrals of a patient (web consultation tab
-/// "Certificates & referrals"). The server lets only doctors write.
+/// Vaccination routes (web VisitImmunizations `ROUTES`): stored code.
+const vaccineRoutes = ['IM', 'SC', 'ID', 'Oral', 'Nasal'];
+
+/// `clinical/immunizations/` (D15): one dose; corrected, never deleted.
+@immutable
+class ImmunizationDose {
+  const ImmunizationDose({
+    required this.id,
+    required this.vaccine,
+    this.doseNumber = 1,
+    this.administeredOn,
+    this.batchNumber = '',
+    this.manufacturer = '',
+    this.route = '',
+    this.site = '',
+    this.nextDueOn,
+    this.notes = '',
+  });
+
+  factory ImmunizationDose.fromJson(Map<String, Object?> json) =>
+      ImmunizationDose(
+        id: readInt(json['id']) ?? 0,
+        vaccine: readText(json['vaccine']) ?? '',
+        doseNumber: readInt(json['dose_number']) ?? 1,
+        administeredOn: readDate(json['administered_on']),
+        batchNumber: readText(json['batch_number']) ?? '',
+        manufacturer: readText(json['manufacturer']) ?? '',
+        route: readText(json['route']) ?? '',
+        site: readText(json['site']) ?? '',
+        nextDueOn: readDate(json['next_due_on']),
+        notes: readText(json['notes']) ?? '',
+      );
+
+  final int id;
+  final String vaccine;
+  final int doseNumber;
+  final DateTime? administeredOn;
+  final String batchNumber;
+  final String manufacturer;
+  final String route;
+  final String site;
+  final DateTime? nextDueOn;
+  final String notes;
+
+  /// Web `dueStatus`: "Overdue" before [today], "Due" otherwise, null when
+  /// no next dose is planned.
+  String? dueStatus(DateTime today) => nextDueOn == null
+      ? null
+      : nextDueOn!.isBefore(today)
+      ? 'Overdue'
+      : 'Due';
+}
+
+@immutable
+class DoseDraft {
+  const DoseDraft({
+    required this.vaccine,
+    required this.doseNumber,
+    required this.administeredOn,
+    this.batchNumber = '',
+    this.manufacturer = '',
+    this.route = '',
+    this.site = '',
+    this.nextDueOn,
+    this.notes = '',
+  });
+
+  final String vaccine;
+  final int doseNumber;
+  final DateTime administeredOn;
+  final String batchNumber;
+  final String manufacturer;
+  final String route;
+  final String site;
+  final DateTime? nextDueOn;
+  final String notes;
+
+  /// Web `payloadFromForm`; [patientId] only when recording a new dose.
+  Map<String, Object?> toJson({int? patientId}) => {
+    'patient': ?patientId,
+    'vaccine': vaccine.trim(),
+    'dose_number': doseNumber,
+    'administered_on': isoDay(administeredOn),
+    'batch_number': batchNumber.trim(),
+    'manufacturer': manufacturer.trim(),
+    'route': route,
+    'site': site.trim(),
+    'next_due_on': nextDueOn == null ? null : isoDay(nextDueOn!),
+    'notes': notes.trim(),
+  };
+
+  @override
+  String toString() => 'DoseDraft(<redacted>)';
+}
+
+/// Certificates, referrals and vaccinations of a patient (web consultation
+/// tabs "Certificates & referrals" and "Vaccinations").
 abstract interface class VisitDocumentsRepository {
   Future<List<MedicalCertificate>> certificates(int patientId);
   Future<MedicalCertificate> issueCertificate(CertificateDraft draft);
   Future<List<Referral>> referrals(int patientId);
   Future<Referral> refer(ReferralDraft draft);
   Future<Referral> setReferralStatus(int id, String status);
+
+  /// The patient's vaccination register (doctors and nurses write).
+  Future<List<ImmunizationDose>> immunizations(int patientId);
+  Future<ImmunizationDose> recordDose(int patientId, DoseDraft draft);
+
+  /// Corrects a recorded dose (audited on the server).
+  Future<ImmunizationDose> correctDose(int id, DoseDraft draft);
 }
 
 class ApiVisitDocumentsRepository implements VisitDocumentsRepository {
@@ -211,5 +313,30 @@ class ApiVisitDocumentsRepository implements VisitDocumentsRepository {
     'clinical/referrals/$id/',
     body: {'status': status},
     decode: (json) => Referral.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<List<ImmunizationDose>> immunizations(int patientId) async => [
+    for (final row in await getAllRows(
+      _api,
+      'clinical/immunizations/',
+      query: {'patient': patientId},
+    ))
+      ImmunizationDose.fromJson(row),
+  ];
+
+  @override
+  Future<ImmunizationDose> recordDose(int patientId, DoseDraft draft) =>
+      _api.post(
+        'clinical/immunizations/',
+        body: draft.toJson(patientId: patientId),
+        decode: (json) => ImmunizationDose.fromJson(asMap(json)),
+      );
+
+  @override
+  Future<ImmunizationDose> correctDose(int id, DoseDraft draft) => _api.patch(
+    'clinical/immunizations/$id/',
+    body: draft.toJson(),
+    decode: (json) => ImmunizationDose.fromJson(asMap(json)),
   );
 }

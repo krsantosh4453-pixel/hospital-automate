@@ -5,6 +5,8 @@ import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
 import 'package:hms_mobile/features/doctor/data/visit_documents.dart';
 import 'package:hms_mobile/features/doctors/data/directory_repository.dart';
 
+import 'package:hms_mobile/features/doctor/ui/immunizations_section.dart';
+
 import '../../support/test_app.dart';
 
 // Consultation "Certificates & referrals" (web VisitDocuments.jsx).
@@ -169,6 +171,85 @@ void main() {
 
     expect(repo.statusChanges.single, (5, 'Accepted'));
     expect(find.text('Referral marked accepted.'), findsOneWidget);
+  });
+
+  group('vaccinations (web VisitImmunizations)', () {
+    final day = DateUtils.dateOnly(DateTime.now());
+
+    testWidgets('recording a dose needs the vaccine, then saves it', (
+      tester,
+    ) async {
+      final repo = await openConsultation(tester);
+
+      await tapVisible(tester, find.byKey(const ValueKey('vac-record')));
+      await tapVisible(tester, find.byKey(const ValueKey('vac-save')));
+      expect(find.text('Name the vaccine.'), findsOneWidget);
+      expect(repo.recorded, isEmpty);
+
+      await typeInto(tester, 'vac-vaccine', 'Synthetic Hepatitis B');
+      await choose(tester, 'vac-route', 'Intramuscular');
+      await typeInto(tester, 'vac-site', 'Left deltoid');
+      await tapVisible(tester, find.byKey(const ValueKey('vac-save')));
+
+      final sent = repo.recorded.single;
+      expect(sent.vaccine, 'Synthetic Hepatitis B');
+      expect(sent.doseNumber, 1);
+      expect(sent.administeredOn, day);
+      expect(sent.toJson(patientId: 2)['route'], 'IM');
+      expect(find.text('Dose recorded.'), findsOneWidget);
+      expect(find.text('Synthetic Hepatitis B'), findsOneWidget);
+    });
+
+    testWidgets('doses show due or overdue; a dose is corrected', (
+      tester,
+    ) async {
+      final documents = FakeVisitDocumentsRepository()
+        ..doseRows = [
+          ImmunizationDose(
+            id: 7,
+            vaccine: 'Synthetic BCG',
+            administeredOn: day.subtract(const Duration(days: 60)),
+            nextDueOn: day.subtract(const Duration(days: 1)),
+          ),
+          ImmunizationDose(
+            id: 8,
+            vaccine: 'Synthetic Polio',
+            administeredOn: day,
+            nextDueOn: day.add(const Duration(days: 30)),
+          ),
+        ];
+      final repo = await openConsultation(tester, documents: documents);
+
+      expect(find.text('Overdue'), findsOneWidget);
+      expect(find.text('Due'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('dose-edit-7')));
+      expect(find.text('Correct dose'), findsOneWidget);
+      await typeInto(tester, 'vac-batch', 'SYN-42');
+      await tapVisible(tester, find.byKey(const ValueKey('vac-save')));
+
+      expect(repo.corrected.single.$1, 7);
+      expect(repo.corrected.single.$2.batchNumber, 'SYN-42');
+      expect(repo.corrected.single.$2.toJson().containsKey('patient'), isFalse);
+      expect(find.text('Dose corrected.'), findsOneWidget);
+    });
+
+    test('dose checks follow the web form', () {
+      DoseDraft dose({int number = 1, DateTime? next, String vaccine = 'X'}) =>
+          DoseDraft(
+            vaccine: vaccine,
+            doseNumber: number,
+            administeredOn: DateTime(2026, 11, 30),
+            nextDueOn: next,
+          );
+
+      expect(doseProblem(dose()), isNull);
+      expect(doseProblem(dose(vaccine: ' ')), DoseProblem.vaccineMissing);
+      expect(doseProblem(dose(number: 0)), DoseProblem.doseNumber);
+      expect(
+        doseProblem(dose(next: DateTime(2026, 11, 30))),
+        DoseProblem.nextNotAfter,
+      );
+    });
   });
 
   testWidgets('the section and its sheets lay out at the suite standards', (

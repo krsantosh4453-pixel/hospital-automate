@@ -13,6 +13,9 @@ class FakeVisitDocumentsRepository implements VisitDocumentsRepository {
   final List<CertificateDraft> issued = [];
   final List<ReferralDraft> referred = [];
   final List<(int, String)> statusChanges = [];
+  List<ImmunizationDose> doseRows = const [];
+  final List<DoseDraft> recorded = [];
+  final List<(int, DoseDraft)> corrected = [];
 
   @override
   Future<List<MedicalCertificate>> certificates(int patientId) async =>
@@ -71,4 +74,36 @@ class FakeVisitDocumentsRepository implements VisitDocumentsRepository {
     referralRows = [for (final r in referralRows) r.id == id ? updated : r];
     return updated;
   }
+
+  @override
+  Future<List<ImmunizationDose>> immunizations(int patientId) async => doseRows;
+
+  @override
+  Future<ImmunizationDose> recordDose(int patientId, DoseDraft draft) async {
+    recorded.add(draft);
+    if (writeError != null) throw writeError!;
+    final dose = _dose(90 + recorded.length, draft);
+    doseRows = [dose, ...doseRows];
+    return dose;
+  }
+
+  @override
+  Future<ImmunizationDose> correctDose(int id, DoseDraft draft) async {
+    corrected.add((id, draft));
+    if (writeError != null) throw writeError!;
+    final dose = _dose(id, draft);
+    doseRows = [for (final d in doseRows) d.id == id ? dose : d];
+    return dose;
+  }
+
+  ImmunizationDose _dose(int id, DoseDraft d) => ImmunizationDose(
+    id: id,
+    vaccine: d.vaccine,
+    doseNumber: d.doseNumber,
+    administeredOn: d.administeredOn,
+    route: d.route,
+    site: d.site,
+    batchNumber: d.batchNumber,
+    nextDueOn: d.nextDueOn,
+  );
 }
