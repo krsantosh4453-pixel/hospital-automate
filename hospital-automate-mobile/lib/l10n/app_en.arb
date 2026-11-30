@@ -2772,5 +2772,19 @@
   "soRemoveMessage": "This removes the record from the patient's visit.",
   "soStatusPending": "Pending",
   "soStatusCompleted": "Completed",
-  "soStatusCancelled": "Cancelled"
+  "soStatusCancelled": "Cancelled",
+  "aiAcceptSection": "Accept",
+  "aiRejectSection": "Reject",
+  "aiSectionAccepted": "Accepted",
+  "aiSectionRejected": "Rejected",
+  "aiSectionEdited": "Edited by Doctor",
+  "aiReviewHistory": "Review History",
+  "aiNoReviews": "No review actions recorded yet.",
+  "aiReviewLine": "{section} · by {doctor}",
+  "@aiReviewLine": {"placeholders": {"section": {"type": "String"}, "doctor": {"type": "String"}}},
+  "aiReviewAiValue": "AI value: {value}",
+  "@aiReviewAiValue": {"placeholders": {"value": {"type": "String"}}},
+  "aiReviewDoctorValue": "Doctor value: {value}",
+  "@aiReviewDoctorValue": {"placeholders": {"value": {"type": "String"}}},
+  "aiReviewRecorded": "Review recorded"
 }

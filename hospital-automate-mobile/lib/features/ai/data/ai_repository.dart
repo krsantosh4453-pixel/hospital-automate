@@ -58,6 +58,18 @@ abstract interface class AiRepository {
   /// Writes the clinical note; returns its id.
   Future<int?> approve(int draftId);
   Future<ScribeDraft> reject(int draftId, {String notes});
+
+  /// Records that the doctor accepted or rejected [section] of the draft
+  /// (web AI scribe section review; the draft itself does not change).
+  Future<void> markSection(
+    int draftId, {
+    required DraftSection section,
+    required bool accepted,
+    required Object aiValue,
+  });
+
+  /// The doctor's review actions on the draft, for the review history.
+  Future<List<DraftReview>> reviews(int draftId);
 }
 
 class ApiAiRepository implements AiRepository {
@@ -245,4 +257,30 @@ class ApiAiRepository implements AiRepository {
     body: {'notes': notes},
     decode: (json) => ScribeDraft.fromJson(asMap(json)),
   );
+
+  @override
+  Future<void> markSection(
+    int draftId, {
+    required DraftSection section,
+    required bool accepted,
+    required Object aiValue,
+  }) => _api.post(
+    '$_drafts$draftId/review/',
+    body: {
+      'action': accepted ? ReviewAction.accepted : ReviewAction.rejected,
+      'section': section.key,
+      'ai_value': aiValue,
+    },
+    decode: (_) {},
+  );
+
+  @override
+  Future<List<DraftReview>> reviews(int draftId) async => [
+    for (final row in await getAllRows(
+      _api,
+      'ai/reviews/',
+      query: {'draft': draftId},
+    ))
+      DraftReview.fromJson(row),
+  ];
 }

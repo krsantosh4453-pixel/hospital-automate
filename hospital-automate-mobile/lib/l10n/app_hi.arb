@@ -1971,5 +1971,16 @@
   "soRemoveMessage": "यह रिकॉर्ड मरीज़ की विज़िट से हट जाएगा।",
   "soStatusPending": "लंबित",
   "soStatusCompleted": "पूरा",
-  "soStatusCancelled": "रद्द"
+  "soStatusCancelled": "रद्द",
+  "aiAcceptSection": "स्वीकार करें",
+  "aiRejectSection": "अस्वीकार करें",
+  "aiSectionAccepted": "स्वीकार किया",
+  "aiSectionRejected": "अस्वीकार किया",
+  "aiSectionEdited": "डॉक्टर द्वारा बदला गया",
+  "aiReviewHistory": "समीक्षा इतिहास",
+  "aiNoReviews": "अभी कोई समीक्षा दर्ज नहीं।",
+  "aiReviewLine": "{section} · {doctor} द्वारा",
+  "aiReviewAiValue": "AI मान: {value}",
+  "aiReviewDoctorValue": "डॉक्टर का मान: {value}",
+  "aiReviewRecorded": "समीक्षा दर्ज हो गई"
 }

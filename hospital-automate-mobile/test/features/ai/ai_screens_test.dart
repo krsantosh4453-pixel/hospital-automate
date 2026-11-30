@@ -183,6 +183,42 @@ void main() {
     expect(find.byKey(const Key('approve-draft')), findsNothing);
   });
 
+  testWidgets('sections are accepted or rejected and kept in the history', (
+    tester,
+  ) async {
+    final env = await pumpAi(tester, '/ai-scribe/visits/5');
+
+    await tapKey(tester, 'scribe-consent');
+    await tapKey(tester, 'start-recording');
+    await tapKey(tester, 'stop-recording');
+    await tapKey(tester, 'transcribe');
+    await tapKey(tester, 'generate-draft');
+    expect(find.text('No review actions recorded yet.'), findsOneWidget);
+
+    await tapKey(tester, 'accept-plan');
+    expect(env.ai.calls, contains('accept:plan'));
+    await tapKey(tester, 'reject-summary');
+    expect(env.ai.calls, contains('reject:summary'));
+
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('section-plan')),
+        matching: find.text('Accepted'),
+      ),
+      findsOneWidget,
+    );
+    final history = find.byKey(const Key('scribe-reviews'));
+    expect(
+      find.descendant(of: history, matching: find.text('Accepted')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: history, matching: find.text('Rejected')),
+      findsOneWidget,
+    );
+    expect(find.text('Review recorded'), findsWidgets);
+  });
+
   testWidgets('a queued draft shows progress, then appears by itself', (
     tester,
   ) async {

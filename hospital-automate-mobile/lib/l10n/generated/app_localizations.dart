@@ -11934,6 +11934,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancelled'**
   String get soStatusCancelled;
+
+  /// No description provided for @aiAcceptSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get aiAcceptSection;
+
+  /// No description provided for @aiRejectSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get aiRejectSection;
+
+  /// No description provided for @aiSectionAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get aiSectionAccepted;
+
+  /// No description provided for @aiSectionRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get aiSectionRejected;
+
+  /// No description provided for @aiSectionEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited by Doctor'**
+  String get aiSectionEdited;
+
+  /// No description provided for @aiReviewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Review History'**
+  String get aiReviewHistory;
+
+  /// No description provided for @aiNoReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No review actions recorded yet.'**
+  String get aiNoReviews;
+
+  /// No description provided for @aiReviewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{section} · by {doctor}'**
+  String aiReviewLine(String section, String doctor);
+
+  /// No description provided for @aiReviewAiValue.
+  ///
+  /// In en, this message translates to:
+  /// **'AI value: {value}'**
+  String aiReviewAiValue(String value);
+
+  /// No description provided for @aiReviewDoctorValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor value: {value}'**
+  String aiReviewDoctorValue(String value);
+
+  /// No description provided for @aiReviewRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Review recorded'**
+  String get aiReviewRecorded;
 }
 
 class _AppLocalizationsDelegate

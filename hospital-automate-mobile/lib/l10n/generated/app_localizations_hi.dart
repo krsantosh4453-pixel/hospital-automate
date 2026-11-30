@@ -6635,4 +6635,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get soStatusCancelled => 'रद्द';
+
+  @override
+  String get aiAcceptSection => 'स्वीकार करें';
+
+  @override
+  String get aiRejectSection => 'अस्वीकार करें';
+
+  @override
+  String get aiSectionAccepted => 'स्वीकार किया';
+
+  @override
+  String get aiSectionRejected => 'अस्वीकार किया';
+
+  @override
+  String get aiSectionEdited => 'डॉक्टर द्वारा बदला गया';
+
+  @override
+  String get aiReviewHistory => 'समीक्षा इतिहास';
+
+  @override
+  String get aiNoReviews => 'अभी कोई समीक्षा दर्ज नहीं।';
+
+  @override
+  String aiReviewLine(String section, String doctor) {
+    return '$section · $doctor द्वारा';
+  }
+
+  @override
+  String aiReviewAiValue(String value) {
+    return 'AI मान: $value';
+  }
+
+  @override
+  String aiReviewDoctorValue(String value) {
+    return 'डॉक्टर का मान: $value';
+  }
+
+  @override
+  String get aiReviewRecorded => 'समीक्षा दर्ज हो गई';
 }

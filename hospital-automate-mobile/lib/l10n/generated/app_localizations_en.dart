@@ -6657,4 +6657,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get soStatusCancelled => 'Cancelled';
+
+  @override
+  String get aiAcceptSection => 'Accept';
+
+  @override
+  String get aiRejectSection => 'Reject';
+
+  @override
+  String get aiSectionAccepted => 'Accepted';
+
+  @override
+  String get aiSectionRejected => 'Rejected';
+
+  @override
+  String get aiSectionEdited => 'Edited by Doctor';
+
+  @override
+  String get aiReviewHistory => 'Review History';
+
+  @override
+  String get aiNoReviews => 'No review actions recorded yet.';
+
+  @override
+  String aiReviewLine(String section, String doctor) {
+    return '$section · by $doctor';
+  }
+
+  @override
+  String aiReviewAiValue(String value) {
+    return 'AI value: $value';
+  }
+
+  @override
+  String aiReviewDoctorValue(String value) {
+    return 'Doctor value: $value';
+  }
+
+  @override
+  String get aiReviewRecorded => 'Review recorded';
 }
