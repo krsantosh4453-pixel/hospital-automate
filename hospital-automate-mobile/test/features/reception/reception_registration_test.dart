@@ -6,6 +6,7 @@ import 'package:hms_mobile/features/patient/data/appointment_models.dart';
 import 'package:hms_mobile/features/patient/data/record_models.dart';
 
 import '../../support/fake_reception_repository.dart';
+import '../../support/role_permissions.dart';
 import '../../support/test_app.dart';
 
 // BUG-01 / BUG-04, synthetic data only.
@@ -20,7 +21,10 @@ Future<FakeReceptionRepository> pumpReception(
   await pumpApp(
     tester,
     testServices(
-      session: staffSession(role: 'Receptionist'),
+      session: staffSession(
+        role: 'Receptionist',
+        permissions: receptionistPermissions,
+      ),
       doctor: doctor ?? FakeDoctorRepository(),
       reception: repo,
     ),
@@ -332,7 +336,10 @@ void main() {
           await pumpApp(
             tester,
             testServices(
-              session: staffSession(role: 'Receptionist'),
+              session: staffSession(
+                role: 'Receptionist',
+                permissions: receptionistPermissions,
+              ),
               doctor: FakeDoctorRepository(
                 tokens: [token(31, 'Waiting')],
                 appointmentRows: [booked(21, 'Synthetic Booked')],

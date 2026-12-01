@@ -13,8 +13,11 @@ import '../features/emergency/data/emergency_repository.dart';
 import '../features/hospital/data/hospital_repository.dart';
 import '../features/billing/data/billing_extras.dart';
 import '../features/bloodbank/data/blood_bank_repository.dart';
+import '../features/emergency/data/er_care_repository.dart';
 import '../features/inventory/data/inventory_repository.dart';
+import '../features/ipd/data/ipd_beds_repository.dart';
 import '../features/reports/data/reports_repository.dart';
+import '../features/patient/data/consent_repository.dart';
 import '../features/services/data/hospital_services_repository.dart';
 import '../features/ipd/data/clinical_work_repository.dart';
 import '../features/ipd/data/ipd_repository.dart';
@@ -66,6 +69,9 @@ class AppServices {
     this.bloodBankOverride,
     this.hospitalServicesOverride,
     this.reportsOverride,
+    this.consentOverride,
+    this.erCareOverride,
+    this.ipdBedsOverride,
   });
 
   final ApiConfig config;
@@ -194,6 +200,24 @@ class AppServices {
 
   /// The Reports page figures (web reports.jsx).
   ReportsRepository get reports => reportsOverride ?? ApiReportsRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [consent]).
+  final ConsentRepository? consentOverride;
+
+  /// The patient portal's Consent page (web PatientConsent.jsx).
+  ConsentRepository get consent => consentOverride ?? ApiConsentRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [erCare]).
+  final ErCareRepository? erCareOverride;
+
+  /// ER orders, medicines and the charge slip.
+  ErCareRepository get erCare => erCareOverride ?? ApiErCareRepository(api);
+
+  /// Tests pass a fake here; the app uses the API (see [ipdBeds]).
+  final IpdBedsRepository? ipdBedsOverride;
+
+  /// Releasing an admission's bed.
+  IpdBedsRepository get ipdBeds => ipdBedsOverride ?? ApiIpdBedsRepository(api);
 
   /// Tests pass a fake microphone here.
   final ScribeRecorder Function()? scribeRecorderFactory;

@@ -123,8 +123,15 @@ void main() {
       final entered = await lab.order(orderId);
       expect(entered.status, LabStatus.resultEntered);
       expect(entered.result!.isVerified, isFalse); // not approved by entry
+      // Four-eyes rule: whoever entered a result may not verify it.
+      await expectLater(
+        lab.advance(orderId, LabStep.verify),
+        _apiError(ApiErrorKind.forbidden),
+      );
+      await signIn('demo.admin', 'Admin');
       await lab.advance(orderId, LabStep.verify);
       await lab.advance(orderId, LabStep.release);
+      await signIn('demo.lab', 'Lab Staff');
 
       final done = await lab.order(orderId);
       expect(done.status, LabStatus.released);

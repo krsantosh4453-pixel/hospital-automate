@@ -15826,6 +15826,774 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing to show'**
   String get rpNone;
+
+  /// No description provided for @ercAddOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add order'**
+  String get ercAddOrder;
+
+  /// No description provided for @ercOrderType.
+  ///
+  /// In en, this message translates to:
+  /// **'Order type'**
+  String get ercOrderType;
+
+  /// No description provided for @ercOrderLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab investigation'**
+  String get ercOrderLab;
+
+  /// No description provided for @ercOrderImaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging'**
+  String get ercOrderImaging;
+
+  /// No description provided for @ercOrderMedication.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication'**
+  String get ercOrderMedication;
+
+  /// No description provided for @ercOrderProcedure.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedure'**
+  String get ercOrderProcedure;
+
+  /// No description provided for @ercOrderConsult.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialist consultation'**
+  String get ercOrderConsult;
+
+  /// No description provided for @ercDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get ercDescription;
+
+  /// No description provided for @ercOrderedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered by'**
+  String get ercOrderedBy;
+
+  /// No description provided for @ercNotSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get ercNotSpecified;
+
+  /// No description provided for @ercOrderAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Order added'**
+  String get ercOrderAdded;
+
+  /// No description provided for @ercPrescribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribe medicine'**
+  String get ercPrescribe;
+
+  /// No description provided for @ercMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get ercMedicine;
+
+  /// No description provided for @ercDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose'**
+  String get ercDose;
+
+  /// No description provided for @ercRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get ercRoute;
+
+  /// No description provided for @ercFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get ercFrequency;
+
+  /// No description provided for @ercFrequencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Q8H, BID'**
+  String get ercFrequencyHint;
+
+  /// No description provided for @ercDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get ercDuration;
+
+  /// No description provided for @ercDurationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 5 days'**
+  String get ercDurationHint;
+
+  /// No description provided for @ercPrescribedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribed by'**
+  String get ercPrescribedBy;
+
+  /// No description provided for @ercPrescribeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribe'**
+  String get ercPrescribeAction;
+
+  /// No description provided for @ercMedPrescribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication prescribed'**
+  String get ercMedPrescribed;
+
+  /// No description provided for @ercNeedOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the order description.'**
+  String get ercNeedOrder;
+
+  /// No description provided for @ercNeedMed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the medicine, dose and frequency.'**
+  String get ercNeedMed;
+
+  /// No description provided for @ercGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Received and given'**
+  String get ercGive;
+
+  /// No description provided for @ercGivenNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked as received and given.'**
+  String ercGivenNotice(String name);
+
+  /// No description provided for @ercChargeSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'ER charge slip'**
+  String get ercChargeSlip;
+
+  /// No description provided for @ercNothingCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing charged yet'**
+  String get ercNothingCharged;
+
+  /// No description provided for @ercPricesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are applied when the bill is made in Billing.'**
+  String get ercPricesNote;
+
+  /// No description provided for @ercOrderButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get ercOrderButton;
+
+  /// No description provided for @ipdReleaseBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Release bed'**
+  String get ipdReleaseBed;
+
+  /// No description provided for @ipdReleaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Release bed?'**
+  String get ipdReleaseTitle;
+
+  /// No description provided for @ipdReleaseMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Release {bed} held by {patient}?'**
+  String ipdReleaseMsg(String bed, String patient);
+
+  /// No description provided for @ipdBedReleasedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed released'**
+  String get ipdBedReleasedNotice;
+
+  /// No description provided for @consultationIntroHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits at this hospital. Open one to see its vitals, notes, diagnoses, prescriptions and orders.'**
+  String get consultationIntroHospital;
+
+  /// No description provided for @visitSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient or visit #'**
+  String get visitSearchHint;
+
+  /// No description provided for @visitsAtHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} at this hospital'**
+  String visitsAtHospital(String count);
+
+  /// No description provided for @noVisitMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No visit matches'**
+  String get noVisitMatches;
+
+  /// No description provided for @prescriptionsIntroHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions at this hospital. Doctors write them in a consultation.'**
+  String get prescriptionsIntroHospital;
+
+  /// No description provided for @csTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent and sharing'**
+  String get csTitle;
+
+  /// No description provided for @csIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and sign consent forms, and control who can see your records.'**
+  String get csIntro;
+
+  /// No description provided for @csLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your consent information.'**
+  String get csLoadFailed;
+
+  /// No description provided for @csNoForms.
+  ///
+  /// In en, this message translates to:
+  /// **'No consent forms available'**
+  String get csNoForms;
+
+  /// No description provided for @csNoFormsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any pending consent forms at the moment.'**
+  String get csNoFormsHint;
+
+  /// No description provided for @csVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String csVersion(String version);
+
+  /// No description provided for @csRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get csRequired;
+
+  /// No description provided for @csSignedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed on {date}'**
+  String csSignedOn(String date);
+
+  /// No description provided for @csNotSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Signed'**
+  String get csNotSigned;
+
+  /// No description provided for @csReviewSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & Sign'**
+  String get csReviewSign;
+
+  /// No description provided for @csWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get csWithdraw;
+
+  /// No description provided for @csSignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by {who}'**
+  String csSignedBy(String who);
+
+  /// No description provided for @csSignedByPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get csSignedByPatient;
+
+  /// No description provided for @csSignedByProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'proxy ({relationship})'**
+  String csSignedByProxy(String relationship);
+
+  /// No description provided for @csSignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Consent Form: {name}'**
+  String csSignTitle(String name);
+
+  /// No description provided for @csWithdrawLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}. You can withdraw this consent later on this page.'**
+  String csWithdrawLater(String version);
+
+  /// No description provided for @csSignatureLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your full name to provide your electronic signature'**
+  String get csSignatureLabel;
+
+  /// No description provided for @csSignaturePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get csSignaturePlaceholder;
+
+  /// No description provided for @csAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and understood this consent form and agree to its terms.'**
+  String get csAgree;
+
+  /// No description provided for @csSignDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Document'**
+  String get csSignDocument;
+
+  /// No description provided for @csSignedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed: {name}'**
+  String csSignedNotice(String name);
+
+  /// No description provided for @csWithdrawAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your consent for \"{name}\"?'**
+  String csWithdrawAsk(String name);
+
+  /// No description provided for @csWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent withdrawn: {name}'**
+  String csWithdrawn(String name);
+
+  /// No description provided for @csShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share My Records'**
+  String get csShareTitle;
+
+  /// No description provided for @csShareIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Let another hospital see selected records from this hospital until a date you choose. Every time they open your records it is logged here.'**
+  String get csShareIntro;
+
+  /// No description provided for @csShareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with hospital'**
+  String get csShareWith;
+
+  /// No description provided for @csSelectHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a hospital'**
+  String get csSelectHospital;
+
+  /// No description provided for @csAccessEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Access ends on {date}'**
+  String csAccessEnds(String date);
+
+  /// No description provided for @csRecordsToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Records to share'**
+  String get csRecordsToShare;
+
+  /// No description provided for @csScopeVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit history'**
+  String get csScopeVisits;
+
+  /// No description provided for @csScopeDiagnoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnoses'**
+  String get csScopeDiagnoses;
+
+  /// No description provided for @csScopePrescriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions'**
+  String get csScopePrescriptions;
+
+  /// No description provided for @csScopeLabResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Released lab results'**
+  String get csScopeLabResults;
+
+  /// No description provided for @csScopeDischarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge summaries'**
+  String get csScopeDischarge;
+
+  /// No description provided for @csScopeAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get csScopeAllergies;
+
+  /// No description provided for @csReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get csReason;
+
+  /// No description provided for @csReasonPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Second opinion with cardiologist'**
+  String get csReasonPlaceholder;
+
+  /// No description provided for @csShareRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Records'**
+  String get csShareRecords;
+
+  /// No description provided for @csShareMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a hospital, at least one record type, and the reason for sharing.'**
+  String get csShareMissing;
+
+  /// No description provided for @csShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Records shared. You can stop sharing at any time.'**
+  String get csShared;
+
+  /// No description provided for @csNoShares.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not sharing records with any hospital.'**
+  String get csNoShares;
+
+  /// No description provided for @csShareActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get csShareActive;
+
+  /// No description provided for @csShareStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get csShareStopped;
+
+  /// No description provided for @csShareExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get csShareExpired;
+
+  /// No description provided for @csShareLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} · until {date} · opened {count} time(s)'**
+  String csShareLine(String scope, String date, String count);
+
+  /// No description provided for @csStopSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Sharing'**
+  String get csStopSharing;
+
+  /// No description provided for @csStopAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing with {hospital}? They will lose access immediately.'**
+  String csStopAsk(String hospital);
+
+  /// No description provided for @csStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing with {hospital} stopped.'**
+  String csStopped(String hospital);
+
+  /// No description provided for @csContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How we may contact you'**
+  String get csContactTitle;
+
+  /// No description provided for @csContactIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and updates from this hospital. You can change this at any time.'**
+  String get csContactIntro;
+
+  /// No description provided for @csContactNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages inside this portal are always shown. Text, WhatsApp and calls are sent only once the hospital has them set up.'**
+  String get csContactNote;
+
+  /// No description provided for @csChannelSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Text message (SMS)'**
+  String get csChannelSms;
+
+  /// No description provided for @csChannelWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get csChannelWhatsapp;
+
+  /// No description provided for @csChannelVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated voice call'**
+  String get csChannelVoice;
+
+  /// No description provided for @csChannelEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get csChannelEmail;
+
+  /// No description provided for @csContactLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your contact choices.'**
+  String get csContactLoadFailed;
+
+  /// No description provided for @csRightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data rights'**
+  String get csRightsTitle;
+
+  /// No description provided for @csRightsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a summary of your data, a correction or erasure, or raise a complaint.'**
+  String get csRightsIntro;
+
+  /// No description provided for @csOfficer.
+  ///
+  /// In en, this message translates to:
+  /// **'Grievance officer: {name}'**
+  String csOfficer(String name);
+
+  /// No description provided for @csNoOfficer.
+  ///
+  /// In en, this message translates to:
+  /// **'This hospital has not named a grievance officer yet; ask at the front desk.'**
+  String get csNoOfficer;
+
+  /// No description provided for @csAnswersWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers within {days} days.'**
+  String csAnswersWithin(String days);
+
+  /// No description provided for @csAskingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'What you are asking for'**
+  String get csAskingFor;
+
+  /// No description provided for @csDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get csDetails;
+
+  /// No description provided for @csDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should change, or what the complaint is about.'**
+  String get csDetailsHint;
+
+  /// No description provided for @csSendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get csSendRequest;
+
+  /// No description provided for @csRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The hospital will answer by {date}.'**
+  String csRequestSent(String date);
+
+  /// No description provided for @csRightsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data requests could not be loaded.'**
+  String get csRightsLoadFailed;
+
+  /// No description provided for @csRequestNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was not sent.'**
+  String get csRequestNotSent;
+
+  /// No description provided for @csStatusReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get csStatusReceived;
+
+  /// No description provided for @csStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get csStatusInProgress;
+
+  /// No description provided for @csStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get csStatusCompleted;
+
+  /// No description provided for @csStatusRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get csStatusRefused;
+
+  /// No description provided for @csOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get csOverdue;
+
+  /// No description provided for @csFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family access'**
+  String get csFamilyTitle;
+
+  /// No description provided for @csFamilyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Let a family member or caregiver view your appointments, prescriptions, lab reports and bills. They sign in with an OTP on their own mobile and cannot change anything.'**
+  String get csFamilyIntro;
+
+  /// No description provided for @csFamilyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get csFamilyName;
+
+  /// No description provided for @csFamilyRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get csFamilyRelationship;
+
+  /// No description provided for @csFamilyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Their mobile number'**
+  String get csFamilyPhone;
+
+  /// No description provided for @csFamilyNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Ravi Kumar'**
+  String get csFamilyNamePlaceholder;
+
+  /// No description provided for @csFamilyRelationshipPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Son'**
+  String get csFamilyRelationshipPlaceholder;
+
+  /// No description provided for @csFamilyPhonePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'10-digit number'**
+  String get csFamilyPhonePlaceholder;
+
+  /// No description provided for @csGiveAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Give access'**
+  String get csGiveAccess;
+
+  /// No description provided for @csNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'No family member has access to your records.'**
+  String get csNoFamily;
+
+  /// No description provided for @csRemoveAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove access'**
+  String get csRemoveAccess;
+
+  /// No description provided for @csFamilyPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the family member\'s 10-digit mobile number.'**
+  String get csFamilyPhoneInvalid;
+
+  /// No description provided for @csFamilyGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can now sign in with +91 {phone} and view your records.'**
+  String csFamilyGranted(String name, String phone);
+
+  /// No description provided for @csFamilyRemoveAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will lose access to your records immediately.'**
+  String csFamilyRemoveAsk(String name);
+
+  /// No description provided for @csFamilyRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} no longer has access.'**
+  String csFamilyRemoved(String name);
+
+  /// No description provided for @csFamilyViewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Family members can view this page but not sign, share or manage access.'**
+  String get csFamilyViewOnly;
 }
 
 class _AppLocalizationsDelegate

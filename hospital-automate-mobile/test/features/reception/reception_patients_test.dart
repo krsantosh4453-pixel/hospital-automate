@@ -5,6 +5,7 @@ import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
 import 'package:hms_mobile/features/reception/data/patient_record.dart';
 
 import '../../support/fake_reception_repository.dart';
+import '../../support/role_permissions.dart';
 import '../../support/test_app.dart';
 
 // The front desk's /patients, web parity (src/pages/Patients.jsx).
@@ -46,7 +47,9 @@ FakeReceptionRepository desk() => FakeReceptionRepository()
 
 SessionState deskSession({bool canEdit = true}) => staffSession(
   role: 'Receptionist',
-  permissions: {...allViewPermissions, if (canEdit) 'Patients.Edit'},
+  permissions: canEdit
+      ? receptionistPermissions
+      : receptionistPermissions.difference({'Patients.Edit'}),
 );
 
 Future<FakeReceptionRepository> openPatients(
@@ -151,13 +154,16 @@ void main() {
     expect(find.text('Patient updated successfully.'), findsOneWidget);
   });
 
-  testWidgets('without Patients.Edit there is no Edit', (tester) async {
+  testWidgets('without Patients.Edit there is no Edit or Remove', (
+    tester,
+  ) async {
     await openPatients(tester, canEdit: false);
 
     await tapVisible(tester, find.text('Synthetic Asha'));
 
     expect(find.byKey(const ValueKey('patient-edit')), findsNothing);
-    expect(find.byKey(const ValueKey('patient-remove')), findsOneWidget);
+    expect(find.byKey(const ValueKey('patient-remove')), findsNothing);
+    expect(find.byKey(const ValueKey('patient-close')), findsOneWidget);
   });
 
   testWidgets('removing needs a reason and the patient\'s name', (

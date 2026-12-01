@@ -138,7 +138,8 @@ class _DoctorsDirectoryScreenState extends State<DoctorsDirectoryScreen> {
           title: t.navDoctors,
           description: t.drIntro(session.activeHospital?.name ?? ''),
           actions: [
-            if (session.canView('Prescriptions'))
+            // Only a role that may write prescriptions (the Admin reads them).
+            if (session.can('Prescriptions', 'Add'))
               HmsButton(
                 label: t.drWritePrescription,
                 icon: LucideIcons.fileText,

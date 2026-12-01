@@ -5,6 +5,7 @@ import 'package:hms_mobile/features/emergency/data/emergency_models.dart';
 import 'package:hms_mobile/features/patient/data/appointment_models.dart';
 
 import '../../support/fake_reception_repository.dart';
+import '../../support/role_permissions.dart';
 import '../../support/test_app.dart';
 
 // The front desk's /appointments, web parity (src/pages/Appointments.jsx).
@@ -50,7 +51,10 @@ Future<FakeReceptionRepository> openAppointments(
   await pumpApp(
     tester,
     testServices(
-      session: staffSession(role: 'Receptionist'),
+      session: staffSession(
+        role: 'Receptionist',
+        permissions: receptionistPermissions,
+      ),
       doctor: FakeDoctorRepository(appointmentRows: rows, patients: patients),
       reception: repo,
     ),

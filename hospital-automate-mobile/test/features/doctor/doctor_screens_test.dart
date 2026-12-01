@@ -148,19 +148,21 @@ void main() {
   });
 
   group('role protection', () {
-    testWidgets('other staff keep the placeholder at the doctor paths', (
+    testWidgets('other staff get the board, not the placeholder', (
       tester,
     ) async {
-      await pumpDoctor(
-        tester,
-        '/queue',
-        // The front desk has its own read-only board here now (BUG-01,
-        // test/features/reception); a nurse still gets the placeholder.
-        session: doctorSession(role: 'Nurse'),
-      );
+      // A role that may only view the queue gets the board without moves
+      // (test/features/doctor/cross_role_pages_test.dart covers the rest).
+      await pumpDoctor(tester, '/queue', session: doctorSession(role: 'Nurse'));
 
-      expect(find.text('Now serving (0)'), findsNothing);
-      expect(find.textContaining('mobile'), findsWidgets);
+      expect(find.textContaining('not in the mobile app'), findsNothing);
+      expect(
+        find.text(
+          "Today's queue at this hospital. Doctors call and see patients "
+          'from their own queue.',
+        ),
+        findsOneWidget,
+      );
     });
 
     test('patients and visitors cannot reach doctor pages', () {

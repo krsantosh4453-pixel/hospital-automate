@@ -313,16 +313,21 @@ class _ReceptionPatientsScreenState extends State<ReceptionPatientsScreen> {
   @override
   Widget build(BuildContext context) {
     final t = context.l10n;
+    // Registering and linking need Patients.Add (front desk, Admin); the
+    // server refuses them to the others.
+    final canAdd = AppScope.read(context).session.state.can('Patients', 'Add');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PageHeader(title: t.navPatients, description: t.receptionPatientsIntro),
         const SizedBox(height: AppSpacing.x4),
         _searchCard(t),
-        const SizedBox(height: AppSpacing.x4),
-        _registerCard(t),
-        const SizedBox(height: AppSpacing.x4),
-        _linkCard(t),
+        if (canAdd) ...[
+          const SizedBox(height: AppSpacing.x4),
+          _registerCard(t),
+          const SizedBox(height: AppSpacing.x4),
+          _linkCard(t),
+        ],
       ],
     );
   }

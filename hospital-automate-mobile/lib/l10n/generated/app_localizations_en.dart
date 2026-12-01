@@ -8855,4 +8855,449 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rpNone => 'Nothing to show';
+
+  @override
+  String get ercAddOrder => 'Add order';
+
+  @override
+  String get ercOrderType => 'Order type';
+
+  @override
+  String get ercOrderLab => 'Lab investigation';
+
+  @override
+  String get ercOrderImaging => 'Imaging';
+
+  @override
+  String get ercOrderMedication => 'Medication';
+
+  @override
+  String get ercOrderProcedure => 'Procedure';
+
+  @override
+  String get ercOrderConsult => 'Specialist consultation';
+
+  @override
+  String get ercDescription => 'Description';
+
+  @override
+  String get ercOrderedBy => 'Ordered by';
+
+  @override
+  String get ercNotSpecified => 'Not specified';
+
+  @override
+  String get ercOrderAdded => 'Order added';
+
+  @override
+  String get ercPrescribe => 'Prescribe medicine';
+
+  @override
+  String get ercMedicine => 'Medicine';
+
+  @override
+  String get ercDose => 'Dose';
+
+  @override
+  String get ercRoute => 'Route';
+
+  @override
+  String get ercFrequency => 'Frequency';
+
+  @override
+  String get ercFrequencyHint => 'e.g. Q8H, BID';
+
+  @override
+  String get ercDuration => 'Duration';
+
+  @override
+  String get ercDurationHint => 'e.g. 5 days';
+
+  @override
+  String get ercPrescribedBy => 'Prescribed by';
+
+  @override
+  String get ercPrescribeAction => 'Prescribe';
+
+  @override
+  String get ercMedPrescribed => 'Medication prescribed';
+
+  @override
+  String get ercNeedOrder => 'Enter the order description.';
+
+  @override
+  String get ercNeedMed => 'Enter the medicine, dose and frequency.';
+
+  @override
+  String get ercGive => 'Received and given';
+
+  @override
+  String ercGivenNotice(String name) {
+    return '$name marked as received and given.';
+  }
+
+  @override
+  String get ercChargeSlip => 'ER charge slip';
+
+  @override
+  String get ercNothingCharged => 'Nothing charged yet';
+
+  @override
+  String get ercPricesNote =>
+      'Prices are applied when the bill is made in Billing.';
+
+  @override
+  String get ercOrderButton => 'Order';
+
+  @override
+  String get ipdReleaseBed => 'Release bed';
+
+  @override
+  String get ipdReleaseTitle => 'Release bed?';
+
+  @override
+  String ipdReleaseMsg(String bed, String patient) {
+    return 'Release $bed held by $patient?';
+  }
+
+  @override
+  String get ipdBedReleasedNotice => 'Bed released';
+
+  @override
+  String get consultationIntroHospital =>
+      'Visits at this hospital. Open one to see its vitals, notes, diagnoses, prescriptions and orders.';
+
+  @override
+  String get visitSearchHint => 'Patient or visit #';
+
+  @override
+  String visitsAtHospital(String count) {
+    return '$count at this hospital';
+  }
+
+  @override
+  String get noVisitMatches => 'No visit matches';
+
+  @override
+  String get prescriptionsIntroHospital =>
+      'Prescriptions at this hospital. Doctors write them in a consultation.';
+
+  @override
+  String get csTitle => 'Consent and sharing';
+
+  @override
+  String get csIntro =>
+      'Review and sign consent forms, and control who can see your records.';
+
+  @override
+  String get csLoadFailed => 'Could not load your consent information.';
+
+  @override
+  String get csNoForms => 'No consent forms available';
+
+  @override
+  String get csNoFormsHint =>
+      'You don\'t have any pending consent forms at the moment.';
+
+  @override
+  String csVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get csRequired => 'Required';
+
+  @override
+  String csSignedOn(String date) {
+    return 'Signed on $date';
+  }
+
+  @override
+  String get csNotSigned => 'Not Signed';
+
+  @override
+  String get csReviewSign => 'Review & Sign';
+
+  @override
+  String get csWithdraw => 'Withdraw';
+
+  @override
+  String csSignedBy(String who) {
+    return 'Signed by $who';
+  }
+
+  @override
+  String get csSignedByPatient => 'Patient';
+
+  @override
+  String csSignedByProxy(String relationship) {
+    return 'proxy ($relationship)';
+  }
+
+  @override
+  String csSignTitle(String name) {
+    return 'Sign Consent Form: $name';
+  }
+
+  @override
+  String csWithdrawLater(String version) {
+    return 'Version $version. You can withdraw this consent later on this page.';
+  }
+
+  @override
+  String get csSignatureLabel =>
+      'Type your full name to provide your electronic signature';
+
+  @override
+  String get csSignaturePlaceholder => 'Enter your full name';
+
+  @override
+  String get csAgree =>
+      'I have read and understood this consent form and agree to its terms.';
+
+  @override
+  String get csSignDocument => 'Sign Document';
+
+  @override
+  String csSignedNotice(String name) {
+    return 'Signed: $name';
+  }
+
+  @override
+  String csWithdrawAsk(String name) {
+    return 'Withdraw your consent for \"$name\"?';
+  }
+
+  @override
+  String csWithdrawn(String name) {
+    return 'Consent withdrawn: $name';
+  }
+
+  @override
+  String get csShareTitle => 'Share My Records';
+
+  @override
+  String get csShareIntro =>
+      'Let another hospital see selected records from this hospital until a date you choose. Every time they open your records it is logged here.';
+
+  @override
+  String get csShareWith => 'Share with hospital';
+
+  @override
+  String get csSelectHospital => 'Select a hospital';
+
+  @override
+  String csAccessEnds(String date) {
+    return 'Access ends on $date';
+  }
+
+  @override
+  String get csRecordsToShare => 'Records to share';
+
+  @override
+  String get csScopeVisits => 'Visit history';
+
+  @override
+  String get csScopeDiagnoses => 'Diagnoses';
+
+  @override
+  String get csScopePrescriptions => 'Prescriptions';
+
+  @override
+  String get csScopeLabResults => 'Released lab results';
+
+  @override
+  String get csScopeDischarge => 'Discharge summaries';
+
+  @override
+  String get csScopeAllergies => 'Allergies';
+
+  @override
+  String get csReason => 'Reason';
+
+  @override
+  String get csReasonPlaceholder => 'e.g. Second opinion with cardiologist';
+
+  @override
+  String get csShareRecords => 'Share Records';
+
+  @override
+  String get csShareMissing =>
+      'Choose a hospital, at least one record type, and the reason for sharing.';
+
+  @override
+  String get csShared => 'Records shared. You can stop sharing at any time.';
+
+  @override
+  String get csNoShares => 'You are not sharing records with any hospital.';
+
+  @override
+  String get csShareActive => 'Active';
+
+  @override
+  String get csShareStopped => 'Stopped';
+
+  @override
+  String get csShareExpired => 'Expired';
+
+  @override
+  String csShareLine(String scope, String date, String count) {
+    return '$scope · until $date · opened $count time(s)';
+  }
+
+  @override
+  String get csStopSharing => 'Stop Sharing';
+
+  @override
+  String csStopAsk(String hospital) {
+    return 'Stop sharing with $hospital? They will lose access immediately.';
+  }
+
+  @override
+  String csStopped(String hospital) {
+    return 'Sharing with $hospital stopped.';
+  }
+
+  @override
+  String get csContactTitle => 'How we may contact you';
+
+  @override
+  String get csContactIntro =>
+      'Reminders and updates from this hospital. You can change this at any time.';
+
+  @override
+  String get csContactNote =>
+      'Messages inside this portal are always shown. Text, WhatsApp and calls are sent only once the hospital has them set up.';
+
+  @override
+  String get csChannelSms => 'Text message (SMS)';
+
+  @override
+  String get csChannelWhatsapp => 'WhatsApp';
+
+  @override
+  String get csChannelVoice => 'Automated voice call';
+
+  @override
+  String get csChannelEmail => 'Email';
+
+  @override
+  String get csContactLoadFailed => 'Could not load your contact choices.';
+
+  @override
+  String get csRightsTitle => 'Your data rights';
+
+  @override
+  String get csRightsIntro =>
+      'Ask for a summary of your data, a correction or erasure, or raise a complaint.';
+
+  @override
+  String csOfficer(String name) {
+    return 'Grievance officer: $name';
+  }
+
+  @override
+  String get csNoOfficer =>
+      'This hospital has not named a grievance officer yet; ask at the front desk.';
+
+  @override
+  String csAnswersWithin(String days) {
+    return 'Answers within $days days.';
+  }
+
+  @override
+  String get csAskingFor => 'What you are asking for';
+
+  @override
+  String get csDetails => 'Details';
+
+  @override
+  String get csDetailsHint =>
+      'What should change, or what the complaint is about.';
+
+  @override
+  String get csSendRequest => 'Send request';
+
+  @override
+  String csRequestSent(String date) {
+    return 'Request sent. The hospital will answer by $date.';
+  }
+
+  @override
+  String get csRightsLoadFailed => 'Your data requests could not be loaded.';
+
+  @override
+  String get csRequestNotSent => 'The request was not sent.';
+
+  @override
+  String get csStatusReceived => 'Received';
+
+  @override
+  String get csStatusInProgress => 'In progress';
+
+  @override
+  String get csStatusCompleted => 'Completed';
+
+  @override
+  String get csStatusRefused => 'Refused';
+
+  @override
+  String get csOverdue => 'Overdue';
+
+  @override
+  String get csFamilyTitle => 'Family access';
+
+  @override
+  String get csFamilyIntro =>
+      'Let a family member or caregiver view your appointments, prescriptions, lab reports and bills. They sign in with an OTP on their own mobile and cannot change anything.';
+
+  @override
+  String get csFamilyName => 'Name';
+
+  @override
+  String get csFamilyRelationship => 'Relationship';
+
+  @override
+  String get csFamilyPhone => 'Their mobile number';
+
+  @override
+  String get csFamilyNamePlaceholder => 'e.g. Ravi Kumar';
+
+  @override
+  String get csFamilyRelationshipPlaceholder => 'e.g. Son';
+
+  @override
+  String get csFamilyPhonePlaceholder => '10-digit number';
+
+  @override
+  String get csGiveAccess => 'Give access';
+
+  @override
+  String get csNoFamily => 'No family member has access to your records.';
+
+  @override
+  String get csRemoveAccess => 'Remove access';
+
+  @override
+  String get csFamilyPhoneInvalid =>
+      'Enter the family member\'s 10-digit mobile number.';
+
+  @override
+  String csFamilyGranted(String name, String phone) {
+    return '$name can now sign in with +91 $phone and view your records.';
+  }
+
+  @override
+  String csFamilyRemoveAsk(String name) {
+    return '$name will lose access to your records immediately.';
+  }
+
+  @override
+  String csFamilyRemoved(String name) {
+    return '$name no longer has access.';
+  }
+
+  @override
+  String get csFamilyViewOnly =>
+      'Family members can view this page but not sign, share or manage access.';
 }

@@ -9,15 +9,18 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../../core/app_scope.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/network/api_exception.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../shared/widgets/hms_button.dart';
 import '../../../shared/widgets/hms_card.dart';
 import '../../../shared/widgets/hms_dialog.dart';
+import '../../../shared/widgets/hms_search_field.dart';
 import '../../../shared/widgets/page_header.dart';
 import '../../../shared/widgets/states.dart';
 import '../../../shared/widgets/tone.dart';
 import '../../ai/ui/ai_ui.dart';
+import '../../laboratory/ui/critical_results_card.dart';
 import '../../patient/record_loader.dart';
 import '../../patient/ui/patient_ui.dart';
 import '../data/doctor_models.dart';
@@ -29,8 +32,14 @@ import 'order_sections.dart';
 import 'service_orders_section.dart';
 import 'visit_documents_section.dart';
 
-/// `/consultation`: the doctor's visits, open ones first (the server returns
-/// only visits of patients in their care).
+/// Of the roles Consultation admits, those laboratory/critical-results
+/// answers (LabResultViewSet.critical_results).
+const _criticalReaders = {'Doctor', 'Admin', 'Hospital Manager'};
+
+/// `/consultation`: visits, open ones first. A doctor gets the visits of
+/// patients in their care; Admin and the other roles the module admits get
+/// the hospital's visits (the server scopes the list) and open them
+/// read-only. Search by patient, visit number or doctor, as on the web.
 class ConsultationListScreen extends StatefulWidget {
   const ConsultationListScreen({super.key});
 
@@ -43,6 +52,7 @@ class _ConsultationListScreenState extends State<ConsultationListScreen> {
     AppScope.read(context).doctor.visits,
   );
   bool _openOnly = true;
+  String _query = '';
 
   @override
   void initState() {
@@ -62,8 +72,39 @@ class _ConsultationListScreenState extends State<ConsultationListScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageHeader(title: t.navConsultation, description: t.consultationIntro),
+        PageHeader(
+          title: t.navConsultation,
+          description: isDoctor(AppScope.read(context).session.state)
+              ? t.consultationIntro
+              : t.consultationIntroHospital,
+          actions: [
+            HmsButton(
+              label: t.refresh,
+              icon: LucideIcons.refreshCw,
+              variant: HmsButtonVariant.secondary,
+              onPressed: _loader.loading ? null : _loader.load,
+            ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.x4),
+        // Web parity: critical values awaiting a doctor sit above the list,
+        // for the roles the server lets read them.
+        if (_criticalReaders.contains(
+          AppScope.read(context).session.state.activeRole,
+        ))
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.x3),
+            child: CriticalResultsCard(onChange: _loader.load),
+          ),
+        HmsSearchField(
+          key: const Key('visit-search'),
+          hint: t.visitSearchHint,
+          semanticLabel: t.visitSearchHint,
+          surface: HmsSurface.canvas,
+          onChanged: (value) => setState(() => _query = value),
+          onSubmitted: (_) {},
+        ),
+        const SizedBox(height: AppSpacing.x3),
         Wrap(
           spacing: AppSpacing.x2,
           children: [
@@ -85,67 +126,81 @@ class _ConsultationListScreenState extends State<ConsultationListScreen> {
           builder: (context, visits) {
             final shown = [
               for (final v in visits)
-                if (!_openOnly || v.isOpen) v,
+                if ((!_openOnly || v.isOpen) && v.matches(_query)) v,
             ];
+            final searching = _query.trim().isNotEmpty;
             if (shown.isEmpty) {
               return HmsCard(
                 child: HmsEmptyState(
                   icon: LucideIcons.stethoscope,
-                  title: t.noVisitsToShow,
-                  description: t.noVisitsToShowHint,
+                  title: searching ? t.noVisitMatches : t.noVisitsToShow,
+                  description: searching ? null : t.noVisitsToShowHint,
                 ),
               );
             }
-            return HmsCard(
-              child: HmsDividedColumn(
-                children: [
-                  for (final v in shown)
-                    InkWell(
-                      onTap: () => context.go(DoctorRoutes.visit(v.id)),
-                      child: Padding(
-                        padding: AppSpacing.cardRow,
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    v.patientName ?? t.patientLabel,
-                                    style: AppTypography.body(
-                                      weight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  Text(
-                                    [
-                                      ?v.visitType,
-                                      formatDateTime(t, v.visitDate),
-                                    ].join(' · '),
-                                    style: AppTypography.small(),
-                                  ),
-                                  if (v.chiefComplaint != null)
-                                    Text(
-                                      v.chiefComplaint!,
-                                      style: AppTypography.caption(),
-                                    ),
-                                  // Under the text so a long status never squeezes the name.
-                                  const SizedBox(height: AppSpacing.x1),
-                                  StatusBadge(status: v.status),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  t.visitsAtHospital('${visits.length}'),
+                  style: AppTypography.small(color: AppColors.ink500),
+                ),
+                const SizedBox(height: AppSpacing.x2),
+                _visitList(t, shown),
+              ],
             );
           },
         ),
       ],
     );
   }
+
+  Widget _visitList(AppLocalizations t, List<Visit> shown) => HmsCard(
+    child: HmsDividedColumn(
+      children: [
+        for (final v in shown)
+          InkWell(
+            onTap: () => context.go(DoctorRoutes.visit(v.id)),
+            child: Padding(
+              padding: AppSpacing.cardRow,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          v.patientName ?? t.patientLabel,
+                          style: AppTypography.body(weight: FontWeight.w600),
+                        ),
+                        Text(
+                          [
+                            '#${v.id}',
+                            ?v.visitType,
+                            formatDateTime(t, v.visitDate),
+                          ].join(' · '),
+                          style: AppTypography.small(),
+                        ),
+                        if (v.doctorName != null)
+                          Text(v.doctorName!, style: AppTypography.caption()),
+                        if (v.chiefComplaint != null)
+                          Text(
+                            v.chiefComplaint!,
+                            style: AppTypography.caption(),
+                          ),
+                        // Under the text so a long status never squeezes the name.
+                        const SizedBox(height: AppSpacing.x1),
+                        StatusBadge(status: v.shownStatus),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    ),
+  );
 }
 
 /// Why the server refused a Start or Complete (flags set by the visit

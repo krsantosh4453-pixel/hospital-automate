@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/app_scope.dart';
 import '../../../core/localization/l10n.dart';
+import '../../../core/security/session_controller.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
@@ -47,6 +48,7 @@ class _ReceptionAppointmentsScreenState
     extends State<ReceptionAppointmentsScreen> {
   late DateTime _day = today(widget.now);
   DeskRange _range = DeskRange.day;
+  late final SessionState _session = AppScope.read(context).session.state;
   late final RecordLoader<List<Appointment>> _loader = RecordLoader(
     () =>
         AppScope.read(context).doctor
@@ -160,7 +162,11 @@ class _ReceptionAppointmentsScreenState
   }
 
   Future<void> _openDetails(Appointment a) async {
-    final choice = await _showDetails(context, a);
+    final choice = await _showDetails(
+      context,
+      a,
+      canChange: _session.can('Appointments', 'Edit'),
+    );
     if (!mounted || choice == null) return;
     switch (choice) {
       case _DetailChoice.edit:
@@ -240,12 +246,13 @@ class _ReceptionAppointmentsScreenState
           title: t.navAppointments,
           description: t.receptionAppointmentsIntro,
           actions: [
-            HmsButton(
-              key: const ValueKey('appt-new'),
-              label: t.apptNew,
-              icon: LucideIcons.calendarPlus,
-              onPressed: () => _openForm(),
-            ),
+            if (_session.can('Appointments', 'Add'))
+              HmsButton(
+                key: const ValueKey('appt-new'),
+                label: t.apptNew,
+                icon: LucideIcons.calendarPlus,
+                onPressed: () => _openForm(),
+              ),
             HmsButton(
               label: formatDay(t, _day),
               icon: LucideIcons.calendarDays,
@@ -369,8 +376,11 @@ class _ReceptionAppointmentsScreenState
   }
 
   Widget _row(AppLocalizations t, Appointment a, DateTime day0) {
+    // Checking in issues a queue token: roles that may move the queue.
     final canCheckIn =
-        a.date == day0 && a.status == AppointmentStatus.scheduled;
+        a.date == day0 &&
+        a.status == AppointmentStatus.scheduled &&
+        _session.can('Queue', 'Edit');
     return InkWell(
       key: ValueKey('appt-row-${a.id}'),
       onTap: () => _openDetails(a),
@@ -431,7 +441,11 @@ class _ReceptionAppointmentsScreenState
 
 /// Web "Appointment details": the booking, with Delete, and Cancel and Edit
 /// while it is still open.
-Future<_DetailChoice?> _showDetails(BuildContext context, Appointment a) {
+Future<_DetailChoice?> _showDetails(
+  BuildContext context,
+  Appointment a, {
+  required bool canChange,
+}) {
   final t = context.l10n;
   final hospital = AppScope.read(context).session.state.activeHospital?.name;
   return showHmsModal<_DetailChoice>(
@@ -468,15 +482,25 @@ Future<_DetailChoice?> _showDetails(BuildContext context, Appointment a) {
       ],
     ),
     actions: (dialogContext) => [
-      HmsButton(
-        key: const ValueKey('appt-delete'),
-        label: t.apptDelete,
-        icon: LucideIcons.trash2,
-        variant: HmsButtonVariant.danger,
-        surface: HmsSurface.card,
-        onPressed: () => Navigator.of(dialogContext).pop(_DetailChoice.delete),
-      ),
-      if (!a.isClosed) ...[
+      // Only a role that may change bookings gets Delete, Cancel and Edit.
+      if (!canChange)
+        HmsButton(
+          label: context.l10n.close,
+          variant: HmsButtonVariant.secondary,
+          surface: HmsSurface.card,
+          onPressed: () => Navigator.of(dialogContext).pop(),
+        ),
+      if (canChange)
+        HmsButton(
+          key: const ValueKey('appt-delete'),
+          label: t.apptDelete,
+          icon: LucideIcons.trash2,
+          variant: HmsButtonVariant.danger,
+          surface: HmsSurface.card,
+          onPressed: () =>
+              Navigator.of(dialogContext).pop(_DetailChoice.delete),
+        ),
+      if (canChange && !a.isClosed) ...[
         HmsButton(
           key: const ValueKey('appt-cancel'),
           label: t.apptCancel,

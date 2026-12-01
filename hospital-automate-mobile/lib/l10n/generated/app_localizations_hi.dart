@@ -8827,4 +8827,449 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rpNone => 'दिखाने को कुछ नहीं';
+
+  @override
+  String get ercAddOrder => 'ऑर्डर जोड़ें';
+
+  @override
+  String get ercOrderType => 'ऑर्डर का प्रकार';
+
+  @override
+  String get ercOrderLab => 'लैब जाँच';
+
+  @override
+  String get ercOrderImaging => 'इमेजिंग';
+
+  @override
+  String get ercOrderMedication => 'दवा';
+
+  @override
+  String get ercOrderProcedure => 'प्रक्रिया';
+
+  @override
+  String get ercOrderConsult => 'विशेषज्ञ परामर्श';
+
+  @override
+  String get ercDescription => 'विवरण';
+
+  @override
+  String get ercOrderedBy => 'ऑर्डर देने वाले';
+
+  @override
+  String get ercNotSpecified => 'नहीं बताया';
+
+  @override
+  String get ercOrderAdded => 'ऑर्डर जोड़ा गया';
+
+  @override
+  String get ercPrescribe => 'दवा लिखें';
+
+  @override
+  String get ercMedicine => 'दवा';
+
+  @override
+  String get ercDose => 'खुराक';
+
+  @override
+  String get ercRoute => 'मार्ग';
+
+  @override
+  String get ercFrequency => 'आवृत्ति';
+
+  @override
+  String get ercFrequencyHint => 'जैसे Q8H, BID';
+
+  @override
+  String get ercDuration => 'अवधि';
+
+  @override
+  String get ercDurationHint => 'जैसे 5 दिन';
+
+  @override
+  String get ercPrescribedBy => 'लिखने वाले';
+
+  @override
+  String get ercPrescribeAction => 'लिखें';
+
+  @override
+  String get ercMedPrescribed => 'दवा लिखी गई';
+
+  @override
+  String get ercNeedOrder => 'ऑर्डर का विवरण लिखें।';
+
+  @override
+  String get ercNeedMed => 'दवा, खुराक और आवृत्ति लिखें।';
+
+  @override
+  String get ercGive => 'प्राप्त और दिया गया';
+
+  @override
+  String ercGivenNotice(String name) {
+    return '$name प्राप्त और दी गई के रूप में चिह्नित।';
+  }
+
+  @override
+  String get ercChargeSlip => 'इमरजेंसी चार्ज स्लिप';
+
+  @override
+  String get ercNothingCharged => 'अभी कोई शुल्क नहीं';
+
+  @override
+  String get ercPricesNote => 'दाम बिलिंग में बिल बनाते समय लगते हैं।';
+
+  @override
+  String get ercOrderButton => 'ऑर्डर';
+
+  @override
+  String get ipdReleaseBed => 'बेड खाली करें';
+
+  @override
+  String get ipdReleaseTitle => 'बेड खाली करें?';
+
+  @override
+  String ipdReleaseMsg(String bed, String patient) {
+    return '$patient का $bed खाली करें?';
+  }
+
+  @override
+  String get ipdBedReleasedNotice => 'बिस्तर खाली किया गया';
+
+  @override
+  String get consultationIntroHospital =>
+      'इस अस्पताल की विज़िट। वाइटल्स, नोट्स, निदान, पर्चे और ऑर्डर देखने के लिए कोई विज़िट खोलें।';
+
+  @override
+  String get visitSearchHint => 'मरीज़ या विज़िट #';
+
+  @override
+  String visitsAtHospital(String count) {
+    return 'इस अस्पताल में $count';
+  }
+
+  @override
+  String get noVisitMatches => 'कोई विज़िट मेल नहीं खाती';
+
+  @override
+  String get prescriptionsIntroHospital =>
+      'इस अस्पताल के पर्चे। डॉक्टर इन्हें परामर्श में लिखते हैं।';
+
+  @override
+  String get csTitle => 'सहमति और साझा करना';
+
+  @override
+  String get csIntro =>
+      'सहमति पत्र देखें और हस्ताक्षर करें, और तय करें कि आपके रिकॉर्ड कौन देख सकता है।';
+
+  @override
+  String get csLoadFailed => 'आपकी सहमति की जानकारी लोड नहीं हो सकी।';
+
+  @override
+  String get csNoForms => 'कोई सहमति पत्र उपलब्ध नहीं';
+
+  @override
+  String get csNoFormsHint => 'अभी आपका कोई सहमति पत्र लंबित नहीं है।';
+
+  @override
+  String csVersion(String version) {
+    return 'संस्करण $version';
+  }
+
+  @override
+  String get csRequired => 'आवश्यक';
+
+  @override
+  String csSignedOn(String date) {
+    return 'हस्ताक्षर की तारीख $date';
+  }
+
+  @override
+  String get csNotSigned => 'हस्ताक्षर नहीं';
+
+  @override
+  String get csReviewSign => 'पढ़ें और हस्ताक्षर करें';
+
+  @override
+  String get csWithdraw => 'वापस लें';
+
+  @override
+  String csSignedBy(String who) {
+    return 'हस्ताक्षरकर्ता: $who';
+  }
+
+  @override
+  String get csSignedByPatient => 'मरीज़';
+
+  @override
+  String csSignedByProxy(String relationship) {
+    return 'प्रतिनिधि ($relationship)';
+  }
+
+  @override
+  String csSignTitle(String name) {
+    return 'सहमति पत्र पर हस्ताक्षर करें: $name';
+  }
+
+  @override
+  String csWithdrawLater(String version) {
+    return 'संस्करण $version। आप बाद में इसी पेज पर यह सहमति वापस ले सकते हैं।';
+  }
+
+  @override
+  String get csSignatureLabel =>
+      'इलेक्ट्रॉनिक हस्ताक्षर के लिए अपना पूरा नाम लिखें';
+
+  @override
+  String get csSignaturePlaceholder => 'अपना पूरा नाम लिखें';
+
+  @override
+  String get csAgree =>
+      'मैंने यह सहमति पत्र पढ़ और समझ लिया है और इसकी शर्तों से सहमत हूँ।';
+
+  @override
+  String get csSignDocument => 'दस्तावेज़ पर हस्ताक्षर करें';
+
+  @override
+  String csSignedNotice(String name) {
+    return 'हस्ताक्षर किए गए: $name';
+  }
+
+  @override
+  String csWithdrawAsk(String name) {
+    return '\"$name\" के लिए अपनी सहमति वापस लें?';
+  }
+
+  @override
+  String csWithdrawn(String name) {
+    return 'सहमति वापस ली गई: $name';
+  }
+
+  @override
+  String get csShareTitle => 'मेरे रिकॉर्ड साझा करें';
+
+  @override
+  String get csShareIntro =>
+      'किसी दूसरे अस्पताल को आपकी चुनी तारीख तक इस अस्पताल के चुने हुए रिकॉर्ड देखने दें। हर बार जब वे आपके रिकॉर्ड खोलते हैं, यहाँ दर्ज होता है।';
+
+  @override
+  String get csShareWith => 'अस्पताल के साथ साझा करें';
+
+  @override
+  String get csSelectHospital => 'अस्पताल चुनें';
+
+  @override
+  String csAccessEnds(String date) {
+    return 'पहुँच समाप्त होगी: $date';
+  }
+
+  @override
+  String get csRecordsToShare => 'साझा करने के रिकॉर्ड';
+
+  @override
+  String get csScopeVisits => 'विज़िट इतिहास';
+
+  @override
+  String get csScopeDiagnoses => 'निदान';
+
+  @override
+  String get csScopePrescriptions => 'पर्चे';
+
+  @override
+  String get csScopeLabResults => 'जारी लैब परिणाम';
+
+  @override
+  String get csScopeDischarge => 'डिस्चार्ज सारांश';
+
+  @override
+  String get csScopeAllergies => 'एलर्जी';
+
+  @override
+  String get csReason => 'कारण';
+
+  @override
+  String get csReasonPlaceholder => 'जैसे हृदय रोग विशेषज्ञ से दूसरी राय';
+
+  @override
+  String get csShareRecords => 'रिकॉर्ड साझा करें';
+
+  @override
+  String get csShareMissing =>
+      'अस्पताल, कम से कम एक रिकॉर्ड प्रकार और साझा करने का कारण चुनें।';
+
+  @override
+  String get csShared =>
+      'रिकॉर्ड साझा किए गए। आप कभी भी साझा करना बंद कर सकते हैं।';
+
+  @override
+  String get csNoShares =>
+      'आप किसी अस्पताल के साथ रिकॉर्ड साझा नहीं कर रहे हैं।';
+
+  @override
+  String get csShareActive => 'सक्रिय';
+
+  @override
+  String get csShareStopped => 'बंद';
+
+  @override
+  String get csShareExpired => 'समाप्त';
+
+  @override
+  String csShareLine(String scope, String date, String count) {
+    return '$scope · $date तक · $count बार खोला गया';
+  }
+
+  @override
+  String get csStopSharing => 'साझा करना बंद करें';
+
+  @override
+  String csStopAsk(String hospital) {
+    return '$hospital के साथ साझा करना बंद करें? उनकी पहुँच तुरंत समाप्त हो जाएगी।';
+  }
+
+  @override
+  String csStopped(String hospital) {
+    return '$hospital के साथ साझा करना बंद किया गया।';
+  }
+
+  @override
+  String get csContactTitle => 'हम आपसे कैसे संपर्क करें';
+
+  @override
+  String get csContactIntro =>
+      'इस अस्पताल से रिमाइंडर और अपडेट। आप इसे कभी भी बदल सकते हैं।';
+
+  @override
+  String get csContactNote =>
+      'इस पोर्टल के अंदर संदेश हमेशा दिखते हैं। टेक्स्ट, WhatsApp और कॉल तभी भेजे जाते हैं जब अस्पताल ने इन्हें सेट किया हो।';
+
+  @override
+  String get csChannelSms => 'टेक्स्ट मैसेज (SMS)';
+
+  @override
+  String get csChannelWhatsapp => 'WhatsApp';
+
+  @override
+  String get csChannelVoice => 'स्वचालित वॉइस कॉल';
+
+  @override
+  String get csChannelEmail => 'ईमेल';
+
+  @override
+  String get csContactLoadFailed => 'आपकी संपर्क पसंद लोड नहीं हो सकी।';
+
+  @override
+  String get csRightsTitle => 'आपके डेटा अधिकार';
+
+  @override
+  String get csRightsIntro =>
+      'अपने डेटा का सारांश, सुधार या मिटाने का अनुरोध करें, या शिकायत दर्ज करें।';
+
+  @override
+  String csOfficer(String name) {
+    return 'शिकायत अधिकारी: $name';
+  }
+
+  @override
+  String get csNoOfficer =>
+      'इस अस्पताल ने अभी शिकायत अधिकारी नियुक्त नहीं किया है; रिसेप्शन पर पूछें।';
+
+  @override
+  String csAnswersWithin(String days) {
+    return '$days दिनों के भीतर जवाब मिलेगा।';
+  }
+
+  @override
+  String get csAskingFor => 'आप क्या माँग रहे हैं';
+
+  @override
+  String get csDetails => 'विवरण';
+
+  @override
+  String get csDetailsHint => 'क्या बदलना चाहिए, या शिकायत किस बारे में है।';
+
+  @override
+  String get csSendRequest => 'अनुरोध भेजें';
+
+  @override
+  String csRequestSent(String date) {
+    return 'अनुरोध भेजा गया। अस्पताल $date तक जवाब देगा।';
+  }
+
+  @override
+  String get csRightsLoadFailed => 'आपके डेटा अनुरोध लोड नहीं हो सके।';
+
+  @override
+  String get csRequestNotSent => 'अनुरोध नहीं भेजा गया।';
+
+  @override
+  String get csStatusReceived => 'प्राप्त';
+
+  @override
+  String get csStatusInProgress => 'प्रगति में';
+
+  @override
+  String get csStatusCompleted => 'पूर्ण';
+
+  @override
+  String get csStatusRefused => 'अस्वीकृत';
+
+  @override
+  String get csOverdue => 'समय से अधिक';
+
+  @override
+  String get csFamilyTitle => 'परिवार की पहुँच';
+
+  @override
+  String get csFamilyIntro =>
+      'परिवार के किसी सदस्य या देखभाल करने वाले को अपनी अपॉइंटमेंट, पर्चे, लैब रिपोर्ट और बिल देखने दें। वे अपने मोबाइल पर OTP से साइन इन करते हैं और कुछ भी बदल नहीं सकते।';
+
+  @override
+  String get csFamilyName => 'नाम';
+
+  @override
+  String get csFamilyRelationship => 'रिश्ता';
+
+  @override
+  String get csFamilyPhone => 'उनका मोबाइल नंबर';
+
+  @override
+  String get csFamilyNamePlaceholder => 'जैसे रवि कुमार';
+
+  @override
+  String get csFamilyRelationshipPlaceholder => 'जैसे बेटा';
+
+  @override
+  String get csFamilyPhonePlaceholder => '10 अंकों का नंबर';
+
+  @override
+  String get csGiveAccess => 'पहुँच दें';
+
+  @override
+  String get csNoFamily =>
+      'परिवार के किसी सदस्य को आपके रिकॉर्ड की पहुँच नहीं है।';
+
+  @override
+  String get csRemoveAccess => 'पहुँच हटाएँ';
+
+  @override
+  String get csFamilyPhoneInvalid =>
+      'परिवार के सदस्य का 10 अंकों का मोबाइल नंबर लिखें।';
+
+  @override
+  String csFamilyGranted(String name, String phone) {
+    return '$name अब +91 $phone से साइन इन करके आपके रिकॉर्ड देख सकते हैं।';
+  }
+
+  @override
+  String csFamilyRemoveAsk(String name) {
+    return '$name की आपके रिकॉर्ड तक पहुँच तुरंत समाप्त हो जाएगी।';
+  }
+
+  @override
+  String csFamilyRemoved(String name) {
+    return '$name की पहुँच अब नहीं है।';
+  }
+
+  @override
+  String get csFamilyViewOnly =>
+      'परिवार के सदस्य यह पेज देख सकते हैं, पर हस्ताक्षर, साझा या पहुँच का प्रबंधन नहीं कर सकते।';
 }

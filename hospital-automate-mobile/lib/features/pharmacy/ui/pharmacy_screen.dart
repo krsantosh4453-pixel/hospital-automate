@@ -51,7 +51,13 @@ class PharmacyScreen extends StatefulWidget {
 }
 
 class _PharmacyScreenState extends State<PharmacyScreen> {
-  PharmacyView _view = PharmacyView.prescriptions;
+  /// The prescription queue needs Prescriptions.View: the server refuses
+  /// prescriptions to the Hospital Manager, who still runs stock and sales.
+  late final bool _readsPrescriptions = AppScope.read(context).session.state
+      .canView('Prescriptions');
+  late PharmacyView _view = _readsPrescriptions
+      ? PharmacyView.prescriptions
+      : PharmacyView.medicines;
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +77,8 @@ class _PharmacyScreenState extends State<PharmacyScreen> {
           showSelectedIcon: false,
           segments: [
             for (final v in PharmacyView.values)
-              ButtonSegment(value: v, label: Text(label(v))),
+              if (v != PharmacyView.prescriptions || _readsPrescriptions)
+                ButtonSegment(value: v, label: Text(label(v))),
           ],
           selected: {_view},
           onSelectionChanged: (s) => setState(() => _view = s.first),

@@ -16,8 +16,8 @@ import '../data/reception_repository.dart' show minRemovalReason;
 /// What the desk chose in the patient details sheet.
 enum PatientChoice { edit, remove }
 
-/// Web "Patient details": the full record, with Remove, Close and (with
-/// Patients.Edit) Edit.
+/// Web "Patient details": the full record, with Close and, for a role that
+/// may change patients (Patients.Edit), Remove and Edit.
 Future<PatientChoice?> showPatientDetails(
   BuildContext context,
   PatientRecord r, {
@@ -100,14 +100,16 @@ Future<PatientChoice?> showPatientDetails(
       ],
     ),
     actions: (dialogContext) => [
-      HmsButton(
-        key: const ValueKey('patient-remove'),
-        label: t.ptRemove,
-        icon: LucideIcons.trash2,
-        variant: HmsButtonVariant.danger,
-        surface: HmsSurface.card,
-        onPressed: () => Navigator.of(dialogContext).pop(PatientChoice.remove),
-      ),
+      if (canEdit)
+        HmsButton(
+          key: const ValueKey('patient-remove'),
+          label: t.ptRemove,
+          icon: LucideIcons.trash2,
+          variant: HmsButtonVariant.danger,
+          surface: HmsSurface.card,
+          onPressed: () =>
+              Navigator.of(dialogContext).pop(PatientChoice.remove),
+        ),
       HmsButton(
         key: const ValueKey('patient-close'),
         label: t.close,
