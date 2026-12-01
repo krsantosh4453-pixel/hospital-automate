@@ -109,9 +109,9 @@ void main() {
     final found = await ApiDoctorRepository(api).searchPatients(name);
     expect(found.map((p) => p.id), contains(patientId));
     expect((await desk.patientRecord(patientId)).id, patientId);
-    portalId = (await ApiDoctorRepository(
-      api,
-    ).searchPatients('Demo Portal')).first.id;
+    portalId = (await ApiDoctorRepository(api).searchPatients('Demo Portal'))
+        .first
+        .id;
   }, skip: skip);
 
   test('2. the desk books, checks in once, and the token is kept', () async {
@@ -219,22 +219,18 @@ void main() {
       ),
       hospitalId!,
     );
-    final mine = (await bank.requests(hospitalId!)).firstWhere(
-      (r) => r.patientId == portalId && r.status == 'Requested',
-    );
+    final mine = (await bank.requests(hospitalId!))
+        .firstWhere((r) => r.patientId == portalId && r.status == 'Requested');
     await bank.act(mine.id, BloodAction.reject);
-    final after = (await bank.requests(hospitalId!)).firstWhere(
-      (r) => r.id == mine.id,
-    );
+    final after = (await bank.requests(hospitalId!))
+        .firstWhere((r) => r.id == mine.id);
     expect(after.status, isNot('Requested'));
   }, skip: skip);
 
   test('6. reports: the manager reads server-counted figures', () async {
     await signIn('demo.manager', 'Hospital Manager');
-    final bundle = await ApiReportsRepository(api).load(
-      hospitalId!,
-      ReportPeriod.month,
-    );
+    final bundle = await ApiReportsRepository(api)
+        .load(hospitalId!, ReportPeriod.month);
     expect(bundle.figures, isNotNull);
     expect(bundle.figures!.patients, greaterThan(0));
   }, skip: skip);
