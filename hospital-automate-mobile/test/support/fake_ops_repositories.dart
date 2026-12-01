@@ -297,12 +297,27 @@ class FakeHospitalRepository implements HospitalRepository {
     return record;
   }
 
-  @override
-  Future<List<Department>> departments({int? hospitalId}) async =>
-      departmentList;
+  /// The `hospitalId` of each departments / wards read (null: the acting
+  /// hospital), so a page can be checked for reading the right hospital.
+  final List<int?> departmentReads = [];
+  final List<int?> wardReads = [];
+
+  /// Per-hospital lists for reads that name a hospital; a named hospital
+  /// missing here gets the shared [departmentList] / [wardList].
+  Map<int, List<Department>> departmentsByHospital = {};
+  Map<int, List<Ward>> wardsByHospital = {};
 
   @override
-  Future<List<Ward>> wards({int? hospitalId}) async => wardList;
+  Future<List<Department>> departments({int? hospitalId}) async {
+    departmentReads.add(hospitalId);
+    return departmentsByHospital[hospitalId] ?? departmentList;
+  }
+
+  @override
+  Future<List<Ward>> wards({int? hospitalId}) async {
+    wardReads.add(hospitalId);
+    return wardsByHospital[hospitalId] ?? wardList;
+  }
 
   @override
   Future<List<StaffMember>> staff({String search = ''}) async {
@@ -316,6 +331,9 @@ class FakeHospitalRepository implements HospitalRepository {
   /// Fails the next write when set.
   Object? writeError;
   final List<StaffInvite> invites = [];
+
+  /// The `hospitalId` each invitation named (null: the acting hospital).
+  final List<int?> inviteHospitals = [];
   final List<(int, String)> roleChanges = [];
   final List<(int, int?)> departmentChanges = [];
   final List<(int, bool)> accessChanges = [];
@@ -344,6 +362,7 @@ class FakeHospitalRepository implements HospitalRepository {
   }) async {
     if (writeError != null) throw writeError!;
     invites.add(invite);
+    inviteHospitals.add(hospitalId);
     final member = StaffMember(
       userId: 900 + invites.length,
       name: invite.name,
@@ -389,6 +408,9 @@ class FakeHospitalRepository implements HospitalRepository {
 
   List<DoctorOption> doctorList = const [];
   final List<(int?, DepartmentDraft)> savedDepartments = [];
+
+  /// The hospital each saved department was sent for.
+  final List<int> departmentHospitals = [];
   final List<(int, bool)> departmentStatusChanges = [];
 
   @override
@@ -412,9 +434,19 @@ class FakeHospitalRepository implements HospitalRepository {
       isActive: draft.isActive,
       doctors: 0,
     );
-    departmentList = id == null
-        ? [...departmentList, saved]
-        : [for (final d in departmentList) d.id == id ? saved : d];
+    departmentHospitals.add(hospitalId);
+    List<Department> upsert(List<Department> list) => id == null
+        ? [...list, saved]
+        : [for (final d in list) d.id == id ? saved : d];
+    final own = departmentsByHospital[hospitalId];
+    if (own != null) {
+      departmentsByHospital = {
+        ...departmentsByHospital,
+        hospitalId: upsert(own),
+      };
+    } else {
+      departmentList = upsert(departmentList);
+    }
     return saved;
   }
 

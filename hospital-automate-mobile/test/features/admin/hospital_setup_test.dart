@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hms_mobile/core/security/session_controller.dart';
+import 'package:hms_mobile/features/auth/auth_models.dart';
 import 'package:hms_mobile/features/hospital/data/hospital_models.dart';
 
 import '../../support/test_app.dart';
@@ -21,6 +23,26 @@ void main() {
     testServices(
       session: staffSession(role: role),
       hospital: hospital,
+      // As the server does, the creator of a hospital becomes its Admin, so
+      // the session reload after "Create hospital" finds the new one (701).
+      authRepository: FakeAuthRepository()
+        ..contexts = const MeContexts(
+          accountType: AccountType.staff,
+          hospitals: [
+            HospitalContext(
+              id: 7,
+              name: 'Test General Hospital',
+              role: 'Admin',
+              permissions: allViewPermissions,
+            ),
+            HospitalContext(
+              id: 701,
+              name: 'Test Lake Hospital',
+              role: 'Admin',
+              permissions: allViewPermissions,
+            ),
+          ],
+        ),
     ),
     location: '/admin/setup',
   );

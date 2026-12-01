@@ -29,59 +29,144 @@ class HospitalSetupScreen extends StatefulWidget {
   State<HospitalSetupScreen> createState() => _HospitalSetupScreenState();
 }
 
+/// Where switching the app to a just-created hospital stands.
+enum _Switch {
+  /// No hospital was created here: the wizard follows the acting hospital.
+  none,
+  switching,
+  done,
+
+  /// The session reload failed; the steps still name the new hospital.
+  failed,
+
+  /// The reload worked but this login is not a member of the new hospital,
+  /// so the server would refuse its departments, wards and staff.
+  notMember,
+}
+
 class _HospitalSetupScreenState extends State<HospitalSetupScreen> {
   late final _services = AppScope.read(context);
   int _step = 0;
   int? _createdId;
   String? _createdName;
+  _Switch _switch = _Switch.none;
   List<Department> _departments = const [];
   List<Ward> _wards = const [];
   int _invited = 0;
   String? _loadError;
 
+  /// The hospital [_departments] and [_wards] belong to (or are loading for).
+  int? _listedFor;
+
+  /// Every read and write of steps 2-4 names this hospital explicitly: the
+  /// one created here, else the acting one. It never follows the acting
+  /// hospital once a hospital was created, so a failed or late session
+  /// switch cannot send them to another hospital.
   int? get _hospitalId => _createdId ?? _services.session.activeHospitalId;
 
   @override
   void initState() {
     super.initState();
+    // This page is not rebuilt on a hospital switch (it keeps its step), so
+    // it follows the acting hospital itself until it creates one.
+    _services.session.addListener(_onSessionChange);
     _loadStructure();
   }
 
+  @override
+  void dispose() {
+    _services.session.removeListener(_onSessionChange);
+    super.dispose();
+  }
+
+  void _onSessionChange() {
+    if (!mounted) return;
+    final followsActive = _createdId == null && _hospitalId != _listedFor;
+    setState(() {
+      if (followsActive) {
+        _departments = const [];
+        _wards = const [];
+      }
+    });
+    if (followsActive) _loadStructure();
+  }
+
   Future<void> _loadStructure() async {
-    if (_hospitalId == null) return;
+    final hospitalId = _hospitalId;
+    _listedFor = hospitalId;
+    if (hospitalId == null) return;
     try {
       final results = await Future.wait<Object>([
-        _services.hospital.departments(),
-        _services.hospital.wards(),
+        _services.hospital.departments(hospitalId: hospitalId),
+        _services.hospital.wards(hospitalId: hospitalId),
       ]);
-      if (!mounted) return;
+      // A newer target (a hospital created or switched to) wins.
+      if (!mounted || hospitalId != _hospitalId) return;
       setState(() {
         _departments = results[0] as List<Department>;
         _wards = results[1] as List<Ward>;
         _loadError = null;
       });
     } catch (error) {
-      if (mounted) {
+      if (mounted && hospitalId == _hospitalId) {
         setState(() => _loadError = apiErrorMessage(context.l10n, error));
       }
     }
   }
 
   Future<void> _onCreated(HospitalInfo hospital) async {
-    // Move on at once; the session reload (new membership) runs after and
-    // the next steps do not wait on it, as on the web.
+    // Move on at once, as on the web; the steps name the new hospital
+    // themselves, so they do not wait for the session switch.
     setState(() {
       _createdId = hospital.id;
       _createdName = hospital.name;
       _step = 1;
+      _departments = const [];
+      _wards = const [];
+      _loadError = null;
     });
-    try {
-      await _services.auth.reloadSession(hospitalId: hospital.id);
-    } catch (_) {
-      // The next app start reads the profile again.
-    }
-    await _loadStructure();
+    await Future.wait([_switchToCreated(), _loadStructure()]);
   }
+
+  /// Reloads the session (it now holds the new membership) and makes the
+  /// new hospital the acting one. A failure is shown with a retry.
+  Future<void> _switchToCreated() async {
+    final hospitalId = _createdId;
+    if (hospitalId == null) return;
+    setState(() => _switch = _Switch.switching);
+    _Switch outcome;
+    try {
+      await _services.auth.reloadSession(hospitalId: hospitalId);
+      outcome = _services.session.activeHospitalId == hospitalId
+          ? _Switch.done
+          : _Switch.notMember;
+    } catch (_) {
+      outcome = _Switch.failed;
+    }
+    if (mounted) setState(() => _switch = outcome);
+  }
+
+  /// The switch problem to show above the steps, if any.
+  Widget? _switchNotice(AppLocalizations t, String hospital) =>
+      switch (_switch) {
+        _Switch.failed => HmsAlert(
+          tone: AlertTone.danger,
+          title: t.setupSwitchFailed(hospital),
+          message: t.setupSwitchFailedBody(hospital),
+          action: HmsButton(
+            label: t.tryAgain,
+            size: HmsButtonSize.small,
+            variant: HmsButtonVariant.secondary,
+            onPressed: _switchToCreated,
+          ),
+        ),
+        _Switch.notMember => HmsAlert(
+          tone: AlertTone.warning,
+          title: t.setupNotMember(hospital),
+          message: t.setupNotMemberBody,
+        ),
+        _ => null,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +180,9 @@ class _HospitalSetupScreenState extends State<HospitalSetupScreen> {
       (t.setupStepStaff, LucideIcons.userPlus),
     ];
     final last = _step == steps.length - 1;
-    final hasHospital = _hospitalId != null;
+    // Steps 2-4 need a hospital this login may administer.
+    final hasHospital = _hospitalId != null && _switch != _Switch.notMember;
+    final notice = _switchNotice(t, hospitalName ?? '');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -120,57 +207,61 @@ class _HospitalSetupScreenState extends State<HospitalSetupScreen> {
           ],
         ),
         const SizedBox(height: AppSpacing.x4),
+        if (notice != null) ...[notice, const SizedBox(height: AppSpacing.x4)],
         if (_loadError != null) ...[
           HmsAlert(tone: AlertTone.danger, title: _loadError!),
           const SizedBox(height: AppSpacing.x4),
         ],
-        HmsCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              HmsCardHeader(
-                title: steps[_step].$1,
-                icon: steps[_step].$2,
-                description: _step > 0 ? hospitalName : null,
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.x5,
-                  0,
-                  AppSpacing.x5,
-                  AppSpacing.x5,
+        // Not a member of the new hospital: its steps would be refused.
+        if (_step == 0 || hasHospital)
+          HmsCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                HmsCardHeader(
+                  title: steps[_step].$1,
+                  icon: steps[_step].$2,
+                  description: _step > 0 ? hospitalName : null,
                 ),
-                child: switch (_step) {
-                  0 => _HospitalStep(
-                    currentName: _createdId == null ? hospitalName : null,
-                    allowNew: session.activeRole == 'Admin',
-                    onCreated: _onCreated,
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.x5,
+                    0,
+                    AppSpacing.x5,
+                    AppSpacing.x5,
                   ),
-                  1 => _DepartmentsStep(
-                    hospitalId: _hospitalId!,
-                    departments: _departments,
-                    onChange: _loadStructure,
-                  ),
-                  2 => _WardsStep(
-                    hospitalId: _hospitalId!,
-                    wards: _wards,
-                    onChange: _loadStructure,
-                  ),
-                  _ => InviteStaffCard(
-                    departments: _departments,
-                    onInvite: (invite) async {
-                      final result = await _services.hospital.inviteStaff(
-                        invite,
-                      );
-                      if (mounted) setState(() => _invited++);
-                      return result;
-                    },
-                  ),
-                },
-              ),
-            ],
+                  child: switch (_step) {
+                    0 => _HospitalStep(
+                      currentName: _createdId == null ? hospitalName : null,
+                      allowNew: session.activeRole == 'Admin',
+                      onCreated: _onCreated,
+                    ),
+                    1 => _DepartmentsStep(
+                      hospitalId: _hospitalId!,
+                      departments: _departments,
+                      onChange: _loadStructure,
+                    ),
+                    2 => _WardsStep(
+                      hospitalId: _hospitalId!,
+                      wards: _wards,
+                      onChange: _loadStructure,
+                    ),
+                    _ => InviteStaffCard(
+                      departments: _departments,
+                      onInvite: (invite) async {
+                        final result = await _services.hospital.inviteStaff(
+                          invite,
+                          hospitalId: _hospitalId,
+                        );
+                        if (mounted) setState(() => _invited++);
+                        return result;
+                      },
+                    ),
+                  },
+                ),
+              ],
+            ),
           ),
-        ),
         if (last && _invited > 0) ...[
           const SizedBox(height: AppSpacing.x4),
           HmsAlert(
