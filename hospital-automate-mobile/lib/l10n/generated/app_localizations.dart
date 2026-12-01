@@ -16594,6 +16594,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Family members can view this page but not sign, share or manage access.'**
   String get csFamilyViewOnly;
+
+  /// No description provided for @docPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print / Save PDF'**
+  String get docPrint;
+
+  /// No description provided for @docPrintFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be prepared for printing. Try again.'**
+  String get docPrintFailed;
+
+  /// No description provided for @imgAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach image'**
+  String get imgAttach;
+
+  /// No description provided for @imgAttachHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG, JPEG, DICOM or PDF, up to 50 MB.'**
+  String get imgAttachHint;
+
+  /// No description provided for @imgClosedForImages.
+  ///
+  /// In en, this message translates to:
+  /// **'A signed or cancelled study takes no more images.'**
+  String get imgClosedForImages;
+
+  /// No description provided for @imgOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get imgOpen;
+
+  /// No description provided for @imgUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} attached.'**
+  String imgUploaded(String name);
+
+  /// No description provided for @imgUploadWrongType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PNG, JPEG, DICOM (.dcm) or PDF file.'**
+  String get imgUploadWrongType;
+
+  /// No description provided for @imgUploadTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is empty or larger than 50 MB.'**
+  String get imgUploadTooLarge;
+
+  /// No description provided for @imgCannotShow.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type cannot be shown on the phone. Open it on the web.'**
+  String get imgCannotShow;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,10 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
+import 'package:hms_mobile/core/network/api_exception.dart';
+import 'package:hms_mobile/core/platform/device_files.dart';
 import 'package:hms_mobile/features/radiology/data/imaging_repository.dart';
 
 import '../../support/test_app.dart';
@@ -33,6 +37,7 @@ Future<FakeImagingRepository> openRadiology(
   FakeImagingRepository? repo,
   List<PatientSummary> patients = const [],
   Size size = phoneSize,
+  FakeDeviceFiles? files,
 }) async {
   final imaging =
       repo ?? FakeImagingRepository(studies: const [ordered, performed]);
@@ -42,6 +47,7 @@ Future<FakeImagingRepository> openRadiology(
       session: staffSession(role: role),
       imaging: imaging,
       doctor: FakeDoctorRepository(patients: patients),
+      deviceFiles: files,
     ),
     size: size,
     location: '/radiology',
@@ -175,5 +181,133 @@ void main() {
       expect(tester.takeException(), isNull, reason: 'order $size ×$scale');
     }
     tester.platformDispatcher.clearTextScaleFactorTestValue();
+  });
+
+  group('study images (web StudyImages)', () {
+    StudyImage film(int id, String title) => StudyImage(
+      id: id,
+      title: title,
+      fileSize: 2048,
+      uploadedAt: DateTime(2026, 11, 30, 9),
+    );
+
+    Future<(FakeImagingRepository, FakeDeviceFiles)> openImages(
+      WidgetTester tester, {
+      String role = 'Radiology Staff',
+      ImagingStudy study = ordered,
+      PickedUpload? pick,
+      List<StudyImage> images = const [],
+    }) async {
+      final files = FakeDeviceFiles()..next = pick;
+      final repo = FakeImagingRepository(studies: [study])..imageRows = images;
+      await openRadiology(tester, role: role, repo: repo, files: files);
+      if (study.status == ImagingStatus.reported) {
+        await tapVisible(tester, find.textContaining('Reported ('));
+      }
+      await tapVisible(tester, find.byKey(ValueKey('img-images-${study.id}')));
+      return (repo, files);
+    }
+
+    testWidgets('the technician attaches a scan and it is listed', (
+      tester,
+    ) async {
+      final (repo, files) = await openImages(
+        tester,
+        pick: PickedUpload(name: 'Chest.PNG', bytes: Uint8List(10)),
+      );
+
+      await tapVisible(tester, find.byKey(const Key('img-attach')));
+
+      expect(files.pickRequests.single, imageUploadExtensions);
+      expect(repo.uploads.single, (1, 'Chest.PNG', 10));
+      expect(find.text('Chest.PNG attached.'), findsOneWidget);
+      expect(find.text('Chest.PNG'), findsOneWidget);
+    });
+
+    testWidgets('a file of another type is refused before upload', (
+      tester,
+    ) async {
+      final (repo, _) = await openImages(
+        tester,
+        pick: PickedUpload(name: 'notes.txt', bytes: Uint8List(10)),
+      );
+
+      await tapVisible(tester, find.byKey(const Key('img-attach')));
+
+      expect(repo.uploads, isEmpty);
+      expect(
+        find.text('Choose a PNG, JPEG, DICOM (.dcm) or PDF file.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the server\'s reason for a refused file is shown', (
+      tester,
+    ) async {
+      final (repo, _) = await openImages(
+        tester,
+        pick: PickedUpload(name: 'scan.png', bytes: Uint8List(10)),
+      );
+      repo.uploadError = const ApiException(
+        kind: ApiErrorKind.validation,
+        statusCode: 400,
+        fieldErrors: {
+          'file': ["The file's content does not match its type."],
+        },
+      );
+
+      await tapVisible(tester, find.byKey(const Key('img-attach')));
+
+      expect(
+        find.text("The file's content does not match its type."),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a reported study takes no more images', (tester) async {
+      await openImages(
+        tester,
+        role: 'Doctor',
+        study: const ImagingStudy(
+          id: 3,
+          status: ImagingStatus.reported,
+          accession: 'IMG-SYN-3',
+          patientName: 'Synthetic Patient Three',
+          modality: 'X-ray',
+          bodyPart: 'Knee',
+          indication: 'Synthetic fall',
+        ),
+      );
+
+      expect(find.byKey(const Key('img-attach')), findsNothing);
+      expect(
+        find.text('A signed or cancelled study takes no more images.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a PDF opens in the print dialog; DICOM is explained', (
+      tester,
+    ) async {
+      final (repo, files) = await openImages(
+        tester,
+        images: [film(9, 'Report scan'), film(10, 'Series 1')],
+      );
+      repo.files = {
+        9: StudyFile(bytes: Uint8List(4), contentType: 'application/pdf'),
+        10: StudyFile(bytes: Uint8List(4), contentType: 'application/dicom'),
+      };
+
+      await tapVisible(tester, find.byKey(const Key('img-open-9')));
+      expect(files.pdfs.single.$1, 'Report scan');
+
+      await tapVisible(tester, find.byKey(const Key('img-open-10')));
+      expect(
+        find.text(
+          'This file type cannot be shown on the phone. Open it on the web.',
+        ),
+        findsOneWidget,
+      );
+    });
   });
 }

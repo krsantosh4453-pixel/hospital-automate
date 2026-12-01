@@ -18,6 +18,7 @@ import '../features/inventory/data/inventory_repository.dart';
 import '../features/ipd/data/ipd_beds_repository.dart';
 import '../features/reports/data/reports_repository.dart';
 import '../features/patient/data/consent_repository.dart';
+import 'platform/device_files.dart';
 import '../features/services/data/hospital_services_repository.dart';
 import '../features/ipd/data/clinical_work_repository.dart';
 import '../features/ipd/data/ipd_repository.dart';
@@ -70,6 +71,7 @@ class AppServices {
     this.hospitalServicesOverride,
     this.reportsOverride,
     this.consentOverride,
+    this.deviceFilesOverride,
     this.erCareOverride,
     this.ipdBedsOverride,
   });
@@ -206,6 +208,14 @@ class AppServices {
 
   /// The patient portal's Consent page (web PatientConsent.jsx).
   ConsentRepository get consent => consentOverride ?? ApiConsentRepository(api);
+
+  /// Tests pass a fake here; the app uses the phone's picker and print
+  /// dialog (see [deviceFiles]).
+  final DeviceFiles? deviceFilesOverride;
+
+  /// The file picker and print dialog (certificates, referrals, imaging).
+  DeviceFiles get deviceFiles =>
+      deviceFilesOverride ?? const PlatformDeviceFiles();
 
   /// Tests pass a fake here; the app uses the API (see [erCare]).
   final ErCareRepository? erCareOverride;

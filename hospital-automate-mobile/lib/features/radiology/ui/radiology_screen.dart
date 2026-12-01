@@ -17,6 +17,7 @@ import '../../patient/ui/patient_ui.dart';
 import '../../reception/ui/appointment_form.dart' show bookingErrorMessage;
 import '../data/imaging_repository.dart';
 import 'radiology_forms.dart';
+import 'study_images_sheet.dart';
 
 /// Who orders and reports, and who schedules and performs (web Radiology;
 /// the server enforces it).
@@ -285,7 +286,11 @@ class _RadiologyScreenState extends State<RadiologyScreen> {
                   'img-images',
                   t.imgImages,
                   LucideIcons.images,
-                  () => showStudyImages(context, s),
+                  () => showStudyImages(
+                    context,
+                    s,
+                    canUpload: _isTechnician || _isDoctor,
+                  ),
                   variant: HmsButtonVariant.ghost,
                 ),
             ],

@@ -2746,5 +2746,15 @@
   "csFamilyGranted": "{name} अब +91 {phone} से साइन इन करके आपके रिकॉर्ड देख सकते हैं।",
   "csFamilyRemoveAsk": "{name} की आपके रिकॉर्ड तक पहुँच तुरंत समाप्त हो जाएगी।",
   "csFamilyRemoved": "{name} की पहुँच अब नहीं है।",
-  "csFamilyViewOnly": "परिवार के सदस्य यह पेज देख सकते हैं, पर हस्ताक्षर, साझा या पहुँच का प्रबंधन नहीं कर सकते।"
+  "csFamilyViewOnly": "परिवार के सदस्य यह पेज देख सकते हैं, पर हस्ताक्षर, साझा या पहुँच का प्रबंधन नहीं कर सकते।",
+  "docPrint": "प्रिंट / PDF सहेजें",
+  "docPrintFailed": "दस्तावेज़ प्रिंट के लिए तैयार नहीं हो सका। फिर से कोशिश करें।",
+  "imgAttach": "इमेज जोड़ें",
+  "imgAttachHint": "PNG, JPEG, DICOM या PDF, 50 MB तक।",
+  "imgClosedForImages": "हस्ताक्षरित या रद्द जाँच में और इमेज नहीं जोड़ी जा सकतीं।",
+  "imgOpen": "खोलें",
+  "imgUploaded": "{name} जोड़ी गई।",
+  "imgUploadWrongType": "PNG, JPEG, DICOM (.dcm) या PDF फ़ाइल चुनें।",
+  "imgUploadTooLarge": "फ़ाइल खाली है या 50 MB से बड़ी है।",
+  "imgCannotShow": "यह फ़ाइल प्रकार फ़ोन पर नहीं दिखाया जा सकता। इसे वेब पर खोलें।"
 }

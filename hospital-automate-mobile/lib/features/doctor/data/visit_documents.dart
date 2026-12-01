@@ -12,6 +12,40 @@ const referralStatuses = ['Pending', 'Accepted', 'Declined', 'Completed'];
 /// A sick-leave certificate needs an end date (server rule).
 const sickLeave = 'Sick leave';
 
+/// The letterhead and patient line a printed certificate or referral shows
+/// (web ClinicalDocuments.jsx): the server sends them with each record.
+@immutable
+class PrintedParty {
+  const PrintedParty({
+    this.hospitalName = '',
+    this.hospitalAddress = '',
+    this.patientName = '',
+    this.patientAge,
+    this.patientGender = '',
+  });
+
+  factory PrintedParty.fromJson(Map<String, Object?> json) => PrintedParty(
+    hospitalName: readText(json['hospital_name']) ?? '',
+    hospitalAddress: readText(json['hospital_address']) ?? '',
+    patientName: readText(json['patient_name']) ?? '',
+    patientAge: readInt(json['patient_age']),
+    patientGender: readText(json['patient_gender']) ?? '',
+  );
+
+  final String hospitalName;
+  final String hospitalAddress;
+  final String patientName;
+  final int? patientAge;
+  final String patientGender;
+
+  /// "Name, 30 y, Female" (web patientLine).
+  String get patientLine => [
+    if (patientName.isNotEmpty) patientName,
+    if (patientAge != null) '$patientAge y',
+    if (patientGender.isNotEmpty) patientGender,
+  ].join(', ');
+}
+
 /// `clinical/certificates/` (D10): signed by the doctor, never edited.
 @immutable
 class MedicalCertificate {
@@ -24,6 +58,8 @@ class MedicalCertificate {
     this.endDate,
     this.issuedAt,
     this.doctorName = '',
+    this.doctorSpecialization = '',
+    this.party = const PrintedParty(),
   });
 
   factory MedicalCertificate.fromJson(Map<String, Object?> json) =>
@@ -36,6 +72,8 @@ class MedicalCertificate {
         endDate: readDate(json['end_date']),
         issuedAt: readDateTime(json['issued_at']),
         doctorName: readText(json['doctor_name']) ?? '',
+        doctorSpecialization: readText(json['doctor_specialization']) ?? '',
+        party: PrintedParty.fromJson(json),
       );
 
   final int id;
@@ -46,6 +84,8 @@ class MedicalCertificate {
   final DateTime? endDate;
   final DateTime? issuedAt;
   final String doctorName;
+  final String doctorSpecialization;
+  final PrintedParty party;
 }
 
 @immutable
@@ -92,6 +132,7 @@ class Referral {
     this.reason = '',
     this.referringDoctorName = '',
     this.createdAt,
+    this.party = const PrintedParty(),
   });
 
   factory Referral.fromJson(Map<String, Object?> json) => Referral(
@@ -104,6 +145,7 @@ class Referral {
     reason: readText(json['reason']) ?? '',
     referringDoctorName: readText(json['referring_doctor_name']) ?? '',
     createdAt: readDateTime(json['created_at']),
+    party: PrintedParty.fromJson(json),
   );
 
   final int id;
@@ -115,6 +157,7 @@ class Referral {
   final String reason;
   final String referringDoctorName;
   final DateTime? createdAt;
+  final PrintedParty party;
 
   /// Who the patient is sent to.
   String get to => toDoctorName.isNotEmpty ? toDoctorName : toExternal;

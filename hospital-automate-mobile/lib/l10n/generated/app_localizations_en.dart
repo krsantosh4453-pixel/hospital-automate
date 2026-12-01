@@ -9300,4 +9300,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get csFamilyViewOnly =>
       'Family members can view this page but not sign, share or manage access.';
+
+  @override
+  String get docPrint => 'Print / Save PDF';
+
+  @override
+  String get docPrintFailed =>
+      'The document could not be prepared for printing. Try again.';
+
+  @override
+  String get imgAttach => 'Attach image';
+
+  @override
+  String get imgAttachHint => 'PNG, JPEG, DICOM or PDF, up to 50 MB.';
+
+  @override
+  String get imgClosedForImages =>
+      'A signed or cancelled study takes no more images.';
+
+  @override
+  String get imgOpen => 'Open';
+
+  @override
+  String imgUploaded(String name) {
+    return '$name attached.';
+  }
+
+  @override
+  String get imgUploadWrongType =>
+      'Choose a PNG, JPEG, DICOM (.dcm) or PDF file.';
+
+  @override
+  String get imgUploadTooLarge => 'The file is empty or larger than 50 MB.';
+
+  @override
+  String get imgCannotShow =>
+      'This file type cannot be shown on the phone. Open it on the web.';
 }

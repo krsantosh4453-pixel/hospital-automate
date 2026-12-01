@@ -6,7 +6,6 @@ import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../shared/widgets/hms_button.dart';
-import '../../../shared/widgets/hms_card.dart';
 import '../../../shared/widgets/hms_dialog.dart';
 import '../../../shared/widgets/hms_text_field.dart';
 import '../../../shared/widgets/states.dart';
@@ -577,66 +576,4 @@ class _ReportFormState extends ImagingFormState<_ReportForm> {
       ],
     );
   }
-}
-
-/// Web StudyImages, read only: the files attached to the study. Attaching
-/// and opening them stays on the web for now (it needs a file picker).
-Future<void> showStudyImages(BuildContext context, ImagingStudy study) {
-  final t = context.l10n;
-  final repo = AppScope.read(context).imaging;
-  return showHmsModal<void>(
-    context,
-    title: t.imgImagesTitle,
-    description: [studyLine(study), study.accession].join(' · '),
-    body: FutureBuilder<List<StudyImage>>(
-      future: repo.images(study.id),
-      builder: (context, snap) {
-        if (snap.hasError) {
-          return HmsAlert(
-            tone: AlertTone.danger,
-            title: bookingErrorMessage(t, snap.error!),
-          );
-        }
-        final images = snap.data;
-        if (images == null) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (images.isEmpty)
-              HmsEmptyState(compact: true, title: t.imgNoImages)
-            else
-              HmsDividedColumn(
-                children: [
-                  for (final image in images)
-                    Padding(
-                      padding: AppSpacing.cardRow,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            image.title,
-                            style: AppTypography.body(weight: FontWeight.w600),
-                          ),
-                          Text(
-                            [
-                              if (image.fileSize != null)
-                                '${(image.fileSize! / 1024).ceil()} KB',
-                              formatDateTime(t, image.uploadedAt),
-                            ].join(' · '),
-                            style: AppTypography.small(),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            const SizedBox(height: AppSpacing.x3),
-            Text(t.imgImagesWebOnly, style: AppTypography.small()),
-          ],
-        );
-      },
-    ),
-  );
 }

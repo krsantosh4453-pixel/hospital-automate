@@ -21,6 +21,7 @@ import 'package:hms_mobile/features/inventory/data/inventory_repository.dart';
 import 'package:hms_mobile/features/ipd/data/ipd_beds_repository.dart';
 import 'package:hms_mobile/features/reports/data/reports_repository.dart';
 import 'package:hms_mobile/features/patient/data/consent_repository.dart';
+import 'package:hms_mobile/core/platform/device_files.dart';
 import 'package:hms_mobile/features/services/data/hospital_services_repository.dart';
 import 'package:hms_mobile/features/nursing/data/staff_roster.dart';
 import 'package:hms_mobile/features/radiology/data/imaging_repository.dart';
@@ -50,6 +51,7 @@ import 'fake_hospital_services_repository.dart';
 import 'fake_care_repositories.dart';
 import 'fake_reports_repository.dart';
 import 'fake_consent_repository.dart';
+import 'fake_device_files.dart';
 import 'fake_inventory_repository.dart';
 import 'fake_roster_repository.dart';
 import 'fake_visit_documents_repository.dart';
@@ -80,6 +82,7 @@ export 'fake_hospital_services_repository.dart';
 export 'fake_care_repositories.dart';
 export 'fake_reports_repository.dart';
 export 'fake_consent_repository.dart';
+export 'fake_device_files.dart';
 export 'fake_inventory_repository.dart';
 export 'fake_roster_repository.dart';
 export 'fake_visit_documents_repository.dart';
@@ -164,6 +167,7 @@ AppServices testServices({
   HospitalServicesRepository? hospitalServices,
   ReportsRepository? reports,
   ConsentRepository? consent,
+  DeviceFiles? deviceFiles,
   ErCareRepository? erCare,
   IpdBedsRepository? ipdBeds,
 }) {
@@ -222,6 +226,7 @@ AppServices testServices({
         hospitalServices ?? FakeHospitalServicesRepository(),
     reportsOverride: reports ?? FakeReportsRepository(),
     consentOverride: consent ?? FakeConsentRepository(),
+    deviceFilesOverride: deviceFiles ?? FakeDeviceFiles(),
     erCareOverride: erCare ?? FakeErCareRepository(),
     ipdBedsOverride: ipdBeds ?? FakeIpdBedsRepository(),
     scribeRecorderFactory: scribeRecorder ?? FakeScribeRecorder.new,

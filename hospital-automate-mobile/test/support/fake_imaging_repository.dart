@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:hms_mobile/features/radiology/data/imaging_repository.dart';
 
 // Synthetic data only. Radiology studies in tests; each write moves the
@@ -74,4 +76,33 @@ class FakeImagingRepository implements ImagingRepository {
 
   @override
   Future<List<StudyImage>> images(int id) async => imageRows;
+
+  /// Every upload as (study id, file name, size); [uploadError] fails it.
+  final List<(int, String, int)> uploads = [];
+  Object? uploadError;
+
+  /// What [imageFile] returns, per image id.
+  Map<int, StudyFile> files = {};
+
+  @override
+  Future<StudyImage> uploadImage(
+    int id,
+    String fileName,
+    Uint8List bytes,
+  ) async {
+    if (uploadError != null) throw uploadError!;
+    uploads.add((id, fileName, bytes.length));
+    final image = StudyImage(
+      id: 500 + uploads.length,
+      title: fileName,
+      fileSize: bytes.length,
+      uploadedAt: DateTime(2026, 12, 1, 10),
+    );
+    imageRows = [...imageRows, image];
+    return image;
+  }
+
+  @override
+  Future<StudyFile> imageFile(int id, int imageId) async =>
+      files[imageId] ?? StudyFile(bytes: Uint8List(0));
 }

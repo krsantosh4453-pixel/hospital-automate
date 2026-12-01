@@ -3671,5 +3671,16 @@
   "@csFamilyRemoveAsk": {"placeholders": {"name": {"type": "String"}}},
   "csFamilyRemoved": "{name} no longer has access.",
   "@csFamilyRemoved": {"placeholders": {"name": {"type": "String"}}},
-  "csFamilyViewOnly": "Family members can view this page but not sign, share or manage access."
+  "csFamilyViewOnly": "Family members can view this page but not sign, share or manage access.",
+  "docPrint": "Print / Save PDF",
+  "docPrintFailed": "The document could not be prepared for printing. Try again.",
+  "imgAttach": "Attach image",
+  "imgAttachHint": "PNG, JPEG, DICOM or PDF, up to 50 MB.",
+  "imgClosedForImages": "A signed or cancelled study takes no more images.",
+  "imgOpen": "Open",
+  "imgUploaded": "{name} attached.",
+  "@imgUploaded": {"placeholders": {"name": {"type": "String"}}},
+  "imgUploadWrongType": "Choose a PNG, JPEG, DICOM (.dcm) or PDF file.",
+  "imgUploadTooLarge": "The file is empty or larger than 50 MB.",
+  "imgCannotShow": "This file type cannot be shown on the phone. Open it on the web."
 }

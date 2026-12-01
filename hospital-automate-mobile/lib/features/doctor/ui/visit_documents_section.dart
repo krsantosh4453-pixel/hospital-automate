@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show Uint8List;
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -15,6 +16,7 @@ import '../../doctors/data/directory_repository.dart';
 import '../../patient/record_loader.dart';
 import '../../patient/ui/patient_ui.dart';
 import '../../reception/ui/appointment_form.dart' show bookingErrorMessage;
+import '../data/document_pdf.dart';
 import '../data/visit_documents.dart';
 import 'consultation_sections.dart';
 
@@ -113,6 +115,32 @@ class _VisitDocumentsSectionState extends State<VisitDocumentsSection> {
     setState(() => _notice = t.docSent);
     await _loader.load();
   }
+
+  /// Builds the printable PDF and opens the phone's print dialog, which
+  /// also saves or shares it (web PrintSheet "Print / Save PDF").
+  Future<void> _print(String name, Future<Uint8List> Function() build) async {
+    final t = context.l10n;
+    final files = AppScope.read(context).deviceFiles;
+    setState(() => _notice = _error = null);
+    try {
+      await files.showPdf(name, await build());
+    } on Object catch (_) {
+      if (mounted) setState(() => _error = t.docPrintFailed);
+    }
+  }
+
+  Widget _printButton(String key, VoidCallback onPressed) => Align(
+    alignment: Alignment.centerLeft,
+    child: HmsButton(
+      key: ValueKey(key),
+      label: context.l10n.docPrint,
+      icon: LucideIcons.printer,
+      size: HmsButtonSize.small,
+      variant: HmsButtonVariant.secondary,
+      surface: HmsSurface.card,
+      onPressed: onPressed,
+    ),
+  );
 
   Future<void> _setStatus(Referral r, String status) async {
     if (status == r.status || _busy.contains(r.id)) return;
@@ -228,6 +256,11 @@ class _VisitDocumentsSectionState extends State<VisitDocumentsSection> {
                   ].join(' · '),
                   style: AppTypography.small(),
                 ),
+                const SizedBox(height: AppSpacing.x2),
+                _printButton(
+                  'cert-print-${c.id}',
+                  () => _print('CERT-${c.id}', () => certificatePdf(c)),
+                ),
               ],
             ),
           ),
@@ -248,6 +281,11 @@ class _VisitDocumentsSectionState extends State<VisitDocumentsSection> {
                     if (r.referringDoctorName.isNotEmpty) r.referringDoctorName,
                   ].join(' · '),
                   style: AppTypography.small(),
+                ),
+                const SizedBox(height: AppSpacing.x2),
+                _printButton(
+                  'ref-print-${r.id}',
+                  () => _print('REF-${r.id}', () => referralPdf(r)),
                 ),
                 const SizedBox(height: AppSpacing.x2),
                 DropdownButtonFormField<String>(

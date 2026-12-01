@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hms_mobile/core/security/session_controller.dart';
 import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
+import 'package:hms_mobile/features/doctor/data/document_pdf.dart';
 import 'package:hms_mobile/features/doctor/data/visit_documents.dart';
 import 'package:hms_mobile/features/doctors/data/directory_repository.dart';
 
@@ -47,6 +48,7 @@ Future<FakeVisitDocumentsRepository> openConsultation(
   WidgetTester tester, {
   FakeVisitDocumentsRepository? documents,
   Size size = phoneSize,
+  FakeDeviceFiles? files,
 }) async {
   final repo = documents ?? FakeVisitDocumentsRepository();
   await pumpApp(
@@ -65,6 +67,7 @@ Future<FakeVisitDocumentsRepository> openConsultation(
         ],
       ),
       visitDocuments: repo,
+      deviceFiles: files,
     ),
     size: size,
     location: '/consultation/5',
@@ -171,6 +174,82 @@ void main() {
 
     expect(repo.statusChanges.single, (5, 'Accepted'));
     expect(find.text('Referral marked accepted.'), findsOneWidget);
+  });
+
+  group('printing (web PrintSheet / ClinicalDocuments)', () {
+    final certificate = MedicalCertificate(
+      id: 4,
+      kind: 'Sick leave',
+      diagnosis: 'Synthetic viral fever',
+      startDate: DateTime(2026, 12, 1),
+      endDate: DateTime(2026, 12, 3),
+      issuedAt: DateTime(2026, 12, 1, 10),
+      doctorName: 'Dr Test Doctor',
+      party: const PrintedParty(
+        hospitalName: 'Test General Hospital',
+        patientName: 'Test Patient Two',
+        patientAge: 30,
+        patientGender: 'Female',
+      ),
+    );
+
+    test('the certificate says what the web prints', () async {
+      expect(
+        certificateStatement(certificate),
+        'This is to certify that the patient was under my treatment and is '
+        'advised rest 01 Dec 2026 to 03 Dec 2026.',
+      );
+      expect(certificate.party.patientLine, 'Test Patient Two, 30 y, Female');
+      final bytes = await certificatePdf(certificate);
+      expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+    });
+
+    testWidgets('a certificate and a referral open in the print dialog', (
+      tester,
+    ) async {
+      final files = FakeDeviceFiles();
+      await openConsultation(
+        tester,
+        files: files,
+        documents: FakeVisitDocumentsRepository(
+          certificateRows: [certificate],
+          referralRows: const [
+            Referral(
+              id: 5,
+              status: 'Pending',
+              toExternal: 'Synthetic Clinic',
+              reason: 'Synthetic second opinion',
+            ),
+          ],
+        ),
+      );
+
+      await tapVisible(tester, find.byKey(const ValueKey('cert-print-4')));
+      await tapVisible(tester, find.byKey(const ValueKey('ref-print-5')));
+
+      expect(files.pdfs.map((p) => p.$1), ['CERT-4', 'REF-5']);
+      for (final (_, bytes) in files.pdfs) {
+        expect(String.fromCharCodes(bytes.take(5)), '%PDF-');
+      }
+    });
+
+    testWidgets('a print that fails says so', (tester) async {
+      final files = FakeDeviceFiles()..printError = StateError('no printer');
+      await openConsultation(
+        tester,
+        files: files,
+        documents: FakeVisitDocumentsRepository(certificateRows: [certificate]),
+      );
+
+      await tapVisible(tester, find.byKey(const ValueKey('cert-print-4')));
+
+      expect(
+        find.text(
+          'The document could not be prepared for printing. Try again.',
+        ),
+        findsOneWidget,
+      );
+    });
   });
 
   group('vaccinations (web VisitImmunizations)', () {

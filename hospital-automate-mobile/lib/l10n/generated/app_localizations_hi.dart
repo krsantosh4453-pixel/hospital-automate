@@ -9272,4 +9272,40 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get csFamilyViewOnly =>
       'परिवार के सदस्य यह पेज देख सकते हैं, पर हस्ताक्षर, साझा या पहुँच का प्रबंधन नहीं कर सकते।';
+
+  @override
+  String get docPrint => 'प्रिंट / PDF सहेजें';
+
+  @override
+  String get docPrintFailed =>
+      'दस्तावेज़ प्रिंट के लिए तैयार नहीं हो सका। फिर से कोशिश करें।';
+
+  @override
+  String get imgAttach => 'इमेज जोड़ें';
+
+  @override
+  String get imgAttachHint => 'PNG, JPEG, DICOM या PDF, 50 MB तक।';
+
+  @override
+  String get imgClosedForImages =>
+      'हस्ताक्षरित या रद्द जाँच में और इमेज नहीं जोड़ी जा सकतीं।';
+
+  @override
+  String get imgOpen => 'खोलें';
+
+  @override
+  String imgUploaded(String name) {
+    return '$name जोड़ी गई।';
+  }
+
+  @override
+  String get imgUploadWrongType =>
+      'PNG, JPEG, DICOM (.dcm) या PDF फ़ाइल चुनें।';
+
+  @override
+  String get imgUploadTooLarge => 'फ़ाइल खाली है या 50 MB से बड़ी है।';
+
+  @override
+  String get imgCannotShow =>
+      'यह फ़ाइल प्रकार फ़ोन पर नहीं दिखाया जा सकता। इसे वेब पर खोलें।';
 }

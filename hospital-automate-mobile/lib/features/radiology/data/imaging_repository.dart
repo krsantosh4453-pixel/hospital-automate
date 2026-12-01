@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart' show FormData, MultipartFile;
 import 'package:flutter/foundation.dart';
 
 import '../../../core/network/api_client.dart';
@@ -166,6 +167,38 @@ abstract interface class ImagingRepository {
   Future<ImagingStudy> report(int id, String findings, String impression);
   Future<ImagingStudy> cancel(int id);
   Future<List<StudyImage>> images(int id);
+
+  /// Attaches one file (multipart `file`) while the study is open for
+  /// images; the server checks type, content, size and who may upload.
+  Future<StudyImage> uploadImage(int id, String fileName, Uint8List bytes);
+
+  /// The stored file itself, through the study's audited endpoint.
+  Future<StudyFile> imageFile(int id, int imageId);
+}
+
+/// What the server accepts (laboratory/imaging_files.py): PNG, JPEG, DICOM
+/// or PDF, up to 50 MB.
+const imageUploadExtensions = ['png', 'jpg', 'jpeg', 'dcm', 'pdf'];
+const maxImageUploadBytes = 50 * 1024 * 1024;
+
+/// Studies that still take images (web StudyImages OPEN_FOR_IMAGES).
+const imageOpenStatuses = {
+  ImagingStatus.ordered,
+  ImagingStatus.scheduled,
+  ImagingStatus.performed,
+};
+
+/// A downloaded study file and what kind it is.
+@immutable
+class StudyFile {
+  const StudyFile({required this.bytes, this.contentType});
+
+  final Uint8List bytes;
+  final String? contentType;
+
+  bool get isImage => (contentType ?? '').startsWith('image/') && !isDicom;
+  bool get isPdf => (contentType ?? '').contains('pdf');
+  bool get isDicom => (contentType ?? '').contains('dicom');
 }
 
 class ApiImagingRepository implements ImagingRepository {
@@ -225,4 +258,20 @@ class ApiImagingRepository implements ImagingRepository {
     for (final row in await getAllRows(_api, '$_base$id/images/'))
       StudyImage.fromJson(row),
   ];
+
+  @override
+  Future<StudyImage> uploadImage(int id, String fileName, Uint8List bytes) =>
+      _api.post(
+        '$_base$id/images/',
+        body: FormData.fromMap({
+          'file': MultipartFile.fromBytes(bytes, filename: fileName),
+        }),
+        decode: (json) => StudyImage.fromJson(asMap(json)),
+      );
+
+  @override
+  Future<StudyFile> imageFile(int id, int imageId) async {
+    final file = await _api.getBytes('$_base$id/images/$imageId/');
+    return StudyFile(bytes: file.bytes, contentType: file.contentType);
+  }
 }
