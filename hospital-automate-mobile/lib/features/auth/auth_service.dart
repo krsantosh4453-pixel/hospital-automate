@@ -259,7 +259,14 @@ class AuthService implements TokenRefreshHandler {
   /// to be tried again.
   Future<void> restore() async {
     _session.setStatus(SessionStatus.restoring);
-    if (await _store.readRefreshToken() == null) {
+    String? refresh;
+    try {
+      refresh = await _store.readRefreshToken();
+    } on Exception {
+      // An unreadable Keychain: start signed out rather than wait forever.
+      refresh = null;
+    }
+    if (refresh == null) {
       _session.setStatus(SessionStatus.signedOut);
       return;
     }

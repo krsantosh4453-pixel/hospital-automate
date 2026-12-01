@@ -161,11 +161,31 @@ class SharedPreferencesInstallMarker implements InstallMarker {
 /// the next owner of a reset-but-restored phone) would resume the previous
 /// person's session. On an installation's first start, stored tokens and
 /// the chosen hospital are forgotten before anything reads them.
-Future<void> forgetSessionFromPreviousInstall(
+///
+/// Returns false when the store refused (the iOS Keychain without access,
+/// error -34018): the marker then stays unset, so the next start tries
+/// again, and the caller must not read this store now.
+Future<bool> forgetSessionFromPreviousInstall(
   TokenStore store,
   InstallMarker marker,
 ) async {
-  if (await marker.isSet()) return;
-  await store.clear();
+  if (await marker.isSet()) return true;
+  try {
+    await store.clear();
+  } on Exception {
+    return false;
+  }
   await marker.set();
+  return true;
+}
+
+/// The token store the app starts with: [secure] once a reinstall's old
+/// session is forgotten, else memory only for this run (signed out, nothing
+/// kept), so a refusing Keychain never stops the app from starting.
+Future<TokenStore> startupTokenStore(
+  TokenStore secure,
+  InstallMarker marker,
+) async {
+  final usable = await forgetSessionFromPreviousInstall(secure, marker);
+  return usable ? secure : InMemoryTokenStore();
 }

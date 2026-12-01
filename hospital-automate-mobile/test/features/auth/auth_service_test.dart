@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hms_mobile/core/network/api_client.dart';
 import 'package:hms_mobile/core/network/api_exception.dart';
@@ -254,6 +254,26 @@ void main() {
       expect(repo.calls, isEmpty);
     });
 
+    test(
+      'an unreadable Keychain starts signed out instead of hanging',
+      () async {
+        final refusing = _RefusingReadStore();
+        final refusingSession = SessionController(tokenStore: refusing);
+        final refusingAuth = AuthService(
+          repository: repo,
+          session: refusingSession,
+          store: refusing,
+          appVersion: '1.0.0+1',
+          platform: TargetPlatform.android,
+        );
+
+        await refusingAuth.restore();
+
+        expect(refusingSession.status, SessionStatus.signedOut);
+        expect(repo.calls, isEmpty);
+      },
+    );
+
     test('stored tokens and hospital come back', () async {
       await store.save(const AuthTokens(access: 'a', refresh: 'r'));
       await store.saveHospitalId(9);
@@ -457,4 +477,11 @@ void main() {
       expect(session.status, isNot(SessionStatus.signedIn));
     });
   });
+}
+
+/// A store whose reads fail, as the iOS Keychain does without access.
+class _RefusingReadStore extends InMemoryTokenStore {
+  @override
+  Future<String?> readRefreshToken() async =>
+      throw PlatformException(code: 'Unexpected security result code');
 }
