@@ -4,56 +4,12 @@ import 'package:hms_mobile/core/network/api_exception.dart';
 import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
 import 'package:hms_mobile/features/patient/data/appointment_models.dart';
 import 'package:hms_mobile/features/patient/data/record_models.dart';
-import 'package:hms_mobile/features/reception/data/reception_repository.dart';
 
+import '../../support/fake_reception_repository.dart';
+import '../../support/role_permissions.dart';
 import '../../support/test_app.dart';
 
 // BUG-01 / BUG-04, synthetic data only.
-
-class FakeReceptionRepository implements ReceptionRepository {
-  Object? registerError;
-  Object? linkError;
-  final List<({NewPatientDraft draft, int hospital, bool confirmNew})>
-  registered = [];
-  final List<(String, DateTime)> linked = [];
-  final List<int> checkedIn = [];
-
-  @override
-  Future<PatientSummary> registerPatient(
-    NewPatientDraft draft,
-    int hospitalId, {
-    bool confirmNew = false,
-  }) async {
-    registered.add((
-      draft: draft,
-      hospital: hospitalId,
-      confirmNew: confirmNew,
-    ));
-    final error = registerError;
-    if (error != null) {
-      registerError = null; // the second try (register anyway) succeeds
-      throw error;
-    }
-    return PatientSummary(id: 50, name: draft.name, uhid: 'TGH-2026-000050');
-  }
-
-  @override
-  Future<PatientSummary> linkPatient(String phone, DateTime dateOfBirth) async {
-    linked.add((phone, dateOfBirth));
-    if (linkError != null) throw linkError!;
-    return const PatientSummary(
-      id: 51,
-      name: 'Synthetic Portal Patient',
-      uhid: 'TGH-2026-000051',
-    );
-  }
-
-  @override
-  Future<QueueToken> checkIn(int appointmentId) async {
-    checkedIn.add(appointmentId);
-    return const QueueToken(id: 9, tokenNumber: 12, status: 'Waiting');
-  }
-}
 
 Future<FakeReceptionRepository> pumpReception(
   WidgetTester tester,
@@ -65,7 +21,10 @@ Future<FakeReceptionRepository> pumpReception(
   await pumpApp(
     tester,
     testServices(
-      session: staffSession(role: 'Receptionist'),
+      session: staffSession(
+        role: 'Receptionist',
+        permissions: receptionistPermissions,
+      ),
       doctor: doctor ?? FakeDoctorRepository(),
       reception: repo,
     ),
@@ -249,7 +208,9 @@ void main() {
       expect(find.textContaining('Token #12'), findsOneWidget);
     });
 
-    testWidgets('the queue is shown without the doctor\'s moves', (
+    // Web parity (queue.jsx): the desk moves tokens like any queue role;
+    // opening a consultation stays the doctor's.
+    testWidgets('the desk queue has the moves but no consultation link', (
       tester,
     ) async {
       final doctor = FakeDoctorRepository(
@@ -267,8 +228,149 @@ void main() {
       await pumpReception(tester, '/queue', doctor: doctor);
 
       expect(find.text('Synthetic Queue Patient'), findsOneWidget);
-      expect(find.text('Call'), findsNothing);
+      expect(find.byKey(const ValueKey('queue-31-call')), findsOneWidget);
       expect(find.text('Open consultation'), findsNothing);
+    });
+  });
+
+  group('front desk queue (web parity: Call next, Issue token)', () {
+    final day = DateUtils.dateOnly(DateTime.now());
+    QueueToken token(int id, String status, {int? appointment}) => QueueToken(
+      id: id,
+      tokenNumber: id - 30,
+      status: status,
+      patientName: 'Synthetic Token $id',
+      appointmentId: appointment,
+      tokenDate: day,
+    );
+    Appointment booked(int id, String name) => Appointment(
+      id: id,
+      status: AppointmentStatus.scheduled,
+      patientName: name,
+      date: day,
+      time: '10:00',
+      doctorName: 'Dr Test',
+    );
+    final callNext = find.byKey(const ValueKey('queue-call-next'));
+    final issue = find.byKey(const ValueKey('queue-issue-token'));
+
+    testWidgets('Call next asks the server and names the token it called', (
+      tester,
+    ) async {
+      final doctor = FakeDoctorRepository(tokens: [token(31, 'Waiting')]);
+      final repo = await pumpReception(tester, '/queue', doctor: doctor);
+
+      await tapVisible(tester, callNext);
+
+      expect(repo.calledNext, [7]);
+      expect(find.textContaining('Called token #4.'), findsOneWidget);
+    });
+
+    testWidgets('Call next is off while nobody waits', (tester) async {
+      final doctor = FakeDoctorRepository(tokens: [token(31, 'Completed')]);
+      final repo = await pumpReception(tester, '/queue', doctor: doctor);
+
+      await tapVisible(tester, callNext);
+
+      expect(repo.calledNext, isEmpty);
+    });
+
+    testWidgets('a refused Call next says why and changes nothing', (
+      tester,
+    ) async {
+      final doctor = FakeDoctorRepository(tokens: [token(31, 'Waiting')]);
+      final reception = FakeReceptionRepository()
+        ..callNextError = const ApiException(
+          kind: ApiErrorKind.conflict,
+          statusCode: 409,
+        );
+      await pumpReception(
+        tester,
+        '/queue',
+        doctor: doctor,
+        reception: reception,
+      );
+
+      await tapVisible(tester, callNext);
+
+      expect(
+        find.text(
+          'This doctor already has a patient in consultation. '
+          'Complete that one first.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Waiting (1)'), findsOneWidget);
+    });
+
+    testWidgets('Issue token lists booked appointments without a token', (
+      tester,
+    ) async {
+      final doctor = FakeDoctorRepository(
+        tokens: [token(32, 'Waiting', appointment: 22)],
+        appointmentRows: [
+          booked(21, 'Synthetic Booked'),
+          booked(22, 'Synthetic Has Token'),
+        ],
+      );
+      final repo = await pumpReception(tester, '/queue', doctor: doctor);
+
+      expect(find.text('Issue token (1)'), findsOneWidget);
+      await tapVisible(tester, issue);
+      expect(find.text('Check in a booked appointment'), findsOneWidget);
+      expect(find.text('Synthetic Has Token'), findsNothing);
+      await tapVisible(tester, find.text('Issue token for Synthetic Booked'));
+
+      expect(repo.checkedIn, [21]);
+      expect(
+        find.text('Token #12 generated for Synthetic Booked.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets(
+      'the desk board and its dialog lay out at the suite standards',
+      (tester) async {
+        for (final (size, scale) in [(phoneSize, 2.0), (smallPhoneSize, 1.0)]) {
+          tester.platformDispatcher.textScaleFactorTestValue = scale;
+          await pumpApp(
+            tester,
+            testServices(
+              session: staffSession(
+                role: 'Receptionist',
+                permissions: receptionistPermissions,
+              ),
+              doctor: FakeDoctorRepository(
+                tokens: [token(31, 'Waiting')],
+                appointmentRows: [booked(21, 'Synthetic Booked')],
+              ),
+              reception: FakeReceptionRepository(),
+            ),
+            size: size,
+            location: '/queue',
+          );
+          expect(tester.takeException(), isNull, reason: 'board $size ×$scale');
+          await tapVisible(tester, issue);
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: 'dialog $size ×$scale',
+          );
+        }
+        tester.platformDispatcher.clearTextScaleFactorTestValue();
+      },
+    );
+
+    testWidgets('Issue token with nothing booked says so', (tester) async {
+      final repo = await pumpReception(tester, '/queue');
+
+      await tapVisible(tester, issue);
+
+      expect(repo.checkedIn, isEmpty);
+      expect(
+        find.text('No booked appointment is waiting for a token.'),
+        findsOneWidget,
+      );
     });
   });
 

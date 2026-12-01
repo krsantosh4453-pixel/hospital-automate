@@ -16,6 +16,7 @@ import '../auth_errors.dart';
 import '../auth_models.dart';
 import '../auth_service.dart';
 import 'auth_card.dart';
+import 'dev_login_panel.dart';
 import 'family_login_panel.dart';
 
 enum _Method { mobile, tokenId, email, family }
@@ -196,6 +197,7 @@ class _PatientLoginScreenState extends State<PatientLoginScreen> {
         ),
       ],
       children: [
+        const DevLoginPanel(defaultRole: 'Patient'),
         _MethodTabs(
           selected: _method,
           onSelect: _busy || _familyBusy ? null : _switchTo,

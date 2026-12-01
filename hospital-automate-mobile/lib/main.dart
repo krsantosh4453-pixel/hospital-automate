@@ -39,10 +39,11 @@ Future<void> main() async {
     preference: languagePreference,
     initial: await _savedLanguage(languagePreference),
   );
-  final store = SecureTokenStore();
-  // Before anything reads the Keychain: a reinstall starts signed out.
-  await forgetSessionFromPreviousInstall(
-    store,
+  // Before anything reads the Keychain: a reinstall starts signed out. A
+  // Keychain that refuses access starts this run signed out in memory
+  // instead of crashing to a blank screen.
+  final store = await startupTokenStore(
+    SecureTokenStore(),
     SharedPreferencesInstallMarker(),
   );
   final session = SessionController(tokenStore: store);

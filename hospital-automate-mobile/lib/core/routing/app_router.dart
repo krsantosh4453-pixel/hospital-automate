@@ -5,6 +5,11 @@ import '../../features/ipd/ui/clinical_work_sections.dart'
 
 import 'package:go_router/go_router.dart';
 
+import '../../features/bloodbank/ui/blood_bank_screen.dart';
+import '../../features/inventory/ui/inventory_screen.dart';
+import '../../features/radiology/ui/radiology_screen.dart';
+import '../../features/reports/ui/reports_screen.dart';
+import '../../features/services/ui/hospital_services_screen.dart';
 import '../../features/reception/ui/reception_screens.dart';
 
 import '../../features/ai/ui/ai_dashboard_screen.dart';
@@ -29,9 +34,20 @@ import '../../features/doctor/ui/doctor_lists_screens.dart';
 import '../../features/doctor/ui/doctor_ui.dart';
 import '../../features/doctor/ui/patient_records_screens.dart';
 import '../../features/doctor/ui/queue_board_screen.dart';
+import '../../features/doctors/ui/doctors_directory_screen.dart';
+import '../../features/nursing/data/staff_roster.dart';
+import '../../features/nursing/ui/staff_roster_screen.dart';
 import '../../features/emergency/ui/emergency_screen.dart';
 import '../../features/emergency/ui/emergency_ui.dart';
 import '../../features/emergency/ui/emergency_visit_screen.dart';
+import '../../features/admin/ui/admin_dashboard_screen.dart';
+import '../../features/admin/ui/audit_log_screen.dart';
+import '../../features/admin/ui/emergency_access_screen.dart';
+import '../../features/admin/ui/hospital_setup_screen.dart';
+import '../../features/admin/ui/nurse_duty_screen.dart';
+import '../../features/admin/ui/permissions_screen.dart';
+import '../../features/admin/ui/roles_screen.dart';
+import '../../features/admin/ui/security_screen.dart';
 import '../../features/hospital/ui/hospital_screens.dart';
 import '../../features/ipd/ui/admission_screen.dart';
 import '../../features/ipd/ui/ipd_screen.dart';
@@ -51,6 +67,7 @@ import '../../features/patient/ui/appointments_screen.dart';
 import '../../features/patient/ui/bills_screen.dart';
 import '../../features/patient/ui/book_appointment_screen.dart';
 import '../../features/patient/ui/clinical_records_screens.dart';
+import '../../features/patient/ui/consent_screen.dart';
 import '../../features/patient/ui/patient_routes.dart';
 import '../../features/patient/ui/patient_ui.dart';
 import '../../features/patient/ui/queue_screen.dart';
@@ -68,7 +85,7 @@ GoRouter buildAppRouter({
   String initialLocation = AppRoutes.home,
 }) {
   const ownScreens = {AppRoutes.home, AppRoutes.settings};
-  // Patient portal pages built so far; consent still opens ModuleScreen.
+  // Patient portal pages (web src/pages/patient).
   final patientScreens = <String, Widget Function()>{
     PatientRoutes.appointments: AppointmentsScreen.new,
     PatientRoutes.queue: QueueScreen.new,
@@ -78,6 +95,7 @@ GoRouter buildAppRouter({
     PatientRoutes.documents: DocumentsScreen.new,
     PatientRoutes.notifications: NotificationsScreen.new,
     PatientRoutes.profile: ProfileScreen.new,
+    PatientRoutes.consent: ConsentScreen.new,
   };
   GoRoute patientPage(String path, Widget Function() build) => GoRoute(
     path: path,
@@ -88,8 +106,9 @@ GoRouter buildAppRouter({
     path: path,
     pageBuilder: (_, state) => _page(state, build(state.uri.path)),
   );
-  // Doctor pages at the staff paths. Other roles keep ModuleScreen there
-  // until their own module is built (the server checks every request).
+  // Doctor pages at the staff paths; other roles get the front desk pages
+  // or the same pages read-only (see doctorPage). The server checks every
+  // request.
   final doctorScreens = <String, Widget Function(GoRouterState)>{
     DoctorRoutes.appointments: (_) => const DoctorAppointmentsScreen(),
     DoctorRoutes.queue: (_) => const QueueBoardScreen(),
@@ -124,10 +143,13 @@ GoRouter buildAppRouter({
     '${BillingRoutes.desk}/invoices/:id/refund': (state) =>
         MoneyEntryScreen(invoiceId: _idOf(state), kind: MoneyEntryKind.refund),
   };
-  // Nursing pages for the Nurse role, pharmacy pages for Pharmacist and
-  // Compounder. Other roles keep ModuleScreen there.
+  // Nursing pages for the Nurse role; pharmacy pages for every role the
+  // server lets dispense (Pharmacist, Compounder, Admin, Hospital Manager).
   final nurseScreens = <String, Widget Function(GoRouterState)>{
-    NursingRoutes.ward: (_) => const WardPatientsScreen(),
+    // Web parity: other roles get the hospital's nurse list here.
+    NursingRoutes.ward: (_) => isNurse(session.state)
+        ? const WardPatientsScreen()
+        : const StaffRosterScreen(kind: RosterKind.nurses),
     '${NursingRoutes.ward}/patients/:id': (state) =>
         WardPatientScreen(patientId: _idOf(state)),
   };
@@ -142,6 +164,14 @@ GoRouter buildAppRouter({
   // the module (redirectFor). Each page offers only what the role may do;
   // the server checks every request.
   final opsScreens = <String, Widget Function(GoRouterState)>{
+    // Web parity: the doctors directory for every role that may view it.
+    '/doctors': (_) => const DoctorsDirectoryScreen(),
+    '/compounter': (_) => const StaffRosterScreen(kind: RosterKind.compounders),
+    '/radiology': (_) => const RadiologyScreen(),
+    '/inventory': (_) => const InventoryScreen(),
+    '/blood-bank': (_) => const BloodBankScreen(),
+    '/services': (_) => const HospitalServicesScreen(),
+    '/reports': (_) => const ReportsScreen(),
     EmergencyRoutes.list: (_) => const EmergencyScreen(),
     '${EmergencyRoutes.list}/:id': (state) =>
         EmergencyVisitScreen(visitId: _idOf(state)),
@@ -151,6 +181,14 @@ GoRouter buildAppRouter({
     HospitalRoutes.hospitals: (_) => const HospitalOverviewScreen(),
     HospitalRoutes.departments: (_) => const DepartmentsScreen(),
     HospitalRoutes.staff: (_) => const StaffScreen(),
+    AdminRoutes.dashboard: (_) => const AdminDashboardScreen(),
+    AdminRoutes.roles: (_) => const RolesScreen(),
+    AdminRoutes.permissions: (_) => const PermissionsScreen(),
+    AdminRoutes.nurseDuty: (_) => const NurseDutyScreen(),
+    AdminRoutes.audit: (_) => const AuditLogScreen(),
+    AdminRoutes.security: (_) => const SecurityScreen(),
+    AdminRoutes.setup: (_) => const HospitalSetupScreen(),
+    AdminRoutes.emergencyAccess: (_) => const EmergencyAccessScreen(),
   };
   GoRoute rolePage(
     String path,
@@ -168,12 +206,20 @@ GoRouter buildAppRouter({
     },
   );
   // Front desk pages at the same staff paths (BUG-01): find, register and
-  // link patients, check appointments in, and see the queue read-only.
+  // link patients, check appointments in, and run the queue (web queue.jsx:
+  // moves, Call next, Issue token). Every non-doctor role the module admits
+  // gets them (the web serves one page to all); each offers only the
+  // actions the role's permissions allow, and a role that may only view the
+  // queue gets the board without moves.
   final receptionScreens = <String, Widget Function()>{
     DoctorRoutes.patients: () => const ReceptionPatientsScreen(),
     DoctorRoutes.appointments: () => const ReceptionAppointmentsScreen(),
-    DoctorRoutes.queue: () => const QueueBoardScreen(readOnly: true),
+    DoctorRoutes.queue: () => session.state.can('Queue', 'Edit')
+        ? const QueueBoardScreen(desk: true)
+        : const QueueBoardScreen(readOnly: true),
   };
+  // Admitting from a consultation is the visit's doctor's step.
+  final doctorOnlyPages = {'${IpdRoutes.list}/admit/:patientId'};
   GoRoute doctorPage(String path, Widget Function(GoRouterState) build) =>
       GoRoute(
         path: path,
@@ -181,11 +227,19 @@ GoRouter buildAppRouter({
           final location = state.uri.path;
           final item = findNavMatch(location)?.item;
           final reception = receptionScreens[path];
+          // Consultation, prescriptions, records and AI scribe open for
+          // every role the module admits (redirectFor); a viewer without a
+          // doctor profile at the hospital gets them read-only.
           final Widget child = isDoctor(session.state) || item == null
               ? PatientPage(location: location, child: build(state))
-              : isReceptionist(session.state) && reception != null
+              // A visitor still gets "sign in required".
+              : !session.state.isStaff
+              ? ModuleScreen(item: item, location: location)
+              : reception != null
               ? PatientPage(location: location, child: reception())
-              : ModuleScreen(item: item, location: location);
+              : doctorOnlyPages.contains(path)
+              ? ModuleScreen(item: item, location: location)
+              : PatientPage(location: location, child: build(state));
           return _page(state, child);
         },
       );
@@ -226,9 +280,14 @@ GoRouter buildAppRouter({
           for (final entry in doctorScreens.entries)
             doctorPage(entry.key, entry.value),
           for (final entry in nurseScreens.entries)
-            rolePage(entry.key, isNurse, entry.value),
+            rolePage(
+              entry.key,
+              // The ward list path also serves the nurse list to others.
+              entry.key == NursingRoutes.ward ? (_) => true : isNurse,
+              entry.value,
+            ),
           for (final entry in pharmacyScreens.entries)
-            rolePage(entry.key, isPharmacyStaff, entry.value),
+            rolePage(entry.key, mayOpenPharmacy, entry.value),
           for (final entry in deskScreens.entries)
             GoRoute(
               path: entry.key,
@@ -247,6 +306,9 @@ GoRouter buildAppRouter({
                 state,
                 StaffModulePage(
                   location: state.uri.path,
+                  // Setup switches to the hospital it creates and must
+                  // keep its step; it reloads its lists itself.
+                  remountOnHospitalSwitch: entry.key != AdminRoutes.setup,
                   child: entry.value(state),
                 ),
               ),
@@ -290,7 +352,7 @@ String? redirectFor(SessionState session, String location) {
   }
   if (patientPage) return AppRoutes.home;
   final match = findNavMatch(location);
-  if (match == null) return null;
+  if (match == null) return _unlistedPageRedirect(session, location);
   final adminBlocked =
       match.group.adminOnly && !adminModules.any(session.canView);
   final moduleBlocked =
@@ -302,6 +364,23 @@ String? redirectFor(SessionState session, String location) {
     ).toString();
   }
   return null;
+}
+
+/// Staff pages no sidebar item covers, with the module that opens them. The
+/// web's ProtectedRoute maps them through its `/admin` prefix to "Users"
+/// (roleRouting.js), which the server grants Admin and Hospital Manager
+/// only (users/role_permissions.py).
+const _unlistedStaffPages = {AdminRoutes.setup: 'Users'};
+
+/// [redirectFor] for a staff path outside the sidebar: Home with
+/// `?denied=` when the role may not view the page's module.
+String? _unlistedPageRedirect(SessionState session, String location) {
+  final module = _unlistedStaffPages[location];
+  if (module == null || session.canView(module)) return null;
+  return Uri(
+    path: AppRoutes.home,
+    queryParameters: {'denied': location},
+  ).toString();
 }
 
 /// The numeric path parameter [name]; 0 (never a real id: the server answers

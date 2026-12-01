@@ -6190,7 +6190,7 @@ abstract class AppLocalizations {
   /// No description provided for @prescriptionFreeTextNote.
   ///
   /// In en, this message translates to:
-  /// **'Write each medicine as on the web form. Nothing is suggested by the app.'**
+  /// **'Write each medicine as on the web form. Medicines the hospital keeps are suggested as you type; any other name can still be written.'**
   String get prescriptionFreeTextNote;
 
   /// No description provided for @prescriptionMaybeSaved.
@@ -7927,6 +7927,12 @@ abstract class AppLocalizations {
   /// **'Temperature'**
   String get vitalTemperature;
 
+  /// No description provided for @vitalUnitNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'unit not recorded'**
+  String get vitalUnitNotRecorded;
+
   /// No description provided for @vitalTooHigh.
   ///
   /// In en, this message translates to:
@@ -8238,6 +8244,8416 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the dose limits as numbers (hours above 0, doses 1 to 48), or leave them empty.'**
   String get prnLimitsInvalid;
+
+  /// No description provided for @labStepReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject result'**
+  String get labStepReject;
+
+  /// No description provided for @labRejectReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is the result wrong?'**
+  String get labRejectReason;
+
+  /// No description provided for @labRejectHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The test goes back to processing and the result is entered again, then verified by someone else. The rejected result is kept.'**
+  String get labRejectHelp;
+
+  /// No description provided for @labRejectReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the result is wrong (at least 5 characters).'**
+  String get labRejectReasonRequired;
+
+  /// No description provided for @devSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Development sign-in (temporary)'**
+  String get devSignInTitle;
+
+  /// No description provided for @devSignInIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared mobile number or email and password for every role. Replaced by OTP sign-in later.'**
+  String get devSignInIntro;
+
+  /// No description provided for @devSignInIdentifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number or email'**
+  String get devSignInIdentifier;
+
+  /// No description provided for @devSignInPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo password'**
+  String get devSignInPassword;
+
+  /// No description provided for @devSignInRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in as'**
+  String get devSignInRole;
+
+  /// No description provided for @devSignInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in as {role}'**
+  String devSignInAs(String role);
+
+  /// No description provided for @adminIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff, structure and activity for {hospital}.'**
+  String adminIntro(String hospital);
+
+  /// No description provided for @adminSelectHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a hospital to administer.'**
+  String get adminSelectHospital;
+
+  /// No description provided for @adminSelectHospitalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a hospital'**
+  String get adminSelectHospitalTitle;
+
+  /// No description provided for @adminSelectHospitalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a hospital in the header.'**
+  String get adminSelectHospitalBody;
+
+  /// No description provided for @adminSomeFigures.
+  ///
+  /// In en, this message translates to:
+  /// **'Some figures could not be loaded'**
+  String get adminSomeFigures;
+
+  /// No description provided for @adminActiveStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Active staff'**
+  String get adminActiveStaff;
+
+  /// No description provided for @adminInTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in total'**
+  String adminInTotal(String count);
+
+  /// No description provided for @adminInvitePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite pending'**
+  String get adminInvitePending;
+
+  /// No description provided for @adminInviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited, password not set yet'**
+  String get adminInviteHint;
+
+  /// No description provided for @adminPatientsRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} patients registered'**
+  String adminPatientsRegistered(String total);
+
+  /// No description provided for @adminAreas.
+  ///
+  /// In en, this message translates to:
+  /// **'Administration areas'**
+  String get adminAreas;
+
+  /// No description provided for @adminAreaSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital setup'**
+  String get adminAreaSetup;
+
+  /// No description provided for @adminAreaSetupText.
+  ///
+  /// In en, this message translates to:
+  /// **'New hospital, wards, beds and staff'**
+  String get adminAreaSetupText;
+
+  /// No description provided for @adminAreaUsersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite staff and set roles'**
+  String get adminAreaUsersText;
+
+  /// No description provided for @adminAreaRolesText.
+  ///
+  /// In en, this message translates to:
+  /// **'What each role is for'**
+  String get adminAreaRolesText;
+
+  /// No description provided for @adminAreaPermissionsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Module access per role'**
+  String get adminAreaPermissionsText;
+
+  /// No description provided for @adminAreaDepartmentsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinics and their heads'**
+  String get adminAreaDepartmentsText;
+
+  /// No description provided for @adminAreaHospitalsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital details'**
+  String get adminAreaHospitalsText;
+
+  /// No description provided for @adminAreaDoctorsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Directory and availability'**
+  String get adminAreaDoctorsText;
+
+  /// No description provided for @adminAreaNursing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nursing'**
+  String get adminAreaNursing;
+
+  /// No description provided for @adminAreaNursingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Nurses and ward work'**
+  String get adminAreaNursingText;
+
+  /// No description provided for @adminAreaCompounders.
+  ///
+  /// In en, this message translates to:
+  /// **'Compounders'**
+  String get adminAreaCompounders;
+
+  /// No description provided for @adminAreaCompoundersText.
+  ///
+  /// In en, this message translates to:
+  /// **'Compounder workspace'**
+  String get adminAreaCompoundersText;
+
+  /// No description provided for @adminRecentActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get adminRecentActivity;
+
+  /// No description provided for @adminFromAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'From the audit trail'**
+  String get adminFromAudit;
+
+  /// No description provided for @adminOpenAudit.
+  ///
+  /// In en, this message translates to:
+  /// **'Open audit log'**
+  String get adminOpenAudit;
+
+  /// No description provided for @adminAuditUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Audit trail not available'**
+  String get adminAuditUnavailable;
+
+  /// No description provided for @adminAuditUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only hospital administrators can read the audit trail.'**
+  String get adminAuditUnavailableBody;
+
+  /// No description provided for @adminNoActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'No recorded activity yet'**
+  String get adminNoActivity;
+
+  /// No description provided for @adminJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get adminJustNow;
+
+  /// No description provided for @adminMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min ago'**
+  String adminMinutesAgo(String count);
+
+  /// No description provided for @adminHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h ago'**
+  String adminHoursAgo(String count);
+
+  /// No description provided for @adminUserId.
+  ///
+  /// In en, this message translates to:
+  /// **'user {id}'**
+  String adminUserId(String id);
+
+  /// No description provided for @adminDeliveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Message delivery'**
+  String get adminDeliveryTitle;
+
+  /// No description provided for @adminDeliveryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each attempt to send a notification, with its result.'**
+  String get adminDeliveryIntro;
+
+  /// No description provided for @adminNotForRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available for your role'**
+  String get adminNotForRole;
+
+  /// No description provided for @adminDeliveryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load deliveries'**
+  String get adminDeliveryFailed;
+
+  /// No description provided for @adminNoDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages sent yet'**
+  String get adminNoDeliveries;
+
+  /// No description provided for @adminVoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice call fallback'**
+  String get adminVoiceTitle;
+
+  /// No description provided for @adminVoiceIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated calls queued when a text message could not be delivered.'**
+  String get adminVoiceIntro;
+
+  /// No description provided for @adminVoiceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load voice calls'**
+  String get adminVoiceFailed;
+
+  /// No description provided for @adminNoVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'No voice calls queued'**
+  String get adminNoVoice;
+
+  /// No description provided for @adminRightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients\' data requests'**
+  String get adminRightsTitle;
+
+  /// No description provided for @adminRightsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests and complaints under the DPDP Act, answered by their due date.'**
+  String get adminRightsIntro;
+
+  /// No description provided for @adminNoRights.
+  ///
+  /// In en, this message translates to:
+  /// **'No open data requests'**
+  String get adminNoRights;
+
+  /// No description provided for @adminRightsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Data requests could not be loaded.'**
+  String get adminRightsFailed;
+
+  /// No description provided for @adminOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get adminOverdue;
+
+  /// No description provided for @adminDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String adminDue(String date);
+
+  /// No description provided for @adminAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get adminAnswer;
+
+  /// No description provided for @adminAnswerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer the request'**
+  String get adminAnswerTitle;
+
+  /// No description provided for @adminOutcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Outcome'**
+  String get adminOutcome;
+
+  /// No description provided for @adminInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get adminInProgress;
+
+  /// No description provided for @adminCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get adminCompleted;
+
+  /// No description provided for @adminRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get adminRefused;
+
+  /// No description provided for @adminAnswerToPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer to the patient'**
+  String get adminAnswerToPatient;
+
+  /// No description provided for @adminAnswerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What was done, or why not (for example a record that must be kept by law).'**
+  String get adminAnswerHint;
+
+  /// No description provided for @adminSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get adminSave;
+
+  /// No description provided for @adminAnswerRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer recorded.'**
+  String get adminAnswerRecorded;
+
+  /// No description provided for @adminAnswerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer was not saved.'**
+  String get adminAnswerFailed;
+
+  /// No description provided for @adminChannelStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{channel} · {when}'**
+  String adminChannelStatus(String channel, String when);
+
+  /// No description provided for @usersTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Staff'**
+  String get usersTotal;
+
+  /// No description provided for @usersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get usersActive;
+
+  /// No description provided for @usersInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get usersInactive;
+
+  /// No description provided for @usersAllRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'All roles'**
+  String get usersAllRoles;
+
+  /// No description provided for @usersAllStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'All status'**
+  String get usersAllStatus;
+
+  /// No description provided for @usersInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite staff'**
+  String get usersInvite;
+
+  /// No description provided for @usersInviteIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'They get a link to set their password, then sign in with the role you choose.'**
+  String get usersInviteIntro;
+
+  /// No description provided for @usersFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get usersFullName;
+
+  /// No description provided for @usersMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get usersMobile;
+
+  /// No description provided for @usersMobileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Receives the sign-in code'**
+  String get usersMobileHint;
+
+  /// No description provided for @usersEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get usersEmail;
+
+  /// No description provided for @usersEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation is emailed here when email is set up'**
+  String get usersEmailHint;
+
+  /// No description provided for @usersRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Role'**
+  String get usersRole;
+
+  /// No description provided for @usersSpeciality.
+  ///
+  /// In en, this message translates to:
+  /// **'Speciality'**
+  String get usersSpeciality;
+
+  /// No description provided for @usersSpecialityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown when booking; the department is used if left empty'**
+  String get usersSpecialityHint;
+
+  /// No description provided for @usersDepartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Department'**
+  String get usersDepartment;
+
+  /// No description provided for @usersDepartmentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to work across all departments'**
+  String get usersDepartmentHint;
+
+  /// No description provided for @usersAllDepartments.
+  ///
+  /// In en, this message translates to:
+  /// **'All departments'**
+  String get usersAllDepartments;
+
+  /// No description provided for @usersSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send invitation'**
+  String get usersSend;
+
+  /// No description provided for @usersPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit mobile number. The sign-in code is sent to it.'**
+  String get usersPhoneInvalid;
+
+  /// No description provided for @usersNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the person\'s full name.'**
+  String get usersNameRequired;
+
+  /// No description provided for @usersInviteFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation for {name}'**
+  String usersInviteFor(String name);
+
+  /// No description provided for @usersInviteUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username {username}.'**
+  String usersInviteUsername(String username);
+
+  /// No description provided for @usersEmailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The link was emailed to them.'**
+  String get usersEmailed;
+
+  /// No description provided for @usersNotEmailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is not set up, so send them this link yourself.'**
+  String get usersNotEmailed;
+
+  /// No description provided for @usersLinkOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'It works once and expires in a few days.'**
+  String get usersLinkOnce;
+
+  /// No description provided for @usersCopyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get usersCopyLink;
+
+  /// No description provided for @usersCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get usersCopied;
+
+  /// No description provided for @usersAlreadyStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} already has a staff account and was added to this hospital as {role}. They sign in with their existing password.'**
+  String usersAlreadyStaff(String name, String role);
+
+  /// No description provided for @usersManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage'**
+  String get usersManage;
+
+  /// No description provided for @usersRoleChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now {role}.'**
+  String usersRoleChanged(String name, String role);
+
+  /// No description provided for @usersDeptChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} now works in {department}.'**
+  String usersDeptChanged(String name, String department);
+
+  /// No description provided for @usersAllDeptChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} now works across all departments.'**
+  String usersAllDeptChanged(String name);
+
+  /// No description provided for @usersRemoveAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove access'**
+  String get usersRemoveAccess;
+
+  /// No description provided for @usersRestoreAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore access'**
+  String get usersRestoreAccess;
+
+  /// No description provided for @usersRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}\'s access to this hospital?'**
+  String usersRemoveConfirm(String name);
+
+  /// No description provided for @usersRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can sign in to this hospital again.'**
+  String usersRestored(String name);
+
+  /// No description provided for @usersRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s access was removed.'**
+  String usersRemoved(String name);
+
+  /// No description provided for @usersNewLink.
+  ///
+  /// In en, this message translates to:
+  /// **'New link'**
+  String get usersNewLink;
+
+  /// No description provided for @usersNewLinkNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'New invitation link for {name} is below.'**
+  String usersNewLinkNotice(String name);
+
+  /// No description provided for @usersNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The change was not saved.'**
+  String get usersNotSaved;
+
+  /// No description provided for @usersInviteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation was not sent.'**
+  String get usersInviteFailed;
+
+  /// No description provided for @usersInvitePendingTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite Pending'**
+  String get usersInvitePendingTotal;
+
+  /// No description provided for @roleDescAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Full administration of this hospital, including staff and settings'**
+  String get roleDescAdmin;
+
+  /// No description provided for @roleDescHospitalManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital operations, staff (except Admins), billing and reports'**
+  String get roleDescHospitalManager;
+
+  /// No description provided for @roleDescDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultations, diagnoses, prescriptions, orders, AI notes, discharge summaries'**
+  String get roleDescDoctor;
+
+  /// No description provided for @roleDescNurse.
+  ///
+  /// In en, this message translates to:
+  /// **'Vitals, nursing notes and assessments, MAR, sample collection, IPD and ER care'**
+  String get roleDescNurse;
+
+  /// No description provided for @roleDescReceptionist.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient registration, appointments, queue and OPD billing'**
+  String get roleDescReceptionist;
+
+  /// No description provided for @roleDescPharmacist.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines, stock, dispensing and pharmacy sales'**
+  String get roleDescPharmacist;
+
+  /// No description provided for @roleDescCompounder.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine preparation and dispensing support'**
+  String get roleDescCompounder;
+
+  /// No description provided for @roleDescLabStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample handling, result entry, verification and release'**
+  String get roleDescLabStaff;
+
+  /// No description provided for @roleDescRadiologyStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging schedule, studies performed and images attached'**
+  String get roleDescRadiologyStaff;
+
+  /// No description provided for @roleDescBillingStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices, payments, refunds and insurance claims'**
+  String get roleDescBillingStaff;
+
+  /// No description provided for @roleDescInventoryStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers, purchase orders, goods receipt and stock'**
+  String get roleDescInventoryStaff;
+
+  /// No description provided for @roleDescBloodBankStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood inventory, requests and issue'**
+  String get roleDescBloodBankStaff;
+
+  /// No description provided for @permDescAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Full system access to all modules and administration'**
+  String get permDescAdmin;
+
+  /// No description provided for @permDescDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Access to patients, consultations, appointments, lab results and prescriptions'**
+  String get permDescDoctor;
+
+  /// No description provided for @permDescNurse.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage patient vitals, queue triage, and view appointments'**
+  String get permDescNurse;
+
+  /// No description provided for @permDescCompounder.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispense medicines, manage stock and pharmacy orders'**
+  String get permDescCompounder;
+
+  /// No description provided for @permDescReceptionist.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient registration, token generation, appointments, and billing'**
+  String get permDescReceptionist;
+
+  /// No description provided for @permDescPharmacist.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage pharmacy inventory, sales, and dispensing'**
+  String get permDescPharmacist;
+
+  /// No description provided for @permDescLabStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage laboratory tests and results'**
+  String get permDescLabStaff;
+
+  /// No description provided for @permDescRadiologyStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule and perform imaging studies and attach images'**
+  String get permDescRadiologyStaff;
+
+  /// No description provided for @permDescBloodBankStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage blood inventory, requests, and transactions'**
+  String get permDescBloodBankStaff;
+
+  /// No description provided for @permDescBillingStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage invoices, payments, and insurance claims'**
+  String get permDescBillingStaff;
+
+  /// No description provided for @permDescInventoryStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage procurement and stock'**
+  String get permDescInventoryStaff;
+
+  /// No description provided for @permDescHospitalManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital-level administration and oversight'**
+  String get permDescHospitalManager;
+
+  /// No description provided for @roleRadiologyStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Radiology Staff'**
+  String get roleRadiologyStaff;
+
+  /// No description provided for @rolesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The server enforces these roles for each hospital membership. Assign roles to people on the Users page.'**
+  String get rolesIntro;
+
+  /// No description provided for @rolesActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active'**
+  String rolesActive(String count);
+
+  /// No description provided for @rolesCountsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff counts unavailable.'**
+  String get rolesCountsFailed;
+
+  /// No description provided for @rolesMatrix.
+  ///
+  /// In en, this message translates to:
+  /// **'Access Matrix'**
+  String get rolesMatrix;
+
+  /// No description provided for @rolesMatrixHint.
+  ///
+  /// In en, this message translates to:
+  /// **'R = read, RW = read and write. Patients see only their own released records.'**
+  String get rolesMatrixHint;
+
+  /// No description provided for @rolesModule.
+  ///
+  /// In en, this message translates to:
+  /// **'Module'**
+  String get rolesModule;
+
+  /// No description provided for @permIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What each role can see and do in this hospital system.'**
+  String get permIntro;
+
+  /// No description provided for @permBuiltInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles are built in'**
+  String get permBuiltInTitle;
+
+  /// No description provided for @permBuiltInAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'These rules are part of the application, and the server checks every request against them. At this hospital you can make a module view only or turn it off for a role; you cannot give a role more than it has. To change what one person can do, give them a different role under Users.'**
+  String get permBuiltInAdmin;
+
+  /// No description provided for @permBuiltInReadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'These rules are part of the application, and the server checks every request against them. They cannot be edited here. To change what a person can do, give them a different role for that hospital under Users.'**
+  String get permBuiltInReadOnly;
+
+  /// No description provided for @permAtHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'At this hospital'**
+  String get permAtHospital;
+
+  /// No description provided for @permBuiltIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get permBuiltIn;
+
+  /// No description provided for @permViewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get permViewOnly;
+
+  /// No description provided for @permNoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'No access'**
+  String get permNoAccess;
+
+  /// No description provided for @permAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get permAllowed;
+
+  /// No description provided for @permNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not allowed'**
+  String get permNotAllowed;
+
+  /// No description provided for @permAdminFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin has full access to every module of their hospital.'**
+  String get permAdminFull;
+
+  /// No description provided for @permNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules not listed are not available to {name}.'**
+  String permNotListed(String name);
+
+  /// No description provided for @permSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for {role}: {module}.'**
+  String permSaved(String role, String module);
+
+  /// No description provided for @permSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the restriction.'**
+  String get permSaveFailed;
+
+  /// No description provided for @deptIntroHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Departments and clinics of {hospital}.'**
+  String deptIntroHospital(String hospital);
+
+  /// No description provided for @deptAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add department'**
+  String get deptAdd;
+
+  /// No description provided for @deptAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Department'**
+  String get deptAddTitle;
+
+  /// No description provided for @deptEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Department'**
+  String get deptEditTitle;
+
+  /// No description provided for @deptUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Department'**
+  String get deptUpdate;
+
+  /// No description provided for @deptEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get deptEdit;
+
+  /// No description provided for @deptName.
+  ///
+  /// In en, this message translates to:
+  /// **'Department Name'**
+  String get deptName;
+
+  /// No description provided for @deptCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get deptCode;
+
+  /// No description provided for @deptHeadOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Head of Department'**
+  String get deptHeadOf;
+
+  /// No description provided for @deptNotAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not assigned'**
+  String get deptNotAssigned;
+
+  /// No description provided for @deptDescriptionField.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get deptDescriptionField;
+
+  /// No description provided for @deptStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get deptStatus;
+
+  /// No description provided for @deptTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Departments'**
+  String get deptTotal;
+
+  /// No description provided for @deptDoctorsAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors Assigned'**
+  String get deptDoctorsAssigned;
+
+  /// No description provided for @deptSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, code or head'**
+  String get deptSearch;
+
+  /// No description provided for @deptAllStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'All Status'**
+  String get deptAllStatus;
+
+  /// No description provided for @deptNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter department name'**
+  String get deptNameRequired;
+
+  /// No description provided for @deptSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Department was not saved.'**
+  String get deptSaveFailed;
+
+  /// No description provided for @deptStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Status was not changed.'**
+  String get deptStatusFailed;
+
+  /// No description provided for @deptNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No departments yet.'**
+  String get deptNoneYet;
+
+  /// No description provided for @hospListAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add hospital'**
+  String get hospListAdd;
+
+  /// No description provided for @hospAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Hospital'**
+  String get hospAddTitle;
+
+  /// No description provided for @hospEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Hospital'**
+  String get hospEditTitle;
+
+  /// No description provided for @hospUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Hospital'**
+  String get hospUpdate;
+
+  /// No description provided for @hospFormIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter hospital information'**
+  String get hospFormIntro;
+
+  /// No description provided for @hospTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Hospitals'**
+  String get hospTotal;
+
+  /// No description provided for @hospActiveTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Hospitals'**
+  String get hospActiveTotal;
+
+  /// No description provided for @hospGovernment.
+  ///
+  /// In en, this message translates to:
+  /// **'Government'**
+  String get hospGovernment;
+
+  /// No description provided for @hospPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get hospPrivate;
+
+  /// No description provided for @hospSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search hospital...'**
+  String get hospSearch;
+
+  /// No description provided for @hospAllTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All Types'**
+  String get hospAllTypes;
+
+  /// No description provided for @hospNoneFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No hospitals found'**
+  String get hospNoneFound;
+
+  /// No description provided for @hospDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get hospDelete;
+
+  /// No description provided for @hospDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this hospital?'**
+  String get hospDeleteConfirm;
+
+  /// No description provided for @hospNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital Name'**
+  String get hospNameLabel;
+
+  /// No description provided for @hospCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital Code'**
+  String get hospCodeLabel;
+
+  /// No description provided for @hospCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: CHB001'**
+  String get hospCodeHint;
+
+  /// No description provided for @hospUhidPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'UHID prefix'**
+  String get hospUhidPrefix;
+
+  /// No description provided for @hospUhidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters and digits. New patients get UHIDs like {example}. Blank uses the hospital code.'**
+  String hospUhidHint(String example);
+
+  /// No description provided for @hospGrievanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grievance officer (data protection)'**
+  String get hospGrievanceTitle;
+
+  /// No description provided for @hospGrievanceName.
+  ///
+  /// In en, this message translates to:
+  /// **'Grievance officer name'**
+  String get hospGrievanceName;
+
+  /// No description provided for @hospGrievanceEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Grievance officer email'**
+  String get hospGrievanceEmail;
+
+  /// No description provided for @hospGrievancePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Grievance officer phone'**
+  String get hospGrievancePhone;
+
+  /// No description provided for @hospAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get hospAddressLabel;
+
+  /// No description provided for @hospContactNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Number'**
+  String get hospContactNumber;
+
+  /// No description provided for @hospEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get hospEmailLabel;
+
+  /// No description provided for @hospTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital Type'**
+  String get hospTypeLabel;
+
+  /// No description provided for @hospNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter hospital name'**
+  String get hospNameRequired;
+
+  /// No description provided for @hospCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter hospital code'**
+  String get hospCodeRequired;
+
+  /// No description provided for @hospPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter valid 10 digit phone number'**
+  String get hospPhoneInvalid;
+
+  /// No description provided for @hospSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the hospital.'**
+  String get hospSaveFailed;
+
+  /// No description provided for @hospDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the hospital.'**
+  String get hospDeleteFailed;
+
+  /// No description provided for @hospStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the hospital status.'**
+  String get hospStatusFailed;
+
+  /// No description provided for @hospCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{departments} departments · {doctors} doctors · {nurses} nurses'**
+  String hospCounts(String departments, String doctors, String nurses);
+
+  /// No description provided for @dutyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward and shift duty of {hospital}. A nurse sees the patients of their own duty.'**
+  String dutyIntro(String hospital);
+
+  /// No description provided for @dutyUnlinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not linked to a staff login, so they see no ward patients yet: {names}. Set each nurse\'s email to their login email on the Nursing page.'**
+  String dutyUnlinked(String names);
+
+  /// No description provided for @dutyAssignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign duty'**
+  String get dutyAssignTitle;
+
+  /// No description provided for @dutyAssignIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'One nurse, one ward, one shift of the chosen day.'**
+  String get dutyAssignIntro;
+
+  /// No description provided for @dutyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dutyDate;
+
+  /// No description provided for @dutyNurse.
+  ///
+  /// In en, this message translates to:
+  /// **'Nurse'**
+  String get dutyNurse;
+
+  /// No description provided for @dutyWard.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward'**
+  String get dutyWard;
+
+  /// No description provided for @dutyShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift'**
+  String get dutyShift;
+
+  /// No description provided for @dutyMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get dutyMorning;
+
+  /// No description provided for @dutyEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get dutyEvening;
+
+  /// No description provided for @dutyNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get dutyNight;
+
+  /// No description provided for @dutyAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign'**
+  String get dutyAssign;
+
+  /// No description provided for @dutyOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Duty on {day}'**
+  String dutyOn(String day);
+
+  /// No description provided for @dutyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No duty assigned for this day.'**
+  String get dutyNone;
+
+  /// No description provided for @dutyOnDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'On duty'**
+  String get dutyOnDuty;
+
+  /// No description provided for @dutyCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get dutyCancelled;
+
+  /// No description provided for @dutyCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get dutyCancel;
+
+  /// No description provided for @dutyRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get dutyRestore;
+
+  /// No description provided for @dutyAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Duty assigned.'**
+  String get dutyAssigned;
+
+  /// No description provided for @dutyLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the duty roster.'**
+  String get dutyLoadFailed;
+
+  /// No description provided for @dutyAssignFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not assign the duty.'**
+  String get dutyAssignFailed;
+
+  /// No description provided for @dutyChangeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change the duty.'**
+  String get dutyChangeFailed;
+
+  /// No description provided for @dutyNoWards.
+  ///
+  /// In en, this message translates to:
+  /// **'No wards yet. Add wards under Hospital setup.'**
+  String get dutyNoWards;
+
+  /// No description provided for @auditIntroHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Every recorded change at {hospital}, newest first. Read only.'**
+  String auditIntroHospital(String hospital);
+
+  /// No description provided for @auditIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Every recorded change, newest first. Read only.'**
+  String get auditIntro;
+
+  /// No description provided for @auditAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Action'**
+  String get auditAction;
+
+  /// No description provided for @auditRecordType.
+  ///
+  /// In en, this message translates to:
+  /// **'Record type'**
+  String get auditRecordType;
+
+  /// No description provided for @auditUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get auditUser;
+
+  /// No description provided for @auditFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get auditFrom;
+
+  /// No description provided for @auditTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get auditTo;
+
+  /// No description provided for @auditActionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. delete'**
+  String get auditActionHint;
+
+  /// No description provided for @auditModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Patient'**
+  String get auditModelHint;
+
+  /// No description provided for @auditUserHint.
+  ///
+  /// In en, this message translates to:
+  /// **'username'**
+  String get auditUserHint;
+
+  /// No description provided for @auditClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get auditClear;
+
+  /// No description provided for @auditRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed records'**
+  String get auditRemoved;
+
+  /// No description provided for @auditApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply filters'**
+  String get auditApply;
+
+  /// No description provided for @auditNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching activity'**
+  String get auditNoMatch;
+
+  /// No description provided for @auditForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this hospital\'s administrators can read the audit trail.'**
+  String get auditForbidden;
+
+  /// No description provided for @auditSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'system'**
+  String get auditSystem;
+
+  /// No description provided for @auditReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get auditReason;
+
+  /// No description provided for @auditValuesBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Values before'**
+  String get auditValuesBefore;
+
+  /// No description provided for @auditPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages} · {count} records'**
+  String auditPageOf(String page, String pages, String count);
+
+  /// No description provided for @auditNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get auditNext;
+
+  /// No description provided for @auditPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get auditPrevious;
+
+  /// No description provided for @auditAnyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Any date'**
+  String get auditAnyDate;
+
+  /// No description provided for @auditIp.
+  ///
+  /// In en, this message translates to:
+  /// **'IP {ip}'**
+  String auditIp(String ip);
+
+  /// No description provided for @secTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Security settings'**
+  String get secTitle;
+
+  /// No description provided for @secIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions, sign-ins, permissions and alerts for this hospital. Read only.'**
+  String get secIntro;
+
+  /// No description provided for @secAlertCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} security alert(s)'**
+  String secAlertCount(String count);
+
+  /// No description provided for @secNoAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'No security alerts'**
+  String get secNoAlerts;
+
+  /// No description provided for @secVerifiedRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors sign only after their registration is verified.'**
+  String get secVerifiedRequired;
+
+  /// No description provided for @secUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} doctor(s) not yet verified; verification is not required yet.'**
+  String secUnverified(String count);
+
+  /// No description provided for @secAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Security alerts'**
+  String get secAlerts;
+
+  /// No description provided for @secAlertsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs attention.'**
+  String get secAlertsEmpty;
+
+  /// No description provided for @secSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Active sessions'**
+  String get secSessions;
+
+  /// No description provided for @secSessionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff member is signed in.'**
+  String get secSessionsEmpty;
+
+  /// No description provided for @secSignIns.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in history (30 days)'**
+  String get secSignIns;
+
+  /// No description provided for @secSignInsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sign-ins recorded.'**
+  String get secSignInsEmpty;
+
+  /// No description provided for @secStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff permissions'**
+  String get secStaff;
+
+  /// No description provided for @secStaffEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No staff.'**
+  String get secStaffEmpty;
+
+  /// No description provided for @secSignedInLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in {signedIn} · last used {lastUsed}'**
+  String secSignedInLast(String signedIn, String lastUsed);
+
+  /// No description provided for @secServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server configuration (platform staff)'**
+  String get secServer;
+
+  /// No description provided for @secWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'{weak} setting(s) are not suitable for production'**
+  String secWeak(String weak);
+
+  /// No description provided for @secAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'All checked settings are at their recommended values'**
+  String get secAllGood;
+
+  /// No description provided for @secRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get secRecommended;
+
+  /// No description provided for @secNotProduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for production'**
+  String get secNotProduction;
+
+  /// No description provided for @secInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get secInformation;
+
+  /// No description provided for @secOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get secOn;
+
+  /// No description provided for @secOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get secOff;
+
+  /// No description provided for @secForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this hospital\'s Admin can see its security overview.'**
+  String get secForbidden;
+
+  /// No description provided for @secUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Security settings not available'**
+  String get secUnavailable;
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital setup'**
+  String get setupTitle;
+
+  /// No description provided for @setupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a hospital, its departments, wards and beds, and invite its staff with their roles.'**
+  String get setupIntro;
+
+  /// No description provided for @setupStepHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital'**
+  String get setupStepHospital;
+
+  /// No description provided for @setupStepDepartments.
+  ///
+  /// In en, this message translates to:
+  /// **'Departments'**
+  String get setupStepDepartments;
+
+  /// No description provided for @setupStepWards.
+  ///
+  /// In en, this message translates to:
+  /// **'Wards & beds'**
+  String get setupStepWards;
+
+  /// No description provided for @setupStepStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get setupStepStaff;
+
+  /// No description provided for @setupStepLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}. {title}'**
+  String setupStepLabel(String number, String title);
+
+  /// No description provided for @setupSettingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting up {hospital}. Continue to add its departments, wards and staff.'**
+  String setupSettingUp(String hospital);
+
+  /// No description provided for @setupAddNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new hospital instead'**
+  String get setupAddNew;
+
+  /// No description provided for @setupOnlyAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Only an Admin can add a hospital'**
+  String get setupOnlyAdmin;
+
+  /// No description provided for @setupOnlyAdminBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your platform administrator for an Admin account, or for a hospital to be added for you.'**
+  String get setupOnlyAdminBody;
+
+  /// No description provided for @setupBecomeAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'You become the Admin of the new hospital.'**
+  String get setupBecomeAdmin;
+
+  /// No description provided for @setupHospitalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital name'**
+  String get setupHospitalName;
+
+  /// No description provided for @setupRegCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration code'**
+  String get setupRegCode;
+
+  /// No description provided for @setupRegCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Short code shown in lists, e.g. CCH01'**
+  String get setupRegCodeHint;
+
+  /// No description provided for @setupType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get setupType;
+
+  /// No description provided for @setupTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust'**
+  String get setupTrust;
+
+  /// No description provided for @setupPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get setupPhone;
+
+  /// No description provided for @setupCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get setupCity;
+
+  /// No description provided for @setupState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get setupState;
+
+  /// No description provided for @setupPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit phone number, or leave it empty.'**
+  String get setupPhoneInvalid;
+
+  /// No description provided for @setupCreateHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Create hospital'**
+  String get setupCreateHospital;
+
+  /// No description provided for @setupCreateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital was not created.'**
+  String get setupCreateFailed;
+
+  /// No description provided for @setupDeptName.
+  ///
+  /// In en, this message translates to:
+  /// **'Department name'**
+  String get setupDeptName;
+
+  /// No description provided for @setupDeptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. General Medicine'**
+  String get setupDeptHint;
+
+  /// No description provided for @setupAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get setupAdd;
+
+  /// No description provided for @setupDeptFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The department was not added.'**
+  String get setupDeptFailed;
+
+  /// No description provided for @setupNoDepts.
+  ///
+  /// In en, this message translates to:
+  /// **'No departments yet.'**
+  String get setupNoDepts;
+
+  /// No description provided for @setupNoWards.
+  ///
+  /// In en, this message translates to:
+  /// **'No wards yet.'**
+  String get setupNoWards;
+
+  /// No description provided for @setupWardCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was created with {rooms} rooms and {beds} beds.'**
+  String setupWardCreated(String name, String rooms, String beds);
+
+  /// No description provided for @setupWardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward name'**
+  String get setupWardName;
+
+  /// No description provided for @setupWardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. General Ward A'**
+  String get setupWardHint;
+
+  /// No description provided for @setupWardType.
+  ///
+  /// In en, this message translates to:
+  /// **'Ward type'**
+  String get setupWardType;
+
+  /// No description provided for @setupRoomsBeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms and beds'**
+  String get setupRoomsBeds;
+
+  /// No description provided for @setupRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room {number}'**
+  String setupRoom(String number);
+
+  /// No description provided for @setupBeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Beds'**
+  String get setupBeds;
+
+  /// No description provided for @setupAddRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Add room'**
+  String get setupAddRoom;
+
+  /// No description provided for @setupRemoveRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove room {number}'**
+  String setupRemoveRoom(String number);
+
+  /// No description provided for @setupRoomRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give every room a number or name.'**
+  String get setupRoomRequired;
+
+  /// No description provided for @setupCreateWard.
+  ///
+  /// In en, this message translates to:
+  /// **'Create ward with {count} beds'**
+  String setupCreateWard(String count);
+
+  /// No description provided for @setupWardFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The ward was not saved.'**
+  String get setupWardFailed;
+
+  /// No description provided for @setupBedsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Beds can be renamed or put under maintenance later on the IPD page.'**
+  String get setupBedsLater;
+
+  /// No description provided for @setupInvitedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1 person was invited. Manage everyone\'s roles on the Users page.'**
+  String get setupInvitedOne;
+
+  /// No description provided for @setupInvitedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} people were invited. Manage everyone\'s roles on the Users page.'**
+  String setupInvitedMany(String count);
+
+  /// No description provided for @setupBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get setupBack;
+
+  /// No description provided for @setupNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get setupNext;
+
+  /// No description provided for @setupFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get setupFinish;
+
+  /// No description provided for @setupSwitchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The app could not switch to {hospital}.'**
+  String setupSwitchFailed(String hospital);
+
+  /// No description provided for @setupSwitchFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Departments, wards and invitations on these steps are still saved to {hospital}. Try again to finish switching.'**
+  String setupSwitchFailedBody(String hospital);
+
+  /// No description provided for @setupNotMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not a member of {hospital}'**
+  String setupNotMember(String hospital);
+
+  /// No description provided for @setupNotMemberBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its departments, wards and staff are added by its Admin. Ask your platform administrator to add you to it.'**
+  String get setupNotMemberBody;
+
+  /// No description provided for @bgTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency access'**
+  String get bgTitle;
+
+  /// No description provided for @bgIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Break-glass access to patients outside a clinician\'s care, with the reason and review.'**
+  String get bgIntro;
+
+  /// No description provided for @bgSelectHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a hospital'**
+  String get bgSelectHospital;
+
+  /// No description provided for @bgNotForRoleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors and Nurses open emergency access; Admins and Hospital Managers review it.'**
+  String get bgNotForRoleBody;
+
+  /// No description provided for @bgOpenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open emergency access'**
+  String get bgOpenTitle;
+
+  /// No description provided for @bgOpenIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'For a patient outside your care who needs you now. Access is time-limited, every record you open is logged, and an administrator reviews it.'**
+  String get bgOpenIntro;
+
+  /// No description provided for @bgPatientNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient number'**
+  String get bgPatientNumber;
+
+  /// No description provided for @bgReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get bgReason;
+
+  /// No description provided for @bgReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters.'**
+  String bgReasonHint(String count);
+
+  /// No description provided for @bgPatientInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the patient number, for example P012.'**
+  String get bgPatientInvalid;
+
+  /// No description provided for @bgReasonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the emergency in at least {count} characters.'**
+  String bgReasonShort(String count);
+
+  /// No description provided for @bgOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open access'**
+  String get bgOpen;
+
+  /// No description provided for @bgYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Your emergency access'**
+  String get bgYours;
+
+  /// No description provided for @bgGrantsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Grants at {hospital}'**
+  String bgGrantsAt(String hospital);
+
+  /// No description provided for @bgAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting review'**
+  String get bgAwaiting;
+
+  /// No description provided for @bgAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get bgAll;
+
+  /// No description provided for @bgNothingAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing awaiting review'**
+  String get bgNothingAwaiting;
+
+  /// No description provided for @bgNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No emergency access yet'**
+  String get bgNone;
+
+  /// No description provided for @bgActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get bgActive;
+
+  /// No description provided for @bgEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get bgEnded;
+
+  /// No description provided for @bgExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get bgExpired;
+
+  /// No description provided for @bgUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'{opened} until {until}'**
+  String bgUntil(String opened, String until);
+
+  /// No description provided for @bgEndNow.
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get bgEndNow;
+
+  /// No description provided for @bgReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get bgReview;
+
+  /// No description provided for @bgReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review emergency access'**
+  String get bgReviewTitle;
+
+  /// No description provided for @bgReviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Review note (what you checked)'**
+  String get bgReviewNote;
+
+  /// No description provided for @bgSignOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign off'**
+  String get bgSignOff;
+
+  /// No description provided for @bgReviewedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed by {name}'**
+  String bgReviewedBy(String name);
+
+  /// No description provided for @queueRequeue.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to queue'**
+  String get queueRequeue;
+
+  /// No description provided for @queueMissedGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped or no-show'**
+  String get queueMissedGroup;
+
+  /// No description provided for @queueSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient, doctor or token'**
+  String get queueSearchHint;
+
+  /// No description provided for @queueAllDepartments.
+  ///
+  /// In en, this message translates to:
+  /// **'All Departments'**
+  String get queueAllDepartments;
+
+  /// No description provided for @queueTileWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get queueTileWaiting;
+
+  /// No description provided for @queueTileCalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Called'**
+  String get queueTileCalled;
+
+  /// No description provided for @queueTileInConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'In consultation'**
+  String get queueTileInConsultation;
+
+  /// No description provided for @queueTileCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get queueTileCompleted;
+
+  /// No description provided for @queueNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No tokens match these filters'**
+  String get queueNoMatch;
+
+  /// No description provided for @deskQueueIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokens and consultation flow at {hospital}.'**
+  String deskQueueIntro(String hospital);
+
+  /// No description provided for @queueCallNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Call next patient'**
+  String get queueCallNext;
+
+  /// No description provided for @queueIssueToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue token'**
+  String get queueIssueToken;
+
+  /// No description provided for @queueIssueTokenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue token ({count})'**
+  String queueIssueTokenCount(String count);
+
+  /// No description provided for @queueIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in a booked appointment'**
+  String get queueIssueTitle;
+
+  /// No description provided for @queueIssueIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient at the desk. Each appointment gets one token.'**
+  String get queueIssueIntro;
+
+  /// No description provided for @queueIssueFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue token for {patient}'**
+  String queueIssueFor(String patient);
+
+  /// No description provided for @queueNoBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'No booked appointment is waiting for a token.'**
+  String get queueNoBooked;
+
+  /// No description provided for @queueTokenIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Token #{tokenNumber} generated for {patient}.'**
+  String queueTokenIssued(String tokenNumber, String patient);
+
+  /// No description provided for @queueCalledNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Called token #{token}. Start the consultation when the patient comes in.'**
+  String queueCalledNext(String token);
+
+  /// No description provided for @queueBookedFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked appointments could not be loaded, so tokens cannot be issued now.'**
+  String get queueBookedFailed;
+
+  /// No description provided for @queueNobodyToCall.
+  ///
+  /// In en, this message translates to:
+  /// **'No patient is waiting in the queue.'**
+  String get queueNobodyToCall;
+
+  /// No description provided for @apptNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New appointment'**
+  String get apptNew;
+
+  /// No description provided for @apptIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookings at {hospital}.'**
+  String apptIntro(String hospital);
+
+  /// No description provided for @apptSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient, phone or appointment ID'**
+  String get apptSearchHint;
+
+  /// No description provided for @apptAllDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'All Doctors'**
+  String get apptAllDoctors;
+
+  /// No description provided for @apptAllDates.
+  ///
+  /// In en, this message translates to:
+  /// **'All dates'**
+  String get apptAllDates;
+
+  /// No description provided for @apptStatusCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{status} ({count})'**
+  String apptStatusCount(String status, String count);
+
+  /// No description provided for @apptNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments match these filters'**
+  String get apptNoMatch;
+
+  /// No description provided for @apptNoMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the status, doctor or date filter.'**
+  String get apptNoMatchHint;
+
+  /// No description provided for @apptShowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} appointments'**
+  String apptShowing(String shown, String total);
+
+  /// No description provided for @apptEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit appointment {appointmentId}'**
+  String apptEditTitle(String appointmentId);
+
+  /// No description provided for @apptSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get apptSaveChanges;
+
+  /// No description provided for @apptBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book appointment'**
+  String get apptBook;
+
+  /// No description provided for @apptNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get apptNotSaved;
+
+  /// No description provided for @apptNoDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors registered'**
+  String get apptNoDoctors;
+
+  /// No description provided for @apptNoDoctorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a doctor for this hospital before booking.'**
+  String get apptNoDoctorsHint;
+
+  /// No description provided for @apptDoctorsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital\'s doctors could not be loaded. Close this form and try again.'**
+  String get apptDoctorsFailed;
+
+  /// No description provided for @apptPatientHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start typing to pick an existing patient; a new record is created only if none matches.'**
+  String get apptPatientHint;
+
+  /// No description provided for @apptPatientName.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient name'**
+  String get apptPatientName;
+
+  /// No description provided for @apptTenDigits.
+  ///
+  /// In en, this message translates to:
+  /// **'10 digits'**
+  String get apptTenDigits;
+
+  /// No description provided for @apptVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'Village / locality'**
+  String get apptVillage;
+
+  /// No description provided for @apptVisitSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit'**
+  String get apptVisitSection;
+
+  /// No description provided for @apptTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'HH:MM, 24-hour'**
+  String get apptTimeHint;
+
+  /// No description provided for @apptPickTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get apptPickTime;
+
+  /// No description provided for @apptDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment details'**
+  String get apptDetails;
+
+  /// No description provided for @apptDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get apptDelete;
+
+  /// No description provided for @apptCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel appointment'**
+  String get apptCancel;
+
+  /// No description provided for @apptEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get apptEdit;
+
+  /// No description provided for @apptMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get apptMobile;
+
+  /// No description provided for @apptDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete appointment?'**
+  String get apptDeleteTitle;
+
+  /// No description provided for @apptCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel appointment?'**
+  String get apptCancelTitle;
+
+  /// No description provided for @apptKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get apptKeep;
+
+  /// No description provided for @apptDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes the appointment for {patient} on {date} at {time}. It cannot be undone.'**
+  String apptDeleteMessage(String patient, String date, String time);
+
+  /// No description provided for @apptCancelMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This cancels the appointment for {patient} on {date} at {time}.'**
+  String apptCancelMessage(String patient, String date, String time);
+
+  /// No description provided for @apptBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment booked.'**
+  String get apptBooked;
+
+  /// No description provided for @apptUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment updated.'**
+  String get apptUpdated;
+
+  /// No description provided for @apptDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment deleted.'**
+  String get apptDeleted;
+
+  /// No description provided for @apptCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment cancelled.'**
+  String get apptCancelled;
+
+  /// No description provided for @apptNotDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not deleted: {reason}'**
+  String apptNotDeleted(String reason);
+
+  /// No description provided for @apptNotCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not cancelled: {reason}'**
+  String apptNotCancelled(String reason);
+
+  /// No description provided for @apptContactInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid 10 digit contact number.'**
+  String get apptContactInvalid;
+
+  /// No description provided for @apptFillRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in every field marked *.'**
+  String get apptFillRequired;
+
+  /// No description provided for @apptTimeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the time as HH:MM (24-hour).'**
+  String get apptTimeInvalid;
+
+  /// No description provided for @apptPastDate.
+  ///
+  /// In en, this message translates to:
+  /// **'A new booking cannot be on a past date.'**
+  String get apptPastDate;
+
+  /// No description provided for @ptListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients at this hospital'**
+  String get ptListTitle;
+
+  /// No description provided for @ptPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages} · {count} patients'**
+  String ptPageOf(String page, String pages, String count);
+
+  /// No description provided for @ptNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No patients registered yet'**
+  String get ptNoneYet;
+
+  /// No description provided for @ptNoneYetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered patients for this hospital will appear here.'**
+  String get ptNoneYetHint;
+
+  /// No description provided for @ptClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get ptClearSearch;
+
+  /// No description provided for @ptDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient details'**
+  String get ptDetails;
+
+  /// No description provided for @ptEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit patient'**
+  String get ptEditTitle;
+
+  /// No description provided for @ptEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get ptEdit;
+
+  /// No description provided for @ptRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get ptRemove;
+
+  /// No description provided for @ptUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient updated successfully.'**
+  String get ptUpdated;
+
+  /// No description provided for @ptNotIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Not issued'**
+  String get ptNotIssued;
+
+  /// No description provided for @ptMaritalStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Marital status'**
+  String get ptMaritalStatus;
+
+  /// No description provided for @ptIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ID'**
+  String get ptIdLabel;
+
+  /// No description provided for @ptIdEnding.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} ending {last4}'**
+  String ptIdEnding(String type, String last4);
+
+  /// No description provided for @ptPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Payer'**
+  String get ptPayer;
+
+  /// No description provided for @ptRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove patient?'**
+  String get ptRemoveTitle;
+
+  /// No description provided for @ptRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting {patient} ({uhid}) removes them from patient lists and search. Use it only for a registration made in error.'**
+  String ptRemoveMessage(String patient, String uhid);
+
+  /// No description provided for @ptRemoveKept.
+  ///
+  /// In en, this message translates to:
+  /// **'The record is hidden, not erased. Your name, the time and the reason are kept.'**
+  String get ptRemoveKept;
+
+  /// No description provided for @ptRemoveReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why was this entered in error?'**
+  String get ptRemoveReason;
+
+  /// No description provided for @ptRemoveReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Recorded for the wrong patient'**
+  String get ptRemoveReasonHint;
+
+  /// No description provided for @ptRemoveTypeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the patient\'s name to confirm'**
+  String get ptRemoveTypeName;
+
+  /// No description provided for @ptRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient removed. The record is kept with your name and the reason.'**
+  String get ptRemoved;
+
+  /// No description provided for @ptNotRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not removed: {reason}'**
+  String ptNotRemoved(String reason);
+
+  /// No description provided for @ptNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: {reason}'**
+  String ptNotSaved(String reason);
+
+  /// No description provided for @ptNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'As on ID document'**
+  String get ptNameHint;
+
+  /// No description provided for @ptPhoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'10-digit number; used for appointment and token updates.'**
+  String get ptPhoneHint;
+
+  /// No description provided for @ptConditionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. fever for 3 days'**
+  String get ptConditionHint;
+
+  /// No description provided for @ptEmergencySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contact (optional)'**
+  String get ptEmergencySection;
+
+  /// No description provided for @ptRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation'**
+  String get ptRelation;
+
+  /// No description provided for @ptRelationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. spouse'**
+  String get ptRelationHint;
+
+  /// No description provided for @ptPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get ptPhone;
+
+  /// No description provided for @ptMoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details (optional)'**
+  String get ptMoreDetails;
+
+  /// No description provided for @ptNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recorded'**
+  String get ptNotRecorded;
+
+  /// No description provided for @ptAddressHint.
+  ///
+  /// In en, this message translates to:
+  /// **'House, street, locality'**
+  String get ptAddressHint;
+
+  /// No description provided for @ptCityVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'City / village'**
+  String get ptCityVillage;
+
+  /// No description provided for @ptDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get ptDistrict;
+
+  /// No description provided for @ptState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get ptState;
+
+  /// No description provided for @ptPincode.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code'**
+  String get ptPincode;
+
+  /// No description provided for @ptIdType.
+  ///
+  /// In en, this message translates to:
+  /// **'ID type'**
+  String get ptIdType;
+
+  /// No description provided for @ptIdLast4.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 4 of ID'**
+  String get ptIdLast4;
+
+  /// No description provided for @ptIdLast4Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the last 4 characters are kept, never the full number.'**
+  String get ptIdLast4Hint;
+
+  /// No description provided for @ptWhoPays.
+  ///
+  /// In en, this message translates to:
+  /// **'Who pays'**
+  String get ptWhoPays;
+
+  /// No description provided for @ptPayerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurer / scheme / company'**
+  String get ptPayerName;
+
+  /// No description provided for @ptPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Policy / card number'**
+  String get ptPolicy;
+
+  /// No description provided for @ptErrName.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient name is required.'**
+  String get ptErrName;
+
+  /// No description provided for @ptErrAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an age between 0 and 130.'**
+  String get ptErrAge;
+
+  /// No description provided for @ptErrGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a gender.'**
+  String get ptErrGender;
+
+  /// No description provided for @ptErrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number must have at least 10 digits.'**
+  String get ptErrPhone;
+
+  /// No description provided for @ptErrEmergencyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a phone number for the emergency contact.'**
+  String get ptErrEmergencyPhone;
+
+  /// No description provided for @ptErrPincode.
+  ///
+  /// In en, this message translates to:
+  /// **'A PIN code has 6 digits.'**
+  String get ptErrPincode;
+
+  /// No description provided for @ptErrIdLast4.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter only the last 4 characters.'**
+  String get ptErrIdLast4;
+
+  /// No description provided for @ptErrIdType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the type of ID.'**
+  String get ptErrIdType;
+
+  /// No description provided for @ptErrPayerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the insurer, scheme or company.'**
+  String get ptErrPayerName;
+
+  /// No description provided for @drIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors, specialities and availability at {hospital}.'**
+  String drIntro(String hospital);
+
+  /// No description provided for @drWritePrescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Write prescription'**
+  String get drWritePrescription;
+
+  /// No description provided for @drAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add doctor'**
+  String get drAdd;
+
+  /// No description provided for @drSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, speciality or ID'**
+  String get drSearchHint;
+
+  /// No description provided for @drAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String drAllCount(String count);
+
+  /// No description provided for @drAvailableCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Available ({count})'**
+  String drAvailableCount(String count);
+
+  /// No description provided for @drOnLeaveCount.
+  ///
+  /// In en, this message translates to:
+  /// **'On leave ({count})'**
+  String drOnLeaveCount(String count);
+
+  /// No description provided for @drNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors yet'**
+  String get drNoneYet;
+
+  /// No description provided for @drNoneYetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the doctors who practise at this hospital.'**
+  String get drNoneYetHint;
+
+  /// No description provided for @drNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No doctors match'**
+  String get drNoMatch;
+
+  /// No description provided for @drNoMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different name, speciality or filter.'**
+  String get drNoMatchHint;
+
+  /// No description provided for @drSpecialityNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Speciality not set'**
+  String get drSpecialityNotSet;
+
+  /// No description provided for @drHoursNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours not set'**
+  String get drHoursNotSet;
+
+  /// No description provided for @drDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor details'**
+  String get drDetails;
+
+  /// No description provided for @drId.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor ID'**
+  String get drId;
+
+  /// No description provided for @drExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get drExperience;
+
+  /// No description provided for @drExperienceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 8 years'**
+  String get drExperienceHint;
+
+  /// No description provided for @drOpdHours.
+  ///
+  /// In en, this message translates to:
+  /// **'OPD hours'**
+  String get drOpdHours;
+
+  /// No description provided for @drOpdHoursHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Mon–Sat, 10:00–14:00'**
+  String get drOpdHoursHint;
+
+  /// No description provided for @drDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete doctor?'**
+  String get drDeleteTitle;
+
+  /// No description provided for @drDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete doctor'**
+  String get drDeleteConfirm;
+
+  /// No description provided for @drDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting {name} also permanently deletes all of their appointments and schedules. This cannot be undone. To stop new bookings while keeping history, edit the doctor and set the status to On Leave instead.'**
+  String drDeleteMessage(String name);
+
+  /// No description provided for @drAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor added.'**
+  String get drAdded;
+
+  /// No description provided for @drUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor updated.'**
+  String get drUpdated;
+
+  /// No description provided for @drDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor deleted.'**
+  String get drDeleted;
+
+  /// No description provided for @drNotDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not deleted: {reason}'**
+  String drNotDeleted(String reason);
+
+  /// No description provided for @drEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String drEditTitle(String name);
+
+  /// No description provided for @drAt.
+  ///
+  /// In en, this message translates to:
+  /// **'At {hospital}'**
+  String drAt(String hospital);
+
+  /// No description provided for @drNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Dr. …'**
+  String get drNameHint;
+
+  /// No description provided for @drSpeciality.
+  ///
+  /// In en, this message translates to:
+  /// **'Speciality'**
+  String get drSpeciality;
+
+  /// No description provided for @drRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration number'**
+  String get drRegistration;
+
+  /// No description provided for @drRegistrationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical council registration; printed in the Schedule H1 register'**
+  String get drRegistrationHint;
+
+  /// No description provided for @drLoginEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Login email'**
+  String get drLoginEmail;
+
+  /// No description provided for @drLoginLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to this doctor\'s staff login.'**
+  String get drLoginLinked;
+
+  /// No description provided for @drLoginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The doctor\'s staff login email. Links the login so the doctor sees their own patients.'**
+  String get drLoginHint;
+
+  /// No description provided for @drStatusAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get drStatusAvailable;
+
+  /// No description provided for @drStatusOnLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'On Leave'**
+  String get drStatusOnLeave;
+
+  /// No description provided for @docTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates & referrals'**
+  String get docTitle;
+
+  /// No description provided for @docListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All of {patient}\'s, newest first'**
+  String docListHint(String patient);
+
+  /// No description provided for @docNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get docNoneYet;
+
+  /// No description provided for @docNoneYetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued certificates and referrals appear here.'**
+  String get docNoneYetHint;
+
+  /// No description provided for @docCertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue medical certificate'**
+  String get docCertTitle;
+
+  /// No description provided for @docCertIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'For {patient}. Signed by you; cannot be edited later.'**
+  String docCertIntro(String patient);
+
+  /// No description provided for @docType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get docType;
+
+  /// No description provided for @docKindSickLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick leave'**
+  String get docKindSickLeave;
+
+  /// No description provided for @docKindFitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitness'**
+  String get docKindFitness;
+
+  /// No description provided for @docKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get docKindOther;
+
+  /// No description provided for @docDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis'**
+  String get docDiagnosis;
+
+  /// No description provided for @docFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get docFrom;
+
+  /// No description provided for @docTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get docTo;
+
+  /// No description provided for @docNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get docNotSet;
+
+  /// No description provided for @docRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks'**
+  String get docRemarks;
+
+  /// No description provided for @docIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue certificate'**
+  String get docIssue;
+
+  /// No description provided for @docEndRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A sick-leave certificate needs an end date.'**
+  String get docEndRequired;
+
+  /// No description provided for @docEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end date cannot be before the start date.'**
+  String get docEndBeforeStart;
+
+  /// No description provided for @docIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate issued.'**
+  String get docIssued;
+
+  /// No description provided for @docCertificateRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate: {kind}'**
+  String docCertificateRow(String kind);
+
+  /// No description provided for @docReferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refer patient'**
+  String get docReferTitle;
+
+  /// No description provided for @docReferIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'To a colleague here, or to an outside doctor or facility.'**
+  String get docReferIntro;
+
+  /// No description provided for @docReferTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Refer to'**
+  String get docReferTo;
+
+  /// No description provided for @docInternal.
+  ///
+  /// In en, this message translates to:
+  /// **'A doctor at this hospital'**
+  String get docInternal;
+
+  /// No description provided for @docExternal.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside doctor or facility'**
+  String get docExternal;
+
+  /// No description provided for @docChooseDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a doctor'**
+  String get docChooseDoctor;
+
+  /// No description provided for @docFacility.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor or facility'**
+  String get docFacility;
+
+  /// No description provided for @docSpecialty.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialty'**
+  String get docSpecialty;
+
+  /// No description provided for @docUrgency.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgency'**
+  String get docUrgency;
+
+  /// No description provided for @docUrgencyRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get docUrgencyRoutine;
+
+  /// No description provided for @docUrgencyUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get docUrgencyUrgent;
+
+  /// No description provided for @docUrgencyEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency'**
+  String get docUrgencyEmergency;
+
+  /// No description provided for @docReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get docReason;
+
+  /// No description provided for @docSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send referral'**
+  String get docSend;
+
+  /// No description provided for @docSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral sent.'**
+  String get docSent;
+
+  /// No description provided for @docReferralRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral to {to}'**
+  String docReferralRow(String to);
+
+  /// No description provided for @docStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get docStatusPending;
+
+  /// No description provided for @docStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get docStatusAccepted;
+
+  /// No description provided for @docStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get docStatusDeclined;
+
+  /// No description provided for @docStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get docStatusCompleted;
+
+  /// No description provided for @docStatusMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral marked {status}.'**
+  String docStatusMarked(String status);
+
+  /// No description provided for @docStatusOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Status of referral {id}'**
+  String docStatusOf(String id);
+
+  /// No description provided for @vacTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccination history'**
+  String get vacTitle;
+
+  /// No description provided for @vacListHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All of {patient}\'s doses, newest first'**
+  String vacListHint(String patient);
+
+  /// No description provided for @vacNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No vaccinations recorded yet'**
+  String get vacNone;
+
+  /// No description provided for @vacRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record vaccination'**
+  String get vacRecordTitle;
+
+  /// No description provided for @vacCorrectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct dose'**
+  String get vacCorrectTitle;
+
+  /// No description provided for @vacFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For {patient}.'**
+  String vacFor(String patient);
+
+  /// No description provided for @vacCorrectIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrections are kept in the audit log.'**
+  String get vacCorrectIntro;
+
+  /// No description provided for @vacVaccine.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaccine'**
+  String get vacVaccine;
+
+  /// No description provided for @vacVaccineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Hepatitis B'**
+  String get vacVaccineHint;
+
+  /// No description provided for @vacDoseNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose no.'**
+  String get vacDoseNo;
+
+  /// No description provided for @vacGivenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Given on'**
+  String get vacGivenOn;
+
+  /// No description provided for @vacRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get vacRoute;
+
+  /// No description provided for @vacSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Site'**
+  String get vacSite;
+
+  /// No description provided for @vacSiteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Left deltoid'**
+  String get vacSiteHint;
+
+  /// No description provided for @vacBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch no.'**
+  String get vacBatch;
+
+  /// No description provided for @vacManufacturer.
+  ///
+  /// In en, this message translates to:
+  /// **'Manufacturer'**
+  String get vacManufacturer;
+
+  /// No description provided for @vacNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next dose due'**
+  String get vacNextDue;
+
+  /// No description provided for @vacNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get vacNotes;
+
+  /// No description provided for @vacClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get vacClear;
+
+  /// No description provided for @vacSaveCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Save correction'**
+  String get vacSaveCorrection;
+
+  /// No description provided for @vacRecordDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Record dose'**
+  String get vacRecordDose;
+
+  /// No description provided for @vacCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get vacCorrect;
+
+  /// No description provided for @vacDoseLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose {number} · {date}'**
+  String vacDoseLine(String number, String date);
+
+  /// No description provided for @vacBatchLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch {batch}'**
+  String vacBatchLine(String batch);
+
+  /// No description provided for @vacNextLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due {date}'**
+  String vacNextLine(String date);
+
+  /// No description provided for @vacRouteIM.
+  ///
+  /// In en, this message translates to:
+  /// **'Intramuscular'**
+  String get vacRouteIM;
+
+  /// No description provided for @vacRouteSC.
+  ///
+  /// In en, this message translates to:
+  /// **'Subcutaneous'**
+  String get vacRouteSC;
+
+  /// No description provided for @vacRouteID.
+  ///
+  /// In en, this message translates to:
+  /// **'Intradermal'**
+  String get vacRouteID;
+
+  /// No description provided for @vacRouteOral.
+  ///
+  /// In en, this message translates to:
+  /// **'Oral'**
+  String get vacRouteOral;
+
+  /// No description provided for @vacRouteNasal.
+  ///
+  /// In en, this message translates to:
+  /// **'Intranasal'**
+  String get vacRouteNasal;
+
+  /// No description provided for @vacNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the vaccine.'**
+  String get vacNameRequired;
+
+  /// No description provided for @vacDoseInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'The dose number is at least 1.'**
+  String get vacDoseInvalid;
+
+  /// No description provided for @vacNextAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'The next dose must be due after this one.'**
+  String get vacNextAfter;
+
+  /// No description provided for @vacRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose recorded.'**
+  String get vacRecorded;
+
+  /// No description provided for @vacCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose corrected.'**
+  String get vacCorrected;
+
+  /// No description provided for @vacDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get vacDue;
+
+  /// No description provided for @vacOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get vacOverdue;
+
+  /// No description provided for @soTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Service orders'**
+  String get soTitle;
+
+  /// No description provided for @soNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No service orders for this visit'**
+  String get soNone;
+
+  /// No description provided for @soAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add service order'**
+  String get soAddTitle;
+
+  /// No description provided for @soEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit service order'**
+  String get soEditTitle;
+
+  /// No description provided for @soService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get soService;
+
+  /// No description provided for @soServiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. CBC blood test'**
+  String get soServiceHint;
+
+  /// No description provided for @soQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get soQuantity;
+
+  /// No description provided for @soRemarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Remarks'**
+  String get soRemarks;
+
+  /// No description provided for @soAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add order'**
+  String get soAdd;
+
+  /// No description provided for @soQtyLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty {quantity}'**
+  String soQtyLine(String quantity);
+
+  /// No description provided for @soNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Service name is required.'**
+  String get soNameRequired;
+
+  /// No description provided for @soQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be at least 1.'**
+  String get soQuantityInvalid;
+
+  /// No description provided for @soAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Service order added.'**
+  String get soAdded;
+
+  /// No description provided for @soUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Service order updated.'**
+  String get soUpdated;
+
+  /// No description provided for @soDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Service order deleted.'**
+  String get soDeleted;
+
+  /// No description provided for @soRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this service order?'**
+  String get soRemoveTitle;
+
+  /// No description provided for @soRemoveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the record from the patient\'s visit.'**
+  String get soRemoveMessage;
+
+  /// No description provided for @soStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get soStatusPending;
+
+  /// No description provided for @soStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get soStatusCompleted;
+
+  /// No description provided for @soStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get soStatusCancelled;
+
+  /// No description provided for @aiAcceptSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get aiAcceptSection;
+
+  /// No description provided for @aiRejectSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get aiRejectSection;
+
+  /// No description provided for @aiSectionAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get aiSectionAccepted;
+
+  /// No description provided for @aiSectionRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get aiSectionRejected;
+
+  /// No description provided for @aiSectionEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited by Doctor'**
+  String get aiSectionEdited;
+
+  /// No description provided for @aiReviewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Review History'**
+  String get aiReviewHistory;
+
+  /// No description provided for @aiNoReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No review actions recorded yet.'**
+  String get aiNoReviews;
+
+  /// No description provided for @aiReviewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{section} · by {doctor}'**
+  String aiReviewLine(String section, String doctor);
+
+  /// No description provided for @aiReviewAiValue.
+  ///
+  /// In en, this message translates to:
+  /// **'AI value: {value}'**
+  String aiReviewAiValue(String value);
+
+  /// No description provided for @aiReviewDoctorValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor value: {value}'**
+  String aiReviewDoctorValue(String value);
+
+  /// No description provided for @aiReviewRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Review recorded'**
+  String get aiReviewRecorded;
+
+  /// No description provided for @wardAssessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Assessment'**
+  String get wardAssessTitle;
+
+  /// No description provided for @wardAssessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Nursing assessments'**
+  String get wardAssessHint;
+
+  /// No description provided for @wardAssessNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New assessment'**
+  String get wardAssessNew;
+
+  /// No description provided for @wardAssessNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Patient Assessment'**
+  String get wardAssessNewTitle;
+
+  /// No description provided for @wardAssessField.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment and plan of care'**
+  String get wardAssessField;
+
+  /// No description provided for @wardAssessRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the assessment.'**
+  String get wardAssessRequired;
+
+  /// No description provided for @wardAssessNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No shift assessments yet'**
+  String get wardAssessNone;
+
+  /// No description provided for @wardAssessSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment saved.'**
+  String get wardAssessSaved;
+
+  /// No description provided for @wardAssessNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment was not saved: {reason}'**
+  String wardAssessNotSaved(String reason);
+
+  /// No description provided for @wardStartDischarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Discharge'**
+  String get wardStartDischarge;
+
+  /// No description provided for @wardStartDischargeAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Start discharge process for {patient}?'**
+  String wardStartDischargeAsk(String patient);
+
+  /// No description provided for @wardDischargeStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge started.'**
+  String get wardDischargeStarted;
+
+  /// No description provided for @wardDischargeNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge was not started: {reason}'**
+  String wardDischargeNotStarted(String reason);
+
+  /// No description provided for @rosterNursesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The nurses of {hospital}.'**
+  String rosterNursesIntro(String hospital);
+
+  /// No description provided for @rosterCompoundersIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The compounders of {hospital}.'**
+  String rosterCompoundersIntro(String hospital);
+
+  /// No description provided for @rosterSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, department or phone'**
+  String get rosterSearchHint;
+
+  /// No description provided for @rosterOnDutyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'On duty: {onDuty} of {total}'**
+  String rosterOnDutyCount(String onDuty, String total);
+
+  /// No description provided for @rosterNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is listed yet'**
+  String get rosterNone;
+
+  /// No description provided for @rosterNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody matches this search'**
+  String get rosterNoMatch;
+
+  /// No description provided for @rosterAddNurse.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Nurse'**
+  String get rosterAddNurse;
+
+  /// No description provided for @rosterAddNurseTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add nurse to {hospital}'**
+  String rosterAddNurseTo(String hospital);
+
+  /// No description provided for @rosterNurseName.
+  ///
+  /// In en, this message translates to:
+  /// **'Nurse Name'**
+  String get rosterNurseName;
+
+  /// No description provided for @rosterDepartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Department'**
+  String get rosterDepartment;
+
+  /// No description provided for @rosterShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift'**
+  String get rosterShift;
+
+  /// No description provided for @rosterQualification.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualification'**
+  String get rosterQualification;
+
+  /// No description provided for @rosterJoiningDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Joining Date'**
+  String get rosterJoiningDate;
+
+  /// No description provided for @rosterNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the nurse\'s name.'**
+  String get rosterNameRequired;
+
+  /// No description provided for @rosterAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Nurse added.'**
+  String get rosterAdded;
+
+  /// No description provided for @rosterNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not add nurse: {reason}'**
+  String rosterNotAdded(String reason);
+
+  /// No description provided for @rosterOnDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'On Duty'**
+  String get rosterOnDuty;
+
+  /// No description provided for @rosterOffDuty.
+  ///
+  /// In en, this message translates to:
+  /// **'Off Duty'**
+  String get rosterOffDuty;
+
+  /// No description provided for @rosterMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get rosterMorning;
+
+  /// No description provided for @rosterEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get rosterEvening;
+
+  /// No description provided for @rosterNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get rosterNight;
+
+  /// No description provided for @labCriticalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical results awaiting a doctor ({count})'**
+  String labCriticalTitle(String count);
+
+  /// No description provided for @labCriticalLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical results could not be loaded: {reason}'**
+  String labCriticalLoadFailed(String reason);
+
+  /// No description provided for @labCriticalOrderedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered by {doctor}'**
+  String labCriticalOrderedBy(String doctor);
+
+  /// No description provided for @labAcknowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledge'**
+  String get labAcknowledge;
+
+  /// No description provided for @labAcknowledgeAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'What was done about this critical value?'**
+  String get labAcknowledgeAsk;
+
+  /// No description provided for @labAcknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical value acknowledged.'**
+  String get labAcknowledged;
+
+  /// No description provided for @labNotAcknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Not acknowledged: {reason}'**
+  String labNotAcknowledged(String reason);
+
+  /// No description provided for @labRangesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference ranges could not be loaded, so values will not be flagged: {reason}'**
+  String labRangesFailed(String reason);
+
+  /// No description provided for @labParamLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{parameter} ({unit})'**
+  String labParamLabel(String parameter, String unit);
+
+  /// No description provided for @labParamRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Range {low}–{high}; empty if not measured'**
+  String labParamRange(String low, String high);
+
+  /// No description provided for @labParamNotMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty if not measured'**
+  String get labParamNotMeasured;
+
+  /// No description provided for @labResultComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get labResultComment;
+
+  /// No description provided for @labResultOneValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at least one value or a comment.'**
+  String get labResultOneValue;
+
+  /// No description provided for @imgIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging orders, scans and reports at {hospital}.'**
+  String imgIntro(String hospital);
+
+  /// No description provided for @imgNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New imaging order'**
+  String get imgNew;
+
+  /// No description provided for @imgTabToPerform.
+  ///
+  /// In en, this message translates to:
+  /// **'To perform ({count})'**
+  String imgTabToPerform(String count);
+
+  /// No description provided for @imgTabAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting report ({count})'**
+  String imgTabAwaiting(String count);
+
+  /// No description provided for @imgTabReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported ({count})'**
+  String imgTabReported(String count);
+
+  /// No description provided for @imgTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All ({count})'**
+  String imgTabAll(String count);
+
+  /// No description provided for @imgNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get imgNothing;
+
+  /// No description provided for @imgSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get imgSchedule;
+
+  /// No description provided for @imgPerformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Performed'**
+  String get imgPerformed;
+
+  /// No description provided for @imgReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get imgReport;
+
+  /// No description provided for @imgImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get imgImages;
+
+  /// No description provided for @imgCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get imgCancel;
+
+  /// No description provided for @imgPlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place order'**
+  String get imgPlaceOrder;
+
+  /// No description provided for @imgPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get imgPatient;
+
+  /// No description provided for @imgPatientSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, phone or UHID'**
+  String get imgPatientSearch;
+
+  /// No description provided for @imgFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get imgFind;
+
+  /// No description provided for @imgChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get imgChange;
+
+  /// No description provided for @imgVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit (optional)'**
+  String get imgVisit;
+
+  /// No description provided for @imgNoVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'No visit'**
+  String get imgNoVisit;
+
+  /// No description provided for @imgModality.
+  ///
+  /// In en, this message translates to:
+  /// **'Modality'**
+  String get imgModality;
+
+  /// No description provided for @imgPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get imgPriority;
+
+  /// No description provided for @imgBodyPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Body part / region'**
+  String get imgBodyPart;
+
+  /// No description provided for @imgBodyPartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Chest PA'**
+  String get imgBodyPartHint;
+
+  /// No description provided for @imgQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical question'**
+  String get imgQuestion;
+
+  /// No description provided for @imgOrderMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient and fill in the body part and the clinical question.'**
+  String get imgOrderMissing;
+
+  /// No description provided for @imgScheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule scan'**
+  String get imgScheduleTitle;
+
+  /// No description provided for @imgDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time'**
+  String get imgDateTime;
+
+  /// No description provided for @imgPerformTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark scan performed'**
+  String get imgPerformTitle;
+
+  /// No description provided for @imgMarkPerformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark performed'**
+  String get imgMarkPerformed;
+
+  /// No description provided for @imgTechNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician notes'**
+  String get imgTechNotes;
+
+  /// No description provided for @imgReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report and sign'**
+  String get imgReportTitle;
+
+  /// No description provided for @imgFindings.
+  ///
+  /// In en, this message translates to:
+  /// **'Findings'**
+  String get imgFindings;
+
+  /// No description provided for @imgImpression.
+  ///
+  /// In en, this message translates to:
+  /// **'Impression'**
+  String get imgImpression;
+
+  /// No description provided for @imgReportLocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing locks the report; it cannot be edited afterwards.'**
+  String get imgReportLocks;
+
+  /// No description provided for @imgSignReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign report'**
+  String get imgSignReport;
+
+  /// No description provided for @imgReportMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the findings and the impression.'**
+  String get imgReportMissing;
+
+  /// No description provided for @imgTechnicianSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Technician: {notes}'**
+  String imgTechnicianSaid(String notes);
+
+  /// No description provided for @imgCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel imaging order?'**
+  String get imgCancelTitle;
+
+  /// No description provided for @imgCancelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order stays on record as cancelled.'**
+  String get imgCancelBody;
+
+  /// No description provided for @imgCancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get imgCancelOrder;
+
+  /// No description provided for @imgImagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Study images'**
+  String get imgImagesTitle;
+
+  /// No description provided for @imgNoImages.
+  ///
+  /// In en, this message translates to:
+  /// **'No images attached'**
+  String get imgNoImages;
+
+  /// No description provided for @imgImagesWebOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Images are attached and opened on the web for now.'**
+  String get imgImagesWebOnly;
+
+  /// No description provided for @imgOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging ordered.'**
+  String get imgOrdered;
+
+  /// No description provided for @imgScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan scheduled.'**
+  String get imgScheduled;
+
+  /// No description provided for @imgPerformedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan performed; awaiting report.'**
+  String get imgPerformedDone;
+
+  /// No description provided for @imgSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Report signed.'**
+  String get imgSigned;
+
+  /// No description provided for @imgCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Order cancelled.'**
+  String get imgCancelled;
+
+  /// No description provided for @imgLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging could not be loaded'**
+  String get imgLoadFailed;
+
+  /// No description provided for @phRecordsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns & register'**
+  String get phRecordsTab;
+
+  /// No description provided for @phReturnsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine returns'**
+  String get phReturnsTitle;
+
+  /// No description provided for @phReturnsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine handed back by a patient. Only sealed, unexpired stock goes back on the shelf.'**
+  String get phReturnsHint;
+
+  /// No description provided for @phReturnsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search patient, medicine or SALE-number'**
+  String get phReturnsSearch;
+
+  /// No description provided for @phNoSales.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales to show'**
+  String get phNoSales;
+
+  /// No description provided for @phSaleLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold {sold} · Returned {returned}'**
+  String phSaleLine(String sold, String returned);
+
+  /// No description provided for @phInsteadOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Instead of {name}'**
+  String phInsteadOf(String name);
+
+  /// No description provided for @phReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get phReturn;
+
+  /// No description provided for @phReturnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Return medicine'**
+  String get phReturnTitle;
+
+  /// No description provided for @phReturnUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} · {patient} · up to {left}'**
+  String phReturnUpTo(String medicine, String patient, String left);
+
+  /// No description provided for @phReturnQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity returned'**
+  String get phReturnQty;
+
+  /// No description provided for @phReturnReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get phReturnReason;
+
+  /// No description provided for @phReturnReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Course stopped by doctor'**
+  String get phReturnReasonHint;
+
+  /// No description provided for @phReturnRestock.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed and fit to give again: put back in stock'**
+  String get phReturnRestock;
+
+  /// No description provided for @phRecordReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Record return'**
+  String get phRecordReturn;
+
+  /// No description provided for @phReturnQtyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity from 1 to {left}.'**
+  String phReturnQtyRange(String left);
+
+  /// No description provided for @phReturnReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the reason for the return.'**
+  String get phReturnReasonRequired;
+
+  /// No description provided for @phReturnRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Return recorded. Refund {amount}.'**
+  String phReturnRefund(String amount);
+
+  /// No description provided for @phReturnOffBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Return recorded and taken off bill {invoice}.'**
+  String phReturnOffBill(String invoice);
+
+  /// No description provided for @phReturnBillRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Return recorded. {amount} refunded on bill {invoice}.'**
+  String phReturnBillRefund(String amount, String invoice);
+
+  /// No description provided for @phH1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule H1 register'**
+  String get phH1Title;
+
+  /// No description provided for @phH1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule H1, X and NDPS sales with prescriber, patient, batch and quantity. Keep for three years.'**
+  String get phH1Hint;
+
+  /// No description provided for @phH1From.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String phH1From(String date);
+
+  /// No description provided for @phH1To.
+  ///
+  /// In en, this message translates to:
+  /// **'To {date}'**
+  String phH1To(String date);
+
+  /// No description provided for @phH1None.
+  ///
+  /// In en, this message translates to:
+  /// **'No scheduled sales in these dates'**
+  String get phH1None;
+
+  /// No description provided for @phH1Medicine.
+  ///
+  /// In en, this message translates to:
+  /// **'{medicine} ({schedule})'**
+  String phH1Medicine(String medicine, String schedule);
+
+  /// No description provided for @phH1Line.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {patient} · {prescriber}'**
+  String phH1Line(String date, String patient, String prescriber);
+
+  /// No description provided for @phH1Batch.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch {batch} · Qty {quantity} · {sale}'**
+  String phH1Batch(String batch, String quantity, String sale);
+
+  /// No description provided for @phTranscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcribe paper prescription'**
+  String get phTranscribe;
+
+  /// No description provided for @phTranscribeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the signed paper exactly. Another pharmacist or an Admin must verify it before it is dispensed.'**
+  String get phTranscribeIntro;
+
+  /// No description provided for @phTranscribeSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save for verification'**
+  String get phTranscribeSave;
+
+  /// No description provided for @phTpPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get phTpPatient;
+
+  /// No description provided for @phTpFindHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, phone or UHID (3+ characters)'**
+  String get phTpFindHint;
+
+  /// No description provided for @phTpFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find'**
+  String get phTpFind;
+
+  /// No description provided for @phTpChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get phTpChange;
+
+  /// No description provided for @phTpMinChars.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least 3 characters of a name, phone or UHID.'**
+  String get phTpMinChars;
+
+  /// No description provided for @phTpSignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by'**
+  String get phTpSignedBy;
+
+  /// No description provided for @phTpOutside.
+  ///
+  /// In en, this message translates to:
+  /// **'Outside doctor'**
+  String get phTpOutside;
+
+  /// No description provided for @phTpStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor of this hospital'**
+  String get phTpStaff;
+
+  /// No description provided for @phTpDoctorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor\'s name'**
+  String get phTpDoctorName;
+
+  /// No description provided for @phTpRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration number'**
+  String get phTpRegistration;
+
+  /// No description provided for @phTpDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get phTpDoctor;
+
+  /// No description provided for @phTpChooseDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a doctor'**
+  String get phTpChooseDoctor;
+
+  /// No description provided for @phTpPaperDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date on the paper: {date}'**
+  String phTpPaperDate(String date);
+
+  /// No description provided for @phTpMedicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get phTpMedicines;
+
+  /// No description provided for @phTpMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get phTpMedicine;
+
+  /// No description provided for @phTpDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose'**
+  String get phTpDose;
+
+  /// No description provided for @phTpFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get phTpFrequency;
+
+  /// No description provided for @phTpDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get phTpDuration;
+
+  /// No description provided for @phTpInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions'**
+  String get phTpInstructions;
+
+  /// No description provided for @phTpQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty'**
+  String get phTpQty;
+
+  /// No description provided for @phTpAddMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medicine'**
+  String get phTpAddMedicine;
+
+  /// No description provided for @phTpRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get phTpRemove;
+
+  /// No description provided for @phTpNeedPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient named on the paper prescription.'**
+  String get phTpNeedPatient;
+
+  /// No description provided for @phTpNeedMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one medicine.'**
+  String get phTpNeedMedicine;
+
+  /// No description provided for @phTpNeedPrescriber.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the doctor who signed it and their registration number.'**
+  String get phTpNeedPrescriber;
+
+  /// No description provided for @phTpNeedDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the doctor who signed it.'**
+  String get phTpNeedDoctor;
+
+  /// No description provided for @phTpNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved: {reason}'**
+  String phTpNotSaved(String reason);
+
+  /// No description provided for @phPaperSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper prescription signed by {doctor}, dated {date}. Transcribed by {by}.'**
+  String phPaperSigned(String doctor, String date, String by);
+
+  /// No description provided for @phPaperVerifiedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified by {name}.'**
+  String phPaperVerifiedBy(String name);
+
+  /// No description provided for @phPaperNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not verified yet: it cannot be dispensed until someone else checks it against the paper.'**
+  String get phPaperNotVerified;
+
+  /// No description provided for @phVerifyPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify against the paper'**
+  String get phVerifyPaper;
+
+  /// No description provided for @phVerifyNotSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone other than the person who transcribed it must verify it.'**
+  String get phVerifyNotSelf;
+
+  /// No description provided for @phVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'{rx} verified; it can now be dispensed.'**
+  String phVerified(String rx);
+
+  /// No description provided for @invIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock levels for {hospital}.'**
+  String invIntro(String hospital);
+
+  /// No description provided for @invTabStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get invTabStock;
+
+  /// No description provided for @invTabSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers ({count})'**
+  String invTabSuppliers(String count);
+
+  /// No description provided for @invItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get invItems;
+
+  /// No description provided for @invUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Units in stock'**
+  String get invUnits;
+
+  /// No description provided for @invLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low stock'**
+  String get invLow;
+
+  /// No description provided for @invOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get invOut;
+
+  /// No description provided for @invSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by item, category or supplier'**
+  String get invSearch;
+
+  /// No description provided for @invNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match'**
+  String get invNone;
+
+  /// No description provided for @invInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get invInStock;
+
+  /// No description provided for @invLowStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Low Stock'**
+  String get invLowStock;
+
+  /// No description provided for @invOutOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of Stock'**
+  String get invOutOfStock;
+
+  /// No description provided for @invItemLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} {unit} · reorder at {reorder}'**
+  String invItemLine(String quantity, String unit, String reorder);
+
+  /// No description provided for @invUpdateStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Update stock'**
+  String get invUpdateStock;
+
+  /// No description provided for @invAddStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Add stock'**
+  String get invAddStock;
+
+  /// No description provided for @invRemoveStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove stock'**
+  String get invRemoveStock;
+
+  /// No description provided for @invQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get invQuantity;
+
+  /// No description provided for @invReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get invReason;
+
+  /// No description provided for @invReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual stock update'**
+  String get invReasonHint;
+
+  /// No description provided for @invQtyPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity must be greater than 0.'**
+  String get invQtyPositive;
+
+  /// No description provided for @invOnlyAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {quantity} {unit} available.'**
+  String invOnlyAvailable(String quantity, String unit);
+
+  /// No description provided for @invUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stock updated successfully.'**
+  String invUpdated(String name);
+
+  /// No description provided for @supAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add supplier'**
+  String get supAdd;
+
+  /// No description provided for @supEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String supEditTitle(String name);
+
+  /// No description provided for @supName.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier name'**
+  String get supName;
+
+  /// No description provided for @supContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact person'**
+  String get supContact;
+
+  /// No description provided for @supEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get supEmail;
+
+  /// No description provided for @supAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get supAddress;
+
+  /// No description provided for @supActiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Active (inactive suppliers are not offered for new purchase orders)'**
+  String get supActiveHint;
+
+  /// No description provided for @supNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the supplier\'s name.'**
+  String get supNameRequired;
+
+  /// No description provided for @supAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier added.'**
+  String get supAdded;
+
+  /// No description provided for @supUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier updated.'**
+  String get supUpdated;
+
+  /// No description provided for @supNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No suppliers yet'**
+  String get supNone;
+
+  /// No description provided for @supNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the companies you buy from, then raise purchase orders to them.'**
+  String get supNoneHint;
+
+  /// No description provided for @supActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get supActive;
+
+  /// No description provided for @supInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get supInactive;
+
+  /// No description provided for @poTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase orders ({count})'**
+  String poTab(String count);
+
+  /// No description provided for @poNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New purchase order'**
+  String get poNew;
+
+  /// No description provided for @poNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase orders yet'**
+  String get poNone;
+
+  /// No description provided for @poNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise an order to a supplier, then receive the goods here.'**
+  String get poNoneHint;
+
+  /// No description provided for @poAddSupplierFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a supplier first.'**
+  String get poAddSupplierFirst;
+
+  /// No description provided for @poReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Order reference'**
+  String get poReference;
+
+  /// No description provided for @poReferenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. PO-2026-014'**
+  String get poReferenceHint;
+
+  /// No description provided for @poDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Order date'**
+  String get poDate;
+
+  /// No description provided for @poConsignment.
+  ///
+  /// In en, this message translates to:
+  /// **'Consignment'**
+  String get poConsignment;
+
+  /// No description provided for @poConsignmentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Consignment: the supplier is paid only for what is used'**
+  String get poConsignmentHint;
+
+  /// No description provided for @poItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item {number}'**
+  String poItem(String number);
+
+  /// No description provided for @poSelectItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Select item'**
+  String get poSelectItem;
+
+  /// No description provided for @poUnitCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit cost (₹)'**
+  String get poUnitCost;
+
+  /// No description provided for @poAddItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add item'**
+  String get poAddItem;
+
+  /// No description provided for @poRemoveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item {number}'**
+  String poRemoveItem(String number);
+
+  /// No description provided for @poRaise.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise order'**
+  String get poRaise;
+
+  /// No description provided for @poNeedBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a supplier, enter a reference and add at least one item.'**
+  String get poNeedBasics;
+
+  /// No description provided for @poNeedLineValues.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item needs a quantity above 0 and a unit cost.'**
+  String get poNeedLineValues;
+
+  /// No description provided for @poRaised.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase order {reference} raised.'**
+  String poRaised(String reference);
+
+  /// No description provided for @poTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total {amount}'**
+  String poTotal(String amount);
+
+  /// No description provided for @poReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive'**
+  String get poReceive;
+
+  /// No description provided for @poReceiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive goods — {reference}'**
+  String poReceiveTitle(String reference);
+
+  /// No description provided for @poInvoiceNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier invoice / delivery note no.'**
+  String get poInvoiceNo;
+
+  /// No description provided for @poInvoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording the same number twice is refused, so stock is never added twice.'**
+  String get poInvoiceHint;
+
+  /// No description provided for @poReceivedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by'**
+  String get poReceivedBy;
+
+  /// No description provided for @poStillToReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} still to receive'**
+  String poStillToReceive(String count);
+
+  /// No description provided for @poQtyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Qty now'**
+  String get poQtyNow;
+
+  /// No description provided for @poRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record receipt'**
+  String get poRecord;
+
+  /// No description provided for @poNeedInvoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the supplier\'s invoice or delivery note number.'**
+  String get poNeedInvoice;
+
+  /// No description provided for @poNeedQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity for at least one item.'**
+  String get poNeedQty;
+
+  /// No description provided for @poOverReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: only {remaining} still to receive.'**
+  String poOverReceive(String name, String remaining);
+
+  /// No description provided for @poReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Goods received against {reference}. Stock updated.'**
+  String poReceived(String reference);
+
+  /// No description provided for @poCancelOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get poCancelOrder;
+
+  /// No description provided for @poCancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {reference}'**
+  String poCancelTitle(String reference);
+
+  /// No description provided for @poCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase order {reference} cancelled.'**
+  String poCancelled(String reference);
+
+  /// No description provided for @reqTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Requisitions'**
+  String get reqTab;
+
+  /// No description provided for @reqIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests for stock, approved by an administrator or manager before ordering.'**
+  String get reqIntro;
+
+  /// No description provided for @reqNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New requisition'**
+  String get reqNew;
+
+  /// No description provided for @reqRaise.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise requisition'**
+  String get reqRaise;
+
+  /// No description provided for @reqRaised.
+  ///
+  /// In en, this message translates to:
+  /// **'Requisition raised for approval.'**
+  String get reqRaised;
+
+  /// No description provided for @reqStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get reqStore;
+
+  /// No description provided for @reqStoreNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Store (no department)'**
+  String get reqStoreNone;
+
+  /// No description provided for @reqReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Monthly ward stock'**
+  String get reqReasonHint;
+
+  /// No description provided for @reqNeedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one item with a quantity.'**
+  String get reqNeedLine;
+
+  /// No description provided for @reqRemoveLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove line'**
+  String get reqRemoveLine;
+
+  /// No description provided for @reqNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No requisitions yet'**
+  String get reqNone;
+
+  /// No description provided for @reqRequestedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested by {name}'**
+  String reqRequestedBy(String name);
+
+  /// No description provided for @reqApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get reqApprove;
+
+  /// No description provided for @reqReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reqReject;
+
+  /// No description provided for @reqRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject {reference}'**
+  String reqRejectTitle(String reference);
+
+  /// No description provided for @reqApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Requisition approved.'**
+  String get reqApproved;
+
+  /// No description provided for @reqRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Requisition rejected.'**
+  String get reqRejected;
+
+  /// No description provided for @reqOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get reqOrder;
+
+  /// No description provided for @reqOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {reference}'**
+  String reqOrderTitle(String reference);
+
+  /// No description provided for @reqValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until'**
+  String get reqValidUntil;
+
+  /// No description provided for @reqValidUntilValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String reqValidUntilValue(String date);
+
+  /// No description provided for @reqDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Order directly'**
+  String get reqDirect;
+
+  /// No description provided for @reqQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a quotation'**
+  String get reqQuote;
+
+  /// No description provided for @reqQuoteRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotation reference'**
+  String get reqQuoteRef;
+
+  /// No description provided for @reqLineCost.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} × {quantity}: unit cost (₹)'**
+  String reqLineCost(String name, String quantity);
+
+  /// No description provided for @reqPlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Place purchase order'**
+  String get reqPlaceOrder;
+
+  /// No description provided for @reqSaveQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Save quotation'**
+  String get reqSaveQuote;
+
+  /// No description provided for @reqOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase order placed.'**
+  String get reqOrdered;
+
+  /// No description provided for @reqQuoteAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Quotation accepted; purchase order placed.'**
+  String get reqQuoteAccepted;
+
+  /// No description provided for @reqAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get reqAccept;
+
+  /// No description provided for @reqChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose…'**
+  String get reqChoose;
+
+  /// No description provided for @mvTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Issues & returns'**
+  String get mvTab;
+
+  /// No description provided for @mvIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue to a department'**
+  String get mvIssueTitle;
+
+  /// No description provided for @mvIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get mvIssue;
+
+  /// No description provided for @mvNeedIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the department and item and enter a quantity.'**
+  String get mvNeedIssue;
+
+  /// No description provided for @mvIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock issued.'**
+  String get mvIssued;
+
+  /// No description provided for @mvNoIssues.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing issued yet'**
+  String get mvNoIssues;
+
+  /// No description provided for @mvIssueLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} {item} → {department}'**
+  String mvIssueLine(String quantity, String item, String department);
+
+  /// No description provided for @mvIssuedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued by {name}'**
+  String mvIssuedBy(String name);
+
+  /// No description provided for @mvReceivedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Received stock: return or settle'**
+  String get mvReceivedTitle;
+
+  /// No description provided for @mvNoReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'No received stock open for return'**
+  String get mvNoReceived;
+
+  /// No description provided for @mvOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {open} / {received}'**
+  String mvOpen(String open, String received);
+
+  /// No description provided for @mvReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return to supplier'**
+  String get mvReturn;
+
+  /// No description provided for @mvRecordUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Record use'**
+  String get mvRecordUse;
+
+  /// No description provided for @mvSettleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record consignment use'**
+  String get mvSettleTitle;
+
+  /// No description provided for @mvUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'up to {left}'**
+  String mvUpTo(String left);
+
+  /// No description provided for @mvEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each'**
+  String mvEach(String amount);
+
+  /// No description provided for @mvReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Damaged packs'**
+  String get mvReasonHint;
+
+  /// No description provided for @mvBillRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier bill reference'**
+  String get mvBillRef;
+
+  /// No description provided for @mvNeedQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity from 1 to {left}.'**
+  String mvNeedQty(String left);
+
+  /// No description provided for @mvNeedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reason for the return.'**
+  String get mvNeedReason;
+
+  /// No description provided for @mvReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned to the supplier.'**
+  String get mvReturned;
+
+  /// No description provided for @mvSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Consignment use recorded.'**
+  String get mvSettled;
+
+  /// No description provided for @mvItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get mvItem;
+
+  /// No description provided for @itemAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add inventory item'**
+  String get itemAddTitle;
+
+  /// No description provided for @itemEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {name}'**
+  String itemEditTitle(String name);
+
+  /// No description provided for @itemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Item name'**
+  String get itemName;
+
+  /// No description provided for @itemSalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt (generic name)'**
+  String get itemSalt;
+
+  /// No description provided for @itemSaltHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. ibuprofen, or paracetamol, caffeine for a combination. Used by the prescription safety check.'**
+  String get itemSaltHint;
+
+  /// No description provided for @itemSelectCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select category'**
+  String get itemSelectCategory;
+
+  /// No description provided for @catMedicalSupplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Supplies'**
+  String get catMedicalSupplies;
+
+  /// No description provided for @catSurgical.
+  ///
+  /// In en, this message translates to:
+  /// **'Surgical'**
+  String get catSurgical;
+
+  /// No description provided for @catEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get catEquipment;
+
+  /// No description provided for @catGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get catGeneral;
+
+  /// No description provided for @itemQtyInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity in stock'**
+  String get itemQtyInStock;
+
+  /// No description provided for @itemUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get itemUnit;
+
+  /// No description provided for @itemUnitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Tablet, Box, Bottle, Piece'**
+  String get itemUnitHint;
+
+  /// No description provided for @itemReorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Flagged as low stock at or below this'**
+  String get itemReorderHint;
+
+  /// No description provided for @itemUsualSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual supplier'**
+  String get itemUsualSupplier;
+
+  /// No description provided for @itemExpiryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry (month)'**
+  String get itemExpiryMonth;
+
+  /// No description provided for @itemLedgerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “Adjust” on the list to add or remove stock with a reason, or receive a purchase order; both keep the stock ledger.'**
+  String get itemLedgerNote;
+
+  /// No description provided for @itemNeedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the item name.'**
+  String get itemNeedName;
+
+  /// No description provided for @itemNeedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category.'**
+  String get itemNeedCategory;
+
+  /// No description provided for @itemNeedQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the quantity in stock.'**
+  String get itemNeedQty;
+
+  /// No description provided for @itemDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this medicine?'**
+  String get itemDeleteConfirm;
+
+  /// No description provided for @itemViewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory item'**
+  String get itemViewTitle;
+
+  /// No description provided for @itemId.
+  ///
+  /// In en, this message translates to:
+  /// **'Item ID'**
+  String get itemId;
+
+  /// No description provided for @itemView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get itemView;
+
+  /// No description provided for @invHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock history'**
+  String get invHistoryTitle;
+
+  /// No description provided for @invHistoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No stock movements recorded yet'**
+  String get invHistoryNone;
+
+  /// No description provided for @invHistoryUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown item'**
+  String get invHistoryUnknown;
+
+  /// No description provided for @invAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All Categories'**
+  String get invAllCategories;
+
+  /// No description provided for @invAllStock.
+  ///
+  /// In en, this message translates to:
+  /// **'All Stock'**
+  String get invAllStock;
+
+  /// No description provided for @invShown.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total} items'**
+  String invShown(String shown, String total);
+
+  /// No description provided for @invNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No inventory items yet'**
+  String get invNoItems;
+
+  /// No description provided for @advTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance payments'**
+  String get advTitle;
+
+  /// No description provided for @advIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits held for patients, adjusted against their bills.'**
+  String get advIntro;
+
+  /// No description provided for @advReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive advance'**
+  String get advReceive;
+
+  /// No description provided for @advNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No advance payments yet'**
+  String get advNone;
+
+  /// No description provided for @advBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {amount}'**
+  String advBalance(String amount);
+
+  /// No description provided for @advAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust against bill'**
+  String get advAdjust;
+
+  /// No description provided for @advRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get advRefund;
+
+  /// No description provided for @advAdjustTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust advance against a bill'**
+  String get advAdjustTitle;
+
+  /// No description provided for @advRefundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund advance'**
+  String get advRefundTitle;
+
+  /// No description provided for @advAccountLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · Advance balance: {amount}'**
+  String advAccountLine(String name, String amount);
+
+  /// No description provided for @advBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get advBill;
+
+  /// No description provided for @advDueOnBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on this bill: {due}'**
+  String advDueOnBill(String due);
+
+  /// No description provided for @advNoBills.
+  ///
+  /// In en, this message translates to:
+  /// **'No unpaid bills for this patient'**
+  String get advNoBills;
+
+  /// No description provided for @advBillOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} · due {amount}'**
+  String advBillOption(String number, String amount);
+
+  /// No description provided for @advAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (₹)'**
+  String get advAmount;
+
+  /// No description provided for @advPaidBackBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back by'**
+  String get advPaidBackBy;
+
+  /// No description provided for @advReceivedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Received by'**
+  String get advReceivedBy;
+
+  /// No description provided for @advReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference (optional)'**
+  String get advReference;
+
+  /// No description provided for @advReferenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI or cheque reference'**
+  String get advReferenceHint;
+
+  /// No description provided for @advReasonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Discharged, unused advance'**
+  String get advReasonHint;
+
+  /// No description provided for @advNeedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than zero.'**
+  String get advNeedAmount;
+
+  /// No description provided for @advNeedPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient.'**
+  String get advNeedPatient;
+
+  /// No description provided for @advNeedBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the bill.'**
+  String get advNeedBill;
+
+  /// No description provided for @advNeedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the reason for the refund.'**
+  String get advNeedReason;
+
+  /// No description provided for @advReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance received.'**
+  String get advReceived;
+
+  /// No description provided for @advAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance adjusted against the bill.'**
+  String get advAdjusted;
+
+  /// No description provided for @advRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance refunded.'**
+  String get advRefunded;
+
+  /// No description provided for @advKindDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get advKindDeposit;
+
+  /// No description provided for @advKindApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied to bill'**
+  String get advKindApplied;
+
+  /// No description provided for @advKindReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned from bill'**
+  String get advKindReturned;
+
+  /// No description provided for @advKindRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded to patient'**
+  String get advKindRefund;
+
+  /// No description provided for @unbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unbilled work ({count})'**
+  String unbTitle(String count);
+
+  /// No description provided for @unbIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultations and laboratory tests that could not be billed because they had no price, and charges from cancelled bills.'**
+  String get unbIntro;
+
+  /// No description provided for @unbSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since (at most 90 days back)'**
+  String get unbSince;
+
+  /// No description provided for @unbBillPriced.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill priced work ({count})'**
+  String unbBillPriced(String count);
+
+  /// No description provided for @unbConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation'**
+  String get unbConsultation;
+
+  /// No description provided for @unbImaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging study'**
+  String get unbImaging;
+
+  /// No description provided for @unbLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory test'**
+  String get unbLab;
+
+  /// No description provided for @unbOnCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'On cancelled bill {invoice}: {reason}'**
+  String unbOnCancelled(String invoice, String reason);
+
+  /// No description provided for @unbNoReason.
+  ///
+  /// In en, this message translates to:
+  /// **'no reason recorded'**
+  String get unbNoReason;
+
+  /// No description provided for @unbPriced.
+  ///
+  /// In en, this message translates to:
+  /// **'Priced'**
+  String get unbPriced;
+
+  /// No description provided for @unbNeedsPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a price first'**
+  String get unbNeedsPrice;
+
+  /// No description provided for @unbBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill'**
+  String get unbBill;
+
+  /// No description provided for @unbBillAgainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill this again?'**
+  String get unbBillAgainTitle;
+
+  /// No description provided for @unbBillAgainMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'It was on bill {invoice}, cancelled because: {reason}'**
+  String unbBillAgainMsg(String invoice, String reason);
+
+  /// No description provided for @unbBillIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill it'**
+  String get unbBillIt;
+
+  /// No description provided for @unbBillAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {count} services?'**
+  String unbBillAllTitle(String count);
+
+  /// No description provided for @unbBillAllMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Each goes on the patient\'s open bill at today\'s price. Services without a price stay on this list.'**
+  String get unbBillAllMsg;
+
+  /// No description provided for @unbBillThem.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill them'**
+  String get unbBillThem;
+
+  /// No description provided for @unbBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} services billed.'**
+  String unbBilled(String count);
+
+  /// No description provided for @plTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Price list'**
+  String get plTitle;
+
+  /// No description provided for @plIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices in force today. Consultations, laboratory tests and bed days are charged from here automatically.'**
+  String get plIntro;
+
+  /// No description provided for @plShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get plShow;
+
+  /// No description provided for @plHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get plHide;
+
+  /// No description provided for @plNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices yet. Until a service has a price, its work is recorded as unbilled.'**
+  String get plNone;
+
+  /// No description provided for @plForAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get plForAll;
+
+  /// No description provided for @plRowLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} · {who} · GST {tax}% · from {from}'**
+  String plRowLine(String category, String who, String tax, String from);
+
+  /// No description provided for @plRetire.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire'**
+  String get plRetire;
+
+  /// No description provided for @plRetireTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop charging {name}?'**
+  String plRetireTitle(String name);
+
+  /// No description provided for @plRetireMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Its last day is today. Bills already made keep this price.'**
+  String get plRetireMsg;
+
+  /// No description provided for @plRetirePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Retire price'**
+  String get plRetirePrice;
+
+  /// No description provided for @plRetired.
+  ///
+  /// In en, this message translates to:
+  /// **'Price retired.'**
+  String get plRetired;
+
+  /// No description provided for @plAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a price'**
+  String get plAdd;
+
+  /// No description provided for @plCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get plCode;
+
+  /// No description provided for @plName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get plName;
+
+  /// No description provided for @plNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'OPD consultation'**
+  String get plNameHint;
+
+  /// No description provided for @plAppliesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to'**
+  String get plAppliesTo;
+
+  /// No description provided for @plOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get plOptional;
+
+  /// No description provided for @plHintConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit type, e.g. OPD; empty for every visit'**
+  String get plHintConsultation;
+
+  /// No description provided for @plHintLaboratory.
+  ///
+  /// In en, this message translates to:
+  /// **'Test name exactly as ordered, e.g. Lipid Profile'**
+  String get plHintLaboratory;
+
+  /// No description provided for @plHintImaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Modality and body part, e.g. X-ray Chest PA; or the modality alone, e.g. X-ray'**
+  String get plHintImaging;
+
+  /// No description provided for @plHintBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed type, e.g. ICU; empty for every bed'**
+  String get plHintBed;
+
+  /// No description provided for @plPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (₹)'**
+  String get plPrice;
+
+  /// No description provided for @plGst.
+  ///
+  /// In en, this message translates to:
+  /// **'GST %'**
+  String get plGst;
+
+  /// No description provided for @plAddPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add price'**
+  String get plAddPrice;
+
+  /// No description provided for @plNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a code, a name and a price above ₹0.'**
+  String get plNeed;
+
+  /// No description provided for @plGstInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'GST must be between 0 and 100.'**
+  String get plGstInvalid;
+
+  /// No description provided for @plAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Price added.'**
+  String get plAdded;
+
+  /// No description provided for @plCatConsultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation'**
+  String get plCatConsultation;
+
+  /// No description provided for @plCatLaboratory.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory investigation'**
+  String get plCatLaboratory;
+
+  /// No description provided for @plCatImaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging / radiology'**
+  String get plCatImaging;
+
+  /// No description provided for @plCatBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed charge per day'**
+  String get plCatBed;
+
+  /// No description provided for @plCatInpatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Inpatient service'**
+  String get plCatInpatient;
+
+  /// No description provided for @plCatProcedure.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedure'**
+  String get plCatProcedure;
+
+  /// No description provided for @plCatOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other service'**
+  String get plCatOther;
+
+  /// No description provided for @psTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Services from the price list'**
+  String get psTitle;
+
+  /// No description provided for @psService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get psService;
+
+  /// No description provided for @psAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add service'**
+  String get psAdd;
+
+  /// No description provided for @psNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No other services are on the price list yet.'**
+  String get psNone;
+
+  /// No description provided for @psEach.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each'**
+  String psEach(String amount);
+
+  /// No description provided for @psGst.
+  ///
+  /// In en, this message translates to:
+  /// **'+ GST {rate}%'**
+  String psGst(String rate);
+
+  /// No description provided for @psNeedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a line or a service from the price list.'**
+  String get psNeedLine;
+
+  /// No description provided for @bbIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock and requests at {hospital}.'**
+  String bbIntro(String hospital);
+
+  /// No description provided for @bbNewRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'New request'**
+  String get bbNewRequest;
+
+  /// No description provided for @bbStockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock by blood group'**
+  String get bbStockTitle;
+
+  /// No description provided for @bbStockIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'All components, in units. Groups with stock expiring within 7 days are flagged.'**
+  String get bbStockIntro;
+
+  /// No description provided for @bbExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get bbExpiringSoon;
+
+  /// No description provided for @bbNoneInStock.
+  ///
+  /// In en, this message translates to:
+  /// **'None in stock'**
+  String get bbNoneInStock;
+
+  /// No description provided for @bbUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'units'**
+  String get bbUnits;
+
+  /// No description provided for @bbRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get bbRequests;
+
+  /// No description provided for @bbOpenCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} open'**
+  String bbOpenCount(String count);
+
+  /// No description provided for @bbNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No blood requests yet'**
+  String get bbNoRequests;
+
+  /// No description provided for @bbRequestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} · {component} · {units} units'**
+  String bbRequestLine(String group, String component, String units);
+
+  /// No description provided for @bbApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get bbApprove;
+
+  /// No description provided for @bbReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get bbReject;
+
+  /// No description provided for @bbIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get bbIssue;
+
+  /// No description provided for @bbEditRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit request'**
+  String get bbEditRequest;
+
+  /// No description provided for @bbDeleteRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete request'**
+  String get bbDeleteRequest;
+
+  /// No description provided for @bbLots.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory lots'**
+  String get bbLots;
+
+  /// No description provided for @bbNoLots.
+  ///
+  /// In en, this message translates to:
+  /// **'No inventory recorded'**
+  String get bbNoLots;
+
+  /// No description provided for @bbExpired.
+  ///
+  /// In en, this message translates to:
+  /// **' (expired)'**
+  String get bbExpired;
+
+  /// No description provided for @bbLotLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{group} · {component} · {units} units · expires {date}'**
+  String bbLotLine(String group, String component, String units, String date);
+
+  /// No description provided for @bbNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New blood request'**
+  String get bbNewTitle;
+
+  /// No description provided for @bbEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit blood request'**
+  String get bbEditTitle;
+
+  /// No description provided for @bbCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create request'**
+  String get bbCreate;
+
+  /// No description provided for @bbBloodGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood group'**
+  String get bbBloodGroup;
+
+  /// No description provided for @bbComponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Component'**
+  String get bbComponent;
+
+  /// No description provided for @bbUnitsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Units'**
+  String get bbUnitsLabel;
+
+  /// No description provided for @bbCompWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole Blood'**
+  String get bbCompWhole;
+
+  /// No description provided for @bbCompPrbc.
+  ///
+  /// In en, this message translates to:
+  /// **'Packed Red Cells'**
+  String get bbCompPrbc;
+
+  /// No description provided for @bbCompPlatelets.
+  ///
+  /// In en, this message translates to:
+  /// **'Platelets'**
+  String get bbCompPlatelets;
+
+  /// No description provided for @bbCompFfp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh Frozen Plasma'**
+  String get bbCompFfp;
+
+  /// No description provided for @bbCompCryo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cryoprecipitate'**
+  String get bbCompCryo;
+
+  /// No description provided for @bbNeedFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the patient and blood group and enter at least 1 unit.'**
+  String get bbNeedFields;
+
+  /// No description provided for @bbDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete blood request?'**
+  String get bbDeleteTitle;
+
+  /// No description provided for @bbDeleteMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the request for {patient}? This cannot be undone.'**
+  String bbDeleteMsg(String patient);
+
+  /// No description provided for @bbApproveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve request?'**
+  String get bbApproveTitle;
+
+  /// No description provided for @bbApproveMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve {units} unit(s) of {bloodGroup} {component} for {patient}? Stock is checked but not yet deducted.'**
+  String bbApproveMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  );
+
+  /// No description provided for @bbIssueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue blood?'**
+  String get bbIssueTitle;
+
+  /// No description provided for @bbIssueMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue {units} unit(s) of {bloodGroup} {component} to {patient}? This deducts the units from stock.'**
+  String bbIssueMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  );
+
+  /// No description provided for @bbRejectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject request?'**
+  String get bbRejectTitle;
+
+  /// No description provided for @bbRejectMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject the request for {patient}?'**
+  String bbRejectMsg(String patient);
+
+  /// No description provided for @bbApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Request approved'**
+  String get bbApproved;
+
+  /// No description provided for @bbIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood issued and stock updated'**
+  String get bbIssued;
+
+  /// No description provided for @bbRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rejected'**
+  String get bbRejected;
+
+  /// No description provided for @bbCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood request created'**
+  String get bbCreated;
+
+  /// No description provided for @bbUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood request updated'**
+  String get bbUpdated;
+
+  /// No description provided for @bbDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood request deleted'**
+  String get bbDeleted;
+
+  /// No description provided for @svTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital services'**
+  String get svTitle;
+
+  /// No description provided for @svTabOt.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation theatre'**
+  String get svTabOt;
+
+  /// No description provided for @svTabAmbulance.
+  ///
+  /// In en, this message translates to:
+  /// **'Ambulance'**
+  String get svTabAmbulance;
+
+  /// No description provided for @svTabMortuary.
+  ///
+  /// In en, this message translates to:
+  /// **'Mortuary'**
+  String get svTabMortuary;
+
+  /// No description provided for @svTabCssd.
+  ///
+  /// In en, this message translates to:
+  /// **'CSSD'**
+  String get svTabCssd;
+
+  /// No description provided for @svTabLaundry.
+  ///
+  /// In en, this message translates to:
+  /// **'Laundry'**
+  String get svTabLaundry;
+
+  /// No description provided for @svTabLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get svTabLeave;
+
+  /// No description provided for @svTabFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get svTabFeedback;
+
+  /// No description provided for @svTabTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get svTabTemplates;
+
+  /// No description provided for @svOtIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre schedule. A theatre cannot be booked twice for the same time.'**
+  String get svOtIntro;
+
+  /// No description provided for @svTheatresIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatres and procedure rooms of this hospital.'**
+  String get svTheatresIntro;
+
+  /// No description provided for @svTripsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls for an ambulance. One ambulance goes on one trip at a time.'**
+  String get svTripsIntro;
+
+  /// No description provided for @svAmbulancesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The hospital\'s ambulances.'**
+  String get svAmbulancesIntro;
+
+  /// No description provided for @svMortuaryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Bodies in the hospital\'s custody. Release needs a doctor or manager and, in a police case, the clearance reference.'**
+  String get svMortuaryIntro;
+
+  /// No description provided for @svCyclesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sterilization cycles. Only sterile, unexpired sets with a passed indicator are issued.'**
+  String get svCyclesIntro;
+
+  /// No description provided for @svSetsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Instrument sets.'**
+  String get svSetsIntro;
+
+  /// No description provided for @svLaundryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Linen sent to the laundry and what came back.'**
+  String get svLaundryIntro;
+
+  /// No description provided for @svLeaveIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leave requests. Administrators and managers see everyone\'s and decide.'**
+  String get svLeaveIntro;
+
+  /// No description provided for @svFeedbackIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients\' feedback, answered by an administrator or manager.'**
+  String get svFeedbackIntro;
+
+  /// No description provided for @svBookTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'Book theatre'**
+  String get svBookTheatre;
+
+  /// No description provided for @svAddTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'Add theatre'**
+  String get svAddTheatre;
+
+  /// No description provided for @svNewCall.
+  ///
+  /// In en, this message translates to:
+  /// **'New call'**
+  String get svNewCall;
+
+  /// No description provided for @svAddAmbulance.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ambulance'**
+  String get svAddAmbulance;
+
+  /// No description provided for @svReceiveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive body'**
+  String get svReceiveBody;
+
+  /// No description provided for @svRecordCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record cycle'**
+  String get svRecordCycle;
+
+  /// No description provided for @svAddSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add set'**
+  String get svAddSet;
+
+  /// No description provided for @svSendLinen.
+  ///
+  /// In en, this message translates to:
+  /// **'Send linen'**
+  String get svSendLinen;
+
+  /// No description provided for @svApplyLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for leave'**
+  String get svApplyLeave;
+
+  /// No description provided for @svRecordFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Record feedback'**
+  String get svRecordFeedback;
+
+  /// No description provided for @svNewTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'New template'**
+  String get svNewTemplate;
+
+  /// No description provided for @svStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts'**
+  String get svStarts;
+
+  /// No description provided for @svEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends'**
+  String get svEnds;
+
+  /// No description provided for @svTheatre.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre'**
+  String get svTheatre;
+
+  /// No description provided for @svPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get svPatient;
+
+  /// No description provided for @svProcedure.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedure'**
+  String get svProcedure;
+
+  /// No description provided for @svSurgeon.
+  ///
+  /// In en, this message translates to:
+  /// **'Surgeon'**
+  String get svSurgeon;
+
+  /// No description provided for @svAnaesthesia.
+  ///
+  /// In en, this message translates to:
+  /// **'Anaesthesia'**
+  String get svAnaesthesia;
+
+  /// No description provided for @svNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get svNotes;
+
+  /// No description provided for @svInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get svInUse;
+
+  /// No description provided for @svName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get svName;
+
+  /// No description provided for @svCalled.
+  ///
+  /// In en, this message translates to:
+  /// **'Called'**
+  String get svCalled;
+
+  /// No description provided for @svCaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Caller'**
+  String get svCaller;
+
+  /// No description provided for @svCallerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Caller name'**
+  String get svCallerName;
+
+  /// No description provided for @svCallerPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Caller phone'**
+  String get svCallerPhone;
+
+  /// No description provided for @svPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get svPickup;
+
+  /// No description provided for @svPickupAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup address'**
+  String get svPickupAddress;
+
+  /// No description provided for @svDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get svDestination;
+
+  /// No description provided for @svCrew.
+  ///
+  /// In en, this message translates to:
+  /// **'Crew'**
+  String get svCrew;
+
+  /// No description provided for @svVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get svVehicle;
+
+  /// No description provided for @svVehicleNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle number'**
+  String get svVehicleNumber;
+
+  /// No description provided for @svType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get svType;
+
+  /// No description provided for @svDeceasedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the deceased'**
+  String get svDeceasedName;
+
+  /// No description provided for @svTimeOfDeath.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of death'**
+  String get svTimeOfDeath;
+
+  /// No description provided for @svStorageUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage unit'**
+  String get svStorageUnit;
+
+  /// No description provided for @svUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get svUnit;
+
+  /// No description provided for @svCause.
+  ///
+  /// In en, this message translates to:
+  /// **'Cause as certified'**
+  String get svCause;
+
+  /// No description provided for @svMedicoLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Medico-legal (police) case'**
+  String get svMedicoLegal;
+
+  /// No description provided for @svPoliceCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Police case'**
+  String get svPoliceCase;
+
+  /// No description provided for @svPoliceReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Police reference'**
+  String get svPoliceReference;
+
+  /// No description provided for @svReleasedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Released to'**
+  String get svReleasedTo;
+
+  /// No description provided for @svRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation'**
+  String get svRelation;
+
+  /// No description provided for @svIdLast4.
+  ///
+  /// In en, this message translates to:
+  /// **'ID last 4 digits'**
+  String get svIdLast4;
+
+  /// No description provided for @svPoliceClearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Police clearance reference'**
+  String get svPoliceClearance;
+
+  /// No description provided for @svSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get svSet;
+
+  /// No description provided for @svMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get svMethod;
+
+  /// No description provided for @svLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Load'**
+  String get svLoad;
+
+  /// No description provided for @svLoadNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Load number'**
+  String get svLoadNumber;
+
+  /// No description provided for @svSterilizedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sterilized at'**
+  String get svSterilizedAt;
+
+  /// No description provided for @svSterileUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Sterile until'**
+  String get svSterileUntil;
+
+  /// No description provided for @svIndicatorPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'Indicator passed'**
+  String get svIndicatorPassed;
+
+  /// No description provided for @svIssuedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Issued to'**
+  String get svIssuedTo;
+
+  /// No description provided for @svIssueTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue to'**
+  String get svIssueTo;
+
+  /// No description provided for @svCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get svCode;
+
+  /// No description provided for @svSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get svSent;
+
+  /// No description provided for @svDepartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Department'**
+  String get svDepartment;
+
+  /// No description provided for @svItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item'**
+  String get svItem;
+
+  /// No description provided for @svItemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Bedsheets'**
+  String get svItemHint;
+
+  /// No description provided for @svQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get svQuantity;
+
+  /// No description provided for @svReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get svReturned;
+
+  /// No description provided for @svShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get svShort;
+
+  /// No description provided for @svQuantityBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity back'**
+  String get svQuantityBack;
+
+  /// No description provided for @svNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get svNote;
+
+  /// No description provided for @svStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get svStaff;
+
+  /// No description provided for @svFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get svFrom;
+
+  /// No description provided for @svTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get svTo;
+
+  /// No description provided for @svReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get svReason;
+
+  /// No description provided for @svWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get svWhen;
+
+  /// No description provided for @svRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get svRating;
+
+  /// No description provided for @svRatingField.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating (1–5)'**
+  String get svRatingField;
+
+  /// No description provided for @svAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get svAbout;
+
+  /// No description provided for @svComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get svComments;
+
+  /// No description provided for @svResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Response'**
+  String get svResponse;
+
+  /// No description provided for @svResponseField.
+  ///
+  /// In en, this message translates to:
+  /// **'Response or action taken'**
+  String get svResponseField;
+
+  /// No description provided for @svCloseIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Close it'**
+  String get svCloseIt;
+
+  /// No description provided for @svKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get svKind;
+
+  /// No description provided for @svText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get svText;
+
+  /// No description provided for @svStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get svStart;
+
+  /// No description provided for @svComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get svComplete;
+
+  /// No description provided for @svCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get svCancel;
+
+  /// No description provided for @svDispatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispatch'**
+  String get svDispatch;
+
+  /// No description provided for @svRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get svRelease;
+
+  /// No description provided for @svIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get svIssue;
+
+  /// No description provided for @svReceivedBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Received back'**
+  String get svReceivedBack;
+
+  /// No description provided for @svApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get svApprove;
+
+  /// No description provided for @svReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get svReject;
+
+  /// No description provided for @svRespond.
+  ///
+  /// In en, this message translates to:
+  /// **'Respond'**
+  String get svRespond;
+
+  /// No description provided for @svOptGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get svOptGeneral;
+
+  /// No description provided for @svOptSpinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Spinal'**
+  String get svOptSpinal;
+
+  /// No description provided for @svOptRegional.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional'**
+  String get svOptRegional;
+
+  /// No description provided for @svOptLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get svOptLocal;
+
+  /// No description provided for @svOptSedation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sedation'**
+  String get svOptSedation;
+
+  /// No description provided for @svOptAutoclave.
+  ///
+  /// In en, this message translates to:
+  /// **'Autoclave'**
+  String get svOptAutoclave;
+
+  /// No description provided for @svOptPlasma.
+  ///
+  /// In en, this message translates to:
+  /// **'Plasma'**
+  String get svOptPlasma;
+
+  /// No description provided for @svOptCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Casual'**
+  String get svOptCasual;
+
+  /// No description provided for @svOptSick.
+  ///
+  /// In en, this message translates to:
+  /// **'Sick'**
+  String get svOptSick;
+
+  /// No description provided for @svOptEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get svOptEarned;
+
+  /// No description provided for @svOptOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get svOptOther;
+
+  /// No description provided for @svOptCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Care'**
+  String get svOptCare;
+
+  /// No description provided for @svOptCleanliness.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleanliness'**
+  String get svOptCleanliness;
+
+  /// No description provided for @svOptWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting time'**
+  String get svOptWaiting;
+
+  /// No description provided for @svOptStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff behaviour'**
+  String get svOptStaff;
+
+  /// No description provided for @svOptBilling.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing'**
+  String get svOptBilling;
+
+  /// No description provided for @svOptClinicalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinical note'**
+  String get svOptClinicalNote;
+
+  /// No description provided for @svOptDischarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge advice'**
+  String get svOptDischarge;
+
+  /// No description provided for @svOptLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get svOptLetter;
+
+  /// No description provided for @svOptMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get svOptMessage;
+
+  /// No description provided for @svYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get svYes;
+
+  /// No description provided for @svNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get svNo;
+
+  /// No description provided for @svNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded yet'**
+  String get svNothing;
+
+  /// No description provided for @svNotForRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available for your role.'**
+  String get svNotForRole;
+
+  /// No description provided for @svSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get svSaved;
+
+  /// No description provided for @svIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Theatre, ambulance, mortuary, CSSD, laundry, leave, feedback and templates at {hospital}.'**
+  String svIntro(String hospital);
+
+  /// No description provided for @svTemplatesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reusable text: notes, discharge advice, letters and messages. {token} are filled in when used.'**
+  String svTemplatesIntro(String token);
+
+  /// No description provided for @svNeedField.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in {field}.'**
+  String svNeedField(String field);
+
+  /// No description provided for @rpIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Operational and financial figures for {hospital}, counted on the server.'**
+  String rpIntro(String hospital);
+
+  /// No description provided for @rpToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get rpToday;
+
+  /// No description provided for @rpWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This Week'**
+  String get rpWeek;
+
+  /// No description provided for @rpMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get rpMonth;
+
+  /// No description provided for @rpYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This Year'**
+  String get rpYear;
+
+  /// No description provided for @rpLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading report figures…'**
+  String get rpLoading;
+
+  /// No description provided for @rpPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Some report data could not be loaded.'**
+  String get rpPartial;
+
+  /// No description provided for @rpOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get rpOverview;
+
+  /// No description provided for @rpPatients.
+  ///
+  /// In en, this message translates to:
+  /// **'Patients'**
+  String get rpPatients;
+
+  /// No description provided for @rpPatientsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered patients'**
+  String get rpPatientsSub;
+
+  /// No description provided for @rpDoctors.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors'**
+  String get rpDoctors;
+
+  /// No description provided for @rpDoctorsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Active doctors'**
+  String get rpDoctorsSub;
+
+  /// No description provided for @rpAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get rpAppointments;
+
+  /// No description provided for @rpInPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'In {period}'**
+  String rpInPeriod(String period);
+
+  /// No description provided for @rpPrescriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions'**
+  String get rpPrescriptions;
+
+  /// No description provided for @rpPrescriptionsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor prescriptions'**
+  String get rpPrescriptionsSub;
+
+  /// No description provided for @rpFinancial.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial Report'**
+  String get rpFinancial;
+
+  /// No description provided for @rpTotalRevenue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Revenue'**
+  String get rpTotalRevenue;
+
+  /// No description provided for @rpTotalRevenueSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall revenue'**
+  String get rpTotalRevenueSub;
+
+  /// No description provided for @rpPharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get rpPharmacy;
+
+  /// No description provided for @rpPharmacySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine sales'**
+  String get rpPharmacySub;
+
+  /// No description provided for @rpLaboratory.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory'**
+  String get rpLaboratory;
+
+  /// No description provided for @rpLaboratorySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory revenue'**
+  String get rpLaboratorySub;
+
+  /// No description provided for @rpNotTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not tracked'**
+  String get rpNotTracked;
+
+  /// No description provided for @rpRestricted.
+  ///
+  /// In en, this message translates to:
+  /// **'Restricted'**
+  String get rpRestricted;
+
+  /// No description provided for @rpBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get rpBills;
+
+  /// No description provided for @rpBillsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid • {pending} pending'**
+  String rpBillsSub(String paid, String pending);
+
+  /// No description provided for @rpAppointmentReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointment Report'**
+  String get rpAppointmentReport;
+
+  /// No description provided for @rpAppointmentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Current appointment status.'**
+  String get rpAppointmentIntro;
+
+  /// No description provided for @rpCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get rpCompleted;
+
+  /// No description provided for @rpWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get rpWaiting;
+
+  /// No description provided for @rpConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get rpConfirmed;
+
+  /// No description provided for @rpBedReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed Report'**
+  String get rpBedReport;
+
+  /// No description provided for @rpBedIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Current hospital bed occupancy.'**
+  String get rpBedIntro;
+
+  /// No description provided for @rpTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get rpTotal;
+
+  /// No description provided for @rpAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get rpAvailable;
+
+  /// No description provided for @rpOccupied.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupied'**
+  String get rpOccupied;
+
+  /// No description provided for @rpOccupancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupancy {percent}%'**
+  String rpOccupancy(String percent);
+
+  /// No description provided for @rpDoctorDepartments.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor Departments'**
+  String get rpDoctorDepartments;
+
+  /// No description provided for @rpDoctorDepartmentsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctors working in this hospital.'**
+  String get rpDoctorDepartmentsIntro;
+
+  /// No description provided for @rpLabReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory Report'**
+  String get rpLabReport;
+
+  /// No description provided for @rpLabIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Laboratory activity for this hospital.'**
+  String get rpLabIntro;
+
+  /// No description provided for @rpLabLine.
+  ///
+  /// In en, this message translates to:
+  /// **'LAB-{id} · {patient}'**
+  String rpLabLine(String id, String patient);
+
+  /// No description provided for @rpActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Hospital Activity'**
+  String get rpActivity;
+
+  /// No description provided for @rpActivityFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest activities for {hospital}.'**
+  String rpActivityFor(String hospital);
+
+  /// No description provided for @rpPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Period'**
+  String get rpPeriod;
+
+  /// No description provided for @rpIsolated.
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital data is isolated using hospital ID.'**
+  String get rpIsolated;
+
+  /// No description provided for @rpNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show'**
+  String get rpNone;
+
+  /// No description provided for @ercAddOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add order'**
+  String get ercAddOrder;
+
+  /// No description provided for @ercOrderType.
+  ///
+  /// In en, this message translates to:
+  /// **'Order type'**
+  String get ercOrderType;
+
+  /// No description provided for @ercOrderLab.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab investigation'**
+  String get ercOrderLab;
+
+  /// No description provided for @ercOrderImaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaging'**
+  String get ercOrderImaging;
+
+  /// No description provided for @ercOrderMedication.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication'**
+  String get ercOrderMedication;
+
+  /// No description provided for @ercOrderProcedure.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedure'**
+  String get ercOrderProcedure;
+
+  /// No description provided for @ercOrderConsult.
+  ///
+  /// In en, this message translates to:
+  /// **'Specialist consultation'**
+  String get ercOrderConsult;
+
+  /// No description provided for @ercDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get ercDescription;
+
+  /// No description provided for @ercOrderedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered by'**
+  String get ercOrderedBy;
+
+  /// No description provided for @ercNotSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get ercNotSpecified;
+
+  /// No description provided for @ercOrderAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Order added'**
+  String get ercOrderAdded;
+
+  /// No description provided for @ercPrescribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribe medicine'**
+  String get ercPrescribe;
+
+  /// No description provided for @ercMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get ercMedicine;
+
+  /// No description provided for @ercDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose'**
+  String get ercDose;
+
+  /// No description provided for @ercRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get ercRoute;
+
+  /// No description provided for @ercFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get ercFrequency;
+
+  /// No description provided for @ercFrequencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Q8H, BID'**
+  String get ercFrequencyHint;
+
+  /// No description provided for @ercDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get ercDuration;
+
+  /// No description provided for @ercDurationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 5 days'**
+  String get ercDurationHint;
+
+  /// No description provided for @ercPrescribedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribed by'**
+  String get ercPrescribedBy;
+
+  /// No description provided for @ercPrescribeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescribe'**
+  String get ercPrescribeAction;
+
+  /// No description provided for @ercMedPrescribed.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication prescribed'**
+  String get ercMedPrescribed;
+
+  /// No description provided for @ercNeedOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the order description.'**
+  String get ercNeedOrder;
+
+  /// No description provided for @ercNeedMed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the medicine, dose and frequency.'**
+  String get ercNeedMed;
+
+  /// No description provided for @ercGive.
+  ///
+  /// In en, this message translates to:
+  /// **'Received and given'**
+  String get ercGive;
+
+  /// No description provided for @ercGivenNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marked as received and given.'**
+  String ercGivenNotice(String name);
+
+  /// No description provided for @ercChargeSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'ER charge slip'**
+  String get ercChargeSlip;
+
+  /// No description provided for @ercNothingCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing charged yet'**
+  String get ercNothingCharged;
+
+  /// No description provided for @ercPricesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices are applied when the bill is made in Billing.'**
+  String get ercPricesNote;
+
+  /// No description provided for @ercOrderButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get ercOrderButton;
+
+  /// No description provided for @ipdReleaseBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Release bed'**
+  String get ipdReleaseBed;
+
+  /// No description provided for @ipdReleaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Release bed?'**
+  String get ipdReleaseTitle;
+
+  /// No description provided for @ipdReleaseMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Release {bed} held by {patient}?'**
+  String ipdReleaseMsg(String bed, String patient);
+
+  /// No description provided for @ipdBedReleasedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Bed released'**
+  String get ipdBedReleasedNotice;
+
+  /// No description provided for @consultationIntroHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits at this hospital. Open one to see its vitals, notes, diagnoses, prescriptions and orders.'**
+  String get consultationIntroHospital;
+
+  /// No description provided for @visitSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient or visit #'**
+  String get visitSearchHint;
+
+  /// No description provided for @visitsAtHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} at this hospital'**
+  String visitsAtHospital(String count);
+
+  /// No description provided for @noVisitMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No visit matches'**
+  String get noVisitMatches;
+
+  /// No description provided for @prescriptionsIntroHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions at this hospital. Doctors write them in a consultation.'**
+  String get prescriptionsIntroHospital;
+
+  /// No description provided for @csTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent and sharing'**
+  String get csTitle;
+
+  /// No description provided for @csIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and sign consent forms, and control who can see your records.'**
+  String get csIntro;
+
+  /// No description provided for @csLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your consent information.'**
+  String get csLoadFailed;
+
+  /// No description provided for @csNoForms.
+  ///
+  /// In en, this message translates to:
+  /// **'No consent forms available'**
+  String get csNoForms;
+
+  /// No description provided for @csNoFormsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any pending consent forms at the moment.'**
+  String get csNoFormsHint;
+
+  /// No description provided for @csVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String csVersion(String version);
+
+  /// No description provided for @csRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get csRequired;
+
+  /// No description provided for @csSignedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed on {date}'**
+  String csSignedOn(String date);
+
+  /// No description provided for @csNotSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Signed'**
+  String get csNotSigned;
+
+  /// No description provided for @csReviewSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & Sign'**
+  String get csReviewSign;
+
+  /// No description provided for @csWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get csWithdraw;
+
+  /// No description provided for @csSignedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed by {who}'**
+  String csSignedBy(String who);
+
+  /// No description provided for @csSignedByPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient'**
+  String get csSignedByPatient;
+
+  /// No description provided for @csSignedByProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'proxy ({relationship})'**
+  String csSignedByProxy(String relationship);
+
+  /// No description provided for @csSignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Consent Form: {name}'**
+  String csSignTitle(String name);
+
+  /// No description provided for @csWithdrawLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}. You can withdraw this consent later on this page.'**
+  String csWithdrawLater(String version);
+
+  /// No description provided for @csSignatureLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your full name to provide your electronic signature'**
+  String get csSignatureLabel;
+
+  /// No description provided for @csSignaturePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get csSignaturePlaceholder;
+
+  /// No description provided for @csAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I have read and understood this consent form and agree to its terms.'**
+  String get csAgree;
+
+  /// No description provided for @csSignDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Document'**
+  String get csSignDocument;
+
+  /// No description provided for @csSignedNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed: {name}'**
+  String csSignedNotice(String name);
+
+  /// No description provided for @csWithdrawAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw your consent for \"{name}\"?'**
+  String csWithdrawAsk(String name);
+
+  /// No description provided for @csWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Consent withdrawn: {name}'**
+  String csWithdrawn(String name);
+
+  /// No description provided for @csShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share My Records'**
+  String get csShareTitle;
+
+  /// No description provided for @csShareIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Let another hospital see selected records from this hospital until a date you choose. Every time they open your records it is logged here.'**
+  String get csShareIntro;
+
+  /// No description provided for @csShareWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with hospital'**
+  String get csShareWith;
+
+  /// No description provided for @csSelectHospital.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a hospital'**
+  String get csSelectHospital;
+
+  /// No description provided for @csAccessEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Access ends on {date}'**
+  String csAccessEnds(String date);
+
+  /// No description provided for @csRecordsToShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Records to share'**
+  String get csRecordsToShare;
+
+  /// No description provided for @csScopeVisits.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit history'**
+  String get csScopeVisits;
+
+  /// No description provided for @csScopeDiagnoses.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnoses'**
+  String get csScopeDiagnoses;
+
+  /// No description provided for @csScopePrescriptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Prescriptions'**
+  String get csScopePrescriptions;
+
+  /// No description provided for @csScopeLabResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Released lab results'**
+  String get csScopeLabResults;
+
+  /// No description provided for @csScopeDischarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge summaries'**
+  String get csScopeDischarge;
+
+  /// No description provided for @csScopeAllergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get csScopeAllergies;
+
+  /// No description provided for @csReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason'**
+  String get csReason;
+
+  /// No description provided for @csReasonPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Second opinion with cardiologist'**
+  String get csReasonPlaceholder;
+
+  /// No description provided for @csShareRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Records'**
+  String get csShareRecords;
+
+  /// No description provided for @csShareMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a hospital, at least one record type, and the reason for sharing.'**
+  String get csShareMissing;
+
+  /// No description provided for @csShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Records shared. You can stop sharing at any time.'**
+  String get csShared;
+
+  /// No description provided for @csNoShares.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not sharing records with any hospital.'**
+  String get csNoShares;
+
+  /// No description provided for @csShareActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get csShareActive;
+
+  /// No description provided for @csShareStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get csShareStopped;
+
+  /// No description provided for @csShareExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get csShareExpired;
+
+  /// No description provided for @csShareLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{scope} · until {date} · opened {count} time(s)'**
+  String csShareLine(String scope, String date, String count);
+
+  /// No description provided for @csStopSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Sharing'**
+  String get csStopSharing;
+
+  /// No description provided for @csStopAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing with {hospital}? They will lose access immediately.'**
+  String csStopAsk(String hospital);
+
+  /// No description provided for @csStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing with {hospital} stopped.'**
+  String csStopped(String hospital);
+
+  /// No description provided for @csContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How we may contact you'**
+  String get csContactTitle;
+
+  /// No description provided for @csContactIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and updates from this hospital. You can change this at any time.'**
+  String get csContactIntro;
+
+  /// No description provided for @csContactNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages inside this portal are always shown. Text, WhatsApp and calls are sent only once the hospital has them set up.'**
+  String get csContactNote;
+
+  /// No description provided for @csChannelSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Text message (SMS)'**
+  String get csChannelSms;
+
+  /// No description provided for @csChannelWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get csChannelWhatsapp;
+
+  /// No description provided for @csChannelVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated voice call'**
+  String get csChannelVoice;
+
+  /// No description provided for @csChannelEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get csChannelEmail;
+
+  /// No description provided for @csContactLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your contact choices.'**
+  String get csContactLoadFailed;
+
+  /// No description provided for @csRightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data rights'**
+  String get csRightsTitle;
+
+  /// No description provided for @csRightsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a summary of your data, a correction or erasure, or raise a complaint.'**
+  String get csRightsIntro;
+
+  /// No description provided for @csOfficer.
+  ///
+  /// In en, this message translates to:
+  /// **'Grievance officer: {name}'**
+  String csOfficer(String name);
+
+  /// No description provided for @csNoOfficer.
+  ///
+  /// In en, this message translates to:
+  /// **'This hospital has not named a grievance officer yet; ask at the front desk.'**
+  String get csNoOfficer;
+
+  /// No description provided for @csAnswersWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers within {days} days.'**
+  String csAnswersWithin(String days);
+
+  /// No description provided for @csAskingFor.
+  ///
+  /// In en, this message translates to:
+  /// **'What you are asking for'**
+  String get csAskingFor;
+
+  /// No description provided for @csDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get csDetails;
+
+  /// No description provided for @csDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should change, or what the complaint is about.'**
+  String get csDetailsHint;
+
+  /// No description provided for @csSendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get csSendRequest;
+
+  /// No description provided for @csRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. The hospital will answer by {date}.'**
+  String csRequestSent(String date);
+
+  /// No description provided for @csRightsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data requests could not be loaded.'**
+  String get csRightsLoadFailed;
+
+  /// No description provided for @csRequestNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was not sent.'**
+  String get csRequestNotSent;
+
+  /// No description provided for @csStatusReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get csStatusReceived;
+
+  /// No description provided for @csStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get csStatusInProgress;
+
+  /// No description provided for @csStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get csStatusCompleted;
+
+  /// No description provided for @csStatusRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get csStatusRefused;
+
+  /// No description provided for @csOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get csOverdue;
+
+  /// No description provided for @csFamilyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Family access'**
+  String get csFamilyTitle;
+
+  /// No description provided for @csFamilyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Let a family member or caregiver view your appointments, prescriptions, lab reports and bills. They sign in with an OTP on their own mobile and cannot change anything.'**
+  String get csFamilyIntro;
+
+  /// No description provided for @csFamilyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get csFamilyName;
+
+  /// No description provided for @csFamilyRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get csFamilyRelationship;
+
+  /// No description provided for @csFamilyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Their mobile number'**
+  String get csFamilyPhone;
+
+  /// No description provided for @csFamilyNamePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Ravi Kumar'**
+  String get csFamilyNamePlaceholder;
+
+  /// No description provided for @csFamilyRelationshipPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Son'**
+  String get csFamilyRelationshipPlaceholder;
+
+  /// No description provided for @csFamilyPhonePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'10-digit number'**
+  String get csFamilyPhonePlaceholder;
+
+  /// No description provided for @csGiveAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Give access'**
+  String get csGiveAccess;
+
+  /// No description provided for @csNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'No family member has access to your records.'**
+  String get csNoFamily;
+
+  /// No description provided for @csRemoveAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove access'**
+  String get csRemoveAccess;
+
+  /// No description provided for @csFamilyPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the family member\'s 10-digit mobile number.'**
+  String get csFamilyPhoneInvalid;
+
+  /// No description provided for @csFamilyGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can now sign in with +91 {phone} and view your records.'**
+  String csFamilyGranted(String name, String phone);
+
+  /// No description provided for @csFamilyRemoveAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will lose access to your records immediately.'**
+  String csFamilyRemoveAsk(String name);
+
+  /// No description provided for @csFamilyRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} no longer has access.'**
+  String csFamilyRemoved(String name);
+
+  /// No description provided for @csFamilyViewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Family members can view this page but not sign, share or manage access.'**
+  String get csFamilyViewOnly;
+
+  /// No description provided for @docPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Print / Save PDF'**
+  String get docPrint;
+
+  /// No description provided for @docPrintFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be prepared for printing. Try again.'**
+  String get docPrintFailed;
+
+  /// No description provided for @imgAttach.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach image'**
+  String get imgAttach;
+
+  /// No description provided for @imgAttachHint.
+  ///
+  /// In en, this message translates to:
+  /// **'PNG, JPEG, DICOM or PDF, up to 50 MB.'**
+  String get imgAttachHint;
+
+  /// No description provided for @imgClosedForImages.
+  ///
+  /// In en, this message translates to:
+  /// **'A signed or cancelled study takes no more images.'**
+  String get imgClosedForImages;
+
+  /// No description provided for @imgOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get imgOpen;
+
+  /// No description provided for @imgUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} attached.'**
+  String imgUploaded(String name);
+
+  /// No description provided for @imgUploadWrongType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PNG, JPEG, DICOM (.dcm) or PDF file.'**
+  String get imgUploadWrongType;
+
+  /// No description provided for @imgUploadTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is empty or larger than 50 MB.'**
+  String get imgUploadTooLarge;
+
+  /// No description provided for @imgCannotShow.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type cannot be shown on the phone. Open it on the web.'**
+  String get imgCannotShow;
 }
 
 class _AppLocalizationsDelegate

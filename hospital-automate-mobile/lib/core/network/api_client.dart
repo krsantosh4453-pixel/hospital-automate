@@ -134,8 +134,27 @@ class ApiClient {
     required JsonDecoder<T> decode,
   }) => _send(() => dio.patch<Object?>(_relative(path), data: body), decode);
 
-  Future<void> delete(String path) =>
-      _send(() => dio.delete<Object?>(_relative(path)), (_) {});
+  /// GET [path] as raw bytes (a stored file), with its content type.
+  Future<({Uint8List bytes, String? contentType})> getBytes(String path) async {
+    try {
+      final response = await dio.get<List<int>>(
+        _relative(path),
+        options: _options(anonymous: false)
+            .copyWith(responseType: ResponseType.bytes),
+      );
+      return (
+        bytes: Uint8List.fromList(response.data ?? const []),
+        contentType: response.headers.value(Headers.contentTypeHeader),
+      );
+    } on DioException catch (error) {
+      throw ApiException.fromDio(error);
+    }
+  }
+
+  /// DELETE [path]; [body] carries what the server asks for (a removal
+  /// reason, for records kept as entered in error).
+  Future<void> delete(String path, {Object? body}) =>
+      _send(() => dio.delete<Object?>(_relative(path), data: body), (_) {});
 
   /// A fresh key for `Idempotency-Key` (32 hex characters; the backend accepts up to 80).
   static String newIdempotencyKey([Random? random]) =>

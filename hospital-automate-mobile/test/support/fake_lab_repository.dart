@@ -28,6 +28,12 @@ class FakeLabRepository implements LabRepository {
   final List<int> cancelled = [];
   final List<String> lookups = [];
 
+  // H-14: reference ranges and critical results.
+  List<ReferenceRange> ranges = const [];
+  Object? rangesError;
+  List<LabTest> critical = const [];
+  final List<(int, String)> acknowledged = [];
+
   Future<void> _write() async {
     if (gate != null) await gate!.future;
     final error = failNext;
@@ -89,6 +95,7 @@ class FakeLabRepository implements LabRepository {
       LabStep.enterResult => LabStatus.resultEntered,
       LabStep.verify => LabStatus.verified,
       LabStep.release => LabStatus.released,
+      LabStep.reject => LabStatus.processing,
     };
     return _replace(id, next);
   }
@@ -123,5 +130,27 @@ class FakeLabRepository implements LabRepository {
     );
     tests = [for (final t in tests) t.id == id ? updated : t];
     return updated;
+  }
+
+  @override
+  Future<List<ReferenceRange>> referenceRanges(
+    int hospitalId,
+    String testName,
+  ) async {
+    if (rangesError != null) throw rangesError!;
+    return ranges;
+  }
+
+  @override
+  Future<List<LabTest>> criticalResults(int hospitalId) async => critical;
+
+  @override
+  Future<void> acknowledgeCritical(int testId, String note) async {
+    acknowledged.add((testId, note));
+    await _write();
+    critical = [
+      for (final t in critical)
+        if (t.id != testId) t,
+    ];
   }
 }

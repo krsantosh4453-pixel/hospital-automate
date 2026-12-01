@@ -7,6 +7,8 @@ import 'package:hms_mobile/core/network/api_exception.dart';
 import 'package:hms_mobile/core/security/session_controller.dart';
 import 'package:hms_mobile/features/dashboard/dashboard_stats.dart';
 import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
+import 'package:hms_mobile/features/laboratory/data/lab_repository.dart';
+import 'package:hms_mobile/features/laboratory/data/lab_workflow.dart';
 import 'package:hms_mobile/features/patient/data/record_models.dart';
 
 import '../../support/test_app.dart';
@@ -243,6 +245,38 @@ void main() {
       );
     });
 
+    testWidgets('L-1: a wrong result is sent back with a reason', (
+      tester,
+    ) async {
+      final repo = FakeLabRepository(tests: sampleOrders());
+      await pumpLab(tester, '/laboratory/6', repository: repo);
+      await tapVisible(tester, find.byKey(const Key('lab-reject')));
+      // A reason is required before anything is sent.
+      await tapVisible(tester, find.byKey(const Key('lab-step-submit')));
+      expect(find.textContaining('at least 5 characters'), findsOneWidget);
+      expect(repo.steps, isEmpty);
+
+      await tester.enterText(
+        find.byKey(const Key('reject-reason')),
+        'Units missing, re-enter',
+      );
+      await tapVisible(tester, find.byKey(const Key('lab-step-submit')));
+      expect(repo.steps.single.step, LabStep.reject);
+      expect(repo.steps.single.body, {'reason': 'Units missing, re-enter'});
+      // Back to processing: the next step is entering the result again.
+      expect(find.byKey(const Key('lab-reject')), findsNothing);
+    });
+
+    testWidgets('L-1: a released result offers no reject', (tester) async {
+      await pumpLab(tester, '/laboratory/7');
+      expect(find.byKey(const Key('lab-reject')), findsNothing);
+    });
+
+    testWidgets('L-1: a manager is offered no reject', (tester) async {
+      await pumpLab(tester, '/laboratory/6', session: labManager());
+      expect(find.byKey(const Key('lab-reject')), findsNothing);
+    });
+
     testWidgets('a manager is told the step is for other roles', (
       tester,
     ) async {
@@ -349,6 +383,116 @@ void main() {
         find.textContaining('cannot place laboratory orders'),
         findsOneWidget,
       );
+    });
+  });
+
+  group('H-14: reference ranges and critical results (web parity)', () {
+    const processing = LabTest(
+      id: 8,
+      name: 'Blood Sugar',
+      status: 'Processing',
+    );
+
+    testWidgets('each parameter with a range gets its own value', (
+      tester,
+    ) async {
+      final repo = FakeLabRepository(tests: [processing])
+        ..ranges = const [
+          ReferenceRange(
+            parameter: 'Glucose',
+            unit: 'mg/dL',
+            low: '70',
+            high: '140',
+          ),
+        ];
+      await pumpLab(tester, '/laboratory/8', repository: repo);
+
+      await tapVisible(tester, find.byKey(const Key('lab-next-step')));
+      expect(find.text('Glucose (mg/dL)'), findsOneWidget);
+      expect(find.textContaining('70–140'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('result-param-Glucose')),
+        '182',
+      );
+      await tester.pump();
+      await tapVisible(tester, find.byKey(const Key('lab-step-submit')));
+
+      expect(repo.steps.single.body, {
+        'result_text': '',
+        'result_data': {'Glucose': '182'},
+      });
+    });
+
+    testWidgets('ranges that fail to load leave the plain result', (
+      tester,
+    ) async {
+      final repo = FakeLabRepository(tests: [processing])
+        ..rangesError = const ApiException(kind: ApiErrorKind.server);
+      await pumpLab(tester, '/laboratory/8', repository: repo);
+
+      await tapVisible(tester, find.byKey(const Key('lab-next-step')));
+
+      expect(
+        find.textContaining('Reference ranges could not be loaded'),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('result-text')), findsOneWidget);
+    });
+
+    final potassium = LabTest(
+      id: 9,
+      name: 'Potassium',
+      status: 'Released',
+      patientName: 'Test Patient Four',
+      doctorName: 'Dr Test',
+      result: const LabResultData(values: {'K': '6.9'}, flags: {'K': 'HH'}),
+    );
+
+    testWidgets('an Admin acknowledges a critical value with a note', (
+      tester,
+    ) async {
+      final repo = FakeLabRepository(tests: sampleOrders())
+        ..critical = [potassium];
+      await pumpLab(
+        tester,
+        '/laboratory',
+        repository: repo,
+        session: roleSession('Admin', labStaffPermissions),
+      );
+
+      expect(find.text('Critical results awaiting a doctor (1)'), findsOne);
+      expect(find.text('Test Patient Four · Potassium'), findsOneWidget);
+      expect(find.text('K 6.9 (HH)'), findsOneWidget);
+
+      await tapVisible(tester, find.byKey(const Key('critical-ack-9')));
+      final note = find.descendant(
+        of: find.byKey(const ValueKey('critical-note')),
+        matching: find.byType(EditableText),
+      );
+      await tester.enterText(note, 'Synthetic: doctor informed, repeat sent');
+      await tester.pump();
+      await tapVisible(
+        tester,
+        find.byKey(const ValueKey('critical-ack-confirm')),
+      );
+
+      expect(repo.acknowledged.single, (
+        9,
+        'Synthetic: doctor informed, repeat sent',
+      ));
+      expect(find.text('Critical value acknowledged.'), findsOneWidget);
+      expect(find.text('Test Patient Four · Potassium'), findsNothing);
+    });
+
+    testWidgets('lab staff see critical values but do not acknowledge', (
+      tester,
+    ) async {
+      final repo = FakeLabRepository(tests: sampleOrders())
+        ..critical = [potassium];
+      await pumpLab(tester, '/laboratory', repository: repo);
+
+      expect(find.text('Test Patient Four · Potassium'), findsOneWidget);
+      expect(find.byKey(const Key('critical-ack-9')), findsNothing);
     });
   });
 }

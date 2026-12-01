@@ -108,3 +108,57 @@ class WardWithBedsTests(TestCase):
         )
         self.assertEqual(resp.status_code, status.HTTP_403_FORBIDDEN)
         self.assertFalse(Ward.objects.exists())
+
+
+class HospitalCityStateEditTests(TestCase):
+    """The mobile hospital form clears city/state by sending empty strings; leaving them out keeps them."""
+
+    def setUp(self):
+        self.client = APIClient()
+        self.hospital = Hospital.objects.create(name="A", city="Testpur", state="Test State", is_active=True)
+        self.client.force_authenticate(user=make_staff("admin", StaffRole.ADMIN, [(self.hospital, StaffRole.ADMIN)]))
+
+    def _patch(self, data):
+        return self.client.patch(f"/api/hospital/hospitals/{self.hospital.id}/", data, format="json")
+
+    def test_empty_city_and_state_are_cleared_in_the_database(self):
+        resp = self._patch({"name": "A", "city": "", "state": ""})
+        self.assertEqual(resp.status_code, status.HTTP_200_OK, resp.data)
+        self.hospital.refresh_from_db()
+        self.assertEqual((self.hospital.city, self.hospital.state), ("", ""))
+
+    def test_a_patch_without_city_and_state_keeps_them(self):
+        resp = self._patch({"name": "A renamed"})
+        self.assertEqual(resp.status_code, status.HTTP_200_OK, resp.data)
+        self.hospital.refresh_from_db()
+        self.assertEqual((self.hospital.name, self.hospital.city, self.hospital.state), ("A renamed", "Testpur", "Test State"))
+
+
+class NamedHospitalTests(TestCase):
+    """The setup wizard names the new hospital with ?hospital=, over the X-Hospital-ID of the acting one."""
+
+    def setUp(self):
+        from hospital.models import Department
+
+        self.client = APIClient()
+        self.acting = Hospital.objects.create(name="Acting", is_active=True)
+        self.new = Hospital.objects.create(name="New", is_active=True)
+        Department.objects.create(hospital=self.acting, name="Acting Medicine")
+        Department.objects.create(hospital=self.new, name="New Paediatrics")
+        self.client.force_authenticate(user=make_staff(
+            "admin", StaffRole.ADMIN, [(self.acting, StaffRole.ADMIN), (self.new, StaffRole.ADMIN)]))
+        self.client.credentials(HTTP_X_HOSPITAL_ID=str(self.acting.id))
+
+    def test_department_list_follows_the_query_not_the_header(self):
+        resp = self.client.get(f"/api/hospital/departments/?hospital={self.new.id}")
+        self.assertEqual(resp.status_code, status.HTTP_200_OK, resp.data)
+        rows = resp.data["results"] if isinstance(resp.data, dict) else resp.data
+        self.assertEqual([row["name"] for row in rows], ["New Paediatrics"])
+
+    def test_invitation_joins_the_named_hospital(self):
+        resp = self.client.post(f"/api/users/invite/?hospital={self.new.id}",
+                                {"name": "Esha Nair", "phone": "9000000099", "role": "Nurse"}, format="json")
+        self.assertEqual(resp.status_code, status.HTTP_201_CREATED, resp.data)
+        hospitals = StaffHospitalMembership.objects.filter(staff__user_id=resp.data["id"]).values_list(
+            "hospital_id", flat=True)
+        self.assertEqual(list(hospitals), [self.new.id])

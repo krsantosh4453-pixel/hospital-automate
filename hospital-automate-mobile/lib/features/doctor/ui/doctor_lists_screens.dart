@@ -48,18 +48,24 @@ class _DoctorPrescriptionsScreenState extends State<DoctorPrescriptionsScreen> {
   @override
   Widget build(BuildContext context) {
     final t = context.l10n;
+    final session = AppScope.read(context).session.state;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PageHeader(
           title: t.navPrescription,
-          description: t.doctorPrescriptionsIntro,
+          description: isDoctor(session)
+              ? t.doctorPrescriptionsIntro
+              : t.prescriptionsIntroHospital,
           actions: [
-            HmsButton(
-              label: t.writeInConsultation,
-              icon: LucideIcons.stethoscope,
-              onPressed: () => context.go(DoctorRoutes.consultation),
-            ),
+            // Prescriptions are written in a consultation, by a doctor
+            // (Admin, nurses and the pharmacy read them).
+            if (session.can('Prescriptions', 'Add') && isDoctor(session))
+              HmsButton(
+                label: t.writeInConsultation,
+                icon: LucideIcons.stethoscope,
+                onPressed: () => context.go(DoctorRoutes.consultation),
+              ),
           ],
         ),
         const SizedBox(height: AppSpacing.x4),

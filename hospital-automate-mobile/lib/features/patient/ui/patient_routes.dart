@@ -12,6 +12,7 @@ abstract final class PatientRoutes {
   static const bills = '/patient/bills';
   static const notifications = '/patient/notifications';
   static const profile = '/patient/profile';
+  static const consent = '/patient/consent';
 }
 
 /// The page a notification is about, from its `notification_type` (the

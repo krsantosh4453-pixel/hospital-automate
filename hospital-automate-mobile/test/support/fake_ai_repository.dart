@@ -252,6 +252,33 @@ class FakeAiRepository implements AiRepository {
     draftRows[0] = _withStatus(draftRows.first, DraftStatus.rejected);
     return draftRows.first;
   }
+
+  /// Every review action recorded, oldest first (the server's history).
+  final List<DraftReview> reviewRows = [];
+
+  @override
+  Future<void> markSection(
+    int draftId, {
+    required DraftSection section,
+    required bool accepted,
+    required Object aiValue,
+  }) async {
+    calls.add('${accepted ? 'accept' : 'reject'}:${section.key}');
+    _fail();
+    reviewRows.add(
+      DraftReview(
+        id: reviewRows.length + 1,
+        action: accepted ? ReviewAction.accepted : ReviewAction.rejected,
+        section: section.key,
+        aiValue: aiValue,
+        doctorName: 'Dr Test Doctor',
+        createdAt: DateTime(2026, 11, 30, 10),
+      ),
+    );
+  }
+
+  @override
+  Future<List<DraftReview>> reviews(int draftId) async => [...reviewRows];
 }
 
 /// A microphone that "records" [length] of audio without hardware.

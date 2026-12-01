@@ -51,6 +51,9 @@ Future<bool> showHmsConfirm(
   required String message,
   required String confirmLabel,
   bool destructive = false,
+
+  /// The keep-as-is button (web ConfirmDialog `cancelLabel`); Cancel by default.
+  String? cancelLabel,
 }) async {
   final confirmed = await showHmsModal<bool>(
     context,
@@ -58,7 +61,7 @@ Future<bool> showHmsConfirm(
     body: Text(message, style: AppTypography.body().copyWith(height: 24 / 14)),
     actions: (dialogContext) => [
       HmsButton(
-        label: dialogContext.l10n.cancel,
+        label: cancelLabel ?? dialogContext.l10n.cancel,
         variant: HmsButtonVariant.secondary,
         surface: HmsSurface.card,
         onPressed: () => Navigator.of(dialogContext).pop(false),

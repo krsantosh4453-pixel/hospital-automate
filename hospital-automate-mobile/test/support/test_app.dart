@@ -11,6 +11,20 @@ import 'package:hms_mobile/core/network/api_client.dart';
 import 'package:hms_mobile/core/network/backend_health.dart';
 import 'package:hms_mobile/core/security/session_controller.dart';
 import 'package:hms_mobile/core/security/token_store.dart';
+import 'package:hms_mobile/features/admin/data/admin_repository.dart';
+import 'package:hms_mobile/features/doctor/data/visit_documents.dart';
+import 'package:hms_mobile/features/doctors/data/directory_repository.dart';
+import 'package:hms_mobile/features/billing/data/billing_extras.dart';
+import 'package:hms_mobile/features/bloodbank/data/blood_bank_repository.dart';
+import 'package:hms_mobile/features/emergency/data/er_care_repository.dart';
+import 'package:hms_mobile/features/inventory/data/inventory_repository.dart';
+import 'package:hms_mobile/features/ipd/data/ipd_beds_repository.dart';
+import 'package:hms_mobile/features/reports/data/reports_repository.dart';
+import 'package:hms_mobile/features/patient/data/consent_repository.dart';
+import 'package:hms_mobile/core/platform/device_files.dart';
+import 'package:hms_mobile/features/services/data/hospital_services_repository.dart';
+import 'package:hms_mobile/features/nursing/data/staff_roster.dart';
+import 'package:hms_mobile/features/radiology/data/imaging_repository.dart';
 import 'package:hms_mobile/features/ai/data/ai_repository.dart';
 import 'package:hms_mobile/features/ai/data/scribe_recorder.dart';
 import 'package:hms_mobile/features/auth/auth_repository.dart';
@@ -28,6 +42,19 @@ import 'package:hms_mobile/features/hospital/data/hospital_repository.dart';
 import 'package:hms_mobile/features/ipd/data/ipd_repository.dart';
 import 'package:hms_mobile/features/patient/data/patient_repository.dart';
 
+import 'fake_admin_repository.dart';
+import 'fake_directory_repository.dart';
+import 'fake_imaging_repository.dart';
+import 'fake_billing_extras_repository.dart';
+import 'fake_blood_bank_repository.dart';
+import 'fake_hospital_services_repository.dart';
+import 'fake_care_repositories.dart';
+import 'fake_reports_repository.dart';
+import 'fake_consent_repository.dart';
+import 'fake_device_files.dart';
+import 'fake_inventory_repository.dart';
+import 'fake_roster_repository.dart';
+import 'fake_visit_documents_repository.dart';
 import 'fake_auth_repository.dart';
 import 'fake_doctor_repository.dart';
 import 'fake_patient_repository.dart';
@@ -47,6 +74,18 @@ export 'fake_pharmacy_repository.dart';
 export 'fake_lab_repository.dart';
 export 'fake_ops_repositories.dart';
 export 'fake_ai_repository.dart';
+export 'fake_directory_repository.dart';
+export 'fake_imaging_repository.dart';
+export 'fake_billing_extras_repository.dart';
+export 'fake_blood_bank_repository.dart';
+export 'fake_hospital_services_repository.dart';
+export 'fake_care_repositories.dart';
+export 'fake_reports_repository.dart';
+export 'fake_consent_repository.dart';
+export 'fake_device_files.dart';
+export 'fake_inventory_repository.dart';
+export 'fake_roster_repository.dart';
+export 'fake_visit_documents_repository.dart';
 
 /// Answers every request with [respond] instead of touching the network.
 class FakeAdapter implements HttpClientAdapter {
@@ -117,6 +156,20 @@ AppServices testServices({
   ReceptionRepository? reception,
   ClinicalWorkRepository? clinicalWork,
   ScribeRecorder Function()? scribeRecorder,
+  AdminRepository? admin,
+  DirectoryRepository? directory,
+  VisitDocumentsRepository? visitDocuments,
+  RosterRepository? roster,
+  ImagingRepository? imaging,
+  InventoryRepository? inventory,
+  BillingExtrasRepository? billingExtras,
+  BloodBankRepository? bloodBank,
+  HospitalServicesRepository? hospitalServices,
+  ReportsRepository? reports,
+  ConsentRepository? consent,
+  DeviceFiles? deviceFiles,
+  ErCareRepository? erCare,
+  IpdBedsRepository? ipdBeds,
 }) {
   final store = tokenStore ?? InMemoryTokenStore();
   final controller = SessionController(tokenStore: store, initial: session);
@@ -161,6 +214,21 @@ AppServices testServices({
     aiOverride: ai ?? FakeAiRepository(),
     receptionOverride: reception,
     clinicalWorkOverride: clinicalWork,
+    adminOverride: admin ?? FakeAdminRepository(),
+    directoryOverride: directory ?? FakeDirectoryRepository(),
+    visitDocumentsOverride: visitDocuments ?? FakeVisitDocumentsRepository(),
+    rosterOverride: roster ?? FakeRosterRepository(),
+    imagingOverride: imaging ?? FakeImagingRepository(),
+    inventoryOverride: inventory ?? FakeInventoryRepository(),
+    billingExtrasOverride: billingExtras ?? FakeBillingExtrasRepository(),
+    bloodBankOverride: bloodBank ?? FakeBloodBankRepository(),
+    hospitalServicesOverride:
+        hospitalServices ?? FakeHospitalServicesRepository(),
+    reportsOverride: reports ?? FakeReportsRepository(),
+    consentOverride: consent ?? FakeConsentRepository(),
+    deviceFilesOverride: deviceFiles ?? FakeDeviceFiles(),
+    erCareOverride: erCare ?? FakeErCareRepository(),
+    ipdBedsOverride: ipdBeds ?? FakeIpdBedsRepository(),
     scribeRecorderFactory: scribeRecorder ?? FakeScribeRecorder.new,
   );
 }

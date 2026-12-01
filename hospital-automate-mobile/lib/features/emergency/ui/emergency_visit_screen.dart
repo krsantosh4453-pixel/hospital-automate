@@ -20,6 +20,7 @@ import '../../ipd/ui/ipd_ui.dart' show IpdRoutes;
 import 'emergency_care_forms.dart';
 import 'emergency_forms.dart';
 import 'emergency_ui.dart';
+import 'er_care_actions.dart';
 
 /// `/emergency/:id`: one visit with its triage, care record and the next
 /// moves its status allows. Every move is sent to the server, and the page
@@ -146,6 +147,25 @@ class _EmergencyVisitScreenState extends State<EmergencyVisitScreen>
     }
   }
 
+  /// Web DrugReceivePanel "Received and given".
+  Future<void> _give(EmergencyVisit visit, ErMedication med) async {
+    final t = context.l10n;
+    setState(() => _busy = true);
+    try {
+      await AppScope.read(context).erCare.administer(visit.id, med.id);
+      if (!mounted) return;
+      setState(() {
+        _notice = t.ercGivenNotice(med.name);
+        _failure = null;
+      });
+    } catch (error) {
+      if (mounted) setState(() => _failure = stepErrorMessage(t, error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    await reload();
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.l10n;
@@ -210,6 +230,19 @@ class _EmergencyVisitScreenState extends State<EmergencyVisitScreen>
               onAdmit: admittableStatuses.contains(visit.status)
                   ? () => _admit(visit)
                   : null,
+              onOrder: erInCareStatuses.contains(visit.status)
+                  ? () => _viaSheet(
+                      () => showErOrderSheet(context, visit),
+                      t.ercOrderAdded,
+                    )
+                  : null,
+              onMedicine: erInCareStatuses.contains(visit.status)
+                  ? () => _viaSheet(
+                      () => showErMedicationSheet(context, visit),
+                      t.ercMedPrescribed,
+                    )
+                  : null,
+              onChargeSlip: () => showErChargeSlip(context, visit),
             )
           else
             ReadOnlyNotice(message: t.erReadOnly),
@@ -217,7 +250,12 @@ class _EmergencyVisitScreenState extends State<EmergencyVisitScreen>
           const SizedBox(height: AppSpacing.x4),
           _TriageCard(triage: visit.triage),
           const SizedBox(height: AppSpacing.x4),
-          _CareCard(visit: visit),
+          _CareCard(
+            visit: visit,
+            onGive: canEdit && !visit.isClosed && !_busy
+                ? (med) => _give(visit, med)
+                : null,
+          ),
           const SizedBox(height: AppSpacing.x4),
           _NotesCard(notes: visit.notes),
         ],
@@ -234,6 +272,9 @@ class _ActionsCard extends StatelessWidget {
     required this.onNote,
     this.onVitals,
     this.onAdmit,
+    this.onOrder,
+    this.onMedicine,
+    this.onChargeSlip,
   });
 
   final EmergencyVisit visit;
@@ -244,6 +285,11 @@ class _ActionsCard extends StatelessWidget {
   /// Null while the visit's status does not allow the step.
   final VoidCallback? onVitals;
   final VoidCallback? onAdmit;
+
+  /// Web Order / Medicine: only while the patient is in care.
+  final VoidCallback? onOrder;
+  final VoidCallback? onMedicine;
+  final VoidCallback? onChargeSlip;
 
   @override
   Widget build(BuildContext context) {
@@ -297,6 +343,33 @@ class _ActionsCard extends StatelessWidget {
                     surface: HmsSurface.card,
                     variant: HmsButtonVariant.secondary,
                     onPressed: busy ? null : onVitals,
+                  ),
+                if (onOrder != null)
+                  HmsButton(
+                    key: const Key('er-add-order'),
+                    label: t.ercOrderButton,
+                    icon: LucideIcons.clipboardPlus,
+                    surface: HmsSurface.card,
+                    variant: HmsButtonVariant.secondary,
+                    onPressed: busy ? null : onOrder,
+                  ),
+                if (onMedicine != null)
+                  HmsButton(
+                    key: const Key('er-add-medicine'),
+                    label: t.ercMedicine,
+                    icon: LucideIcons.pill,
+                    surface: HmsSurface.card,
+                    variant: HmsButtonVariant.secondary,
+                    onPressed: busy ? null : onMedicine,
+                  ),
+                if (onChargeSlip != null)
+                  HmsButton(
+                    key: const Key('er-charge-slip'),
+                    label: t.ercChargeSlip,
+                    icon: LucideIcons.receipt,
+                    surface: HmsSurface.card,
+                    variant: HmsButtonVariant.ghost,
+                    onPressed: onChargeSlip,
                   ),
                 HmsButton(
                   key: const Key('er-add-note'),
@@ -406,12 +479,13 @@ class _TriageCard extends StatelessWidget {
   }
 }
 
-/// Vitals, orders and medicines recorded in the visit (read here; they are
-/// written on the web ER page).
+/// Vitals, orders and medicines recorded in the visit. A medicine not yet
+/// given can be marked "Received and given" (web ErActions DrugReceivePanel).
 class _CareCard extends StatelessWidget {
-  const _CareCard({required this.visit});
+  const _CareCard({required this.visit, this.onGive});
 
   final EmergencyVisit visit;
+  final ValueChanged<ErMedication>? onGive;
 
   @override
   Widget build(BuildContext context) {
@@ -449,7 +523,7 @@ class _CareCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.x3),
           HmsCardHeader(title: t.erMedicationsSection, icon: LucideIcons.pill),
           if (visit.medications.isEmpty) empty(t.erNoMedications),
-          for (final med in visit.medications)
+          for (final med in visit.medications) ...[
             DetailRow(
               label: med.name,
               value: [
@@ -459,6 +533,18 @@ class _CareCard extends StatelessWidget {
                 med.administered ? t.erGiven : t.erNotGiven,
               ].join(' · '),
             ),
+            if (!med.administered && onGive != null)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: HmsButton(
+                  key: ValueKey('er-give-${med.id}'),
+                  label: t.ercGive,
+                  size: HmsButtonSize.small,
+                  surface: HmsSurface.card,
+                  onPressed: () => onGive!(med),
+                ),
+              ),
+          ],
         ],
       ),
     );

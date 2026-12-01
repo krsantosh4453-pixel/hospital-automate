@@ -12,7 +12,10 @@ enum QueueAction {
   startConsultation('start-consultation'),
   complete('complete'),
   skip('skip'),
-  noShow('no-show');
+  noShow('no-show'),
+
+  /// Back to the queue after Skipped or No Show (QueueTokenViewSet.requeue).
+  requeue('requeue');
 
   const QueueAction(this.path);
 

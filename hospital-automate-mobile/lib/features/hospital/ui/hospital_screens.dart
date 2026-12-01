@@ -16,6 +16,12 @@ import '../../../shared/widgets/page_header.dart';
 import '../../../shared/widgets/stat_tile.dart';
 import '../../../shared/widgets/states.dart';
 import '../../../shared/widgets/tone.dart';
+import '../../../shared/widgets/hms_dialog.dart';
+import '../../admin/ui/department_widgets.dart';
+import '../../admin/ui/hospital_list_section.dart';
+import '../../admin/ui/staff_admin_widgets.dart';
+import '../../emergency/data/emergency_models.dart' show DoctorOption;
+import '../../dashboard/role_homes.dart' show roleLabel;
 import '../../operations/ops_ui.dart';
 import '../../patient/record_loader.dart';
 import '../../patient/ui/patient_ui.dart' show DetailRow, RecordSection;
@@ -49,6 +55,7 @@ class _HospitalOverviewScreenState extends State<HospitalOverviewScreen>
   late final RecordLoader<List<Ward>> _wards = RecordLoader(
     _services.hospital.wards,
   );
+  final _list = GlobalKey<HospitalListSectionState>();
 
   @override
   void initState() {
@@ -74,7 +81,17 @@ class _HospitalOverviewScreenState extends State<HospitalOverviewScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageHeader(title: t.navHospitals, description: t.hospIntro),
+        PageHeader(
+          title: t.navHospitals,
+          description: t.hospIntro,
+          actions: [
+            HmsButton(
+              label: t.hospListAdd,
+              icon: LucideIcons.plus,
+              onPressed: () => _list.currentState?.openForm(),
+            ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.x4),
         RecordSection<HospitalInfo>(
           loader: _info,
@@ -169,6 +186,9 @@ class _HospitalOverviewScreenState extends State<HospitalOverviewScreen>
             ],
           ),
         ),
+        const SizedBox(height: AppSpacing.x6),
+        // Hospitals.jsx: the list with totals, filters and changes.
+        HospitalListSection(key: _list),
       ],
     );
   }
@@ -254,17 +274,121 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
   @override
   Future<void> reload() => _loader.load();
 
+  // Departments.jsx additions: add, edit, status toggle, search, filter.
+  String _search = '';
+  StaffStatusFilter _status = StaffStatusFilter.all;
+  String? _error;
+
+  bool _matches(Department dept) {
+    final text = _search.toLowerCase().trim();
+    final searchOk =
+        text.isEmpty ||
+        [
+          dept.name,
+          ?dept.code,
+          ?dept.headName,
+        ].any((v) => v.toLowerCase().contains(text));
+    final statusOk = switch (_status) {
+      StaffStatusFilter.all => true,
+      StaffStatusFilter.active => dept.isActive,
+      StaffStatusFilter.inactive => !dept.isActive,
+    };
+    return searchOk && statusOk;
+  }
+
+  Future<void> _openForm([Department? editing]) async {
+    final services = AppScope.read(context);
+    final hospitalId = services.session.activeHospitalId;
+    if (hospitalId == null) return;
+    // The head list still opens empty if doctors cannot be read.
+    final doctors = await services.hospital.departmentDoctors().catchError(
+      (_) => const <DoctorOption>[],
+    );
+    if (!mounted) return;
+    final saved = await showDepartmentForm(
+      context,
+      editing: editing,
+      doctors: doctors,
+      onSave: (draft) =>
+          services.hospital.saveDepartment(hospitalId, draft, id: editing?.id),
+    );
+    if (saved) await _loader.load();
+  }
+
+  Future<void> _toggle(Department dept) async {
+    final t = context.l10n;
+    setState(() => _error = null);
+    try {
+      await AppScope.read(context).hospital
+          .setDepartmentActive(dept.id, active: !dept.isActive);
+      await _loader.load();
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = adminErrorMessage(t, error, t.deptStatusFailed),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.l10n;
+    final hospital = AppScope.of(context).session.state.activeHospital;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageHeader(title: t.navDepartments, description: t.deptIntro),
+        PageHeader(
+          title: t.navDepartments,
+          description: hospital == null
+              ? t.deptIntro
+              : t.deptIntroHospital(hospital.name),
+          actions: [
+            HmsButton(
+              label: t.deptAdd,
+              icon: LucideIcons.plus,
+              onPressed: _openForm,
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.x4),
+        if (_error != null) ...[
+          HmsAlert(tone: AlertTone.danger, title: _error!),
+          const SizedBox(height: AppSpacing.x3),
+        ],
+        ListenableBuilder(
+          listenable: _loader,
+          builder: (context, _) {
+            final rows = _loader.data;
+            if (rows == null) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.x4),
+              child: DepartmentTotals(departments: rows),
+            );
+          },
+        ),
+        HmsSearchField(
+          hint: t.deptSearch,
+          onChanged: (text) => setState(() => _search = text),
+        ),
+        const SizedBox(height: AppSpacing.x3),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilterMenu<StaffStatusFilter>(
+            value: _status,
+            options: [
+              (StaffStatusFilter.all, t.deptAllStatus),
+              (StaffStatusFilter.active, t.usersActive),
+              (StaffStatusFilter.inactive, t.usersInactive),
+            ],
+            onSelected: (status) => setState(() => _status = status),
+          ),
+        ),
         const SizedBox(height: AppSpacing.x4),
         RecordSection<List<Department>>(
           loader: _loader,
-          builder: (context, rows) {
+          builder: (context, all) {
+            final rows = all.where(_matches).toList();
             if (rows.isEmpty) {
               return HmsCard(
                 child: HmsEmptyState(
@@ -285,13 +409,17 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
                         HmsCardHeader(
                           title: dept.name,
                           description: dept.code,
-                          trailing: ToneBadge(
-                            label: dept.isActive
-                                ? t.hospActive
-                                : t.hospInactive,
-                            tone: dept.isActive
-                                ? AlertTone.success
-                                : AlertTone.danger,
+                          // The web's status button: tap to turn on or off.
+                          trailing: InkWell(
+                            onTap: () => _toggle(dept),
+                            child: ToneBadge(
+                              label: dept.isActive
+                                  ? t.hospActive
+                                  : t.hospInactive,
+                              tone: dept.isActive
+                                  ? AlertTone.success
+                                  : AlertTone.danger,
+                            ),
                           ),
                         ),
                         DetailRow(label: t.deptHead, value: dept.headName),
@@ -304,6 +432,20 @@ class _DepartmentsScreenState extends State<DepartmentsScreen>
                             label: t.deptDescription,
                             value: dept.description,
                           ),
+                        Padding(
+                          padding: const EdgeInsets.all(AppSpacing.x4),
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: HmsButton(
+                              label: t.deptEdit,
+                              icon: LucideIcons.pencil,
+                              size: HmsButtonSize.small,
+                              variant: HmsButtonVariant.secondary,
+                              surface: HmsSurface.card,
+                              onPressed: () => _openForm(dept),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -339,6 +481,15 @@ class _StaffScreenState extends State<StaffScreen>
   String _search = '';
   Timer? _debounce;
 
+  // Users.jsx additions: invite, filters, per-person changes.
+  bool _showInvite = false;
+  String? _roleFilter;
+  StaffStatusFilter _statusFilter = StaffStatusFilter.all;
+  String? _notice;
+  String? _error;
+  InviteResult? _link;
+  int? _busyId;
+
   @override
   void initState() {
     super.initState();
@@ -351,6 +502,102 @@ class _StaffScreenState extends State<StaffScreen>
     _staff.dispose();
     _departments.dispose();
     super.dispose();
+  }
+
+  bool _matchesFilters(StaffMember member) {
+    final roleOk = _roleFilter == null || member.role == _roleFilter;
+    final statusOk = switch (_statusFilter) {
+      StaffStatusFilter.all => true,
+      StaffStatusFilter.active => member.membershipActive,
+      StaffStatusFilter.inactive => !member.membershipActive,
+    };
+    return roleOk && statusOk;
+  }
+
+  /// Runs one change, then shows [success] (or the server's reason) and
+  /// reloads the list, as the web's `run` does.
+  Future<void> _run(
+    StaffMember member,
+    Future<void> Function() change,
+    String Function() success,
+  ) async {
+    final t = context.l10n;
+    setState(() {
+      _busyId = member.userId;
+      _notice = null;
+      _error = null;
+    });
+    try {
+      await change();
+      if (mounted) setState(() => _notice = success());
+      await _staff.load();
+    } catch (error) {
+      if (mounted) {
+        setState(() => _error = adminErrorMessage(t, error, t.usersNotSaved));
+      }
+    } finally {
+      if (mounted) setState(() => _busyId = null);
+    }
+  }
+
+  Future<void> _manage(StaffMember member, List<Department> departments) async {
+    final t = context.l10n;
+    final action = await showStaffManageSheet(
+      context,
+      member: member,
+      departments: departments,
+    );
+    if (action == null || !mounted) return;
+    switch (action) {
+      case ChangeRole(:final role):
+        await _run(
+          member,
+          () => _repository.setRole(member.userId, role),
+          () => t.usersRoleChanged(member.name, roleLabel(t, role)),
+        );
+      case ChangeDepartment(:final departmentId):
+        final name = departments
+            .where((d) => d.id == departmentId)
+            .firstOrNull
+            ?.name;
+        await _run(
+          member,
+          () => _repository.setDepartment(member.userId, departmentId),
+          () => name == null
+              ? t.usersAllDeptChanged(member.name)
+              : t.usersDeptChanged(member.name, name),
+        );
+      case ToggleAccess():
+        final restore = !member.membershipActive;
+        if (!restore &&
+            !await showHmsConfirm(
+              context,
+              title: t.usersRemoveAccess,
+              message: t.usersRemoveConfirm(member.name),
+              confirmLabel: t.usersRemoveAccess,
+              destructive: true,
+            )) {
+          return;
+        }
+        await _run(
+          member,
+          () => _repository.setAccess(member.userId, active: restore),
+          () => restore
+              ? t.usersRestored(member.name)
+              : t.usersRemoved(member.name),
+        );
+      case ResendInvite():
+        await _run(member, () async {
+          final link = await _repository.resendInvite(member.userId);
+          if (mounted) setState(() => _link = link);
+        }, () => t.usersNewLinkNotice(member.name));
+    }
+  }
+
+  Future<InviteResult> _invite(StaffInvite invite) async {
+    final result = await _repository.inviteStaff(invite);
+    await _staff.load();
+    return result;
   }
 
   @override
@@ -370,9 +617,59 @@ class _StaffScreenState extends State<StaffScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageHeader(title: t.navUsers, description: t.staffIntro),
+        PageHeader(
+          title: t.navUsers,
+          description: t.staffIntro,
+          actions: [
+            HmsButton(
+              label: t.usersInvite,
+              icon: LucideIcons.userPlus,
+              onPressed: () => setState(() => _showInvite = !_showInvite),
+            ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.x4),
+        if (_error != null) ...[
+          HmsAlert(tone: AlertTone.danger, title: _error!),
+          const SizedBox(height: AppSpacing.x3),
+        ],
+        if (_notice != null && _error == null) ...[
+          HmsAlert(tone: AlertTone.success, title: _notice!),
+          const SizedBox(height: AppSpacing.x3),
+        ],
+        if (_link != null) ...[
+          InviteLinkCard(key: ObjectKey(_link), result: _link!),
+          const SizedBox(height: AppSpacing.x3),
+        ],
+        if (_showInvite) ...[
+          ListenableBuilder(
+            listenable: _departments,
+            builder: (context, _) => InviteStaffCard(
+              departments: _departments.data ?? const [],
+              onInvite: _invite,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.x4),
+        ],
+        ListenableBuilder(
+          listenable: _staff,
+          builder: (context, _) {
+            final rows = _staff.data;
+            if (rows == null) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.x4),
+              child: StaffTotals(staff: rows),
+            );
+          },
+        ),
         HmsSearchField(hint: t.staffSearch, onChanged: _onSearch),
+        const SizedBox(height: AppSpacing.x3),
+        StaffFilters(
+          role: _roleFilter,
+          status: _statusFilter,
+          onRole: (role) => setState(() => _roleFilter = role),
+          onStatus: (status) => setState(() => _statusFilter = status),
+        ),
         const SizedBox(height: AppSpacing.x4),
         ListenableBuilder(
           listenable: Listenable.merge([_staff, _departments]),
@@ -386,13 +683,12 @@ class _StaffScreenState extends State<StaffScreen>
                 ),
               );
             }
-            final names = {
-              for (final d in _departments.data ?? const <Department>[])
-                d.id: d.name,
-            };
+            final departments = _departments.data ?? const <Department>[];
+            final names = {for (final d in departments) d.id: d.name};
             return RecordSection<List<StaffMember>>(
               loader: _staff,
-              builder: (context, rows) {
+              builder: (context, all) {
+                final rows = all.where(_matchesFilters).toList();
                 if (rows.isEmpty) {
                   return HmsCard(
                     child: HmsEmptyState(
@@ -408,6 +704,8 @@ class _StaffScreenState extends State<StaffScreen>
                         _StaffRow(
                           member: member,
                           department: names[member.departmentId],
+                          busy: _busyId == member.userId,
+                          onManage: () => _manage(member, departments),
                         ),
                     ],
                   ),
@@ -422,10 +720,21 @@ class _StaffScreenState extends State<StaffScreen>
 }
 
 class _StaffRow extends StatelessWidget {
-  const _StaffRow({required this.member, this.department});
+  const _StaffRow({
+    required this.member,
+    this.department,
+    this.busy = false,
+    this.onManage,
+  });
 
   final StaffMember member;
   final String? department;
+
+  /// A change for this person is being saved.
+  final bool busy;
+
+  /// Opens the role / department / access sheet (Users.jsx row controls).
+  final VoidCallback? onManage;
 
   @override
   Widget build(BuildContext context) {
@@ -452,10 +761,36 @@ class _StaffRow extends StatelessWidget {
                   [?member.role, ?department, ?member.employeeId].join(' · '),
                   style: AppTypography.small(),
                 ),
+                if (member.username != null ||
+                    member.email != null ||
+                    member.phone != null)
+                  Text(
+                    [
+                      ?member.username,
+                      ?member.email,
+                      ?member.phone,
+                    ].join(' · '),
+                    style: AppTypography.caption(),
+                  ),
               ],
             ),
           ),
-          ToneBadge(label: label, tone: tone),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              ToneBadge(label: label, tone: tone),
+              if (onManage != null) ...[
+                const SizedBox(height: AppSpacing.x2),
+                HmsButton(
+                  label: t.usersManage,
+                  size: HmsButtonSize.small,
+                  variant: HmsButtonVariant.secondary,
+                  surface: HmsSurface.card,
+                  onPressed: busy ? null : onManage,
+                ),
+              ],
+            ],
+          ),
         ],
       ),
     );

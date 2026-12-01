@@ -3421,7 +3421,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prescriptionFreeTextNote =>
-      'Write each medicine as on the web form. Nothing is suggested by the app.';
+      'Write each medicine as on the web form. Medicines the hospital keeps are suggested as you type; any other name can still be written.';
 
   @override
   String get prescriptionMaybeSaved =>
@@ -4378,6 +4378,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vitalTemperature => 'Temperature';
 
   @override
+  String get vitalUnitNotRecorded => 'unit not recorded';
+
+  @override
   String get vitalTooHigh => 'Above the allowed maximum.';
 
   @override
@@ -4559,4 +4562,4778 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get prnLimitsInvalid =>
       'Enter the dose limits as numbers (hours above 0, doses 1 to 48), or leave them empty.';
+
+  @override
+  String get labStepReject => 'Reject result';
+
+  @override
+  String get labRejectReason => 'Why is the result wrong?';
+
+  @override
+  String get labRejectHelp =>
+      'The test goes back to processing and the result is entered again, then verified by someone else. The rejected result is kept.';
+
+  @override
+  String get labRejectReasonRequired =>
+      'Say why the result is wrong (at least 5 characters).';
+
+  @override
+  String get devSignInTitle => 'Development sign-in (temporary)';
+
+  @override
+  String get devSignInIntro =>
+      'Shared mobile number or email and password for every role. Replaced by OTP sign-in later.';
+
+  @override
+  String get devSignInIdentifier => 'Mobile number or email';
+
+  @override
+  String get devSignInPassword => 'Demo password';
+
+  @override
+  String get devSignInRole => 'Sign in as';
+
+  @override
+  String devSignInAs(String role) {
+    return 'Sign in as $role';
+  }
+
+  @override
+  String adminIntro(String hospital) {
+    return 'Staff, structure and activity for $hospital.';
+  }
+
+  @override
+  String get adminSelectHospital => 'Select a hospital to administer.';
+
+  @override
+  String get adminSelectHospitalTitle => 'Select a hospital';
+
+  @override
+  String get adminSelectHospitalBody => 'Choose a hospital in the header.';
+
+  @override
+  String get adminSomeFigures => 'Some figures could not be loaded';
+
+  @override
+  String get adminActiveStaff => 'Active staff';
+
+  @override
+  String adminInTotal(String count) {
+    return '$count in total';
+  }
+
+  @override
+  String get adminInvitePending => 'Invite pending';
+
+  @override
+  String get adminInviteHint => 'Invited, password not set yet';
+
+  @override
+  String adminPatientsRegistered(String total) {
+    return '$total patients registered';
+  }
+
+  @override
+  String get adminAreas => 'Administration areas';
+
+  @override
+  String get adminAreaSetup => 'Hospital setup';
+
+  @override
+  String get adminAreaSetupText => 'New hospital, wards, beds and staff';
+
+  @override
+  String get adminAreaUsersText => 'Invite staff and set roles';
+
+  @override
+  String get adminAreaRolesText => 'What each role is for';
+
+  @override
+  String get adminAreaPermissionsText => 'Module access per role';
+
+  @override
+  String get adminAreaDepartmentsText => 'Clinics and their heads';
+
+  @override
+  String get adminAreaHospitalsText => 'Hospital details';
+
+  @override
+  String get adminAreaDoctorsText => 'Directory and availability';
+
+  @override
+  String get adminAreaNursing => 'Nursing';
+
+  @override
+  String get adminAreaNursingText => 'Nurses and ward work';
+
+  @override
+  String get adminAreaCompounders => 'Compounders';
+
+  @override
+  String get adminAreaCompoundersText => 'Compounder workspace';
+
+  @override
+  String get adminRecentActivity => 'Recent activity';
+
+  @override
+  String get adminFromAudit => 'From the audit trail';
+
+  @override
+  String get adminOpenAudit => 'Open audit log';
+
+  @override
+  String get adminAuditUnavailable => 'Audit trail not available';
+
+  @override
+  String get adminAuditUnavailableBody =>
+      'Only hospital administrators can read the audit trail.';
+
+  @override
+  String get adminNoActivity => 'No recorded activity yet';
+
+  @override
+  String get adminJustNow => 'just now';
+
+  @override
+  String adminMinutesAgo(String count) {
+    return '$count min ago';
+  }
+
+  @override
+  String adminHoursAgo(String count) {
+    return '$count h ago';
+  }
+
+  @override
+  String adminUserId(String id) {
+    return 'user $id';
+  }
+
+  @override
+  String get adminDeliveryTitle => 'Message delivery';
+
+  @override
+  String get adminDeliveryIntro =>
+      'Each attempt to send a notification, with its result.';
+
+  @override
+  String get adminNotForRole => 'Not available for your role';
+
+  @override
+  String get adminDeliveryFailed => 'Could not load deliveries';
+
+  @override
+  String get adminNoDeliveries => 'No messages sent yet';
+
+  @override
+  String get adminVoiceTitle => 'Voice call fallback';
+
+  @override
+  String get adminVoiceIntro =>
+      'Automated calls queued when a text message could not be delivered.';
+
+  @override
+  String get adminVoiceFailed => 'Could not load voice calls';
+
+  @override
+  String get adminNoVoice => 'No voice calls queued';
+
+  @override
+  String get adminRightsTitle => 'Patients\' data requests';
+
+  @override
+  String get adminRightsIntro =>
+      'Requests and complaints under the DPDP Act, answered by their due date.';
+
+  @override
+  String get adminNoRights => 'No open data requests';
+
+  @override
+  String get adminRightsFailed => 'Data requests could not be loaded.';
+
+  @override
+  String get adminOverdue => 'Overdue';
+
+  @override
+  String adminDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get adminAnswer => 'Answer';
+
+  @override
+  String get adminAnswerTitle => 'Answer the request';
+
+  @override
+  String get adminOutcome => 'Outcome';
+
+  @override
+  String get adminInProgress => 'In progress';
+
+  @override
+  String get adminCompleted => 'Completed';
+
+  @override
+  String get adminRefused => 'Refused';
+
+  @override
+  String get adminAnswerToPatient => 'Answer to the patient';
+
+  @override
+  String get adminAnswerHint =>
+      'What was done, or why not (for example a record that must be kept by law).';
+
+  @override
+  String get adminSave => 'Save';
+
+  @override
+  String get adminAnswerRecorded => 'Answer recorded.';
+
+  @override
+  String get adminAnswerFailed => 'The answer was not saved.';
+
+  @override
+  String adminChannelStatus(String channel, String when) {
+    return '$channel · $when';
+  }
+
+  @override
+  String get usersTotal => 'Total Staff';
+
+  @override
+  String get usersActive => 'Active';
+
+  @override
+  String get usersInactive => 'Inactive';
+
+  @override
+  String get usersAllRoles => 'All roles';
+
+  @override
+  String get usersAllStatus => 'All status';
+
+  @override
+  String get usersInvite => 'Invite staff';
+
+  @override
+  String get usersInviteIntro =>
+      'They get a link to set their password, then sign in with the role you choose.';
+
+  @override
+  String get usersFullName => 'Full name';
+
+  @override
+  String get usersMobile => 'Mobile number';
+
+  @override
+  String get usersMobileHint => 'Receives the sign-in code';
+
+  @override
+  String get usersEmail => 'Email';
+
+  @override
+  String get usersEmailHint =>
+      'The invitation is emailed here when email is set up';
+
+  @override
+  String get usersRole => 'Role';
+
+  @override
+  String get usersSpeciality => 'Speciality';
+
+  @override
+  String get usersSpecialityHint =>
+      'Shown when booking; the department is used if left empty';
+
+  @override
+  String get usersDepartment => 'Department';
+
+  @override
+  String get usersDepartmentHint =>
+      'Leave empty to work across all departments';
+
+  @override
+  String get usersAllDepartments => 'All departments';
+
+  @override
+  String get usersSend => 'Send invitation';
+
+  @override
+  String get usersPhoneInvalid =>
+      'Enter a 10-digit mobile number. The sign-in code is sent to it.';
+
+  @override
+  String get usersNameRequired => 'Enter the person\'s full name.';
+
+  @override
+  String usersInviteFor(String name) {
+    return 'Invitation for $name';
+  }
+
+  @override
+  String usersInviteUsername(String username) {
+    return 'Username $username.';
+  }
+
+  @override
+  String get usersEmailed => 'The link was emailed to them.';
+
+  @override
+  String get usersNotEmailed =>
+      'Email is not set up, so send them this link yourself.';
+
+  @override
+  String get usersLinkOnce => 'It works once and expires in a few days.';
+
+  @override
+  String get usersCopyLink => 'Copy link';
+
+  @override
+  String get usersCopied => 'Copied';
+
+  @override
+  String usersAlreadyStaff(String name, String role) {
+    return '$name already has a staff account and was added to this hospital as $role. They sign in with their existing password.';
+  }
+
+  @override
+  String get usersManage => 'Manage';
+
+  @override
+  String usersRoleChanged(String name, String role) {
+    return '$name is now $role.';
+  }
+
+  @override
+  String usersDeptChanged(String name, String department) {
+    return '$name now works in $department.';
+  }
+
+  @override
+  String usersAllDeptChanged(String name) {
+    return '$name now works across all departments.';
+  }
+
+  @override
+  String get usersRemoveAccess => 'Remove access';
+
+  @override
+  String get usersRestoreAccess => 'Restore access';
+
+  @override
+  String usersRemoveConfirm(String name) {
+    return 'Remove $name\'s access to this hospital?';
+  }
+
+  @override
+  String usersRestored(String name) {
+    return '$name can sign in to this hospital again.';
+  }
+
+  @override
+  String usersRemoved(String name) {
+    return '$name\'s access was removed.';
+  }
+
+  @override
+  String get usersNewLink => 'New link';
+
+  @override
+  String usersNewLinkNotice(String name) {
+    return 'New invitation link for $name is below.';
+  }
+
+  @override
+  String get usersNotSaved => 'The change was not saved.';
+
+  @override
+  String get usersInviteFailed => 'The invitation was not sent.';
+
+  @override
+  String get usersInvitePendingTotal => 'Invite Pending';
+
+  @override
+  String get roleDescAdmin =>
+      'Full administration of this hospital, including staff and settings';
+
+  @override
+  String get roleDescHospitalManager =>
+      'Hospital operations, staff (except Admins), billing and reports';
+
+  @override
+  String get roleDescDoctor =>
+      'Consultations, diagnoses, prescriptions, orders, AI notes, discharge summaries';
+
+  @override
+  String get roleDescNurse =>
+      'Vitals, nursing notes and assessments, MAR, sample collection, IPD and ER care';
+
+  @override
+  String get roleDescReceptionist =>
+      'Patient registration, appointments, queue and OPD billing';
+
+  @override
+  String get roleDescPharmacist =>
+      'Medicines, stock, dispensing and pharmacy sales';
+
+  @override
+  String get roleDescCompounder =>
+      'Medicine preparation and dispensing support';
+
+  @override
+  String get roleDescLabStaff =>
+      'Sample handling, result entry, verification and release';
+
+  @override
+  String get roleDescRadiologyStaff =>
+      'Imaging schedule, studies performed and images attached';
+
+  @override
+  String get roleDescBillingStaff =>
+      'Invoices, payments, refunds and insurance claims';
+
+  @override
+  String get roleDescInventoryStaff =>
+      'Suppliers, purchase orders, goods receipt and stock';
+
+  @override
+  String get roleDescBloodBankStaff => 'Blood inventory, requests and issue';
+
+  @override
+  String get permDescAdmin =>
+      'Full system access to all modules and administration';
+
+  @override
+  String get permDescDoctor =>
+      'Access to patients, consultations, appointments, lab results and prescriptions';
+
+  @override
+  String get permDescNurse =>
+      'Manage patient vitals, queue triage, and view appointments';
+
+  @override
+  String get permDescCompounder =>
+      'Dispense medicines, manage stock and pharmacy orders';
+
+  @override
+  String get permDescReceptionist =>
+      'Patient registration, token generation, appointments, and billing';
+
+  @override
+  String get permDescPharmacist =>
+      'Manage pharmacy inventory, sales, and dispensing';
+
+  @override
+  String get permDescLabStaff => 'Manage laboratory tests and results';
+
+  @override
+  String get permDescRadiologyStaff =>
+      'Schedule and perform imaging studies and attach images';
+
+  @override
+  String get permDescBloodBankStaff =>
+      'Manage blood inventory, requests, and transactions';
+
+  @override
+  String get permDescBillingStaff =>
+      'Manage invoices, payments, and insurance claims';
+
+  @override
+  String get permDescInventoryStaff => 'Manage procurement and stock';
+
+  @override
+  String get permDescHospitalManager =>
+      'Hospital-level administration and oversight';
+
+  @override
+  String get roleRadiologyStaff => 'Radiology Staff';
+
+  @override
+  String get rolesIntro =>
+      'The server enforces these roles for each hospital membership. Assign roles to people on the Users page.';
+
+  @override
+  String rolesActive(String count) {
+    return '$count active';
+  }
+
+  @override
+  String get rolesCountsFailed => 'Staff counts unavailable.';
+
+  @override
+  String get rolesMatrix => 'Access Matrix';
+
+  @override
+  String get rolesMatrixHint =>
+      'R = read, RW = read and write. Patients see only their own released records.';
+
+  @override
+  String get rolesModule => 'Module';
+
+  @override
+  String get permIntro =>
+      'What each role can see and do in this hospital system.';
+
+  @override
+  String get permBuiltInTitle => 'Roles are built in';
+
+  @override
+  String get permBuiltInAdmin =>
+      'These rules are part of the application, and the server checks every request against them. At this hospital you can make a module view only or turn it off for a role; you cannot give a role more than it has. To change what one person can do, give them a different role under Users.';
+
+  @override
+  String get permBuiltInReadOnly =>
+      'These rules are part of the application, and the server checks every request against them. They cannot be edited here. To change what a person can do, give them a different role for that hospital under Users.';
+
+  @override
+  String get permAtHospital => 'At this hospital';
+
+  @override
+  String get permBuiltIn => 'Built-in';
+
+  @override
+  String get permViewOnly => 'View only';
+
+  @override
+  String get permNoAccess => 'No access';
+
+  @override
+  String get permAllowed => 'Allowed';
+
+  @override
+  String get permNotAllowed => 'Not allowed';
+
+  @override
+  String get permAdminFull =>
+      'Admin has full access to every module of their hospital.';
+
+  @override
+  String permNotListed(String name) {
+    return 'Modules not listed are not available to $name.';
+  }
+
+  @override
+  String permSaved(String role, String module) {
+    return 'Saved for $role: $module.';
+  }
+
+  @override
+  String get permSaveFailed => 'Could not save the restriction.';
+
+  @override
+  String deptIntroHospital(String hospital) {
+    return 'Departments and clinics of $hospital.';
+  }
+
+  @override
+  String get deptAdd => 'Add department';
+
+  @override
+  String get deptAddTitle => 'Add Department';
+
+  @override
+  String get deptEditTitle => 'Edit Department';
+
+  @override
+  String get deptUpdate => 'Update Department';
+
+  @override
+  String get deptEdit => 'Edit';
+
+  @override
+  String get deptName => 'Department Name';
+
+  @override
+  String get deptCode => 'Code';
+
+  @override
+  String get deptHeadOf => 'Head of Department';
+
+  @override
+  String get deptNotAssigned => 'Not assigned';
+
+  @override
+  String get deptDescriptionField => 'Description';
+
+  @override
+  String get deptStatus => 'Status';
+
+  @override
+  String get deptTotal => 'Total Departments';
+
+  @override
+  String get deptDoctorsAssigned => 'Doctors Assigned';
+
+  @override
+  String get deptSearch => 'Search by name, code or head';
+
+  @override
+  String get deptAllStatus => 'All Status';
+
+  @override
+  String get deptNameRequired => 'Please enter department name';
+
+  @override
+  String get deptSaveFailed => 'Department was not saved.';
+
+  @override
+  String get deptStatusFailed => 'Status was not changed.';
+
+  @override
+  String get deptNoneYet => 'No departments yet.';
+
+  @override
+  String get hospListAdd => 'Add hospital';
+
+  @override
+  String get hospAddTitle => 'Add Hospital';
+
+  @override
+  String get hospEditTitle => 'Edit Hospital';
+
+  @override
+  String get hospUpdate => 'Update Hospital';
+
+  @override
+  String get hospFormIntro => 'Enter hospital information';
+
+  @override
+  String get hospTotal => 'Total Hospitals';
+
+  @override
+  String get hospActiveTotal => 'Active Hospitals';
+
+  @override
+  String get hospGovernment => 'Government';
+
+  @override
+  String get hospPrivate => 'Private';
+
+  @override
+  String get hospSearch => 'Search hospital...';
+
+  @override
+  String get hospAllTypes => 'All Types';
+
+  @override
+  String get hospNoneFound => 'No hospitals found';
+
+  @override
+  String get hospDelete => 'Delete';
+
+  @override
+  String get hospDeleteConfirm =>
+      'Are you sure you want to delete this hospital?';
+
+  @override
+  String get hospNameLabel => 'Hospital Name';
+
+  @override
+  String get hospCodeLabel => 'Hospital Code';
+
+  @override
+  String get hospCodeHint => 'Example: CHB001';
+
+  @override
+  String get hospUhidPrefix => 'UHID prefix';
+
+  @override
+  String hospUhidHint(String example) {
+    return 'Letters and digits. New patients get UHIDs like $example. Blank uses the hospital code.';
+  }
+
+  @override
+  String get hospGrievanceTitle => 'Grievance officer (data protection)';
+
+  @override
+  String get hospGrievanceName => 'Grievance officer name';
+
+  @override
+  String get hospGrievanceEmail => 'Grievance officer email';
+
+  @override
+  String get hospGrievancePhone => 'Grievance officer phone';
+
+  @override
+  String get hospAddressLabel => 'Address';
+
+  @override
+  String get hospContactNumber => 'Contact Number';
+
+  @override
+  String get hospEmailLabel => 'Email';
+
+  @override
+  String get hospTypeLabel => 'Hospital Type';
+
+  @override
+  String get hospNameRequired => 'Please enter hospital name';
+
+  @override
+  String get hospCodeRequired => 'Please enter hospital code';
+
+  @override
+  String get hospPhoneInvalid => 'Please enter valid 10 digit phone number';
+
+  @override
+  String get hospSaveFailed => 'Could not save the hospital.';
+
+  @override
+  String get hospDeleteFailed => 'Could not delete the hospital.';
+
+  @override
+  String get hospStatusFailed => 'Could not change the hospital status.';
+
+  @override
+  String hospCounts(String departments, String doctors, String nurses) {
+    return '$departments departments · $doctors doctors · $nurses nurses';
+  }
+
+  @override
+  String dutyIntro(String hospital) {
+    return 'Ward and shift duty of $hospital. A nurse sees the patients of their own duty.';
+  }
+
+  @override
+  String dutyUnlinked(String names) {
+    return 'Not linked to a staff login, so they see no ward patients yet: $names. Set each nurse\'s email to their login email on the Nursing page.';
+  }
+
+  @override
+  String get dutyAssignTitle => 'Assign duty';
+
+  @override
+  String get dutyAssignIntro =>
+      'One nurse, one ward, one shift of the chosen day.';
+
+  @override
+  String get dutyDate => 'Date';
+
+  @override
+  String get dutyNurse => 'Nurse';
+
+  @override
+  String get dutyWard => 'Ward';
+
+  @override
+  String get dutyShift => 'Shift';
+
+  @override
+  String get dutyMorning => 'Morning';
+
+  @override
+  String get dutyEvening => 'Evening';
+
+  @override
+  String get dutyNight => 'Night';
+
+  @override
+  String get dutyAssign => 'Assign';
+
+  @override
+  String dutyOn(String day) {
+    return 'Duty on $day';
+  }
+
+  @override
+  String get dutyNone => 'No duty assigned for this day.';
+
+  @override
+  String get dutyOnDuty => 'On duty';
+
+  @override
+  String get dutyCancelled => 'Cancelled';
+
+  @override
+  String get dutyCancel => 'Cancel';
+
+  @override
+  String get dutyRestore => 'Restore';
+
+  @override
+  String get dutyAssigned => 'Duty assigned.';
+
+  @override
+  String get dutyLoadFailed => 'Could not load the duty roster.';
+
+  @override
+  String get dutyAssignFailed => 'Could not assign the duty.';
+
+  @override
+  String get dutyChangeFailed => 'Could not change the duty.';
+
+  @override
+  String get dutyNoWards => 'No wards yet. Add wards under Hospital setup.';
+
+  @override
+  String auditIntroHospital(String hospital) {
+    return 'Every recorded change at $hospital, newest first. Read only.';
+  }
+
+  @override
+  String get auditIntro => 'Every recorded change, newest first. Read only.';
+
+  @override
+  String get auditAction => 'Action';
+
+  @override
+  String get auditRecordType => 'Record type';
+
+  @override
+  String get auditUser => 'User';
+
+  @override
+  String get auditFrom => 'From';
+
+  @override
+  String get auditTo => 'To';
+
+  @override
+  String get auditActionHint => 'e.g. delete';
+
+  @override
+  String get auditModelHint => 'e.g. Patient';
+
+  @override
+  String get auditUserHint => 'username';
+
+  @override
+  String get auditClear => 'Clear';
+
+  @override
+  String get auditRemoved => 'Removed records';
+
+  @override
+  String get auditApply => 'Apply filters';
+
+  @override
+  String get auditNoMatch => 'No matching activity';
+
+  @override
+  String get auditForbidden =>
+      'Only this hospital\'s administrators can read the audit trail.';
+
+  @override
+  String get auditSystem => 'system';
+
+  @override
+  String get auditReason => 'Reason';
+
+  @override
+  String get auditValuesBefore => 'Values before';
+
+  @override
+  String auditPageOf(String page, String pages, String count) {
+    return 'Page $page of $pages · $count records';
+  }
+
+  @override
+  String get auditNext => 'Next';
+
+  @override
+  String get auditPrevious => 'Previous';
+
+  @override
+  String get auditAnyDate => 'Any date';
+
+  @override
+  String auditIp(String ip) {
+    return 'IP $ip';
+  }
+
+  @override
+  String get secTitle => 'Security settings';
+
+  @override
+  String get secIntro =>
+      'Sessions, sign-ins, permissions and alerts for this hospital. Read only.';
+
+  @override
+  String secAlertCount(String count) {
+    return '$count security alert(s)';
+  }
+
+  @override
+  String get secNoAlerts => 'No security alerts';
+
+  @override
+  String get secVerifiedRequired =>
+      'Doctors sign only after their registration is verified.';
+
+  @override
+  String secUnverified(String count) {
+    return '$count doctor(s) not yet verified; verification is not required yet.';
+  }
+
+  @override
+  String get secAlerts => 'Security alerts';
+
+  @override
+  String get secAlertsEmpty => 'Nothing needs attention.';
+
+  @override
+  String get secSessions => 'Active sessions';
+
+  @override
+  String get secSessionsEmpty => 'No staff member is signed in.';
+
+  @override
+  String get secSignIns => 'Sign-in history (30 days)';
+
+  @override
+  String get secSignInsEmpty => 'No sign-ins recorded.';
+
+  @override
+  String get secStaff => 'Staff permissions';
+
+  @override
+  String get secStaffEmpty => 'No staff.';
+
+  @override
+  String secSignedInLast(String signedIn, String lastUsed) {
+    return 'Signed in $signedIn · last used $lastUsed';
+  }
+
+  @override
+  String get secServer => 'Server configuration (platform staff)';
+
+  @override
+  String secWeak(String weak) {
+    return '$weak setting(s) are not suitable for production';
+  }
+
+  @override
+  String get secAllGood =>
+      'All checked settings are at their recommended values';
+
+  @override
+  String get secRecommended => 'Recommended';
+
+  @override
+  String get secNotProduction => 'Not for production';
+
+  @override
+  String get secInformation => 'Information';
+
+  @override
+  String get secOn => 'On';
+
+  @override
+  String get secOff => 'Off';
+
+  @override
+  String get secForbidden =>
+      'Only this hospital\'s Admin can see its security overview.';
+
+  @override
+  String get secUnavailable => 'Security settings not available';
+
+  @override
+  String get setupTitle => 'Hospital setup';
+
+  @override
+  String get setupIntro =>
+      'Add a hospital, its departments, wards and beds, and invite its staff with their roles.';
+
+  @override
+  String get setupStepHospital => 'Hospital';
+
+  @override
+  String get setupStepDepartments => 'Departments';
+
+  @override
+  String get setupStepWards => 'Wards & beds';
+
+  @override
+  String get setupStepStaff => 'Staff';
+
+  @override
+  String setupStepLabel(String number, String title) {
+    return '$number. $title';
+  }
+
+  @override
+  String setupSettingUp(String hospital) {
+    return 'Setting up $hospital. Continue to add its departments, wards and staff.';
+  }
+
+  @override
+  String get setupAddNew => 'Add a new hospital instead';
+
+  @override
+  String get setupOnlyAdmin => 'Only an Admin can add a hospital';
+
+  @override
+  String get setupOnlyAdminBody =>
+      'Ask your platform administrator for an Admin account, or for a hospital to be added for you.';
+
+  @override
+  String get setupBecomeAdmin => 'You become the Admin of the new hospital.';
+
+  @override
+  String get setupHospitalName => 'Hospital name';
+
+  @override
+  String get setupRegCode => 'Registration code';
+
+  @override
+  String get setupRegCodeHint => 'Short code shown in lists, e.g. CCH01';
+
+  @override
+  String get setupType => 'Type';
+
+  @override
+  String get setupTrust => 'Trust';
+
+  @override
+  String get setupPhone => 'Phone';
+
+  @override
+  String get setupCity => 'City';
+
+  @override
+  String get setupState => 'State';
+
+  @override
+  String get setupPhoneInvalid =>
+      'Enter a 10-digit phone number, or leave it empty.';
+
+  @override
+  String get setupCreateHospital => 'Create hospital';
+
+  @override
+  String get setupCreateFailed => 'The hospital was not created.';
+
+  @override
+  String get setupDeptName => 'Department name';
+
+  @override
+  String get setupDeptHint => 'e.g. General Medicine';
+
+  @override
+  String get setupAdd => 'Add';
+
+  @override
+  String get setupDeptFailed => 'The department was not added.';
+
+  @override
+  String get setupNoDepts => 'No departments yet.';
+
+  @override
+  String get setupNoWards => 'No wards yet.';
+
+  @override
+  String setupWardCreated(String name, String rooms, String beds) {
+    return '$name was created with $rooms rooms and $beds beds.';
+  }
+
+  @override
+  String get setupWardName => 'Ward name';
+
+  @override
+  String get setupWardHint => 'e.g. General Ward A';
+
+  @override
+  String get setupWardType => 'Ward type';
+
+  @override
+  String get setupRoomsBeds => 'Rooms and beds';
+
+  @override
+  String setupRoom(String number) {
+    return 'Room $number';
+  }
+
+  @override
+  String get setupBeds => 'Beds';
+
+  @override
+  String get setupAddRoom => 'Add room';
+
+  @override
+  String setupRemoveRoom(String number) {
+    return 'Remove room $number';
+  }
+
+  @override
+  String get setupRoomRequired => 'Give every room a number or name.';
+
+  @override
+  String setupCreateWard(String count) {
+    return 'Create ward with $count beds';
+  }
+
+  @override
+  String get setupWardFailed => 'The ward was not saved.';
+
+  @override
+  String get setupBedsLater =>
+      'Beds can be renamed or put under maintenance later on the IPD page.';
+
+  @override
+  String get setupInvitedOne =>
+      '1 person was invited. Manage everyone\'s roles on the Users page.';
+
+  @override
+  String setupInvitedMany(String count) {
+    return '$count people were invited. Manage everyone\'s roles on the Users page.';
+  }
+
+  @override
+  String get setupBack => 'Back';
+
+  @override
+  String get setupNext => 'Next';
+
+  @override
+  String get setupFinish => 'Finish';
+
+  @override
+  String setupSwitchFailed(String hospital) {
+    return 'The app could not switch to $hospital.';
+  }
+
+  @override
+  String setupSwitchFailedBody(String hospital) {
+    return 'Departments, wards and invitations on these steps are still saved to $hospital. Try again to finish switching.';
+  }
+
+  @override
+  String setupNotMember(String hospital) {
+    return 'You are not a member of $hospital';
+  }
+
+  @override
+  String get setupNotMemberBody =>
+      'Its departments, wards and staff are added by its Admin. Ask your platform administrator to add you to it.';
+
+  @override
+  String get bgTitle => 'Emergency access';
+
+  @override
+  String get bgIntro =>
+      'Break-glass access to patients outside a clinician\'s care, with the reason and review.';
+
+  @override
+  String get bgSelectHospital => 'Select a hospital';
+
+  @override
+  String get bgNotForRoleBody =>
+      'Doctors and Nurses open emergency access; Admins and Hospital Managers review it.';
+
+  @override
+  String get bgOpenTitle => 'Open emergency access';
+
+  @override
+  String get bgOpenIntro =>
+      'For a patient outside your care who needs you now. Access is time-limited, every record you open is logged, and an administrator reviews it.';
+
+  @override
+  String get bgPatientNumber => 'Patient number';
+
+  @override
+  String get bgReason => 'Reason';
+
+  @override
+  String bgReasonHint(String count) {
+    return 'At least $count characters.';
+  }
+
+  @override
+  String get bgPatientInvalid => 'Enter the patient number, for example P012.';
+
+  @override
+  String bgReasonShort(String count) {
+    return 'Describe the emergency in at least $count characters.';
+  }
+
+  @override
+  String get bgOpen => 'Open access';
+
+  @override
+  String get bgYours => 'Your emergency access';
+
+  @override
+  String bgGrantsAt(String hospital) {
+    return 'Grants at $hospital';
+  }
+
+  @override
+  String get bgAwaiting => 'Awaiting review';
+
+  @override
+  String get bgAll => 'All';
+
+  @override
+  String get bgNothingAwaiting => 'Nothing awaiting review';
+
+  @override
+  String get bgNone => 'No emergency access yet';
+
+  @override
+  String get bgActive => 'Active';
+
+  @override
+  String get bgEnded => 'Ended';
+
+  @override
+  String get bgExpired => 'Expired';
+
+  @override
+  String bgUntil(String opened, String until) {
+    return '$opened until $until';
+  }
+
+  @override
+  String get bgEndNow => 'End now';
+
+  @override
+  String get bgReview => 'Review';
+
+  @override
+  String get bgReviewTitle => 'Review emergency access';
+
+  @override
+  String get bgReviewNote => 'Review note (what you checked)';
+
+  @override
+  String get bgSignOff => 'Sign off';
+
+  @override
+  String bgReviewedBy(String name) {
+    return 'Reviewed by $name';
+  }
+
+  @override
+  String get queueRequeue => 'Back to queue';
+
+  @override
+  String get queueMissedGroup => 'Skipped or no-show';
+
+  @override
+  String get queueSearchHint => 'Patient, doctor or token';
+
+  @override
+  String get queueAllDepartments => 'All Departments';
+
+  @override
+  String get queueTileWaiting => 'Waiting';
+
+  @override
+  String get queueTileCalled => 'Called';
+
+  @override
+  String get queueTileInConsultation => 'In consultation';
+
+  @override
+  String get queueTileCompleted => 'Completed';
+
+  @override
+  String get queueNoMatch => 'No tokens match these filters';
+
+  @override
+  String deskQueueIntro(String hospital) {
+    return 'Tokens and consultation flow at $hospital.';
+  }
+
+  @override
+  String get queueCallNext => 'Call next patient';
+
+  @override
+  String get queueIssueToken => 'Issue token';
+
+  @override
+  String queueIssueTokenCount(String count) {
+    return 'Issue token ($count)';
+  }
+
+  @override
+  String get queueIssueTitle => 'Check in a booked appointment';
+
+  @override
+  String get queueIssueIntro =>
+      'Choose the patient at the desk. Each appointment gets one token.';
+
+  @override
+  String queueIssueFor(String patient) {
+    return 'Issue token for $patient';
+  }
+
+  @override
+  String get queueNoBooked => 'No booked appointment is waiting for a token.';
+
+  @override
+  String queueTokenIssued(String tokenNumber, String patient) {
+    return 'Token #$tokenNumber generated for $patient.';
+  }
+
+  @override
+  String queueCalledNext(String token) {
+    return 'Called token #$token. Start the consultation when the patient comes in.';
+  }
+
+  @override
+  String get queueBookedFailed =>
+      'Booked appointments could not be loaded, so tokens cannot be issued now.';
+
+  @override
+  String get queueNobodyToCall => 'No patient is waiting in the queue.';
+
+  @override
+  String get apptNew => 'New appointment';
+
+  @override
+  String apptIntro(String hospital) {
+    return 'Bookings at $hospital.';
+  }
+
+  @override
+  String get apptSearchHint => 'Patient, phone or appointment ID';
+
+  @override
+  String get apptAllDoctors => 'All Doctors';
+
+  @override
+  String get apptAllDates => 'All dates';
+
+  @override
+  String apptStatusCount(String status, String count) {
+    return '$status ($count)';
+  }
+
+  @override
+  String get apptNoMatch => 'No appointments match these filters';
+
+  @override
+  String get apptNoMatchHint => 'Change the status, doctor or date filter.';
+
+  @override
+  String apptShowing(String shown, String total) {
+    return 'Showing $shown of $total appointments';
+  }
+
+  @override
+  String apptEditTitle(String appointmentId) {
+    return 'Edit appointment $appointmentId';
+  }
+
+  @override
+  String get apptSaveChanges => 'Save changes';
+
+  @override
+  String get apptBook => 'Book appointment';
+
+  @override
+  String get apptNotSaved => 'Not saved';
+
+  @override
+  String get apptNoDoctors => 'No doctors registered';
+
+  @override
+  String get apptNoDoctorsHint =>
+      'Add a doctor for this hospital before booking.';
+
+  @override
+  String get apptDoctorsFailed =>
+      'The hospital\'s doctors could not be loaded. Close this form and try again.';
+
+  @override
+  String get apptPatientHint =>
+      'Start typing to pick an existing patient; a new record is created only if none matches.';
+
+  @override
+  String get apptPatientName => 'Patient name';
+
+  @override
+  String get apptTenDigits => '10 digits';
+
+  @override
+  String get apptVillage => 'Village / locality';
+
+  @override
+  String get apptVisitSection => 'Visit';
+
+  @override
+  String get apptTimeHint => 'HH:MM, 24-hour';
+
+  @override
+  String get apptPickTime => 'Choose a time';
+
+  @override
+  String get apptDetails => 'Appointment details';
+
+  @override
+  String get apptDelete => 'Delete';
+
+  @override
+  String get apptCancel => 'Cancel appointment';
+
+  @override
+  String get apptEdit => 'Edit';
+
+  @override
+  String get apptMobile => 'Mobile';
+
+  @override
+  String get apptDeleteTitle => 'Delete appointment?';
+
+  @override
+  String get apptCancelTitle => 'Cancel appointment?';
+
+  @override
+  String get apptKeep => 'Keep';
+
+  @override
+  String apptDeleteMessage(String patient, String date, String time) {
+    return 'This permanently removes the appointment for $patient on $date at $time. It cannot be undone.';
+  }
+
+  @override
+  String apptCancelMessage(String patient, String date, String time) {
+    return 'This cancels the appointment for $patient on $date at $time.';
+  }
+
+  @override
+  String get apptBooked => 'Appointment booked.';
+
+  @override
+  String get apptUpdated => 'Appointment updated.';
+
+  @override
+  String get apptDeleted => 'Appointment deleted.';
+
+  @override
+  String get apptCancelled => 'Appointment cancelled.';
+
+  @override
+  String apptNotDeleted(String reason) {
+    return 'Not deleted: $reason';
+  }
+
+  @override
+  String apptNotCancelled(String reason) {
+    return 'Not cancelled: $reason';
+  }
+
+  @override
+  String get apptContactInvalid =>
+      'Please enter a valid 10 digit contact number.';
+
+  @override
+  String get apptFillRequired => 'Fill in every field marked *.';
+
+  @override
+  String get apptTimeInvalid => 'Enter the time as HH:MM (24-hour).';
+
+  @override
+  String get apptPastDate => 'A new booking cannot be on a past date.';
+
+  @override
+  String get ptListTitle => 'Patients at this hospital';
+
+  @override
+  String ptPageOf(String page, String pages, String count) {
+    return 'Page $page of $pages · $count patients';
+  }
+
+  @override
+  String get ptNoneYet => 'No patients registered yet';
+
+  @override
+  String get ptNoneYetHint =>
+      'Registered patients for this hospital will appear here.';
+
+  @override
+  String get ptClearSearch => 'Clear search';
+
+  @override
+  String get ptDetails => 'Patient details';
+
+  @override
+  String get ptEditTitle => 'Edit patient';
+
+  @override
+  String get ptEdit => 'Edit';
+
+  @override
+  String get ptRemove => 'Remove';
+
+  @override
+  String get ptUpdated => 'Patient updated successfully.';
+
+  @override
+  String get ptNotIssued => 'Not issued';
+
+  @override
+  String get ptMaritalStatus => 'Marital status';
+
+  @override
+  String get ptIdLabel => 'ID';
+
+  @override
+  String ptIdEnding(String type, String last4) {
+    return '$type ending $last4';
+  }
+
+  @override
+  String get ptPayer => 'Payer';
+
+  @override
+  String get ptRemoveTitle => 'Remove patient?';
+
+  @override
+  String ptRemoveMessage(String patient, String uhid) {
+    return 'Deleting $patient ($uhid) removes them from patient lists and search. Use it only for a registration made in error.';
+  }
+
+  @override
+  String get ptRemoveKept =>
+      'The record is hidden, not erased. Your name, the time and the reason are kept.';
+
+  @override
+  String get ptRemoveReason => 'Why was this entered in error?';
+
+  @override
+  String get ptRemoveReasonHint => 'e.g. Recorded for the wrong patient';
+
+  @override
+  String get ptRemoveTypeName => 'Type the patient\'s name to confirm';
+
+  @override
+  String get ptRemoved =>
+      'Patient removed. The record is kept with your name and the reason.';
+
+  @override
+  String ptNotRemoved(String reason) {
+    return 'Not removed: $reason';
+  }
+
+  @override
+  String ptNotSaved(String reason) {
+    return 'Not saved: $reason';
+  }
+
+  @override
+  String get ptNameHint => 'As on ID document';
+
+  @override
+  String get ptPhoneHint =>
+      '10-digit number; used for appointment and token updates.';
+
+  @override
+  String get ptConditionHint => 'e.g. fever for 3 days';
+
+  @override
+  String get ptEmergencySection => 'Emergency contact (optional)';
+
+  @override
+  String get ptRelation => 'Relation';
+
+  @override
+  String get ptRelationHint => 'e.g. spouse';
+
+  @override
+  String get ptPhone => 'Phone';
+
+  @override
+  String get ptMoreDetails => 'More details (optional)';
+
+  @override
+  String get ptNotRecorded => 'Not recorded';
+
+  @override
+  String get ptAddressHint => 'House, street, locality';
+
+  @override
+  String get ptCityVillage => 'City / village';
+
+  @override
+  String get ptDistrict => 'District';
+
+  @override
+  String get ptState => 'State';
+
+  @override
+  String get ptPincode => 'PIN code';
+
+  @override
+  String get ptIdType => 'ID type';
+
+  @override
+  String get ptIdLast4 => 'Last 4 of ID';
+
+  @override
+  String get ptIdLast4Hint =>
+      'Only the last 4 characters are kept, never the full number.';
+
+  @override
+  String get ptWhoPays => 'Who pays';
+
+  @override
+  String get ptPayerName => 'Insurer / scheme / company';
+
+  @override
+  String get ptPolicy => 'Policy / card number';
+
+  @override
+  String get ptErrName => 'Patient name is required.';
+
+  @override
+  String get ptErrAge => 'Enter an age between 0 and 130.';
+
+  @override
+  String get ptErrGender => 'Please select a gender.';
+
+  @override
+  String get ptErrPhone => 'Phone number must have at least 10 digits.';
+
+  @override
+  String get ptErrEmergencyPhone =>
+      'Add a phone number for the emergency contact.';
+
+  @override
+  String get ptErrPincode => 'A PIN code has 6 digits.';
+
+  @override
+  String get ptErrIdLast4 => 'Enter only the last 4 characters.';
+
+  @override
+  String get ptErrIdType => 'Choose the type of ID.';
+
+  @override
+  String get ptErrPayerName => 'Name the insurer, scheme or company.';
+
+  @override
+  String drIntro(String hospital) {
+    return 'Doctors, specialities and availability at $hospital.';
+  }
+
+  @override
+  String get drWritePrescription => 'Write prescription';
+
+  @override
+  String get drAdd => 'Add doctor';
+
+  @override
+  String get drSearchHint => 'Name, speciality or ID';
+
+  @override
+  String drAllCount(String count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String drAvailableCount(String count) {
+    return 'Available ($count)';
+  }
+
+  @override
+  String drOnLeaveCount(String count) {
+    return 'On leave ($count)';
+  }
+
+  @override
+  String get drNoneYet => 'No doctors yet';
+
+  @override
+  String get drNoneYetHint => 'Add the doctors who practise at this hospital.';
+
+  @override
+  String get drNoMatch => 'No doctors match';
+
+  @override
+  String get drNoMatchHint => 'Try a different name, speciality or filter.';
+
+  @override
+  String get drSpecialityNotSet => 'Speciality not set';
+
+  @override
+  String get drHoursNotSet => 'Hours not set';
+
+  @override
+  String get drDetails => 'Doctor details';
+
+  @override
+  String get drId => 'Doctor ID';
+
+  @override
+  String get drExperience => 'Experience';
+
+  @override
+  String get drExperienceHint => 'e.g. 8 years';
+
+  @override
+  String get drOpdHours => 'OPD hours';
+
+  @override
+  String get drOpdHoursHint => 'e.g. Mon–Sat, 10:00–14:00';
+
+  @override
+  String get drDeleteTitle => 'Delete doctor?';
+
+  @override
+  String get drDeleteConfirm => 'Delete doctor';
+
+  @override
+  String drDeleteMessage(String name) {
+    return 'Deleting $name also permanently deletes all of their appointments and schedules. This cannot be undone. To stop new bookings while keeping history, edit the doctor and set the status to On Leave instead.';
+  }
+
+  @override
+  String get drAdded => 'Doctor added.';
+
+  @override
+  String get drUpdated => 'Doctor updated.';
+
+  @override
+  String get drDeleted => 'Doctor deleted.';
+
+  @override
+  String drNotDeleted(String reason) {
+    return 'Not deleted: $reason';
+  }
+
+  @override
+  String drEditTitle(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String drAt(String hospital) {
+    return 'At $hospital';
+  }
+
+  @override
+  String get drNameHint => 'Dr. …';
+
+  @override
+  String get drSpeciality => 'Speciality';
+
+  @override
+  String get drRegistration => 'Registration number';
+
+  @override
+  String get drRegistrationHint =>
+      'Medical council registration; printed in the Schedule H1 register';
+
+  @override
+  String get drLoginEmail => 'Login email';
+
+  @override
+  String get drLoginLinked => 'Linked to this doctor\'s staff login.';
+
+  @override
+  String get drLoginHint =>
+      'The doctor\'s staff login email. Links the login so the doctor sees their own patients.';
+
+  @override
+  String get drStatusAvailable => 'Available';
+
+  @override
+  String get drStatusOnLeave => 'On Leave';
+
+  @override
+  String get docTitle => 'Certificates & referrals';
+
+  @override
+  String docListHint(String patient) {
+    return 'All of $patient\'s, newest first';
+  }
+
+  @override
+  String get docNoneYet => 'None yet';
+
+  @override
+  String get docNoneYetHint => 'Issued certificates and referrals appear here.';
+
+  @override
+  String get docCertTitle => 'Issue medical certificate';
+
+  @override
+  String docCertIntro(String patient) {
+    return 'For $patient. Signed by you; cannot be edited later.';
+  }
+
+  @override
+  String get docType => 'Type';
+
+  @override
+  String get docKindSickLeave => 'Sick leave';
+
+  @override
+  String get docKindFitness => 'Fitness';
+
+  @override
+  String get docKindOther => 'Other';
+
+  @override
+  String get docDiagnosis => 'Diagnosis';
+
+  @override
+  String get docFrom => 'From';
+
+  @override
+  String get docTo => 'To';
+
+  @override
+  String get docNotSet => 'Not set';
+
+  @override
+  String get docRemarks => 'Remarks';
+
+  @override
+  String get docIssue => 'Issue certificate';
+
+  @override
+  String get docEndRequired => 'A sick-leave certificate needs an end date.';
+
+  @override
+  String get docEndBeforeStart =>
+      'The end date cannot be before the start date.';
+
+  @override
+  String get docIssued => 'Certificate issued.';
+
+  @override
+  String docCertificateRow(String kind) {
+    return 'Certificate: $kind';
+  }
+
+  @override
+  String get docReferTitle => 'Refer patient';
+
+  @override
+  String get docReferIntro =>
+      'To a colleague here, or to an outside doctor or facility.';
+
+  @override
+  String get docReferTo => 'Refer to';
+
+  @override
+  String get docInternal => 'A doctor at this hospital';
+
+  @override
+  String get docExternal => 'Outside doctor or facility';
+
+  @override
+  String get docChooseDoctor => 'Choose a doctor';
+
+  @override
+  String get docFacility => 'Doctor or facility';
+
+  @override
+  String get docSpecialty => 'Specialty';
+
+  @override
+  String get docUrgency => 'Urgency';
+
+  @override
+  String get docUrgencyRoutine => 'Routine';
+
+  @override
+  String get docUrgencyUrgent => 'Urgent';
+
+  @override
+  String get docUrgencyEmergency => 'Emergency';
+
+  @override
+  String get docReason => 'Reason';
+
+  @override
+  String get docSend => 'Send referral';
+
+  @override
+  String get docSent => 'Referral sent.';
+
+  @override
+  String docReferralRow(String to) {
+    return 'Referral to $to';
+  }
+
+  @override
+  String get docStatusPending => 'Pending';
+
+  @override
+  String get docStatusAccepted => 'Accepted';
+
+  @override
+  String get docStatusDeclined => 'Declined';
+
+  @override
+  String get docStatusCompleted => 'Completed';
+
+  @override
+  String docStatusMarked(String status) {
+    return 'Referral marked $status.';
+  }
+
+  @override
+  String docStatusOf(String id) {
+    return 'Status of referral $id';
+  }
+
+  @override
+  String get vacTitle => 'Vaccination history';
+
+  @override
+  String vacListHint(String patient) {
+    return 'All of $patient\'s doses, newest first';
+  }
+
+  @override
+  String get vacNone => 'No vaccinations recorded yet';
+
+  @override
+  String get vacRecordTitle => 'Record vaccination';
+
+  @override
+  String get vacCorrectTitle => 'Correct dose';
+
+  @override
+  String vacFor(String patient) {
+    return 'For $patient.';
+  }
+
+  @override
+  String get vacCorrectIntro => 'Corrections are kept in the audit log.';
+
+  @override
+  String get vacVaccine => 'Vaccine';
+
+  @override
+  String get vacVaccineHint => 'e.g. Hepatitis B';
+
+  @override
+  String get vacDoseNo => 'Dose no.';
+
+  @override
+  String get vacGivenOn => 'Given on';
+
+  @override
+  String get vacRoute => 'Route';
+
+  @override
+  String get vacSite => 'Site';
+
+  @override
+  String get vacSiteHint => 'e.g. Left deltoid';
+
+  @override
+  String get vacBatch => 'Batch no.';
+
+  @override
+  String get vacManufacturer => 'Manufacturer';
+
+  @override
+  String get vacNextDue => 'Next dose due';
+
+  @override
+  String get vacNotes => 'Notes';
+
+  @override
+  String get vacClear => 'Clear';
+
+  @override
+  String get vacSaveCorrection => 'Save correction';
+
+  @override
+  String get vacRecordDose => 'Record dose';
+
+  @override
+  String get vacCorrect => 'Correct';
+
+  @override
+  String vacDoseLine(String number, String date) {
+    return 'Dose $number · $date';
+  }
+
+  @override
+  String vacBatchLine(String batch) {
+    return 'Batch $batch';
+  }
+
+  @override
+  String vacNextLine(String date) {
+    return 'Next due $date';
+  }
+
+  @override
+  String get vacRouteIM => 'Intramuscular';
+
+  @override
+  String get vacRouteSC => 'Subcutaneous';
+
+  @override
+  String get vacRouteID => 'Intradermal';
+
+  @override
+  String get vacRouteOral => 'Oral';
+
+  @override
+  String get vacRouteNasal => 'Intranasal';
+
+  @override
+  String get vacNameRequired => 'Name the vaccine.';
+
+  @override
+  String get vacDoseInvalid => 'The dose number is at least 1.';
+
+  @override
+  String get vacNextAfter => 'The next dose must be due after this one.';
+
+  @override
+  String get vacRecorded => 'Dose recorded.';
+
+  @override
+  String get vacCorrected => 'Dose corrected.';
+
+  @override
+  String get vacDue => 'Due';
+
+  @override
+  String get vacOverdue => 'Overdue';
+
+  @override
+  String get soTitle => 'Service orders';
+
+  @override
+  String get soNone => 'No service orders for this visit';
+
+  @override
+  String get soAddTitle => 'Add service order';
+
+  @override
+  String get soEditTitle => 'Edit service order';
+
+  @override
+  String get soService => 'Service';
+
+  @override
+  String get soServiceHint => 'e.g. CBC blood test';
+
+  @override
+  String get soQuantity => 'Quantity';
+
+  @override
+  String get soRemarks => 'Remarks';
+
+  @override
+  String get soAdd => 'Add order';
+
+  @override
+  String soQtyLine(String quantity) {
+    return 'Qty $quantity';
+  }
+
+  @override
+  String get soNameRequired => 'Service name is required.';
+
+  @override
+  String get soQuantityInvalid => 'Quantity must be at least 1.';
+
+  @override
+  String get soAdded => 'Service order added.';
+
+  @override
+  String get soUpdated => 'Service order updated.';
+
+  @override
+  String get soDeleted => 'Service order deleted.';
+
+  @override
+  String get soRemoveTitle => 'Remove this service order?';
+
+  @override
+  String get soRemoveMessage =>
+      'This removes the record from the patient\'s visit.';
+
+  @override
+  String get soStatusPending => 'Pending';
+
+  @override
+  String get soStatusCompleted => 'Completed';
+
+  @override
+  String get soStatusCancelled => 'Cancelled';
+
+  @override
+  String get aiAcceptSection => 'Accept';
+
+  @override
+  String get aiRejectSection => 'Reject';
+
+  @override
+  String get aiSectionAccepted => 'Accepted';
+
+  @override
+  String get aiSectionRejected => 'Rejected';
+
+  @override
+  String get aiSectionEdited => 'Edited by Doctor';
+
+  @override
+  String get aiReviewHistory => 'Review History';
+
+  @override
+  String get aiNoReviews => 'No review actions recorded yet.';
+
+  @override
+  String aiReviewLine(String section, String doctor) {
+    return '$section · by $doctor';
+  }
+
+  @override
+  String aiReviewAiValue(String value) {
+    return 'AI value: $value';
+  }
+
+  @override
+  String aiReviewDoctorValue(String value) {
+    return 'Doctor value: $value';
+  }
+
+  @override
+  String get aiReviewRecorded => 'Review recorded';
+
+  @override
+  String get wardAssessTitle => 'Patient Assessment';
+
+  @override
+  String get wardAssessHint => 'Nursing assessments';
+
+  @override
+  String get wardAssessNew => 'New assessment';
+
+  @override
+  String get wardAssessNewTitle => 'New Patient Assessment';
+
+  @override
+  String get wardAssessField => 'Assessment and plan of care';
+
+  @override
+  String get wardAssessRequired => 'Enter the assessment.';
+
+  @override
+  String get wardAssessNone => 'No shift assessments yet';
+
+  @override
+  String get wardAssessSaved => 'Assessment saved.';
+
+  @override
+  String wardAssessNotSaved(String reason) {
+    return 'Assessment was not saved: $reason';
+  }
+
+  @override
+  String get wardStartDischarge => 'Start Discharge';
+
+  @override
+  String wardStartDischargeAsk(String patient) {
+    return 'Start discharge process for $patient?';
+  }
+
+  @override
+  String get wardDischargeStarted => 'Discharge started.';
+
+  @override
+  String wardDischargeNotStarted(String reason) {
+    return 'Discharge was not started: $reason';
+  }
+
+  @override
+  String rosterNursesIntro(String hospital) {
+    return 'The nurses of $hospital.';
+  }
+
+  @override
+  String rosterCompoundersIntro(String hospital) {
+    return 'The compounders of $hospital.';
+  }
+
+  @override
+  String get rosterSearchHint => 'Name, department or phone';
+
+  @override
+  String rosterOnDutyCount(String onDuty, String total) {
+    return 'On duty: $onDuty of $total';
+  }
+
+  @override
+  String get rosterNone => 'Nobody is listed yet';
+
+  @override
+  String get rosterNoMatch => 'Nobody matches this search';
+
+  @override
+  String get rosterAddNurse => 'Add Nurse';
+
+  @override
+  String rosterAddNurseTo(String hospital) {
+    return 'Add nurse to $hospital';
+  }
+
+  @override
+  String get rosterNurseName => 'Nurse Name';
+
+  @override
+  String get rosterDepartment => 'Department';
+
+  @override
+  String get rosterShift => 'Shift';
+
+  @override
+  String get rosterQualification => 'Qualification';
+
+  @override
+  String get rosterJoiningDate => 'Joining Date';
+
+  @override
+  String get rosterNameRequired => 'Enter the nurse\'s name.';
+
+  @override
+  String get rosterAdded => 'Nurse added.';
+
+  @override
+  String rosterNotAdded(String reason) {
+    return 'Could not add nurse: $reason';
+  }
+
+  @override
+  String get rosterOnDuty => 'On Duty';
+
+  @override
+  String get rosterOffDuty => 'Off Duty';
+
+  @override
+  String get rosterMorning => 'Morning';
+
+  @override
+  String get rosterEvening => 'Evening';
+
+  @override
+  String get rosterNight => 'Night';
+
+  @override
+  String labCriticalTitle(String count) {
+    return 'Critical results awaiting a doctor ($count)';
+  }
+
+  @override
+  String labCriticalLoadFailed(String reason) {
+    return 'Critical results could not be loaded: $reason';
+  }
+
+  @override
+  String labCriticalOrderedBy(String doctor) {
+    return 'Ordered by $doctor';
+  }
+
+  @override
+  String get labAcknowledge => 'Acknowledge';
+
+  @override
+  String get labAcknowledgeAsk => 'What was done about this critical value?';
+
+  @override
+  String get labAcknowledged => 'Critical value acknowledged.';
+
+  @override
+  String labNotAcknowledged(String reason) {
+    return 'Not acknowledged: $reason';
+  }
+
+  @override
+  String labRangesFailed(String reason) {
+    return 'Reference ranges could not be loaded, so values will not be flagged: $reason';
+  }
+
+  @override
+  String labParamLabel(String parameter, String unit) {
+    return '$parameter ($unit)';
+  }
+
+  @override
+  String labParamRange(String low, String high) {
+    return 'Range $low–$high; empty if not measured';
+  }
+
+  @override
+  String get labParamNotMeasured => 'Empty if not measured';
+
+  @override
+  String get labResultComment => 'Comment (optional)';
+
+  @override
+  String get labResultOneValue => 'Enter at least one value or a comment.';
+
+  @override
+  String imgIntro(String hospital) {
+    return 'Imaging orders, scans and reports at $hospital.';
+  }
+
+  @override
+  String get imgNew => 'New imaging order';
+
+  @override
+  String imgTabToPerform(String count) {
+    return 'To perform ($count)';
+  }
+
+  @override
+  String imgTabAwaiting(String count) {
+    return 'Awaiting report ($count)';
+  }
+
+  @override
+  String imgTabReported(String count) {
+    return 'Reported ($count)';
+  }
+
+  @override
+  String imgTabAll(String count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String get imgNothing => 'Nothing here';
+
+  @override
+  String get imgSchedule => 'Schedule';
+
+  @override
+  String get imgPerformed => 'Performed';
+
+  @override
+  String get imgReport => 'Report';
+
+  @override
+  String get imgImages => 'Images';
+
+  @override
+  String get imgCancel => 'Cancel';
+
+  @override
+  String get imgPlaceOrder => 'Place order';
+
+  @override
+  String get imgPatient => 'Patient';
+
+  @override
+  String get imgPatientSearch => 'Name, phone or UHID';
+
+  @override
+  String get imgFind => 'Find';
+
+  @override
+  String get imgChange => 'Change';
+
+  @override
+  String get imgVisit => 'Visit (optional)';
+
+  @override
+  String get imgNoVisit => 'No visit';
+
+  @override
+  String get imgModality => 'Modality';
+
+  @override
+  String get imgPriority => 'Priority';
+
+  @override
+  String get imgBodyPart => 'Body part / region';
+
+  @override
+  String get imgBodyPartHint => 'e.g. Chest PA';
+
+  @override
+  String get imgQuestion => 'Clinical question';
+
+  @override
+  String get imgOrderMissing =>
+      'Choose the patient and fill in the body part and the clinical question.';
+
+  @override
+  String get imgScheduleTitle => 'Schedule scan';
+
+  @override
+  String get imgDateTime => 'Date and time';
+
+  @override
+  String get imgPerformTitle => 'Mark scan performed';
+
+  @override
+  String get imgMarkPerformed => 'Mark performed';
+
+  @override
+  String get imgTechNotes => 'Technician notes';
+
+  @override
+  String get imgReportTitle => 'Report and sign';
+
+  @override
+  String get imgFindings => 'Findings';
+
+  @override
+  String get imgImpression => 'Impression';
+
+  @override
+  String get imgReportLocks =>
+      'Signing locks the report; it cannot be edited afterwards.';
+
+  @override
+  String get imgSignReport => 'Sign report';
+
+  @override
+  String get imgReportMissing => 'Write the findings and the impression.';
+
+  @override
+  String imgTechnicianSaid(String notes) {
+    return 'Technician: $notes';
+  }
+
+  @override
+  String get imgCancelTitle => 'Cancel imaging order?';
+
+  @override
+  String get imgCancelBody => 'The order stays on record as cancelled.';
+
+  @override
+  String get imgCancelOrder => 'Cancel order';
+
+  @override
+  String get imgImagesTitle => 'Study images';
+
+  @override
+  String get imgNoImages => 'No images attached';
+
+  @override
+  String get imgImagesWebOnly =>
+      'Images are attached and opened on the web for now.';
+
+  @override
+  String get imgOrdered => 'Imaging ordered.';
+
+  @override
+  String get imgScheduled => 'Scan scheduled.';
+
+  @override
+  String get imgPerformedDone => 'Scan performed; awaiting report.';
+
+  @override
+  String get imgSigned => 'Report signed.';
+
+  @override
+  String get imgCancelled => 'Order cancelled.';
+
+  @override
+  String get imgLoadFailed => 'Imaging could not be loaded';
+
+  @override
+  String get phRecordsTab => 'Returns & register';
+
+  @override
+  String get phReturnsTitle => 'Medicine returns';
+
+  @override
+  String get phReturnsHint =>
+      'Medicine handed back by a patient. Only sealed, unexpired stock goes back on the shelf.';
+
+  @override
+  String get phReturnsSearch => 'Search patient, medicine or SALE-number';
+
+  @override
+  String get phNoSales => 'No sales to show';
+
+  @override
+  String phSaleLine(String sold, String returned) {
+    return 'Sold $sold · Returned $returned';
+  }
+
+  @override
+  String phInsteadOf(String name) {
+    return 'Instead of $name';
+  }
+
+  @override
+  String get phReturn => 'Return';
+
+  @override
+  String get phReturnTitle => 'Return medicine';
+
+  @override
+  String phReturnUpTo(String medicine, String patient, String left) {
+    return '$medicine · $patient · up to $left';
+  }
+
+  @override
+  String get phReturnQty => 'Quantity returned';
+
+  @override
+  String get phReturnReason => 'Reason';
+
+  @override
+  String get phReturnReasonHint => 'e.g. Course stopped by doctor';
+
+  @override
+  String get phReturnRestock =>
+      'Sealed and fit to give again: put back in stock';
+
+  @override
+  String get phRecordReturn => 'Record return';
+
+  @override
+  String phReturnQtyRange(String left) {
+    return 'Enter a quantity from 1 to $left.';
+  }
+
+  @override
+  String get phReturnReasonRequired => 'Give the reason for the return.';
+
+  @override
+  String phReturnRefund(String amount) {
+    return 'Return recorded. Refund $amount.';
+  }
+
+  @override
+  String phReturnOffBill(String invoice) {
+    return 'Return recorded and taken off bill $invoice.';
+  }
+
+  @override
+  String phReturnBillRefund(String amount, String invoice) {
+    return 'Return recorded. $amount refunded on bill $invoice.';
+  }
+
+  @override
+  String get phH1Title => 'Schedule H1 register';
+
+  @override
+  String get phH1Hint =>
+      'Schedule H1, X and NDPS sales with prescriber, patient, batch and quantity. Keep for three years.';
+
+  @override
+  String phH1From(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String phH1To(String date) {
+    return 'To $date';
+  }
+
+  @override
+  String get phH1None => 'No scheduled sales in these dates';
+
+  @override
+  String phH1Medicine(String medicine, String schedule) {
+    return '$medicine ($schedule)';
+  }
+
+  @override
+  String phH1Line(String date, String patient, String prescriber) {
+    return '$date · $patient · $prescriber';
+  }
+
+  @override
+  String phH1Batch(String batch, String quantity, String sale) {
+    return 'Batch $batch · Qty $quantity · $sale';
+  }
+
+  @override
+  String get phTranscribe => 'Transcribe paper prescription';
+
+  @override
+  String get phTranscribeIntro =>
+      'Copy the signed paper exactly. Another pharmacist or an Admin must verify it before it is dispensed.';
+
+  @override
+  String get phTranscribeSave => 'Save for verification';
+
+  @override
+  String get phTpPatient => 'Patient';
+
+  @override
+  String get phTpFindHint => 'Name, phone or UHID (3+ characters)';
+
+  @override
+  String get phTpFind => 'Find';
+
+  @override
+  String get phTpChange => 'Change';
+
+  @override
+  String get phTpMinChars =>
+      'Type at least 3 characters of a name, phone or UHID.';
+
+  @override
+  String get phTpSignedBy => 'Signed by';
+
+  @override
+  String get phTpOutside => 'Outside doctor';
+
+  @override
+  String get phTpStaff => 'Doctor of this hospital';
+
+  @override
+  String get phTpDoctorName => 'Doctor\'s name';
+
+  @override
+  String get phTpRegistration => 'Registration number';
+
+  @override
+  String get phTpDoctor => 'Doctor';
+
+  @override
+  String get phTpChooseDoctor => 'Choose a doctor';
+
+  @override
+  String phTpPaperDate(String date) {
+    return 'Date on the paper: $date';
+  }
+
+  @override
+  String get phTpMedicines => 'Medicines';
+
+  @override
+  String get phTpMedicine => 'Medicine';
+
+  @override
+  String get phTpDose => 'Dose';
+
+  @override
+  String get phTpFrequency => 'Frequency';
+
+  @override
+  String get phTpDuration => 'Duration';
+
+  @override
+  String get phTpInstructions => 'Instructions';
+
+  @override
+  String get phTpQty => 'Qty';
+
+  @override
+  String get phTpAddMedicine => 'Add medicine';
+
+  @override
+  String get phTpRemove => 'Remove';
+
+  @override
+  String get phTpNeedPatient =>
+      'Choose the patient named on the paper prescription.';
+
+  @override
+  String get phTpNeedMedicine => 'Add at least one medicine.';
+
+  @override
+  String get phTpNeedPrescriber =>
+      'Name the doctor who signed it and their registration number.';
+
+  @override
+  String get phTpNeedDoctor => 'Choose the doctor who signed it.';
+
+  @override
+  String phTpNotSaved(String reason) {
+    return 'Not saved: $reason';
+  }
+
+  @override
+  String phPaperSigned(String doctor, String date, String by) {
+    return 'Paper prescription signed by $doctor, dated $date. Transcribed by $by.';
+  }
+
+  @override
+  String phPaperVerifiedBy(String name) {
+    return 'Verified by $name.';
+  }
+
+  @override
+  String get phPaperNotVerified =>
+      'Not verified yet: it cannot be dispensed until someone else checks it against the paper.';
+
+  @override
+  String get phVerifyPaper => 'Verify against the paper';
+
+  @override
+  String get phVerifyNotSelf =>
+      'Someone other than the person who transcribed it must verify it.';
+
+  @override
+  String phVerified(String rx) {
+    return '$rx verified; it can now be dispensed.';
+  }
+
+  @override
+  String invIntro(String hospital) {
+    return 'Stock levels for $hospital.';
+  }
+
+  @override
+  String get invTabStock => 'Stock';
+
+  @override
+  String invTabSuppliers(String count) {
+    return 'Suppliers ($count)';
+  }
+
+  @override
+  String get invItems => 'Items';
+
+  @override
+  String get invUnits => 'Units in stock';
+
+  @override
+  String get invLow => 'Low stock';
+
+  @override
+  String get invOut => 'Out of stock';
+
+  @override
+  String get invSearch => 'Search by item, category or supplier';
+
+  @override
+  String get invNone => 'No items match';
+
+  @override
+  String get invInStock => 'In Stock';
+
+  @override
+  String get invLowStock => 'Low Stock';
+
+  @override
+  String get invOutOfStock => 'Out of Stock';
+
+  @override
+  String invItemLine(String quantity, String unit, String reorder) {
+    return '$quantity $unit · reorder at $reorder';
+  }
+
+  @override
+  String get invUpdateStock => 'Update stock';
+
+  @override
+  String get invAddStock => 'Add stock';
+
+  @override
+  String get invRemoveStock => 'Remove stock';
+
+  @override
+  String get invQuantity => 'Quantity';
+
+  @override
+  String get invReason => 'Reason';
+
+  @override
+  String get invReasonHint => 'Manual stock update';
+
+  @override
+  String get invQtyPositive => 'Quantity must be greater than 0.';
+
+  @override
+  String invOnlyAvailable(String quantity, String unit) {
+    return 'Only $quantity $unit available.';
+  }
+
+  @override
+  String invUpdated(String name) {
+    return '$name stock updated successfully.';
+  }
+
+  @override
+  String get supAdd => 'Add supplier';
+
+  @override
+  String supEditTitle(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get supName => 'Supplier name';
+
+  @override
+  String get supContact => 'Contact person';
+
+  @override
+  String get supEmail => 'Email';
+
+  @override
+  String get supAddress => 'Address';
+
+  @override
+  String get supActiveHint =>
+      'Active (inactive suppliers are not offered for new purchase orders)';
+
+  @override
+  String get supNameRequired => 'Enter the supplier\'s name.';
+
+  @override
+  String get supAdded => 'Supplier added.';
+
+  @override
+  String get supUpdated => 'Supplier updated.';
+
+  @override
+  String get supNone => 'No suppliers yet';
+
+  @override
+  String get supNoneHint =>
+      'Add the companies you buy from, then raise purchase orders to them.';
+
+  @override
+  String get supActive => 'Active';
+
+  @override
+  String get supInactive => 'Inactive';
+
+  @override
+  String poTab(String count) {
+    return 'Purchase orders ($count)';
+  }
+
+  @override
+  String get poNew => 'New purchase order';
+
+  @override
+  String get poNone => 'No purchase orders yet';
+
+  @override
+  String get poNoneHint =>
+      'Raise an order to a supplier, then receive the goods here.';
+
+  @override
+  String get poAddSupplierFirst => 'Add a supplier first.';
+
+  @override
+  String get poReference => 'Order reference';
+
+  @override
+  String get poReferenceHint => 'e.g. PO-2026-014';
+
+  @override
+  String get poDate => 'Order date';
+
+  @override
+  String get poConsignment => 'Consignment';
+
+  @override
+  String get poConsignmentHint =>
+      'Consignment: the supplier is paid only for what is used';
+
+  @override
+  String poItem(String number) {
+    return 'Item $number';
+  }
+
+  @override
+  String get poSelectItem => 'Select item';
+
+  @override
+  String get poUnitCost => 'Unit cost (₹)';
+
+  @override
+  String get poAddItem => 'Add item';
+
+  @override
+  String poRemoveItem(String number) {
+    return 'Remove item $number';
+  }
+
+  @override
+  String get poRaise => 'Raise order';
+
+  @override
+  String get poNeedBasics =>
+      'Choose a supplier, enter a reference and add at least one item.';
+
+  @override
+  String get poNeedLineValues =>
+      'Every item needs a quantity above 0 and a unit cost.';
+
+  @override
+  String poRaised(String reference) {
+    return 'Purchase order $reference raised.';
+  }
+
+  @override
+  String poTotal(String amount) {
+    return 'Total $amount';
+  }
+
+  @override
+  String get poReceive => 'Receive';
+
+  @override
+  String poReceiveTitle(String reference) {
+    return 'Receive goods — $reference';
+  }
+
+  @override
+  String get poInvoiceNo => 'Supplier invoice / delivery note no.';
+
+  @override
+  String get poInvoiceHint =>
+      'Recording the same number twice is refused, so stock is never added twice.';
+
+  @override
+  String get poReceivedBy => 'Received by';
+
+  @override
+  String poStillToReceive(String count) {
+    return '$count still to receive';
+  }
+
+  @override
+  String get poQtyNow => 'Qty now';
+
+  @override
+  String get poRecord => 'Record receipt';
+
+  @override
+  String get poNeedInvoice =>
+      'Enter the supplier\'s invoice or delivery note number.';
+
+  @override
+  String get poNeedQty => 'Enter a quantity for at least one item.';
+
+  @override
+  String poOverReceive(String name, String remaining) {
+    return '$name: only $remaining still to receive.';
+  }
+
+  @override
+  String poReceived(String reference) {
+    return 'Goods received against $reference. Stock updated.';
+  }
+
+  @override
+  String get poCancelOrder => 'Cancel order';
+
+  @override
+  String poCancelTitle(String reference) {
+    return 'Cancel $reference';
+  }
+
+  @override
+  String poCancelled(String reference) {
+    return 'Purchase order $reference cancelled.';
+  }
+
+  @override
+  String get reqTab => 'Requisitions';
+
+  @override
+  String get reqIntro =>
+      'Requests for stock, approved by an administrator or manager before ordering.';
+
+  @override
+  String get reqNew => 'New requisition';
+
+  @override
+  String get reqRaise => 'Raise requisition';
+
+  @override
+  String get reqRaised => 'Requisition raised for approval.';
+
+  @override
+  String get reqStore => 'Store';
+
+  @override
+  String get reqStoreNone => 'Store (no department)';
+
+  @override
+  String get reqReasonHint => 'e.g. Monthly ward stock';
+
+  @override
+  String get reqNeedLine => 'Add at least one item with a quantity.';
+
+  @override
+  String get reqRemoveLine => 'Remove line';
+
+  @override
+  String get reqNone => 'No requisitions yet';
+
+  @override
+  String reqRequestedBy(String name) {
+    return 'Requested by $name';
+  }
+
+  @override
+  String get reqApprove => 'Approve';
+
+  @override
+  String get reqReject => 'Reject';
+
+  @override
+  String reqRejectTitle(String reference) {
+    return 'Reject $reference';
+  }
+
+  @override
+  String get reqApproved => 'Requisition approved.';
+
+  @override
+  String get reqRejected => 'Requisition rejected.';
+
+  @override
+  String get reqOrder => 'Order';
+
+  @override
+  String reqOrderTitle(String reference) {
+    return 'Order $reference';
+  }
+
+  @override
+  String get reqValidUntil => 'Valid until';
+
+  @override
+  String reqValidUntilValue(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get reqDirect => 'Order directly';
+
+  @override
+  String get reqQuote => 'Record a quotation';
+
+  @override
+  String get reqQuoteRef => 'Quotation reference';
+
+  @override
+  String reqLineCost(String name, String quantity) {
+    return '$name × $quantity: unit cost (₹)';
+  }
+
+  @override
+  String get reqPlaceOrder => 'Place purchase order';
+
+  @override
+  String get reqSaveQuote => 'Save quotation';
+
+  @override
+  String get reqOrdered => 'Purchase order placed.';
+
+  @override
+  String get reqQuoteAccepted => 'Quotation accepted; purchase order placed.';
+
+  @override
+  String get reqAccept => 'Accept';
+
+  @override
+  String get reqChoose => 'Choose…';
+
+  @override
+  String get mvTab => 'Issues & returns';
+
+  @override
+  String get mvIssueTitle => 'Issue to a department';
+
+  @override
+  String get mvIssue => 'Issue';
+
+  @override
+  String get mvNeedIssue =>
+      'Choose the department and item and enter a quantity.';
+
+  @override
+  String get mvIssued => 'Stock issued.';
+
+  @override
+  String get mvNoIssues => 'Nothing issued yet';
+
+  @override
+  String mvIssueLine(String quantity, String item, String department) {
+    return '$quantity $item → $department';
+  }
+
+  @override
+  String mvIssuedBy(String name) {
+    return 'Issued by $name';
+  }
+
+  @override
+  String get mvReceivedTitle => 'Received stock: return or settle';
+
+  @override
+  String get mvNoReceived => 'No received stock open for return';
+
+  @override
+  String mvOpen(String open, String received) {
+    return 'Open $open / $received';
+  }
+
+  @override
+  String get mvReturn => 'Return to supplier';
+
+  @override
+  String get mvRecordUse => 'Record use';
+
+  @override
+  String get mvSettleTitle => 'Record consignment use';
+
+  @override
+  String mvUpTo(String left) {
+    return 'up to $left';
+  }
+
+  @override
+  String mvEach(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String get mvReasonHint => 'e.g. Damaged packs';
+
+  @override
+  String get mvBillRef => 'Supplier bill reference';
+
+  @override
+  String mvNeedQty(String left) {
+    return 'Enter a quantity from 1 to $left.';
+  }
+
+  @override
+  String get mvNeedReason => 'Enter the reason for the return.';
+
+  @override
+  String get mvReturned => 'Returned to the supplier.';
+
+  @override
+  String get mvSettled => 'Consignment use recorded.';
+
+  @override
+  String get mvItem => 'Item';
+
+  @override
+  String get itemAddTitle => 'Add inventory item';
+
+  @override
+  String itemEditTitle(String name) {
+    return 'Edit $name';
+  }
+
+  @override
+  String get itemName => 'Item name';
+
+  @override
+  String get itemSalt => 'Salt (generic name)';
+
+  @override
+  String get itemSaltHint =>
+      'e.g. ibuprofen, or paracetamol, caffeine for a combination. Used by the prescription safety check.';
+
+  @override
+  String get itemSelectCategory => 'Select category';
+
+  @override
+  String get catMedicalSupplies => 'Medical Supplies';
+
+  @override
+  String get catSurgical => 'Surgical';
+
+  @override
+  String get catEquipment => 'Equipment';
+
+  @override
+  String get catGeneral => 'General';
+
+  @override
+  String get itemQtyInStock => 'Quantity in stock';
+
+  @override
+  String get itemUnit => 'Unit';
+
+  @override
+  String get itemUnitHint => 'e.g. Tablet, Box, Bottle, Piece';
+
+  @override
+  String get itemReorderHint => 'Flagged as low stock at or below this';
+
+  @override
+  String get itemUsualSupplier => 'Usual supplier';
+
+  @override
+  String get itemExpiryMonth => 'Expiry (month)';
+
+  @override
+  String get itemLedgerNote =>
+      'Use “Adjust” on the list to add or remove stock with a reason, or receive a purchase order; both keep the stock ledger.';
+
+  @override
+  String get itemNeedName => 'Enter the item name.';
+
+  @override
+  String get itemNeedCategory => 'Choose a category.';
+
+  @override
+  String get itemNeedQty => 'Enter the quantity in stock.';
+
+  @override
+  String get itemDeleteConfirm =>
+      'Are you sure you want to delete this medicine?';
+
+  @override
+  String get itemViewTitle => 'Inventory item';
+
+  @override
+  String get itemId => 'Item ID';
+
+  @override
+  String get itemView => 'View';
+
+  @override
+  String get invHistoryTitle => 'Stock history';
+
+  @override
+  String get invHistoryNone => 'No stock movements recorded yet';
+
+  @override
+  String get invHistoryUnknown => 'Unknown item';
+
+  @override
+  String get invAllCategories => 'All Categories';
+
+  @override
+  String get invAllStock => 'All Stock';
+
+  @override
+  String invShown(String shown, String total) {
+    return '$shown of $total items';
+  }
+
+  @override
+  String get invNoItems => 'No inventory items yet';
+
+  @override
+  String get advTitle => 'Advance payments';
+
+  @override
+  String get advIntro =>
+      'Deposits held for patients, adjusted against their bills.';
+
+  @override
+  String get advReceive => 'Receive advance';
+
+  @override
+  String get advNone => 'No advance payments yet';
+
+  @override
+  String advBalance(String amount) {
+    return 'Balance $amount';
+  }
+
+  @override
+  String get advAdjust => 'Adjust against bill';
+
+  @override
+  String get advRefund => 'Refund';
+
+  @override
+  String get advAdjustTitle => 'Adjust advance against a bill';
+
+  @override
+  String get advRefundTitle => 'Refund advance';
+
+  @override
+  String advAccountLine(String name, String amount) {
+    return '$name · Advance balance: $amount';
+  }
+
+  @override
+  String get advBill => 'Bill';
+
+  @override
+  String advDueOnBill(String due) {
+    return 'Due on this bill: $due';
+  }
+
+  @override
+  String get advNoBills => 'No unpaid bills for this patient';
+
+  @override
+  String advBillOption(String number, String amount) {
+    return '$number · due $amount';
+  }
+
+  @override
+  String get advAmount => 'Amount (₹)';
+
+  @override
+  String get advPaidBackBy => 'Paid back by';
+
+  @override
+  String get advReceivedBy => 'Received by';
+
+  @override
+  String get advReference => 'Reference (optional)';
+
+  @override
+  String get advReferenceHint => 'UPI or cheque reference';
+
+  @override
+  String get advReasonHint => 'e.g. Discharged, unused advance';
+
+  @override
+  String get advNeedAmount => 'Enter an amount greater than zero.';
+
+  @override
+  String get advNeedPatient => 'Choose the patient.';
+
+  @override
+  String get advNeedBill => 'Choose the bill.';
+
+  @override
+  String get advNeedReason => 'Enter the reason for the refund.';
+
+  @override
+  String get advReceived => 'Advance received.';
+
+  @override
+  String get advAdjusted => 'Advance adjusted against the bill.';
+
+  @override
+  String get advRefunded => 'Advance refunded.';
+
+  @override
+  String get advKindDeposit => 'Deposit';
+
+  @override
+  String get advKindApplied => 'Applied to bill';
+
+  @override
+  String get advKindReturned => 'Returned from bill';
+
+  @override
+  String get advKindRefund => 'Refunded to patient';
+
+  @override
+  String unbTitle(String count) {
+    return 'Unbilled work ($count)';
+  }
+
+  @override
+  String get unbIntro =>
+      'Consultations and laboratory tests that could not be billed because they had no price, and charges from cancelled bills.';
+
+  @override
+  String get unbSince => 'Since (at most 90 days back)';
+
+  @override
+  String unbBillPriced(String count) {
+    return 'Bill priced work ($count)';
+  }
+
+  @override
+  String get unbConsultation => 'Consultation';
+
+  @override
+  String get unbImaging => 'Imaging study';
+
+  @override
+  String get unbLab => 'Laboratory test';
+
+  @override
+  String unbOnCancelled(String invoice, String reason) {
+    return 'On cancelled bill $invoice: $reason';
+  }
+
+  @override
+  String get unbNoReason => 'no reason recorded';
+
+  @override
+  String get unbPriced => 'Priced';
+
+  @override
+  String get unbNeedsPrice => 'Add a price first';
+
+  @override
+  String get unbBill => 'Bill';
+
+  @override
+  String get unbBillAgainTitle => 'Bill this again?';
+
+  @override
+  String unbBillAgainMsg(String invoice, String reason) {
+    return 'It was on bill $invoice, cancelled because: $reason';
+  }
+
+  @override
+  String get unbBillIt => 'Bill it';
+
+  @override
+  String unbBillAllTitle(String count) {
+    return 'Bill $count services?';
+  }
+
+  @override
+  String get unbBillAllMsg =>
+      'Each goes on the patient\'s open bill at today\'s price. Services without a price stay on this list.';
+
+  @override
+  String get unbBillThem => 'Bill them';
+
+  @override
+  String unbBilled(String count) {
+    return '$count services billed.';
+  }
+
+  @override
+  String get plTitle => 'Price list';
+
+  @override
+  String get plIntro =>
+      'Prices in force today. Consultations, laboratory tests and bed days are charged from here automatically.';
+
+  @override
+  String get plShow => 'Show';
+
+  @override
+  String get plHide => 'Hide';
+
+  @override
+  String get plNone =>
+      'No prices yet. Until a service has a price, its work is recorded as unbilled.';
+
+  @override
+  String get plForAll => 'All';
+
+  @override
+  String plRowLine(String category, String who, String tax, String from) {
+    return '$category · $who · GST $tax% · from $from';
+  }
+
+  @override
+  String get plRetire => 'Retire';
+
+  @override
+  String plRetireTitle(String name) {
+    return 'Stop charging $name?';
+  }
+
+  @override
+  String get plRetireMsg =>
+      'Its last day is today. Bills already made keep this price.';
+
+  @override
+  String get plRetirePrice => 'Retire price';
+
+  @override
+  String get plRetired => 'Price retired.';
+
+  @override
+  String get plAdd => 'Add a price';
+
+  @override
+  String get plCode => 'Code';
+
+  @override
+  String get plName => 'Name';
+
+  @override
+  String get plNameHint => 'OPD consultation';
+
+  @override
+  String get plAppliesTo => 'Applies to';
+
+  @override
+  String get plOptional => 'Optional';
+
+  @override
+  String get plHintConsultation =>
+      'Visit type, e.g. OPD; empty for every visit';
+
+  @override
+  String get plHintLaboratory =>
+      'Test name exactly as ordered, e.g. Lipid Profile';
+
+  @override
+  String get plHintImaging =>
+      'Modality and body part, e.g. X-ray Chest PA; or the modality alone, e.g. X-ray';
+
+  @override
+  String get plHintBed => 'Bed type, e.g. ICU; empty for every bed';
+
+  @override
+  String get plPrice => 'Price (₹)';
+
+  @override
+  String get plGst => 'GST %';
+
+  @override
+  String get plAddPrice => 'Add price';
+
+  @override
+  String get plNeed => 'Give a code, a name and a price above ₹0.';
+
+  @override
+  String get plGstInvalid => 'GST must be between 0 and 100.';
+
+  @override
+  String get plAdded => 'Price added.';
+
+  @override
+  String get plCatConsultation => 'Consultation';
+
+  @override
+  String get plCatLaboratory => 'Laboratory investigation';
+
+  @override
+  String get plCatImaging => 'Imaging / radiology';
+
+  @override
+  String get plCatBed => 'Bed charge per day';
+
+  @override
+  String get plCatInpatient => 'Inpatient service';
+
+  @override
+  String get plCatProcedure => 'Procedure';
+
+  @override
+  String get plCatOther => 'Other service';
+
+  @override
+  String get psTitle => 'Services from the price list';
+
+  @override
+  String get psService => 'Service';
+
+  @override
+  String get psAdd => 'Add service';
+
+  @override
+  String get psNone => 'No other services are on the price list yet.';
+
+  @override
+  String psEach(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String psGst(String rate) {
+    return '+ GST $rate%';
+  }
+
+  @override
+  String get psNeedLine => 'Add a line or a service from the price list.';
+
+  @override
+  String bbIntro(String hospital) {
+    return 'Stock and requests at $hospital.';
+  }
+
+  @override
+  String get bbNewRequest => 'New request';
+
+  @override
+  String get bbStockTitle => 'Stock by blood group';
+
+  @override
+  String get bbStockIntro =>
+      'All components, in units. Groups with stock expiring within 7 days are flagged.';
+
+  @override
+  String get bbExpiringSoon => 'Expiring soon';
+
+  @override
+  String get bbNoneInStock => 'None in stock';
+
+  @override
+  String get bbUnits => 'units';
+
+  @override
+  String get bbRequests => 'Requests';
+
+  @override
+  String bbOpenCount(String count) {
+    return '$count open';
+  }
+
+  @override
+  String get bbNoRequests => 'No blood requests yet';
+
+  @override
+  String bbRequestLine(String group, String component, String units) {
+    return '$group · $component · $units units';
+  }
+
+  @override
+  String get bbApprove => 'Approve';
+
+  @override
+  String get bbReject => 'Reject';
+
+  @override
+  String get bbIssue => 'Issue';
+
+  @override
+  String get bbEditRequest => 'Edit request';
+
+  @override
+  String get bbDeleteRequest => 'Delete request';
+
+  @override
+  String get bbLots => 'Inventory lots';
+
+  @override
+  String get bbNoLots => 'No inventory recorded';
+
+  @override
+  String get bbExpired => ' (expired)';
+
+  @override
+  String bbLotLine(String group, String component, String units, String date) {
+    return '$group · $component · $units units · expires $date';
+  }
+
+  @override
+  String get bbNewTitle => 'New blood request';
+
+  @override
+  String get bbEditTitle => 'Edit blood request';
+
+  @override
+  String get bbCreate => 'Create request';
+
+  @override
+  String get bbBloodGroup => 'Blood group';
+
+  @override
+  String get bbComponent => 'Component';
+
+  @override
+  String get bbUnitsLabel => 'Units';
+
+  @override
+  String get bbCompWhole => 'Whole Blood';
+
+  @override
+  String get bbCompPrbc => 'Packed Red Cells';
+
+  @override
+  String get bbCompPlatelets => 'Platelets';
+
+  @override
+  String get bbCompFfp => 'Fresh Frozen Plasma';
+
+  @override
+  String get bbCompCryo => 'Cryoprecipitate';
+
+  @override
+  String get bbNeedFields =>
+      'Choose the patient and blood group and enter at least 1 unit.';
+
+  @override
+  String get bbDeleteTitle => 'Delete blood request?';
+
+  @override
+  String bbDeleteMsg(String patient) {
+    return 'Delete the request for $patient? This cannot be undone.';
+  }
+
+  @override
+  String get bbApproveTitle => 'Approve request?';
+
+  @override
+  String bbApproveMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  ) {
+    return 'Approve $units unit(s) of $bloodGroup $component for $patient? Stock is checked but not yet deducted.';
+  }
+
+  @override
+  String get bbIssueTitle => 'Issue blood?';
+
+  @override
+  String bbIssueMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  ) {
+    return 'Issue $units unit(s) of $bloodGroup $component to $patient? This deducts the units from stock.';
+  }
+
+  @override
+  String get bbRejectTitle => 'Reject request?';
+
+  @override
+  String bbRejectMsg(String patient) {
+    return 'Reject the request for $patient?';
+  }
+
+  @override
+  String get bbApproved => 'Request approved';
+
+  @override
+  String get bbIssued => 'Blood issued and stock updated';
+
+  @override
+  String get bbRejected => 'Request rejected';
+
+  @override
+  String get bbCreated => 'Blood request created';
+
+  @override
+  String get bbUpdated => 'Blood request updated';
+
+  @override
+  String get bbDeleted => 'Blood request deleted';
+
+  @override
+  String get svTitle => 'Hospital services';
+
+  @override
+  String get svTabOt => 'Operation theatre';
+
+  @override
+  String get svTabAmbulance => 'Ambulance';
+
+  @override
+  String get svTabMortuary => 'Mortuary';
+
+  @override
+  String get svTabCssd => 'CSSD';
+
+  @override
+  String get svTabLaundry => 'Laundry';
+
+  @override
+  String get svTabLeave => 'Leave';
+
+  @override
+  String get svTabFeedback => 'Feedback';
+
+  @override
+  String get svTabTemplates => 'Templates';
+
+  @override
+  String get svOtIntro =>
+      'Theatre schedule. A theatre cannot be booked twice for the same time.';
+
+  @override
+  String get svTheatresIntro =>
+      'Theatres and procedure rooms of this hospital.';
+
+  @override
+  String get svTripsIntro =>
+      'Calls for an ambulance. One ambulance goes on one trip at a time.';
+
+  @override
+  String get svAmbulancesIntro => 'The hospital\'s ambulances.';
+
+  @override
+  String get svMortuaryIntro =>
+      'Bodies in the hospital\'s custody. Release needs a doctor or manager and, in a police case, the clearance reference.';
+
+  @override
+  String get svCyclesIntro =>
+      'Sterilization cycles. Only sterile, unexpired sets with a passed indicator are issued.';
+
+  @override
+  String get svSetsIntro => 'Instrument sets.';
+
+  @override
+  String get svLaundryIntro => 'Linen sent to the laundry and what came back.';
+
+  @override
+  String get svLeaveIntro =>
+      'Your leave requests. Administrators and managers see everyone\'s and decide.';
+
+  @override
+  String get svFeedbackIntro =>
+      'Patients\' feedback, answered by an administrator or manager.';
+
+  @override
+  String get svBookTheatre => 'Book theatre';
+
+  @override
+  String get svAddTheatre => 'Add theatre';
+
+  @override
+  String get svNewCall => 'New call';
+
+  @override
+  String get svAddAmbulance => 'Add ambulance';
+
+  @override
+  String get svReceiveBody => 'Receive body';
+
+  @override
+  String get svRecordCycle => 'Record cycle';
+
+  @override
+  String get svAddSet => 'Add set';
+
+  @override
+  String get svSendLinen => 'Send linen';
+
+  @override
+  String get svApplyLeave => 'Apply for leave';
+
+  @override
+  String get svRecordFeedback => 'Record feedback';
+
+  @override
+  String get svNewTemplate => 'New template';
+
+  @override
+  String get svStarts => 'Starts';
+
+  @override
+  String get svEnds => 'Ends';
+
+  @override
+  String get svTheatre => 'Theatre';
+
+  @override
+  String get svPatient => 'Patient';
+
+  @override
+  String get svProcedure => 'Procedure';
+
+  @override
+  String get svSurgeon => 'Surgeon';
+
+  @override
+  String get svAnaesthesia => 'Anaesthesia';
+
+  @override
+  String get svNotes => 'Notes';
+
+  @override
+  String get svInUse => 'In use';
+
+  @override
+  String get svName => 'Name';
+
+  @override
+  String get svCalled => 'Called';
+
+  @override
+  String get svCaller => 'Caller';
+
+  @override
+  String get svCallerName => 'Caller name';
+
+  @override
+  String get svCallerPhone => 'Caller phone';
+
+  @override
+  String get svPickup => 'Pickup';
+
+  @override
+  String get svPickupAddress => 'Pickup address';
+
+  @override
+  String get svDestination => 'Destination';
+
+  @override
+  String get svCrew => 'Crew';
+
+  @override
+  String get svVehicle => 'Vehicle';
+
+  @override
+  String get svVehicleNumber => 'Vehicle number';
+
+  @override
+  String get svType => 'Type';
+
+  @override
+  String get svDeceasedName => 'Name of the deceased';
+
+  @override
+  String get svTimeOfDeath => 'Time of death';
+
+  @override
+  String get svStorageUnit => 'Storage unit';
+
+  @override
+  String get svUnit => 'Unit';
+
+  @override
+  String get svCause => 'Cause as certified';
+
+  @override
+  String get svMedicoLegal => 'Medico-legal (police) case';
+
+  @override
+  String get svPoliceCase => 'Police case';
+
+  @override
+  String get svPoliceReference => 'Police reference';
+
+  @override
+  String get svReleasedTo => 'Released to';
+
+  @override
+  String get svRelation => 'Relation';
+
+  @override
+  String get svIdLast4 => 'ID last 4 digits';
+
+  @override
+  String get svPoliceClearance => 'Police clearance reference';
+
+  @override
+  String get svSet => 'Set';
+
+  @override
+  String get svMethod => 'Method';
+
+  @override
+  String get svLoad => 'Load';
+
+  @override
+  String get svLoadNumber => 'Load number';
+
+  @override
+  String get svSterilizedAt => 'Sterilized at';
+
+  @override
+  String get svSterileUntil => 'Sterile until';
+
+  @override
+  String get svIndicatorPassed => 'Indicator passed';
+
+  @override
+  String get svIssuedTo => 'Issued to';
+
+  @override
+  String get svIssueTo => 'Issue to';
+
+  @override
+  String get svCode => 'Code';
+
+  @override
+  String get svSent => 'Sent';
+
+  @override
+  String get svDepartment => 'Department';
+
+  @override
+  String get svItem => 'Item';
+
+  @override
+  String get svItemHint => 'e.g. Bedsheets';
+
+  @override
+  String get svQuantity => 'Quantity';
+
+  @override
+  String get svReturned => 'Returned';
+
+  @override
+  String get svShort => 'Short';
+
+  @override
+  String get svQuantityBack => 'Quantity back';
+
+  @override
+  String get svNote => 'Note';
+
+  @override
+  String get svStaff => 'Staff';
+
+  @override
+  String get svFrom => 'From';
+
+  @override
+  String get svTo => 'To';
+
+  @override
+  String get svReason => 'Reason';
+
+  @override
+  String get svWhen => 'When';
+
+  @override
+  String get svRating => 'Rating';
+
+  @override
+  String get svRatingField => 'Rating (1–5)';
+
+  @override
+  String get svAbout => 'About';
+
+  @override
+  String get svComments => 'Comments';
+
+  @override
+  String get svResponse => 'Response';
+
+  @override
+  String get svResponseField => 'Response or action taken';
+
+  @override
+  String get svCloseIt => 'Close it';
+
+  @override
+  String get svKind => 'Kind';
+
+  @override
+  String get svText => 'Text';
+
+  @override
+  String get svStart => 'Start';
+
+  @override
+  String get svComplete => 'Complete';
+
+  @override
+  String get svCancel => 'Cancel';
+
+  @override
+  String get svDispatch => 'Dispatch';
+
+  @override
+  String get svRelease => 'Release';
+
+  @override
+  String get svIssue => 'Issue';
+
+  @override
+  String get svReceivedBack => 'Received back';
+
+  @override
+  String get svApprove => 'Approve';
+
+  @override
+  String get svReject => 'Reject';
+
+  @override
+  String get svRespond => 'Respond';
+
+  @override
+  String get svOptGeneral => 'General';
+
+  @override
+  String get svOptSpinal => 'Spinal';
+
+  @override
+  String get svOptRegional => 'Regional';
+
+  @override
+  String get svOptLocal => 'Local';
+
+  @override
+  String get svOptSedation => 'Sedation';
+
+  @override
+  String get svOptAutoclave => 'Autoclave';
+
+  @override
+  String get svOptPlasma => 'Plasma';
+
+  @override
+  String get svOptCasual => 'Casual';
+
+  @override
+  String get svOptSick => 'Sick';
+
+  @override
+  String get svOptEarned => 'Earned';
+
+  @override
+  String get svOptOther => 'Other';
+
+  @override
+  String get svOptCare => 'Care';
+
+  @override
+  String get svOptCleanliness => 'Cleanliness';
+
+  @override
+  String get svOptWaiting => 'Waiting time';
+
+  @override
+  String get svOptStaff => 'Staff behaviour';
+
+  @override
+  String get svOptBilling => 'Billing';
+
+  @override
+  String get svOptClinicalNote => 'Clinical note';
+
+  @override
+  String get svOptDischarge => 'Discharge advice';
+
+  @override
+  String get svOptLetter => 'Letter';
+
+  @override
+  String get svOptMessage => 'Message';
+
+  @override
+  String get svYes => 'Yes';
+
+  @override
+  String get svNo => 'No';
+
+  @override
+  String get svNothing => 'Nothing recorded yet';
+
+  @override
+  String get svNotForRole => 'Not available for your role.';
+
+  @override
+  String get svSaved => 'Saved.';
+
+  @override
+  String svIntro(String hospital) {
+    return 'Theatre, ambulance, mortuary, CSSD, laundry, leave, feedback and templates at $hospital.';
+  }
+
+  @override
+  String svTemplatesIntro(String token) {
+    return 'Reusable text: notes, discharge advice, letters and messages. $token are filled in when used.';
+  }
+
+  @override
+  String svNeedField(String field) {
+    return 'Fill in $field.';
+  }
+
+  @override
+  String rpIntro(String hospital) {
+    return 'Operational and financial figures for $hospital, counted on the server.';
+  }
+
+  @override
+  String get rpToday => 'Today';
+
+  @override
+  String get rpWeek => 'This Week';
+
+  @override
+  String get rpMonth => 'This Month';
+
+  @override
+  String get rpYear => 'This Year';
+
+  @override
+  String get rpLoading => 'Loading report figures…';
+
+  @override
+  String get rpPartial => 'Some report data could not be loaded.';
+
+  @override
+  String get rpOverview => 'Overview';
+
+  @override
+  String get rpPatients => 'Patients';
+
+  @override
+  String get rpPatientsSub => 'Registered patients';
+
+  @override
+  String get rpDoctors => 'Doctors';
+
+  @override
+  String get rpDoctorsSub => 'Active doctors';
+
+  @override
+  String get rpAppointments => 'Appointments';
+
+  @override
+  String rpInPeriod(String period) {
+    return 'In $period';
+  }
+
+  @override
+  String get rpPrescriptions => 'Prescriptions';
+
+  @override
+  String get rpPrescriptionsSub => 'Doctor prescriptions';
+
+  @override
+  String get rpFinancial => 'Financial Report';
+
+  @override
+  String get rpTotalRevenue => 'Total Revenue';
+
+  @override
+  String get rpTotalRevenueSub => 'Overall revenue';
+
+  @override
+  String get rpPharmacy => 'Pharmacy';
+
+  @override
+  String get rpPharmacySub => 'Medicine sales';
+
+  @override
+  String get rpLaboratory => 'Laboratory';
+
+  @override
+  String get rpLaboratorySub => 'Laboratory revenue';
+
+  @override
+  String get rpNotTracked => 'Not tracked';
+
+  @override
+  String get rpRestricted => 'Restricted';
+
+  @override
+  String get rpBills => 'Bills';
+
+  @override
+  String rpBillsSub(String paid, String pending) {
+    return '$paid paid • $pending pending';
+  }
+
+  @override
+  String get rpAppointmentReport => 'Appointment Report';
+
+  @override
+  String get rpAppointmentIntro => 'Current appointment status.';
+
+  @override
+  String get rpCompleted => 'Completed';
+
+  @override
+  String get rpWaiting => 'Waiting';
+
+  @override
+  String get rpConfirmed => 'Confirmed';
+
+  @override
+  String get rpBedReport => 'Bed Report';
+
+  @override
+  String get rpBedIntro => 'Current hospital bed occupancy.';
+
+  @override
+  String get rpTotal => 'Total';
+
+  @override
+  String get rpAvailable => 'Available';
+
+  @override
+  String get rpOccupied => 'Occupied';
+
+  @override
+  String rpOccupancy(String percent) {
+    return 'Occupancy $percent%';
+  }
+
+  @override
+  String get rpDoctorDepartments => 'Doctor Departments';
+
+  @override
+  String get rpDoctorDepartmentsIntro => 'Doctors working in this hospital.';
+
+  @override
+  String get rpLabReport => 'Laboratory Report';
+
+  @override
+  String get rpLabIntro => 'Laboratory activity for this hospital.';
+
+  @override
+  String rpLabLine(String id, String patient) {
+    return 'LAB-$id · $patient';
+  }
+
+  @override
+  String get rpActivity => 'Recent Hospital Activity';
+
+  @override
+  String rpActivityFor(String hospital) {
+    return 'Latest activities for $hospital.';
+  }
+
+  @override
+  String get rpPeriod => 'Report Period';
+
+  @override
+  String get rpIsolated => 'Hospital data is isolated using hospital ID.';
+
+  @override
+  String get rpNone => 'Nothing to show';
+
+  @override
+  String get ercAddOrder => 'Add order';
+
+  @override
+  String get ercOrderType => 'Order type';
+
+  @override
+  String get ercOrderLab => 'Lab investigation';
+
+  @override
+  String get ercOrderImaging => 'Imaging';
+
+  @override
+  String get ercOrderMedication => 'Medication';
+
+  @override
+  String get ercOrderProcedure => 'Procedure';
+
+  @override
+  String get ercOrderConsult => 'Specialist consultation';
+
+  @override
+  String get ercDescription => 'Description';
+
+  @override
+  String get ercOrderedBy => 'Ordered by';
+
+  @override
+  String get ercNotSpecified => 'Not specified';
+
+  @override
+  String get ercOrderAdded => 'Order added';
+
+  @override
+  String get ercPrescribe => 'Prescribe medicine';
+
+  @override
+  String get ercMedicine => 'Medicine';
+
+  @override
+  String get ercDose => 'Dose';
+
+  @override
+  String get ercRoute => 'Route';
+
+  @override
+  String get ercFrequency => 'Frequency';
+
+  @override
+  String get ercFrequencyHint => 'e.g. Q8H, BID';
+
+  @override
+  String get ercDuration => 'Duration';
+
+  @override
+  String get ercDurationHint => 'e.g. 5 days';
+
+  @override
+  String get ercPrescribedBy => 'Prescribed by';
+
+  @override
+  String get ercPrescribeAction => 'Prescribe';
+
+  @override
+  String get ercMedPrescribed => 'Medication prescribed';
+
+  @override
+  String get ercNeedOrder => 'Enter the order description.';
+
+  @override
+  String get ercNeedMed => 'Enter the medicine, dose and frequency.';
+
+  @override
+  String get ercGive => 'Received and given';
+
+  @override
+  String ercGivenNotice(String name) {
+    return '$name marked as received and given.';
+  }
+
+  @override
+  String get ercChargeSlip => 'ER charge slip';
+
+  @override
+  String get ercNothingCharged => 'Nothing charged yet';
+
+  @override
+  String get ercPricesNote =>
+      'Prices are applied when the bill is made in Billing.';
+
+  @override
+  String get ercOrderButton => 'Order';
+
+  @override
+  String get ipdReleaseBed => 'Release bed';
+
+  @override
+  String get ipdReleaseTitle => 'Release bed?';
+
+  @override
+  String ipdReleaseMsg(String bed, String patient) {
+    return 'Release $bed held by $patient?';
+  }
+
+  @override
+  String get ipdBedReleasedNotice => 'Bed released';
+
+  @override
+  String get consultationIntroHospital =>
+      'Visits at this hospital. Open one to see its vitals, notes, diagnoses, prescriptions and orders.';
+
+  @override
+  String get visitSearchHint => 'Patient or visit #';
+
+  @override
+  String visitsAtHospital(String count) {
+    return '$count at this hospital';
+  }
+
+  @override
+  String get noVisitMatches => 'No visit matches';
+
+  @override
+  String get prescriptionsIntroHospital =>
+      'Prescriptions at this hospital. Doctors write them in a consultation.';
+
+  @override
+  String get csTitle => 'Consent and sharing';
+
+  @override
+  String get csIntro =>
+      'Review and sign consent forms, and control who can see your records.';
+
+  @override
+  String get csLoadFailed => 'Could not load your consent information.';
+
+  @override
+  String get csNoForms => 'No consent forms available';
+
+  @override
+  String get csNoFormsHint =>
+      'You don\'t have any pending consent forms at the moment.';
+
+  @override
+  String csVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get csRequired => 'Required';
+
+  @override
+  String csSignedOn(String date) {
+    return 'Signed on $date';
+  }
+
+  @override
+  String get csNotSigned => 'Not Signed';
+
+  @override
+  String get csReviewSign => 'Review & Sign';
+
+  @override
+  String get csWithdraw => 'Withdraw';
+
+  @override
+  String csSignedBy(String who) {
+    return 'Signed by $who';
+  }
+
+  @override
+  String get csSignedByPatient => 'Patient';
+
+  @override
+  String csSignedByProxy(String relationship) {
+    return 'proxy ($relationship)';
+  }
+
+  @override
+  String csSignTitle(String name) {
+    return 'Sign Consent Form: $name';
+  }
+
+  @override
+  String csWithdrawLater(String version) {
+    return 'Version $version. You can withdraw this consent later on this page.';
+  }
+
+  @override
+  String get csSignatureLabel =>
+      'Type your full name to provide your electronic signature';
+
+  @override
+  String get csSignaturePlaceholder => 'Enter your full name';
+
+  @override
+  String get csAgree =>
+      'I have read and understood this consent form and agree to its terms.';
+
+  @override
+  String get csSignDocument => 'Sign Document';
+
+  @override
+  String csSignedNotice(String name) {
+    return 'Signed: $name';
+  }
+
+  @override
+  String csWithdrawAsk(String name) {
+    return 'Withdraw your consent for \"$name\"?';
+  }
+
+  @override
+  String csWithdrawn(String name) {
+    return 'Consent withdrawn: $name';
+  }
+
+  @override
+  String get csShareTitle => 'Share My Records';
+
+  @override
+  String get csShareIntro =>
+      'Let another hospital see selected records from this hospital until a date you choose. Every time they open your records it is logged here.';
+
+  @override
+  String get csShareWith => 'Share with hospital';
+
+  @override
+  String get csSelectHospital => 'Select a hospital';
+
+  @override
+  String csAccessEnds(String date) {
+    return 'Access ends on $date';
+  }
+
+  @override
+  String get csRecordsToShare => 'Records to share';
+
+  @override
+  String get csScopeVisits => 'Visit history';
+
+  @override
+  String get csScopeDiagnoses => 'Diagnoses';
+
+  @override
+  String get csScopePrescriptions => 'Prescriptions';
+
+  @override
+  String get csScopeLabResults => 'Released lab results';
+
+  @override
+  String get csScopeDischarge => 'Discharge summaries';
+
+  @override
+  String get csScopeAllergies => 'Allergies';
+
+  @override
+  String get csReason => 'Reason';
+
+  @override
+  String get csReasonPlaceholder => 'e.g. Second opinion with cardiologist';
+
+  @override
+  String get csShareRecords => 'Share Records';
+
+  @override
+  String get csShareMissing =>
+      'Choose a hospital, at least one record type, and the reason for sharing.';
+
+  @override
+  String get csShared => 'Records shared. You can stop sharing at any time.';
+
+  @override
+  String get csNoShares => 'You are not sharing records with any hospital.';
+
+  @override
+  String get csShareActive => 'Active';
+
+  @override
+  String get csShareStopped => 'Stopped';
+
+  @override
+  String get csShareExpired => 'Expired';
+
+  @override
+  String csShareLine(String scope, String date, String count) {
+    return '$scope · until $date · opened $count time(s)';
+  }
+
+  @override
+  String get csStopSharing => 'Stop Sharing';
+
+  @override
+  String csStopAsk(String hospital) {
+    return 'Stop sharing with $hospital? They will lose access immediately.';
+  }
+
+  @override
+  String csStopped(String hospital) {
+    return 'Sharing with $hospital stopped.';
+  }
+
+  @override
+  String get csContactTitle => 'How we may contact you';
+
+  @override
+  String get csContactIntro =>
+      'Reminders and updates from this hospital. You can change this at any time.';
+
+  @override
+  String get csContactNote =>
+      'Messages inside this portal are always shown. Text, WhatsApp and calls are sent only once the hospital has them set up.';
+
+  @override
+  String get csChannelSms => 'Text message (SMS)';
+
+  @override
+  String get csChannelWhatsapp => 'WhatsApp';
+
+  @override
+  String get csChannelVoice => 'Automated voice call';
+
+  @override
+  String get csChannelEmail => 'Email';
+
+  @override
+  String get csContactLoadFailed => 'Could not load your contact choices.';
+
+  @override
+  String get csRightsTitle => 'Your data rights';
+
+  @override
+  String get csRightsIntro =>
+      'Ask for a summary of your data, a correction or erasure, or raise a complaint.';
+
+  @override
+  String csOfficer(String name) {
+    return 'Grievance officer: $name';
+  }
+
+  @override
+  String get csNoOfficer =>
+      'This hospital has not named a grievance officer yet; ask at the front desk.';
+
+  @override
+  String csAnswersWithin(String days) {
+    return 'Answers within $days days.';
+  }
+
+  @override
+  String get csAskingFor => 'What you are asking for';
+
+  @override
+  String get csDetails => 'Details';
+
+  @override
+  String get csDetailsHint =>
+      'What should change, or what the complaint is about.';
+
+  @override
+  String get csSendRequest => 'Send request';
+
+  @override
+  String csRequestSent(String date) {
+    return 'Request sent. The hospital will answer by $date.';
+  }
+
+  @override
+  String get csRightsLoadFailed => 'Your data requests could not be loaded.';
+
+  @override
+  String get csRequestNotSent => 'The request was not sent.';
+
+  @override
+  String get csStatusReceived => 'Received';
+
+  @override
+  String get csStatusInProgress => 'In progress';
+
+  @override
+  String get csStatusCompleted => 'Completed';
+
+  @override
+  String get csStatusRefused => 'Refused';
+
+  @override
+  String get csOverdue => 'Overdue';
+
+  @override
+  String get csFamilyTitle => 'Family access';
+
+  @override
+  String get csFamilyIntro =>
+      'Let a family member or caregiver view your appointments, prescriptions, lab reports and bills. They sign in with an OTP on their own mobile and cannot change anything.';
+
+  @override
+  String get csFamilyName => 'Name';
+
+  @override
+  String get csFamilyRelationship => 'Relationship';
+
+  @override
+  String get csFamilyPhone => 'Their mobile number';
+
+  @override
+  String get csFamilyNamePlaceholder => 'e.g. Ravi Kumar';
+
+  @override
+  String get csFamilyRelationshipPlaceholder => 'e.g. Son';
+
+  @override
+  String get csFamilyPhonePlaceholder => '10-digit number';
+
+  @override
+  String get csGiveAccess => 'Give access';
+
+  @override
+  String get csNoFamily => 'No family member has access to your records.';
+
+  @override
+  String get csRemoveAccess => 'Remove access';
+
+  @override
+  String get csFamilyPhoneInvalid =>
+      'Enter the family member\'s 10-digit mobile number.';
+
+  @override
+  String csFamilyGranted(String name, String phone) {
+    return '$name can now sign in with +91 $phone and view your records.';
+  }
+
+  @override
+  String csFamilyRemoveAsk(String name) {
+    return '$name will lose access to your records immediately.';
+  }
+
+  @override
+  String csFamilyRemoved(String name) {
+    return '$name no longer has access.';
+  }
+
+  @override
+  String get csFamilyViewOnly =>
+      'Family members can view this page but not sign, share or manage access.';
+
+  @override
+  String get docPrint => 'Print / Save PDF';
+
+  @override
+  String get docPrintFailed =>
+      'The document could not be prepared for printing. Try again.';
+
+  @override
+  String get imgAttach => 'Attach image';
+
+  @override
+  String get imgAttachHint => 'PNG, JPEG, DICOM or PDF, up to 50 MB.';
+
+  @override
+  String get imgClosedForImages =>
+      'A signed or cancelled study takes no more images.';
+
+  @override
+  String get imgOpen => 'Open';
+
+  @override
+  String imgUploaded(String name) {
+    return '$name attached.';
+  }
+
+  @override
+  String get imgUploadWrongType =>
+      'Choose a PNG, JPEG, DICOM (.dcm) or PDF file.';
+
+  @override
+  String get imgUploadTooLarge => 'The file is empty or larger than 50 MB.';
+
+  @override
+  String get imgCannotShow =>
+      'This file type cannot be shown on the phone. Open it on the web.';
 }

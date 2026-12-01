@@ -125,6 +125,30 @@ class FakeNursingRepository implements NursingRepository {
     return saved;
   }
 
+  final List<String> savedPlans = [];
+
+  @override
+  Future<NursingAssessment> addShiftAssessment({
+    required int hospitalId,
+    required int patientId,
+    int? admissionId,
+    required String planOfCare,
+  }) async {
+    savedPlans.add(planOfCare);
+    await _write();
+    final saved = NursingAssessment(
+      id: 950 + savedPlans.length,
+      type: NursingAssessment.shiftType,
+      patientId: patientId,
+      admissionId: admissionId,
+      planOfCare: planOfCare,
+      nurseName: profile?.name,
+      assessedAt: DateTime(2026, 11, 15, 11),
+    );
+    assessmentRows = [saved, ...assessmentRows];
+    return saved;
+  }
+
   @override
   Future<List<VitalReading>> visitVitals(int visitId) => _read(const []);
 

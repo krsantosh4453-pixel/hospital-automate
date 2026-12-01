@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -16,10 +18,13 @@ import '../../../shared/widgets/states.dart';
 import '../../../shared/widgets/tone.dart';
 import '../../doctor/data/doctor_models.dart';
 import '../../doctor/ui/doctor_ui.dart' show today;
-import '../../patient/data/appointment_models.dart';
-import '../../patient/record_loader.dart';
 import '../../patient/ui/patient_ui.dart';
+import '../data/patient_record.dart';
 import '../data/reception_repository.dart';
+import 'patient_edit_form.dart';
+import 'patient_sheets.dart';
+
+export 'reception_appointments_screen.dart';
 
 /// The role these screens are for (front desk). The server checks every
 /// request; these pages only offer what the desk may do.
@@ -30,6 +35,9 @@ bool isReceptionist(SessionState session) =>
 
 const _minSearchLength = 2;
 const _phoneDigits = 10;
+
+/// The server's patient page size until a full page shows it (DRF: 50).
+const _defaultPageSize = 50;
 
 /// `/patients` for the front desk: find a patient, register a new one, or
 /// register an existing patient (for example a patient-app account) here.
@@ -62,6 +70,101 @@ class _ReceptionPatientsScreenState extends State<ReceptionPatientsScreen> {
   bool _linking = false;
   String? _linkError;
   String? _linked;
+
+  // Web Patients list: the hospital's patients, page by page.
+  int _page = 1;
+  int _pageSize = _defaultPageSize;
+  PatientListPage? _pageData;
+  bool _pageLoading = false;
+  String? _pageError;
+  String? _listNotice;
+  String? _listError;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPage(1);
+  }
+
+  Future<void> _loadPage(int page) async {
+    setState(() {
+      _pageLoading = true;
+      _pageError = null;
+    });
+    try {
+      final data = await AppScope.read(context).reception.patientPage(page);
+      if (!mounted) return;
+      setState(() {
+        _page = page;
+        _pageData = data;
+        // The server sets the page size; a page with a next page is full.
+        if (data.hasNext && data.rows.isNotEmpty) _pageSize = data.rows.length;
+      });
+    } catch (error) {
+      if (mounted) {
+        setState(() => _pageError = apiErrorMessage(context.l10n, error));
+      }
+    } finally {
+      if (mounted) setState(() => _pageLoading = false);
+    }
+  }
+
+  void _clearSearch() {
+    _query.clear();
+    setState(() {
+      _results = null;
+      _searchError = null;
+    });
+  }
+
+  /// Opens the patient's details; Edit and Remove act from there and the
+  /// list reloads after a change (web Patients view, edit and remove).
+  Future<void> _openPatient(PatientSummary summary) async {
+    final t = context.l10n;
+    final services = AppScope.read(context);
+    setState(() {
+      _listNotice = null;
+      _listError = null;
+    });
+    final PatientRecord record;
+    try {
+      record = await services.reception.patientRecord(summary.id);
+    } catch (error) {
+      if (mounted) setState(() => _listError = apiErrorMessage(t, error));
+      return;
+    }
+    if (!mounted) return;
+    final choice = await showPatientDetails(
+      context,
+      record,
+      canEdit: services.session.state.can('Patients', 'Edit'),
+    );
+    if (!mounted || choice == null) return;
+    switch (choice) {
+      case PatientChoice.edit:
+        final saved = await showPatientEditForm(context, record);
+        if (saved == null || !mounted) return;
+        setState(() => _listNotice = t.ptUpdated);
+      case PatientChoice.remove:
+        final reason = await askRemovalReason(context, record);
+        if (reason == null || !mounted) return;
+        try {
+          await services.reception.removePatient(record.id, reason);
+          if (mounted) setState(() => _listNotice = t.ptRemoved);
+        } catch (error) {
+          if (mounted) {
+            setState(
+              () => _listError = t.ptNotRemoved(apiErrorMessage(t, error)),
+            );
+          }
+          return;
+        }
+    }
+    if (_results != null) {
+      _clearSearch();
+    }
+    await _loadPage(_page);
+  }
 
   @override
   void dispose() {
@@ -210,16 +313,21 @@ class _ReceptionPatientsScreenState extends State<ReceptionPatientsScreen> {
   @override
   Widget build(BuildContext context) {
     final t = context.l10n;
+    // Registering and linking need Patients.Add (front desk, Admin); the
+    // server refuses them to the others.
+    final canAdd = AppScope.read(context).session.state.can('Patients', 'Add');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         PageHeader(title: t.navPatients, description: t.receptionPatientsIntro),
         const SizedBox(height: AppSpacing.x4),
         _searchCard(t),
-        const SizedBox(height: AppSpacing.x4),
-        _registerCard(t),
-        const SizedBox(height: AppSpacing.x4),
-        _linkCard(t),
+        if (canAdd) ...[
+          const SizedBox(height: AppSpacing.x4),
+          _registerCard(t),
+          const SizedBox(height: AppSpacing.x4),
+          _linkCard(t),
+        ],
       ],
     );
   }
@@ -249,39 +357,127 @@ class _ReceptionPatientsScreenState extends State<ReceptionPatientsScreen> {
           const SizedBox(height: AppSpacing.x3),
           HmsAlert(tone: AlertTone.danger, title: _searchError!),
         ],
-        if (_results != null) ...[
+        if (_listNotice != null) ...[
           const SizedBox(height: AppSpacing.x3),
+          HmsAlert(tone: AlertTone.success, title: _listNotice!),
+        ],
+        if (_listError != null) ...[
+          const SizedBox(height: AppSpacing.x3),
+          HmsAlert(tone: AlertTone.danger, title: _listError!),
+        ],
+        const SizedBox(height: AppSpacing.x3),
+        if (_results != null) ...[
           if (_results!.isEmpty)
             HmsEmptyState(compact: true, title: t.receptionNoResults)
           else
             HmsDividedColumn(
-              children: [
-                for (final p in _results!)
-                  Padding(
-                    padding: AppSpacing.cardRow,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          p.name,
-                          style: AppTypography.body(weight: FontWeight.w600),
-                        ),
-                        Text(
-                          [
-                            if (p.uhid != null) '${t.patientId}: ${p.uhid}',
-                            if (p.age != null) t.ageYears('${p.age}'),
-                            ?p.gender,
-                            ?p.phone,
-                          ].join(' · '),
-                          style: AppTypography.small(),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
+              children: [for (final p in _results!) _patientRow(t, p)],
             ),
-        ],
+          Align(
+            alignment: Alignment.centerLeft,
+            child: HmsButton(
+              key: const ValueKey('patients-clear-search'),
+              label: t.ptClearSearch,
+              variant: HmsButtonVariant.ghost,
+              surface: HmsSurface.card,
+              onPressed: _clearSearch,
+            ),
+          ),
+        ] else
+          _pageList(t),
       ],
+    ),
+  );
+
+  Widget _pageList(AppLocalizations t) {
+    final data = _pageData;
+    if (_pageError != null) {
+      // The retry sits below the alert: an alert action overflows at 2x text.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          HmsAlert(tone: AlertTone.danger, title: _pageError!),
+          const SizedBox(height: AppSpacing.x2),
+          HmsButton(
+            label: t.retry,
+            size: HmsButtonSize.small,
+            variant: HmsButtonVariant.secondary,
+            surface: HmsSurface.card,
+            onPressed: () => _loadPage(_page),
+          ),
+        ],
+      );
+    }
+    if (data == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (data.rows.isEmpty) {
+      return HmsEmptyState(
+        compact: true,
+        title: t.ptNoneYet,
+        description: t.ptNoneYetHint,
+      );
+    }
+    final pages = data.hasNext || _page > 1
+        ? math.max((data.count / _pageSize).ceil(), _page)
+        : 1;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HmsDividedColumn(
+          children: [for (final p in data.rows) _patientRow(t, p)],
+        ),
+        const SizedBox(height: AppSpacing.x2),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                t.ptPageOf('$_page', '$pages', '${data.count}'),
+                style: AppTypography.small(),
+              ),
+            ),
+            IconButton(
+              key: const ValueKey('patients-prev'),
+              tooltip: t.auditPrevious,
+              icon: const Icon(LucideIcons.chevronLeft),
+              onPressed: _pageLoading || _page <= 1
+                  ? null
+                  : () => _loadPage(_page - 1),
+            ),
+            IconButton(
+              key: const ValueKey('patients-next'),
+              tooltip: t.auditNext,
+              icon: const Icon(LucideIcons.chevronRight),
+              onPressed: _pageLoading || !data.hasNext
+                  ? null
+                  : () => _loadPage(_page + 1),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _patientRow(AppLocalizations t, PatientSummary p) => InkWell(
+    key: ValueKey('patient-row-${p.id}'),
+    onTap: () => _openPatient(p),
+    child: Padding(
+      padding: AppSpacing.cardRow,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(p.name, style: AppTypography.body(weight: FontWeight.w600)),
+          Text(
+            [
+              if (p.uhid != null) '${t.patientId}: ${p.uhid}',
+              if (p.age != null) t.ageYears('${p.age}'),
+              ?p.gender,
+              ?p.phone,
+            ].join(' · '),
+            style: AppTypography.small(),
+          ),
+        ],
+      ),
     ),
   );
 
@@ -460,175 +656,6 @@ class _DobButton extends StatelessWidget {
           variant: HmsButtonVariant.secondary,
           surface: HmsSurface.card,
           onPressed: onPick,
-        ),
-      ],
-    );
-  }
-}
-
-/// `/appointments` for the front desk: the day's bookings, each with its
-/// status; a booking for today is checked in here, which issues its queue
-/// token (the server returns the same token if it was already issued).
-class ReceptionAppointmentsScreen extends StatefulWidget {
-  const ReceptionAppointmentsScreen({super.key, this.now});
-
-  final DateTime Function()? now;
-
-  @override
-  State<ReceptionAppointmentsScreen> createState() =>
-      _ReceptionAppointmentsScreenState();
-}
-
-class _ReceptionAppointmentsScreenState
-    extends State<ReceptionAppointmentsScreen> {
-  late DateTime _day = today(widget.now);
-  late final RecordLoader<List<Appointment>> _loader = RecordLoader(
-    () => AppScope.read(context).doctor.appointments(date: _day),
-  );
-  final Set<int> _busy = {};
-  String? _notice;
-  String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _loader.load();
-  }
-
-  @override
-  void dispose() {
-    _loader.dispose();
-    super.dispose();
-  }
-
-  Future<void> _pickDay() async {
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _day,
-      firstDate: _day.subtract(const Duration(days: 365)),
-      lastDate: _day.add(const Duration(days: 365)),
-    );
-    if (picked == null || picked == _day) return;
-    setState(() {
-      _day = picked;
-      _notice = null;
-      _error = null;
-    });
-    await _loader.load();
-  }
-
-  Future<void> _checkIn(Appointment appointment) async {
-    if (_busy.contains(appointment.id)) return;
-    final t = context.l10n;
-    setState(() {
-      _busy.add(appointment.id);
-      _notice = null;
-      _error = null;
-    });
-    try {
-      final token = await AppScope.read(context).reception
-          .checkIn(appointment.id);
-      if (mounted) {
-        setState(
-          () => _notice = t.receptionCheckedIn(
-            appointment.patientName ?? '',
-            '${token.tokenNumber ?? '—'}',
-          ),
-        );
-      }
-    } catch (error) {
-      if (mounted) setState(() => _error = apiErrorMessage(t, error));
-    } finally {
-      if (mounted) setState(() => _busy.remove(appointment.id));
-    }
-    await _loader.load();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.l10n;
-    final isToday = _day == today(widget.now);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        PageHeader(
-          title: t.navAppointments,
-          description: t.receptionAppointmentsIntro,
-          actions: [
-            HmsButton(
-              label: formatDay(t, _day),
-              icon: LucideIcons.calendarDays,
-              variant: HmsButtonVariant.secondary,
-              onPressed: _pickDay,
-            ),
-          ],
-        ),
-        const SizedBox(height: AppSpacing.x4),
-        if (_notice != null) ...[
-          HmsAlert(tone: AlertTone.success, title: _notice!),
-          const SizedBox(height: AppSpacing.x4),
-        ],
-        if (_error != null) ...[
-          HmsAlert(tone: AlertTone.danger, title: _error!),
-          const SizedBox(height: AppSpacing.x4),
-        ],
-        RecordSection<List<Appointment>>(
-          loader: _loader,
-          builder: (context, rows) {
-            if (rows.isEmpty) {
-              return HmsCard(
-                child: HmsEmptyState(title: t.receptionNoAppointments),
-              );
-            }
-            final sorted = [...rows]
-              ..sort((a, b) => (a.time ?? '').compareTo(b.time ?? ''));
-            return HmsCard(
-              child: HmsDividedColumn(
-                children: [
-                  for (final a in sorted)
-                    Padding(
-                      padding: AppSpacing.cardRow,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  a.patientName ?? '—',
-                                  style: AppTypography.body(
-                                    weight: FontWeight.w600,
-                                  ),
-                                ),
-                                Text(
-                                  [?a.time, ?a.doctorName].join(' · '),
-                                  style: AppTypography.small(),
-                                ),
-                              ],
-                            ),
-                          ),
-                          StatusBadge(status: a.status),
-                          if (isToday &&
-                              a.status == AppointmentStatus.scheduled) ...[
-                            const SizedBox(width: AppSpacing.x2),
-                            HmsButton(
-                              key: ValueKey('check-in-${a.id}'),
-                              label: t.receptionCheckIn,
-                              size: HmsButtonSize.small,
-                              surface: HmsSurface.card,
-                              loading: _busy.contains(a.id),
-                              onPressed: _busy.contains(a.id)
-                                  ? null
-                                  : () => _checkIn(a),
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            );
-          },
         ),
       ],
     );

@@ -104,6 +104,9 @@ class RefundRequest {
   };
 }
 
+/// A price-list service on a new invoice, by its price id.
+typedef PricedLine = ({int priceId, int quantity});
+
 /// One line of a new invoice. The server computes its subtotal and tax.
 @immutable
 class InvoiceDraftLine {
@@ -138,6 +141,7 @@ class InvoiceDraft {
     required this.patientId,
     required this.lines,
     this.discount = '0.00',
+    this.pricedLines = const [],
   });
 
   final int hospitalId;
@@ -145,10 +149,18 @@ class InvoiceDraft {
   final List<InvoiceDraftLine> lines;
   final String discount;
 
+  /// Services from the hospital price list: the server takes their price
+  /// and GST from the list (web PricedServicePicker).
+  final List<PricedLine> pricedLines;
+
   Map<String, Object?> toJson() => {
     'hospital': hospitalId,
     'patient': patientId,
     'discount': discount,
-    'items_data': [for (final line in lines) line.toJson()],
+    'items_data': [
+      for (final line in lines) line.toJson(),
+      for (final line in pricedLines)
+        {'service_price': line.priceId, 'quantity': line.quantity},
+    ],
   };
 }

@@ -30,6 +30,7 @@ class _ScribeData {
     this.session,
     this.transcript,
     this.drafts = const [],
+    this.reviews = const [],
   });
 
   final Visit visit;
@@ -37,6 +38,9 @@ class _ScribeData {
   final ScribeSession? session;
   final ScribeTranscript? transcript;
   final List<ScribeDraft> drafts;
+
+  /// The doctor's review actions on the latest draft.
+  final List<DraftReview> reviews;
 
   /// Only the visit's own doctor may use the scribe (the server checks too).
   bool get isOwnDoctor =>
@@ -115,12 +119,14 @@ class _ScribeScreenState extends State<ScribeScreen> {
       _ai.transcript(session.id),
       _ai.drafts(session.id),
     ]);
+    final drafts = results[1]! as List<ScribeDraft>;
     return _ScribeData(
       visit: visit,
       doctor: doctor,
       session: session,
       transcript: results[0] as ScribeTranscript?,
-      drafts: results[1]! as List<ScribeDraft>,
+      drafts: drafts,
+      reviews: drafts.isEmpty ? const [] : await _ai.reviews(drafts.first.id),
     );
   }
 
@@ -294,8 +300,22 @@ class _ScribeScreenState extends State<ScribeScreen> {
                 _step(() => _ai.approve(draft!.id), done: t.aiDraftApproved),
             reject: () => _step(() => _ai.reject(draft!.id)),
             regenerate: () => _step(() => _ai.regenerate(draft!.id)),
+            markSection: (section, accepted) => _step(
+              () => _ai.markSection(
+                draft!.id,
+                section: section,
+                accepted: accepted,
+                aiValue: draft.extraction[section.key] ?? '',
+              ),
+              done: t.aiReviewRecorded,
+            ),
           ),
+          reviews: data.reviews,
         ),
+        if (draft != null && !draft.awaitingGeneration) ...[
+          sectionGap,
+          ScribeReviewHistory(reviews: data.reviews),
+        ],
       ],
     );
   }

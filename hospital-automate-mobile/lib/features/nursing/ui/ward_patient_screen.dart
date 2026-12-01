@@ -7,6 +7,9 @@ import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../shared/widgets/hms_button.dart';
 import '../../../shared/widgets/hms_card.dart';
+import '../../../shared/widgets/hms_dialog.dart';
+import '../../../shared/widgets/tone.dart';
+import '../../reception/ui/appointment_form.dart' show bookingErrorMessage;
 import '../../../shared/widgets/page_header.dart';
 import '../../../shared/widgets/states.dart';
 import '../../doctor/data/doctor_models.dart';
@@ -15,6 +18,7 @@ import '../../patient/ui/patient_ui.dart';
 import '../data/nursing_models.dart';
 import '../data/nursing_repository.dart';
 import 'nursing_ui.dart';
+import 'ward_assessment_section.dart';
 import 'ward_care_sections.dart';
 import 'ward_medication_section.dart';
 import 'ward_vitals_section.dart';
@@ -63,6 +67,41 @@ class WardPatientScreen extends StatefulWidget {
 
 class _WardPatientScreenState extends State<WardPatientScreen> {
   late final RecordLoader<WardContext> _loader = RecordLoader(_fetch);
+  bool _discharging = false;
+  String? _notice;
+  String? _error;
+
+  /// Web Nurses "Start Discharge": asks first; the IPD module then takes the
+  /// stay through readiness and completion.
+  Future<void> _startDischarge(WardContext ward, Admission stay) async {
+    final t = context.l10n;
+    final ok = await showHmsConfirm(
+      context,
+      title: t.wardStartDischarge,
+      message: t.wardStartDischargeAsk(ward.patient.name),
+      confirmLabel: t.wardStartDischarge,
+    );
+    if (!ok || !mounted) return;
+    final ipd = AppScope.read(context).ipd;
+    setState(() {
+      _discharging = true;
+      _notice = _error = null;
+    });
+    try {
+      await ipd.initiateDischarge(stay.id);
+      if (mounted) setState(() => _notice = t.wardDischargeStarted);
+    } on Object catch (error) {
+      if (mounted) {
+        setState(
+          () =>
+              _error = t.wardDischargeNotStarted(bookingErrorMessage(t, error)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _discharging = false);
+    }
+    await _loader.load();
+  }
 
   Future<WardContext> _fetch() async {
     final services = AppScope.read(context);
@@ -130,7 +169,20 @@ class _WardPatientScreenState extends State<WardPatientScreen> {
                 ].join(' · '),
               ),
               const SizedBox(height: AppSpacing.x4),
-              _StayCard(ward: ward),
+              if (_notice != null) ...[
+                HmsAlert(tone: AlertTone.success, title: _notice!),
+                const SizedBox(height: AppSpacing.x4),
+              ],
+              if (_error != null) ...[
+                HmsAlert(tone: AlertTone.danger, title: _error!),
+                const SizedBox(height: AppSpacing.x4),
+              ],
+              _StayCard(
+                ward: ward,
+                onStartDischarge: _discharging
+                    ? null
+                    : (stay) => _startDischarge(ward, stay),
+              ),
               const SizedBox(height: AppSpacing.x4),
               WardVitalsSection(
                 key: ValueKey('vitals-${ward.patient.id}'),
@@ -151,6 +203,12 @@ class _WardPatientScreenState extends State<WardPatientScreen> {
                 key: ValueKey('tasks-${ward.patient.id}'),
                 ward: ward,
               ),
+              // Web parity: the Nurses page's "Patient Assessment" tab.
+              const SizedBox(height: AppSpacing.x4),
+              WardAssessmentSection(
+                key: ValueKey('assess-${ward.patient.id}'),
+                ward: ward,
+              ),
             ],
           ),
         ),
@@ -161,9 +219,12 @@ class _WardPatientScreenState extends State<WardPatientScreen> {
 
 /// Where the patient is cared for: their stay, or open OPD visits.
 class _StayCard extends StatelessWidget {
-  const _StayCard({required this.ward});
+  const _StayCard({required this.ward, this.onStartDischarge});
 
   final WardContext ward;
+
+  /// Starts the discharge of an Admitted stay; null while one is starting.
+  final void Function(Admission stay)? onStartDischarge;
 
   @override
   Widget build(BuildContext context) {
@@ -205,6 +266,24 @@ class _StayCard extends StatelessWidget {
                   ),
                   DetailRow(label: t.admittingDoctor, value: stay.doctorName),
                   DetailRow(label: t.admissionReason, value: stay.reason),
+                  if (stay.status == 'Admitted')
+                    Padding(
+                      padding: AppSpacing.cardRow,
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: HmsButton(
+                          key: const ValueKey('start-discharge'),
+                          label: t.wardStartDischarge,
+                          icon: LucideIcons.logOut,
+                          size: HmsButtonSize.small,
+                          variant: HmsButtonVariant.secondary,
+                          surface: HmsSurface.card,
+                          onPressed: onStartDischarge == null
+                              ? null
+                              : () => onStartDischarge!(stay),
+                        ),
+                      ),
+                    ),
                 ],
                 for (final visit in ward.openVisits)
                   DetailRow(

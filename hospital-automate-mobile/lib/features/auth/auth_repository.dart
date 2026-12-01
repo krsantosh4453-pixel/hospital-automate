@@ -66,6 +66,14 @@ abstract interface class AuthRepository {
   /// Patients only: the server refuses staff accounts here.
   Future<AuthTokens> googleLogin(String idToken, DeviceInfo device);
 
+  /// `GET auth/dev/login/`: whether the temporary development sign-in is on
+  /// (DEBUG servers with DEV_LOGIN_* only; 404 everywhere else).
+  Future<DevLoginStatus> devLoginStatus();
+
+  /// One shared mobile number or email and password open the demo account
+  /// of [role] (backend users/dev_login.py).
+  Future<AuthTokens> devLogin(String identifier, String password, String role);
+
   Future<void> requestPasswordReset(String username);
   Future<void> confirmPasswordReset(
     String username,
@@ -258,6 +266,24 @@ class ApiAuthRepository implements AuthRepository {
   @override
   Future<AuthTokens> googleLogin(String idToken, DeviceInfo device) =>
       _signIn('auth/google/', {'credential': idToken, ...device.toJson()});
+
+  @override
+  Future<DevLoginStatus> devLoginStatus() => _api.get(
+    'auth/dev/login/',
+    anonymous: true,
+    decode: DevLoginStatus.fromJson,
+  );
+
+  @override
+  Future<AuthTokens> devLogin(
+    String identifier,
+    String password,
+    String role,
+  ) => _signIn('auth/dev/login/', {
+    'identifier': identifier,
+    'password': password,
+    'role': role,
+  });
 
   @override
   Future<void> requestPasswordReset(String username) => _api.post(

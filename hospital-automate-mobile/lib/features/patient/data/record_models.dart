@@ -65,6 +65,13 @@ class Prescription {
     this.patientName,
     this.patientUhid,
     this.visitId,
+    this.source = 'Electronic',
+    this.originalPrescriberName,
+    this.originalPrescriberRegistration,
+    this.originalPrescriptionDate,
+    this.transcribedBy,
+    this.transcribedByName,
+    this.verifiedByName,
   });
 
   factory Prescription.fromJson(Map<String, Object?> json) => Prescription(
@@ -84,7 +91,22 @@ class Prescription {
     items: [
       for (final row in readRows(json['items'])) PrescriptionItem.fromJson(row),
     ],
+    source: readText(json['source']) ?? 'Electronic',
+    originalPrescriberName: readText(json['original_prescriber_name']),
+    originalPrescriberRegistration: readText(
+      json['original_prescriber_registration'],
+    ),
+    originalPrescriptionDate: readDate(json['original_prescription_date']),
+    transcribedBy: readInt(json['transcribed_by']),
+    transcribedByName: readText(json['transcribed_by_name']),
+    verifiedByName: readText(json['verified_by_name']),
   );
+
+  /// F13: how a pharmacy-transcribed paper prescription is marked.
+  static const paperSource = 'Paper transcription';
+
+  /// Waits for someone other than the transcriber (F13).
+  static const pendingVerification = 'Pending Verification';
 
   /// Statuses counted as current: still (partly) to be collected (BUG-05).
   static const currentStatuses = {
@@ -109,6 +131,18 @@ class Prescription {
   final String? hospitalName;
   final String? visitLabel;
   final List<PrescriptionItem> items;
+
+  /// F13: "Electronic" or [paperSource], with the paper's prescriber, its
+  /// date, and who transcribed and who verified it.
+  final String source;
+  final String? originalPrescriberName;
+  final String? originalPrescriberRegistration;
+  final DateTime? originalPrescriptionDate;
+  final int? transcribedBy;
+  final String? transcribedByName;
+  final String? verifiedByName;
+
+  bool get isPaper => source == paperSource;
 
   bool get isCurrent => currentStatuses.contains(status);
 }

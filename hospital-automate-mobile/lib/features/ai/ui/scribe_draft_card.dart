@@ -11,6 +11,8 @@ import '../../../shared/widgets/hms_dialog.dart';
 import '../../../shared/widgets/states.dart';
 import '../../../shared/widgets/tone.dart';
 import '../../doctor/ui/consultation_sections.dart';
+import '../../operations/ops_ui.dart' show ToneBadge;
+import '../../patient/ui/patient_ui.dart' show formatDateTime;
 import '../data/ai_models.dart';
 import 'ai_ui.dart';
 
@@ -23,6 +25,7 @@ class DraftActions {
     required this.approve,
     required this.reject,
     required this.regenerate,
+    required this.markSection,
   });
 
   final Future<void> Function() generate;
@@ -30,6 +33,9 @@ class DraftActions {
   final Future<void> Function() approve;
   final Future<void> Function() reject;
   final Future<void> Function() regenerate;
+
+  /// Records the doctor's accept or reject of one section (web review).
+  final Future<void> Function(DraftSection section, bool accepted) markSection;
 }
 
 /// Steps 3 and 4: the AI draft, section by section, with the doctor's edits,
@@ -43,9 +49,13 @@ class ScribeDraftCard extends StatefulWidget {
     required this.transcriptReady,
     required this.busy,
     required this.actions,
+    this.reviews = const [],
   });
 
   final ScribeDraft? draft;
+
+  /// The doctor's review actions so far, oldest first.
+  final List<DraftReview> reviews;
   final bool canWrite;
   final bool transcriptReady;
   final bool busy;
@@ -154,8 +164,12 @@ class _ScribeDraftCardState extends State<ScribeDraftCard> {
           _SectionView(
             section: section,
             lines: draft.lines(section),
+            lastAction: _lastAction(section),
             onEdit: editable && !busy
                 ? () => _edit(context, t, draft, section)
+                : null,
+            onMark: editable && !busy && draft.lines(section).isNotEmpty
+                ? (accepted) => actions.markSection(section, accepted)
                 : null,
           ),
         if (canWrite && draft.canApprove) ...[
@@ -193,6 +207,14 @@ class _ScribeDraftCardState extends State<ScribeDraftCard> {
         ],
       ],
     );
+  }
+
+  /// The section's latest review action (web: the select shows it).
+  String? _lastAction(DraftSection section) {
+    for (final review in widget.reviews.reversed) {
+      if (review.section == section.key) return review.action;
+    }
+    return null;
   }
 
   Future<void> _confirmApprove(BuildContext context, AppLocalizations t) async {
@@ -250,16 +272,29 @@ class _ScribeDraftCardState extends State<ScribeDraftCard> {
   }
 }
 
+/// The badge text for a review action, or null for none shown.
+String? reviewActionLabel(AppLocalizations t, String? action) =>
+    switch (action) {
+      ReviewAction.accepted => t.aiSectionAccepted,
+      ReviewAction.rejected => t.aiSectionRejected,
+      ReviewAction.edited => t.aiSectionEdited,
+      _ => null,
+    };
+
 class _SectionView extends StatelessWidget {
   const _SectionView({
     required this.section,
     required this.lines,
     required this.onEdit,
+    this.lastAction,
+    this.onMark,
   });
 
   final DraftSection section;
   final List<String> lines;
   final VoidCallback? onEdit;
+  final String? lastAction;
+  final void Function(bool accepted)? onMark;
 
   @override
   Widget build(BuildContext context) {
@@ -278,6 +313,18 @@ class _SectionView extends StatelessWidget {
                   sectionLabel(t, section),
                   style: AppTypography.small(weight: FontWeight.w600),
                 ),
+                if (reviewActionLabel(t, lastAction) case final label?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: AppSpacing.x1),
+                    child: ToneBadge(
+                      label: label,
+                      tone: lastAction == ReviewAction.rejected
+                          ? AlertTone.danger
+                          : lastAction == ReviewAction.accepted
+                          ? AlertTone.success
+                          : AlertTone.warning,
+                    ),
+                  ),
                 if (lines.isEmpty)
                   Text(
                     t.aiNotRecorded,
@@ -287,6 +334,22 @@ class _SectionView extends StatelessWidget {
                 else
                   for (final line in lines)
                     Text('• $line', style: AppTypography.body()),
+                if (onMark != null)
+                  Wrap(
+                    spacing: AppSpacing.x1,
+                    children: [
+                      TextButton(
+                        key: Key('accept-${section.key}'),
+                        onPressed: () => onMark!(true),
+                        child: Text(t.aiAcceptSection),
+                      ),
+                      TextButton(
+                        key: Key('reject-${section.key}'),
+                        onPressed: () => onMark!(false),
+                        child: Text(t.aiRejectSection),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
@@ -295,6 +358,93 @@ class _SectionView extends StatelessWidget {
               key: Key('edit-${section.key}'),
               onPressed: onEdit,
               child: Text(t.aiEditSection),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Web AI scribe "Review History": every review action, oldest first.
+class ScribeReviewHistory extends StatelessWidget {
+  const ScribeReviewHistory({super.key, required this.reviews});
+
+  final List<DraftReview> reviews;
+
+  String _value(Object? value) => switch (value) {
+    null => '',
+    final List<Object?> list => list.join(', '),
+    final Map<Object?, Object?> map => [
+      for (final e in map.entries) '${e.key}: ${e.value}',
+    ].join(', '),
+    _ => '$value',
+  };
+
+  String _section(AppLocalizations t, String key) {
+    for (final s in DraftSection.values) {
+      if (s.key == key) return sectionLabel(t, s);
+    }
+    return key;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    return HmsCard(
+      key: const Key('scribe-reviews'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          HmsCardHeader(title: t.aiReviewHistory, icon: LucideIcons.history),
+          if (reviews.isEmpty)
+            HmsEmptyState(compact: true, title: t.aiNoReviews)
+          else
+            HmsDividedColumn(
+              children: [
+                for (final r in reviews)
+                  Padding(
+                    padding: AppSpacing.cardRow,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ToneBadge(
+                          label:
+                              reviewActionLabel(t, r.action) ??
+                              r.action.replaceAll('_', ' '),
+                          tone: r.action == ReviewAction.rejected
+                              ? AlertTone.danger
+                              : AlertTone.info,
+                        ),
+                        const SizedBox(height: AppSpacing.x1),
+                        Text(
+                          [
+                            t.aiReviewLine(
+                              _section(t, r.section),
+                              r.doctorName.isEmpty ? '—' : r.doctorName,
+                            ),
+                            formatDateTime(t, r.createdAt),
+                          ].join(' · '),
+                          style: AppTypography.small(),
+                        ),
+                        if (r.notes.isNotEmpty)
+                          Text(r.notes, style: AppTypography.small()),
+                        if (r.action == ReviewAction.edited ||
+                            r.action == ReviewAction.rejected) ...[
+                          if (_value(r.aiValue).isNotEmpty)
+                            Text(
+                              t.aiReviewAiValue(_value(r.aiValue)),
+                              style: AppTypography.small(),
+                            ),
+                          if (_value(r.doctorValue).isNotEmpty)
+                            Text(
+                              t.aiReviewDoctorValue(_value(r.doctorValue)),
+                              style: AppTypography.small(),
+                            ),
+                        ],
+                      ],
+                    ),
+                  ),
+              ],
             ),
         ],
       ),
