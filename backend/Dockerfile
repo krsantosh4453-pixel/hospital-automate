@@ -38,7 +38,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 # Install runtime dependencies
 # libmagic1: python-magic sniffs uploaded file types (documents/views.py).
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# `upgrade` applies Debian security fixes newer than the base image (Trivy
+# found fixable OpenSSL/zstd CVEs in python:3.12-slim on 2026-12-06).
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends \
     libpq5 \
     libmagic1 \
     gettext \

@@ -1,4 +1,5 @@
-# Flutter mobile app (hospital-automate-mobile/): analysis, tests and an Android debug build.
+# Flutter mobile app (hospital-automate-mobile/): analysis, tests, an Android debug
+# build, an Android release compile check, and an unsigned iOS build on macOS.
 # Runs only when the app or this workflow changes.
 
 name: Mobile CI
@@ -18,6 +19,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: mobile-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   # Same Flutter as the development machine (flutter --version, 2026-11-10).
   FLUTTER_VERSION: '3.47.9'
@@ -26,6 +31,7 @@ jobs:
   mobile:
     name: Flutter analyze, test, Android debug build
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: hospital-automate-mobile
@@ -74,3 +80,46 @@ jobs:
           name: hms-mobile-debug-apk
           path: hospital-automate-mobile/build/app/outputs/flutter-apk/app-debug.apk
           retention-days: 7
+
+      # R8 shrinking and resource removal run only in release builds, so only a
+      # release build proves they keep what the app needs. CI has no upload key:
+      # it uses the explicit debug-signing switch from build.gradle.kts, and the
+      # bundle is deleted, never uploaded or distributed.
+      - name: Compile Android release bundle (verification only)
+        env:
+          ORG_GRADLE_PROJECT_hmsAllowDebugReleaseSigning: 'true'
+        run: |
+          flutter build appbundle --release
+          rm -rf build/app/outputs/bundle
+
+  # iOS can only be compiled on macOS. Compile check without code signing: it
+  # proves the Dart, Swift and Swift Package dependencies build for a device;
+  # signing, provisioning and TestFlight are release steps (docs/DEPLOYMENT_GUIDE.md).
+  ios:
+    name: iOS release build (no code signing)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: hospital-automate-mobile
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build iOS (release, unsigned)
+        run: flutter build ios --release --no-codesign

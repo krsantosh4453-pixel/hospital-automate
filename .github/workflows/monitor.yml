@@ -1,0 +1,55 @@
+# Scheduled outside-in checks of the deployed hosts: certificate (14+ days
+# left), HTTPS redirect, security headers, /health/ready/, /media/ closed,
+# internal ports closed (scripts/deploy/verify_public.sh).
+#
+# Set the repository variable MONITOR_DOMAINS (Settings -> Variables), e.g.
+#   staging.<hospital-domain> hms.<hospital-domain>
+# A failing check fails the run, and GitHub notifies by e-mail. This is a
+# basic external monitor, not a replacement for an uptime service with paging
+# (docs/STAGING_DEPLOYMENT.md §12).
+
+name: Monitor
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  public-checks:
+    name: Public checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MONITOR_DOMAINS: ${{ vars.MONITOR_DOMAINS }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check each monitored host
+        run: |
+          if [ -z "$MONITOR_DOMAINS" ]; then
+            echo "::notice::MONITOR_DOMAINS is not set: no host is monitored (nothing was checked)."
+            echo "No host monitored: MONITOR_DOMAINS is not set." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          failed=0
+          for domain in $MONITOR_DOMAINS; do
+            echo "::group::$domain"
+            if scripts/deploy/verify_public.sh "$domain"; then
+              echo "| $domain | passed |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "| $domain | **FAILED** |" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error::Public checks failed for $domain"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"

@@ -29,7 +29,9 @@ x-django-service: &django-service
   # One image for web, worker and beat, so they can never run different code.
   # Tag each release (HMS_RELEASE=<git sha>) and keep the previous tag: rolling
   # back is `HMS_RELEASE=<previous> ... up -d --no-build` (STAGING_DEPLOYMENT.md).
-  image: hms-backend:${HMS_RELEASE:-latest}
+  # HMS_IMAGE_PREFIX (e.g. ghcr.io/<owner>/) selects images published by the
+  # Release workflow; empty means images built on this host.
+  image: ${HMS_IMAGE_PREFIX:-}hms-backend:${HMS_RELEASE:-latest}
   build:
     context: .
     dockerfile: backend/Dockerfile
@@ -219,7 +221,7 @@ services:
 
   # Frontend (Nginx serving static React app)
   frontend:
-    image: hms-frontend:${HMS_RELEASE:-latest}
+    image: ${HMS_IMAGE_PREFIX:-}hms-frontend:${HMS_RELEASE:-latest}
     build:
       context: .
       dockerfile: Dockerfile.frontend
