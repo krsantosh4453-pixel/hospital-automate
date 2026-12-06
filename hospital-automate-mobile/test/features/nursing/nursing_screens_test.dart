@@ -6,6 +6,7 @@ import 'package:hms_mobile/core/localization/locale_controller.dart';
 import 'package:hms_mobile/core/network/api_exception.dart';
 import 'package:hms_mobile/core/security/session_controller.dart';
 import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
+import 'package:hms_mobile/features/ipd/data/ipd_models.dart';
 import 'package:hms_mobile/features/nursing/data/nursing_models.dart';
 
 import '../../support/test_app.dart';
@@ -266,7 +267,8 @@ void main() {
       expect(find.text('Test Ward Patient'), findsOneWidget);
     });
 
-    testWidgets('a receptionist keeps the placeholder at /nurses', (
+    // Web parity: other roles see the hospital's nurse list, not the ward.
+    testWidgets('a receptionist gets the nurse list at /nurses', (
       tester,
     ) async {
       await pumpNurse(
@@ -274,7 +276,8 @@ void main() {
         '/nurses',
         session: nurseSession(role: 'Receptionist'),
       );
-      expect(find.textContaining('not in the mobile app yet'), findsOneWidget);
+      expect(find.byKey(const ValueKey('roster-search')), findsOneWidget);
+      expect(find.textContaining('not in the mobile app yet'), findsNothing);
     });
   });
 
@@ -373,7 +376,11 @@ void main() {
         '37.1',
       );
       await tapVisible(tester, find.byKey(const Key('save-ward-vitals')));
-      expect(repo.savedWardVitals.single, {'temperature': '37.1'});
+      // Prompt 5: the reading keeps its value and now carries its unit.
+      expect(repo.savedWardVitals.single, {
+        'temperature': '37.1',
+        'temperature_unit': 'C',
+      });
       expect(find.textContaining('37.1'), findsWidgets);
     });
 
@@ -651,6 +658,67 @@ void main() {
       expect(prnIntervalHours(240), '4');
       expect(prnIntervalHours(90), '1.5');
       expect(prnIntervalHours(20), '0.33');
+    });
+  });
+
+  group('web Nurses page parity: assessment and discharge', () {
+    Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a shift assessment is written to the patient\'s record', (
+      tester,
+    ) async {
+      final repo = await pumpNurse(tester, '/nurses/patients/11');
+
+      expect(find.text('No shift assessments yet'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('assess-new')));
+      await tapVisible(tester, find.byKey(const ValueKey('assess-save')));
+      expect(find.text('Enter the assessment.'), findsOneWidget);
+      expect(repo.savedPlans, isEmpty);
+
+      final field = find.descendant(
+        of: find.byKey(const ValueKey('assess-text')),
+        matching: find.byType(EditableText),
+      );
+      await tester.enterText(field, 'Synthetic: comfortable, turn 2-hourly');
+      await tester.pump();
+      await tapVisible(tester, find.byKey(const ValueKey('assess-save')));
+
+      expect(repo.savedPlans, ['Synthetic: comfortable, turn 2-hourly']);
+      expect(find.text('Assessment saved.'), findsOneWidget);
+      expect(
+        find.text('Synthetic: comfortable, turn 2-hourly'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the nurse starts the discharge after confirming', (
+      tester,
+    ) async {
+      final ipd = FakeIpdRepository(
+        admissionList: const [
+          IpdAdmission(id: 3, status: 'Admitted', patientId: 11),
+        ],
+      );
+      await pumpApp(
+        tester,
+        testServices(session: nurseSession(), nursing: wardRepo(), ipd: ipd),
+        location: '/nurses/patients/11',
+      );
+
+      await tapVisible(tester, find.byKey(const ValueKey('start-discharge')));
+      expect(
+        find.text('Start discharge process for Test Ward Patient?'),
+        findsOneWidget,
+      );
+      await tapVisible(tester, find.text('Start Discharge').last);
+
+      expect(ipd.calls, ['initiate_discharge:3']);
+      expect(find.text('Discharge started.'), findsOneWidget);
     });
   });
 }

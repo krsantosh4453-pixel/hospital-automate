@@ -198,4 +198,32 @@ void main() {
       expect(parse(const []).patient!.uhidFor(null), isNull);
     });
   });
+
+  group('DevLoginStatus (auth/dev/login/)', () {
+    test('lists the roles only when the server has it switched on', () {
+      final status = DevLoginStatus.fromJson({
+        'enabled': true,
+        'roles': ['Admin', 'Doctor', 'Patient', 7],
+      });
+
+      expect(status.enabled, isTrue);
+      expect(status.roles, ['Admin', 'Doctor', 'Patient']);
+    });
+
+    test('anything else means switched off with no roles', () {
+      for (final json in [
+        {
+          'enabled': false,
+          'roles': ['Admin'],
+        },
+        {'enabled': true},
+        {'enabled': true, 'roles': <String>[]},
+        'not a map',
+        null,
+      ]) {
+        final status = DevLoginStatus.fromJson(json);
+        expect(status.available, isFalse, reason: '$json');
+      }
+    });
+  });
 }

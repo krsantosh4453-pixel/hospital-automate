@@ -90,6 +90,36 @@ class _AdmissionScreenState extends State<AdmissionScreen>
     await reload();
   }
 
+  /// Web IPD "Release bed": frees the bed this admission holds.
+  Future<void> _releaseBed(IpdAdmission admission) async {
+    final t = context.l10n;
+    if (_busy) return;
+    final ok = await showHmsConfirm(
+      context,
+      title: t.ipdReleaseTitle,
+      message: t.ipdReleaseMsg(
+        bedLabel(t, admission),
+        admission.patientName ?? '',
+      ),
+      confirmLabel: t.ipdReleaseBed,
+    );
+    if (!ok || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await AppScope.read(context).ipdBeds.releaseBed(admission.id);
+      if (!mounted) return;
+      setState(() {
+        _notice = t.ipdBedReleasedNotice;
+        _failure = null;
+      });
+    } catch (error) {
+      if (mounted) setState(() => _failure = stepErrorMessage(t, error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+    await reload();
+  }
+
   Future<void> _dischargeStep(
     IpdAdmission admission, {
     required bool complete,
@@ -155,6 +185,7 @@ class _AdmissionScreenState extends State<AdmissionScreen>
           _BedCard(
             admission: admission,
             onMove: canEdit && !_busy ? () => _moveBed(admission) : null,
+            onRelease: canEdit && !_busy ? () => _releaseBed(admission) : null,
           ),
           const SizedBox(height: AppSpacing.x4),
           RecordSection<DischargeReadiness>(
@@ -243,10 +274,13 @@ class _StayCard extends StatelessWidget {
 }
 
 class _BedCard extends StatelessWidget {
-  const _BedCard({required this.admission, this.onMove});
+  const _BedCard({required this.admission, this.onMove, this.onRelease});
 
   final IpdAdmission admission;
   final VoidCallback? onMove;
+
+  /// Shown while a bed is held (web IPD list).
+  final VoidCallback? onRelease;
 
   @override
   Widget build(BuildContext context) {
@@ -275,6 +309,18 @@ class _BedCard extends StatelessWidget {
                 icon: LucideIcons.arrowRightLeft,
                 surface: HmsSurface.card,
                 onPressed: onMove,
+              ),
+            ),
+          if (current != null && onRelease != null)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.x2),
+              child: HmsButton(
+                key: const Key('ipd-release-bed'),
+                label: t.ipdReleaseBed,
+                icon: LucideIcons.logOut,
+                variant: HmsButtonVariant.secondary,
+                surface: HmsSurface.card,
+                onPressed: onRelease,
               ),
             ),
           const SizedBox(height: AppSpacing.x3),

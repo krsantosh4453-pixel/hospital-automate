@@ -9,6 +9,8 @@ import 'package:hms_mobile/core/security/session_controller.dart';
 import 'package:hms_mobile/features/patient/data/record_models.dart';
 import 'package:hms_mobile/features/pharmacy/data/pharmacy_models.dart';
 
+import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
+
 import '../../support/test_app.dart';
 
 // Synthetic data only.
@@ -325,6 +327,221 @@ void main() {
         location: '/pharmacy/prescriptions/3',
       );
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('F5 returns and the P1-10 H1 register (web parity)', () {
+    FakePharmacyRepository withSales() => pharmacyRepo()
+      ..saleRows = const [
+        PharmacySale(
+          id: 31,
+          quantity: 10,
+          returnedQuantity: 2,
+          medicineName: 'Synthetic Amoxicillin',
+          patientName: 'Synthetic Patient',
+        ),
+        PharmacySale(
+          id: 32,
+          quantity: 5,
+          returnedQuantity: 5,
+          medicineName: 'Synthetic Cetirizine',
+          patientName: 'Synthetic Patient',
+        ),
+      ]
+      ..h1Rows = const [
+        H1RegisterRow(
+          sale: 'SALE-40',
+          date: '2026-11-28',
+          patient: 'Synthetic H1 Patient',
+          prescriber: 'Dr Synthetic',
+          prescriberRegistration: 'REG-SYN-1',
+          medicine: 'Synthetic Tramadol',
+          schedule: 'H1',
+          batch: 'B-SYN',
+          quantity: 10,
+        ),
+      ];
+
+    Future<FakePharmacyRepository> openRecords(
+      WidgetTester tester, {
+      String role = 'Pharmacist',
+    }) async {
+      final repo = await pumpPharmacy(
+        tester,
+        '/pharmacy',
+        repository: withSales(),
+        session: pharmacySession(role: role),
+      );
+      await tapVisible(tester, find.text('Returns & register'));
+      return repo;
+    }
+
+    Finder field(String key) => find.descendant(
+      of: find.byKey(ValueKey(key)),
+      matching: find.byType(EditableText),
+    );
+
+    testWidgets('a sold medicine is returned within what is left', (
+      tester,
+    ) async {
+      final repo = await openRecords(tester);
+
+      expect(find.text('SALE-31 · Synthetic Amoxicillin'), findsOneWidget);
+      expect(find.byKey(const ValueKey('sale-return-32')), findsNothing);
+      await tapVisible(tester, find.byKey(const ValueKey('sale-return-31')));
+      await tester.enterText(field('return-qty'), '9');
+      await tester.enterText(field('return-reason'), 'Course stopped');
+      await tester.pump();
+      await tapVisible(tester, find.byKey(const ValueKey('return-save')));
+      expect(find.text('Enter a quantity from 1 to 8.'), findsOneWidget);
+      expect(repo.returns, isEmpty);
+
+      await tester.enterText(field('return-qty'), '3');
+      await tapVisible(tester, find.byKey(const ValueKey('return-restock')));
+      await tapVisible(tester, find.byKey(const ValueKey('return-save')));
+
+      expect(repo.returns.single, (
+        sale: 31,
+        quantity: 3,
+        reason: 'Course stopped',
+        restock: true,
+      ));
+      expect(find.textContaining('Return recorded. Refund'), findsOneWidget);
+    });
+
+    testWidgets('the H1 register lists scheduled sales', (tester) async {
+      await openRecords(tester);
+
+      expect(find.text('Schedule H1 register'), findsOneWidget);
+      expect(find.text('Synthetic Tramadol (H1)'), findsOneWidget);
+      expect(find.textContaining('REG-SYN-1'), findsOneWidget);
+    });
+
+    testWidgets('the four views and the records lay out at the standards', (
+      tester,
+    ) async {
+      for (final (size, scale) in [(phoneSize, 2.0), (smallPhoneSize, 1.0)]) {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        await pumpApp(
+          tester,
+          testServices(session: pharmacySession(), pharmacy: withSales()),
+          size: size,
+          location: '/pharmacy',
+        );
+        expect(tester.takeException(), isNull, reason: 'tabs $size ×$scale');
+        await tapVisible(tester, find.text('Returns & register'));
+        expect(tester.takeException(), isNull, reason: 'records $size ×$scale');
+        await tapVisible(tester, find.byKey(const ValueKey('sale-return-31')));
+        expect(tester.takeException(), isNull, reason: 'form $size ×$scale');
+      }
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+    });
+
+    testWidgets('a compounder sees sales but neither returns nor H1', (
+      tester,
+    ) async {
+      await openRecords(tester, role: 'Compounder');
+
+      expect(find.text('SALE-31 · Synthetic Amoxicillin'), findsOneWidget);
+      expect(find.byKey(const ValueKey('sale-return-31')), findsNothing);
+      expect(find.text('Schedule H1 register'), findsNothing);
+    });
+  });
+
+  group('F13: paper prescriptions (web parity)', () {
+    Prescription paper({int transcribedBy = 50}) => Prescription(
+      id: 9,
+      status: Prescription.pendingVerification,
+      patientName: 'Synthetic Paper Patient',
+      source: Prescription.paperSource,
+      originalPrescriberName: 'Dr Outside',
+      originalPrescriberRegistration: 'REG-9',
+      originalPrescriptionDate: DateTime(2026, 11, 29),
+      transcribedBy: transcribedBy,
+      transcribedByName: 'Synthetic Transcriber',
+      items: rx.items,
+    );
+
+    Finder field(String key) => find.descendant(
+      of: find.byKey(ValueKey(key)),
+      matching: find.byType(EditableText),
+    );
+
+    testWidgets('another pharmacist verifies it against the paper', (
+      tester,
+    ) async {
+      final repo = pharmacyRepo()..prescriptionRows = [paper()];
+      await pumpPharmacy(tester, '/pharmacy/prescriptions/9', repository: repo);
+
+      expect(
+        find.textContaining('Paper prescription signed by Dr Outside (REG-9)'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Not verified yet'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('rx-verify')));
+
+      expect(repo.verified, [9]);
+      expect(
+        find.text('RX-9 verified; it can now be dispensed.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('the transcriber cannot verify their own copy', (tester) async {
+      final repo = pharmacyRepo()
+        ..prescriptionRows = [paper(transcribedBy: 92)];
+      await pumpPharmacy(tester, '/pharmacy/prescriptions/9', repository: repo);
+
+      expect(
+        find.text(
+          'Someone other than the person who transcribed it must verify it.',
+        ),
+        findsOneWidget,
+      );
+      await tapVisible(tester, find.byKey(const ValueKey('rx-verify')));
+      expect(repo.verified, isEmpty);
+    });
+
+    testWidgets('a paper prescription is transcribed for verification', (
+      tester,
+    ) async {
+      final repo = pharmacyRepo()
+        ..lookupRows = const [
+          PatientSummary(id: 4, name: 'Synthetic Paper Patient'),
+        ];
+      await pumpPharmacy(tester, '/pharmacy', repository: repo);
+
+      await tapVisible(tester, find.byKey(const ValueKey('rx-transcribe')));
+      await tapVisible(tester, find.byKey(const ValueKey('tp-save')));
+      expect(
+        find.text('Choose the patient named on the paper prescription.'),
+        findsOneWidget,
+      );
+
+      await tester.enterText(field('tp-patient-search'), 'paper');
+      await tapVisible(tester, find.byKey(const ValueKey('tp-find')));
+      await tapVisible(tester, find.text('Synthetic Paper Patient'));
+      await tester.enterText(field('tp-prescriber'), 'Dr Outside');
+      await tester.enterText(field('tp-registration'), 'REG-1');
+      await tester.enterText(field('tp-line-0-name'), 'Synthetic Para 500');
+      await tester.pump();
+      await tapVisible(tester, find.byKey(const ValueKey('tp-save')));
+
+      final sent = repo.transcribed.single;
+      expect(sent.patientId, 4);
+      expect(sent.toJson(1)['original_prescriber_name'], 'Dr Outside');
+      expect(sent.lines.single.name, 'Synthetic Para 500');
+      expect(find.textContaining('Not verified yet'), findsOneWidget);
+    });
+
+    testWidgets('a compounder cannot transcribe', (tester) async {
+      await pumpPharmacy(
+        tester,
+        '/pharmacy',
+        session: pharmacySession(role: 'Compounder'),
+      );
+
+      expect(find.byKey(const ValueKey('rx-transcribe')), findsNothing);
     });
   });
 }

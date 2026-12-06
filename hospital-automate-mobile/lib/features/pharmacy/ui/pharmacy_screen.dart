@@ -7,6 +7,7 @@ import '../../../core/localization/l10n.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
+import '../../../shared/widgets/hms_button.dart';
 import '../../../shared/widgets/hms_card.dart';
 import '../../../shared/widgets/hms_search_field.dart';
 import '../../../shared/widgets/page_header.dart';
@@ -19,9 +20,11 @@ import '../../patient/ui/patient_ui.dart';
 import '../data/pharmacy_models.dart';
 import '../data/pharmacy_repository.dart';
 import 'pharmacy_home_panel.dart';
+import 'pharmacy_records_view.dart';
 import 'pharmacy_ui.dart';
+import 'transcribe_form.dart';
 
-enum PharmacyView { prescriptions, medicines, activity }
+enum PharmacyView { prescriptions, medicines, activity, records }
 
 enum QueueTab { toDispense, awaitingVerification, dispensed }
 
@@ -48,7 +51,13 @@ class PharmacyScreen extends StatefulWidget {
 }
 
 class _PharmacyScreenState extends State<PharmacyScreen> {
-  PharmacyView _view = PharmacyView.prescriptions;
+  /// The prescription queue needs Prescriptions.View: the server refuses
+  /// prescriptions to the Hospital Manager, who still runs stock and sales.
+  late final bool _readsPrescriptions = AppScope.read(context).session.state
+      .canView('Prescriptions');
+  late PharmacyView _view = _readsPrescriptions
+      ? PharmacyView.prescriptions
+      : PharmacyView.medicines;
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +66,7 @@ class _PharmacyScreenState extends State<PharmacyScreen> {
       PharmacyView.prescriptions => t.prescriptionQueue,
       PharmacyView.medicines => t.medicineStock,
       PharmacyView.activity => t.pharmacyActivity,
+      PharmacyView.records => t.phRecordsTab,
     };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -67,7 +77,8 @@ class _PharmacyScreenState extends State<PharmacyScreen> {
           showSelectedIcon: false,
           segments: [
             for (final v in PharmacyView.values)
-              ButtonSegment(value: v, label: Text(label(v))),
+              if (v != PharmacyView.prescriptions || _readsPrescriptions)
+                ButtonSegment(value: v, label: Text(label(v))),
           ],
           selected: {_view},
           onSelectionChanged: (s) => setState(() => _view = s.first),
@@ -77,6 +88,8 @@ class _PharmacyScreenState extends State<PharmacyScreen> {
           PharmacyView.prescriptions => const _QueueView(),
           PharmacyView.medicines => _StockView(now: widget.now),
           PharmacyView.activity => const _ActivityView(),
+          // Web parity: medicine returns (F5) and the H1 register (P1-10).
+          PharmacyView.records => const PharmacyRecordsView(),
         },
       ],
     );
@@ -131,9 +144,29 @@ class _QueueViewState extends State<_QueueView> {
       QueueTab.awaitingVerification => t.awaitingVerification,
       QueueTab.dispensed => t.statusDispensed,
     };
+    final role = AppScope.read(context).session.state.activeRole;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // F13: a signed paper prescription is copied in for verification.
+        if (transcribeRoles.contains(role)) ...[
+          Align(
+            alignment: Alignment.centerLeft,
+            child: HmsButton(
+              key: const ValueKey('rx-transcribe'),
+              label: t.phTranscribe,
+              icon: LucideIcons.plus,
+              variant: HmsButtonVariant.secondary,
+              onPressed: () async {
+                final saved = await showTranscribeForm(context);
+                if (saved != null && context.mounted) {
+                  context.go(PharmacyRoutes.prescription(saved.id));
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: AppSpacing.x3),
+        ],
         HmsSearchField(
           hint: t.searchPrescriptionsHint,
           onChanged: (value) => _search = value,

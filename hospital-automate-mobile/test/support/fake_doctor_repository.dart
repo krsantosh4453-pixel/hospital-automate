@@ -104,6 +104,7 @@ class FakeDoctorRepository implements DoctorRepository {
       QueueAction.complete => 'Completed',
       QueueAction.skip => 'Skipped',
       QueueAction.noShow => 'No Show',
+      QueueAction.requeue => 'Waiting',
     };
     final moved = QueueToken(
       id: token.id,

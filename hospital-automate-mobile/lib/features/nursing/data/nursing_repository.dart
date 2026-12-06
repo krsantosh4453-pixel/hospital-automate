@@ -44,6 +44,15 @@ abstract interface class NursingRepository {
   });
 
   /// Vitals on an OPD visit (`clinical/vitals/`, recorded_by set by the server).
+  /// A shift assessment: the nurse's plan of care (web "Patient
+  /// Assessment"); [admissionId] when the patient is admitted.
+  Future<NursingAssessment> addShiftAssessment({
+    required int hospitalId,
+    required int patientId,
+    int? admissionId,
+    required String planOfCare,
+  });
+
   Future<List<VitalReading>> visitVitals(int visitId);
   Future<VitalReading> addVisitVitals(
     int visitId,
@@ -171,6 +180,24 @@ class ApiNursingRepository implements NursingRepository {
       'admission': admissionId,
       'assessment_type': NursingAssessment.vitalsType,
       'vitals': vitals,
+    },
+    decode: (json) => NursingAssessment.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<NursingAssessment> addShiftAssessment({
+    required int hospitalId,
+    required int patientId,
+    int? admissionId,
+    required String planOfCare,
+  }) => _api.post(
+    'nurses/assessments/',
+    body: {
+      'hospital': hospitalId,
+      'patient': patientId,
+      'admission': ?admissionId,
+      'assessment_type': NursingAssessment.shiftType,
+      'plan_of_care': planOfCare.trim(),
     },
     decode: (json) => NursingAssessment.fromJson(asMap(json)),
   );

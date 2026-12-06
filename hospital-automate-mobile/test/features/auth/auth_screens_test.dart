@@ -359,6 +359,99 @@ void main() {
     });
   });
 
+  group('development sign-in panel (temporary)', () {
+    const panelTitle = 'Development sign-in (temporary)';
+
+    void enable() => repo.devStatus = const DevLoginStatus(
+      enabled: true,
+      roles: ['Admin', 'Doctor', 'Receptionist', 'Patient'],
+    );
+
+    testWidgets('hidden when the server does not offer it', (tester) async {
+      await openApp(tester, '/staff-login');
+
+      expect(repo.calls, contains('devLoginStatus'));
+      expect(find.text(panelTitle), findsNothing);
+      expect(find.text('Username or email *'), findsOneWidget);
+    });
+
+    testWidgets('staff page: pick a role and open its dashboard', (
+      tester,
+    ) async {
+      enable();
+      await openApp(tester, '/staff-login');
+      expect(find.text(panelTitle), findsOneWidget);
+
+      await type(tester, 'Mobile number or email', '9000000009');
+      await type(tester, 'Demo password', 'demo-pass');
+      final doctor = find.widgetWithText(ChoiceChip, 'Doctor');
+      await tester.ensureVisible(doctor);
+      await tester.tap(doctor);
+      await tester.pumpAndSettle();
+      await tapButton(tester, 'Sign in as Doctor');
+
+      expect(
+        repo.calls,
+        containsAllInOrder(['devLogin:Doctor', 'meContexts', 'staffMe']),
+      );
+      expect(repo.sent.last['identifier'], '9000000009');
+      expect(find.textContaining('Your clinic today'), findsOneWidget);
+    });
+
+    testWidgets('patient page starts on Patient and opens the patient home', (
+      tester,
+    ) async {
+      enable();
+      repo.contexts = const MeContexts(
+        accountType: AccountType.patient,
+        hospitals: [
+          HospitalContext(
+            id: 7,
+            name: 'Test General Hospital',
+            role: 'Patient',
+          ),
+        ],
+      );
+      await openApp(tester, '/patient-login');
+
+      await type(tester, 'Mobile number or email', '9000000009');
+      await type(tester, 'Demo password', 'demo-pass');
+      await tapButton(tester, 'Sign in as Patient');
+
+      expect(repo.calls, containsAllInOrder(['devLogin:Patient', 'patientMe']));
+      expect(find.text('My profile'), findsOneWidget);
+    });
+
+    testWidgets('a wrong password is explained and nothing is stored', (
+      tester,
+    ) async {
+      enable();
+      repo.devLoginError = const ApiException(
+        kind: ApiErrorKind.unauthorized,
+        statusCode: 401,
+        serverMessage: 'Invalid mobile number, email or password.',
+      );
+      await openApp(tester, '/staff-login');
+
+      await type(tester, 'Mobile number or email', '9000000009');
+      await type(tester, 'Demo password', 'wrong');
+      await tapButton(tester, 'Sign in as Admin');
+
+      expect(find.text(panelTitle), findsOneWidget);
+      expect(await store.readAccessToken(), isNull);
+      expect(find.textContaining('Your clinic today'), findsNothing);
+    });
+
+    testWidgets('empty fields are refused before any request', (tester) async {
+      enable();
+      await openApp(tester, '/staff-login');
+
+      await tapButton(tester, 'Sign in as Admin');
+
+      expect(repo.calls.where((c) => c.startsWith('devLogin:')), isEmpty);
+    });
+  });
+
   group('family (proxy) sign-in', () {
     setUp(() {
       repo.contexts = const MeContexts(

@@ -3409,7 +3409,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get prescriptionFreeTextNote =>
-      'हर दवा वेब फ़ॉर्म की तरह लिखें। ऐप कुछ सुझाता नहीं है।';
+      'हर दवा वेब फ़ॉर्म की तरह लिखें। लिखते समय अस्पताल में रखी दवाएँ सुझाई जाती हैं; कोई और नाम भी लिखा जा सकता है।';
 
   @override
   String get prescriptionMaybeSaved =>
@@ -4364,6 +4364,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vitalTemperature => 'तापमान';
 
   @override
+  String get vitalUnitNotRecorded => 'इकाई दर्ज नहीं';
+
+  @override
   String get vitalTooHigh => 'अनुमत अधिकतम से अधिक।';
 
   @override
@@ -4544,4 +4547,4765 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get prnLimitsInvalid =>
       'खुराक की सीमा संख्या में लिखें (घंटे 0 से अधिक, खुराक 1 से 48), या खाली छोड़ें।';
+
+  @override
+  String get labStepReject => 'परिणाम अस्वीकार करें';
+
+  @override
+  String get labRejectReason => 'परिणाम गलत क्यों है?';
+
+  @override
+  String get labRejectHelp =>
+      'जाँच फिर से प्रोसेसिंग में जाती है और परिणाम दोबारा दर्ज होता है, फिर कोई दूसरा व्यक्ति सत्यापित करता है। अस्वीकार किया गया परिणाम सुरक्षित रहता है।';
+
+  @override
+  String get labRejectReasonRequired =>
+      'बताएँ परिणाम गलत क्यों है (कम से कम 5 अक्षर)।';
+
+  @override
+  String get devSignInTitle => 'डेवलपमेंट साइन-इन (अस्थायी)';
+
+  @override
+  String get devSignInIntro =>
+      'हर रोल के लिए एक ही मोबाइल नंबर या ईमेल और पासवर्ड। बाद में OTP साइन-इन इसकी जगह लेगा।';
+
+  @override
+  String get devSignInIdentifier => 'मोबाइल नंबर या ईमेल';
+
+  @override
+  String get devSignInPassword => 'डेमो पासवर्ड';
+
+  @override
+  String get devSignInRole => 'किस रोल में साइन इन करें';
+
+  @override
+  String devSignInAs(String role) {
+    return '$role के रूप में साइन इन करें';
+  }
+
+  @override
+  String adminIntro(String hospital) {
+    return '$hospital के कर्मचारी, ढाँचा और गतिविधि।';
+  }
+
+  @override
+  String get adminSelectHospital => 'प्रबंधन के लिए अस्पताल चुनें।';
+
+  @override
+  String get adminSelectHospitalTitle => 'अस्पताल चुनें';
+
+  @override
+  String get adminSelectHospitalBody => 'ऊपर हेडर में अस्पताल चुनें।';
+
+  @override
+  String get adminSomeFigures => 'कुछ आँकड़े लोड नहीं हो सके';
+
+  @override
+  String get adminActiveStaff => 'सक्रिय कर्मचारी';
+
+  @override
+  String adminInTotal(String count) {
+    return 'कुल $count';
+  }
+
+  @override
+  String get adminInvitePending => 'निमंत्रण बाकी';
+
+  @override
+  String get adminInviteHint => 'निमंत्रित, पासवर्ड अभी सेट नहीं';
+
+  @override
+  String adminPatientsRegistered(String total) {
+    return '$total मरीज़ पंजीकृत';
+  }
+
+  @override
+  String get adminAreas => 'प्रशासन के क्षेत्र';
+
+  @override
+  String get adminAreaSetup => 'अस्पताल सेटअप';
+
+  @override
+  String get adminAreaSetupText => 'नया अस्पताल, वार्ड, बेड और कर्मचारी';
+
+  @override
+  String get adminAreaUsersText =>
+      'कर्मचारियों को आमंत्रित करें और रोल तय करें';
+
+  @override
+  String get adminAreaRolesText => 'हर रोल किस काम के लिए है';
+
+  @override
+  String get adminAreaPermissionsText => 'हर रोल की मॉड्यूल पहुँच';
+
+  @override
+  String get adminAreaDepartmentsText => 'क्लिनिक और उनके प्रमुख';
+
+  @override
+  String get adminAreaHospitalsText => 'अस्पताल का विवरण';
+
+  @override
+  String get adminAreaDoctorsText => 'निर्देशिका और उपलब्धता';
+
+  @override
+  String get adminAreaNursing => 'नर्सिंग';
+
+  @override
+  String get adminAreaNursingText => 'नर्सें और वार्ड का काम';
+
+  @override
+  String get adminAreaCompounders => 'कंपाउंडर';
+
+  @override
+  String get adminAreaCompoundersText => 'कंपाउंडर कार्यक्षेत्र';
+
+  @override
+  String get adminRecentActivity => 'हाल की गतिविधि';
+
+  @override
+  String get adminFromAudit => 'ऑडिट ट्रेल से';
+
+  @override
+  String get adminOpenAudit => 'ऑडिट लॉग खोलें';
+
+  @override
+  String get adminAuditUnavailable => 'ऑडिट ट्रेल उपलब्ध नहीं';
+
+  @override
+  String get adminAuditUnavailableBody =>
+      'केवल अस्पताल प्रशासक ऑडिट ट्रेल पढ़ सकते हैं।';
+
+  @override
+  String get adminNoActivity => 'अभी कोई गतिविधि दर्ज नहीं';
+
+  @override
+  String get adminJustNow => 'अभी-अभी';
+
+  @override
+  String adminMinutesAgo(String count) {
+    return '$count मिनट पहले';
+  }
+
+  @override
+  String adminHoursAgo(String count) {
+    return '$count घंटे पहले';
+  }
+
+  @override
+  String adminUserId(String id) {
+    return 'यूज़र $id';
+  }
+
+  @override
+  String get adminDeliveryTitle => 'संदेश डिलीवरी';
+
+  @override
+  String get adminDeliveryIntro =>
+      'हर सूचना भेजने की कोशिश, उसके नतीजे के साथ।';
+
+  @override
+  String get adminNotForRole => 'आपके रोल के लिए उपलब्ध नहीं';
+
+  @override
+  String get adminDeliveryFailed => 'डिलीवरी लोड नहीं हो सकी';
+
+  @override
+  String get adminNoDeliveries => 'अभी कोई संदेश नहीं भेजा गया';
+
+  @override
+  String get adminVoiceTitle => 'वॉइस कॉल विकल्प';
+
+  @override
+  String get adminVoiceIntro =>
+      'टेक्स्ट संदेश न पहुँचने पर कतार में लगी स्वचालित कॉल।';
+
+  @override
+  String get adminVoiceFailed => 'वॉइस कॉल लोड नहीं हो सकीं';
+
+  @override
+  String get adminNoVoice => 'कोई वॉइस कॉल कतार में नहीं';
+
+  @override
+  String get adminRightsTitle => 'मरीज़ों के डेटा अनुरोध';
+
+  @override
+  String get adminRightsIntro =>
+      'DPDP अधिनियम के तहत अनुरोध और शिकायतें, नियत तारीख तक जवाब।';
+
+  @override
+  String get adminNoRights => 'कोई खुला डेटा अनुरोध नहीं';
+
+  @override
+  String get adminRightsFailed => 'डेटा अनुरोध लोड नहीं हो सके।';
+
+  @override
+  String get adminOverdue => 'समय निकल गया';
+
+  @override
+  String adminDue(String date) {
+    return 'नियत $date';
+  }
+
+  @override
+  String get adminAnswer => 'जवाब दें';
+
+  @override
+  String get adminAnswerTitle => 'अनुरोध का जवाब दें';
+
+  @override
+  String get adminOutcome => 'परिणाम';
+
+  @override
+  String get adminInProgress => 'प्रगति पर';
+
+  @override
+  String get adminCompleted => 'पूरा हुआ';
+
+  @override
+  String get adminRefused => 'अस्वीकार';
+
+  @override
+  String get adminAnswerToPatient => 'मरीज़ को जवाब';
+
+  @override
+  String get adminAnswerHint =>
+      'क्या किया गया, या क्यों नहीं (जैसे कानून के तहत रखा जाने वाला रिकॉर्ड)।';
+
+  @override
+  String get adminSave => 'सहेजें';
+
+  @override
+  String get adminAnswerRecorded => 'जवाब दर्ज हो गया।';
+
+  @override
+  String get adminAnswerFailed => 'जवाब सहेजा नहीं गया।';
+
+  @override
+  String adminChannelStatus(String channel, String when) {
+    return '$channel · $when';
+  }
+
+  @override
+  String get usersTotal => 'कुल कर्मचारी';
+
+  @override
+  String get usersActive => 'सक्रिय';
+
+  @override
+  String get usersInactive => 'निष्क्रिय';
+
+  @override
+  String get usersAllRoles => 'सभी रोल';
+
+  @override
+  String get usersAllStatus => 'सभी स्थिति';
+
+  @override
+  String get usersInvite => 'कर्मचारी आमंत्रित करें';
+
+  @override
+  String get usersInviteIntro =>
+      'उन्हें पासवर्ड सेट करने का लिंक मिलेगा, फिर वे आपके चुने रोल से साइन इन करेंगे।';
+
+  @override
+  String get usersFullName => 'पूरा नाम';
+
+  @override
+  String get usersMobile => 'मोबाइल नंबर';
+
+  @override
+  String get usersMobileHint => 'साइन-इन कोड इस पर आता है';
+
+  @override
+  String get usersEmail => 'ईमेल';
+
+  @override
+  String get usersEmailHint => 'ईमेल सेट होने पर निमंत्रण यहाँ भेजा जाता है';
+
+  @override
+  String get usersRole => 'रोल';
+
+  @override
+  String get usersSpeciality => 'विशेषज्ञता';
+
+  @override
+  String get usersSpecialityHint =>
+      'बुकिंग में दिखती है; खाली छोड़ने पर विभाग का नाम';
+
+  @override
+  String get usersDepartment => 'विभाग';
+
+  @override
+  String get usersDepartmentHint => 'सभी विभागों में काम के लिए खाली छोड़ें';
+
+  @override
+  String get usersAllDepartments => 'सभी विभाग';
+
+  @override
+  String get usersSend => 'निमंत्रण भेजें';
+
+  @override
+  String get usersPhoneInvalid =>
+      '10 अंकों का मोबाइल नंबर डालें। साइन-इन कोड इसी पर भेजा जाता है।';
+
+  @override
+  String get usersNameRequired => 'व्यक्ति का पूरा नाम डालें।';
+
+  @override
+  String usersInviteFor(String name) {
+    return '$name के लिए निमंत्रण';
+  }
+
+  @override
+  String usersInviteUsername(String username) {
+    return 'यूज़रनेम $username।';
+  }
+
+  @override
+  String get usersEmailed => 'लिंक उन्हें ईमेल कर दिया गया।';
+
+  @override
+  String get usersNotEmailed => 'ईमेल सेट नहीं है, इसलिए यह लिंक खुद भेजें।';
+
+  @override
+  String get usersLinkOnce =>
+      'यह एक बार काम करता है और कुछ दिनों में समाप्त हो जाता है।';
+
+  @override
+  String get usersCopyLink => 'लिंक कॉपी करें';
+
+  @override
+  String get usersCopied => 'कॉपी हो गया';
+
+  @override
+  String usersAlreadyStaff(String name, String role) {
+    return '$name का पहले से स्टाफ खाता है, उन्हें इस अस्पताल में $role के रूप में जोड़ा गया। वे अपने मौजूदा पासवर्ड से साइन इन करेंगे।';
+  }
+
+  @override
+  String get usersManage => 'प्रबंधित करें';
+
+  @override
+  String usersRoleChanged(String name, String role) {
+    return '$name अब $role हैं।';
+  }
+
+  @override
+  String usersDeptChanged(String name, String department) {
+    return '$name अब $department में काम करते हैं।';
+  }
+
+  @override
+  String usersAllDeptChanged(String name) {
+    return '$name अब सभी विभागों में काम करते हैं।';
+  }
+
+  @override
+  String get usersRemoveAccess => 'पहुँच हटाएँ';
+
+  @override
+  String get usersRestoreAccess => 'पहुँच वापस दें';
+
+  @override
+  String usersRemoveConfirm(String name) {
+    return '$name की इस अस्पताल तक पहुँच हटाएँ?';
+  }
+
+  @override
+  String usersRestored(String name) {
+    return '$name इस अस्पताल में फिर से साइन इन कर सकते हैं।';
+  }
+
+  @override
+  String usersRemoved(String name) {
+    return '$name की पहुँच हटा दी गई।';
+  }
+
+  @override
+  String get usersNewLink => 'नया लिंक';
+
+  @override
+  String usersNewLinkNotice(String name) {
+    return '$name के लिए नया निमंत्रण लिंक नीचे है।';
+  }
+
+  @override
+  String get usersNotSaved => 'बदलाव सहेजा नहीं गया।';
+
+  @override
+  String get usersInviteFailed => 'निमंत्रण नहीं भेजा गया।';
+
+  @override
+  String get usersInvitePendingTotal => 'निमंत्रण बाकी';
+
+  @override
+  String get roleDescAdmin =>
+      'स्टाफ़ और सेटिंग्स सहित इस अस्पताल का पूरा प्रशासन';
+
+  @override
+  String get roleDescHospitalManager =>
+      'अस्पताल संचालन, स्टाफ़ (एडमिन छोड़कर), बिलिंग और रिपोर्ट';
+
+  @override
+  String get roleDescDoctor =>
+      'परामर्श, निदान, पर्चे, ऑर्डर, AI नोट्स, डिस्चार्ज सारांश';
+
+  @override
+  String get roleDescNurse =>
+      'वाइटल्स, नर्सिंग नोट्स और आकलन, MAR, नमूना संग्रह, IPD और ER देखभाल';
+
+  @override
+  String get roleDescReceptionist =>
+      'मरीज़ पंजीकरण, अपॉइंटमेंट, कतार और OPD बिलिंग';
+
+  @override
+  String get roleDescPharmacist => 'दवाइयाँ, स्टॉक, वितरण और फ़ार्मेसी बिक्री';
+
+  @override
+  String get roleDescCompounder => 'दवा तैयारी और वितरण में सहायता';
+
+  @override
+  String get roleDescLabStaff =>
+      'नमूना प्रबंधन, परिणाम दर्ज करना, सत्यापन और जारी करना';
+
+  @override
+  String get roleDescRadiologyStaff =>
+      'Imaging schedule, studies performed and images attached';
+
+  @override
+  String get roleDescBillingStaff => 'बिल, भुगतान, रिफ़ंड और बीमा दावे';
+
+  @override
+  String get roleDescInventoryStaff =>
+      'आपूर्तिकर्ता, खरीद ऑर्डर, माल प्राप्ति और स्टॉक';
+
+  @override
+  String get roleDescBloodBankStaff => 'रक्त भंडार, अनुरोध और जारी करना';
+
+  @override
+  String get permDescAdmin =>
+      'Full system access to all modules and administration';
+
+  @override
+  String get permDescDoctor =>
+      'Access to patients, consultations, appointments, lab results and prescriptions';
+
+  @override
+  String get permDescNurse =>
+      'Manage patient vitals, queue triage, and view appointments';
+
+  @override
+  String get permDescCompounder =>
+      'Dispense medicines, manage stock and pharmacy orders';
+
+  @override
+  String get permDescReceptionist =>
+      'Patient registration, token generation, appointments, and billing';
+
+  @override
+  String get permDescPharmacist =>
+      'Manage pharmacy inventory, sales, and dispensing';
+
+  @override
+  String get permDescLabStaff => 'Manage laboratory tests and results';
+
+  @override
+  String get permDescRadiologyStaff =>
+      'Schedule and perform imaging studies and attach images';
+
+  @override
+  String get permDescBloodBankStaff =>
+      'Manage blood inventory, requests, and transactions';
+
+  @override
+  String get permDescBillingStaff =>
+      'Manage invoices, payments, and insurance claims';
+
+  @override
+  String get permDescInventoryStaff => 'Manage procurement and stock';
+
+  @override
+  String get permDescHospitalManager =>
+      'Hospital-level administration and oversight';
+
+  @override
+  String get roleRadiologyStaff => 'रेडियोलॉजी स्टाफ़';
+
+  @override
+  String get rolesIntro =>
+      'हर अस्पताल सदस्यता पर सर्वर ये भूमिकाएँ लागू करता है। लोगों को भूमिकाएँ उपयोगकर्ता पेज पर दें।';
+
+  @override
+  String rolesActive(String count) {
+    return '$count सक्रिय';
+  }
+
+  @override
+  String get rolesCountsFailed => 'स्टाफ़ की गिनती उपलब्ध नहीं।';
+
+  @override
+  String get rolesMatrix => 'पहुँच तालिका';
+
+  @override
+  String get rolesMatrixHint =>
+      'R = पढ़ना, RW = पढ़ना और लिखना। मरीज़ केवल अपने जारी किए गए रिकॉर्ड देखते हैं।';
+
+  @override
+  String get rolesModule => 'मॉड्यूल';
+
+  @override
+  String get permIntro =>
+      'इस अस्पताल प्रणाली में हर भूमिका क्या देख और कर सकती है।';
+
+  @override
+  String get permBuiltInTitle => 'भूमिकाएँ पहले से तय हैं';
+
+  @override
+  String get permBuiltInAdmin =>
+      'ये नियम एप्लिकेशन का हिस्सा हैं, और सर्वर हर अनुरोध को इनसे जाँचता है। इस अस्पताल में आप किसी भूमिका के लिए मॉड्यूल को सिर्फ़ देखने लायक या बंद कर सकते हैं; किसी भूमिका को उसकी मौजूदा पहुँच से ज़्यादा नहीं दे सकते। किसी एक व्यक्ति की पहुँच बदलने के लिए Users में उसकी भूमिका बदलें।';
+
+  @override
+  String get permBuiltInReadOnly =>
+      'ये नियम एप्लिकेशन का हिस्सा हैं और सर्वर हर अनुरोध को इनसे जाँचता है। इन्हें यहाँ बदला नहीं जा सकता। किसी व्यक्ति की अनुमति बदलने के लिए, उपयोगकर्ता में उस अस्पताल के लिए उसे दूसरी भूमिका दें।';
+
+  @override
+  String get permAtHospital => 'इस अस्पताल में';
+
+  @override
+  String get permBuiltIn => 'मूल';
+
+  @override
+  String get permViewOnly => 'सिर्फ़ देखना';
+
+  @override
+  String get permNoAccess => 'पहुँच नहीं';
+
+  @override
+  String get permAllowed => 'अनुमति है';
+
+  @override
+  String get permNotAllowed => 'अनुमति नहीं';
+
+  @override
+  String get permAdminFull =>
+      'एडमिन को अपने अस्पताल के हर मॉड्यूल तक पूरी पहुँच है।';
+
+  @override
+  String permNotListed(String name) {
+    return 'जो मॉड्यूल सूची में नहीं हैं वे $name के लिए उपलब्ध नहीं हैं।';
+  }
+
+  @override
+  String permSaved(String role, String module) {
+    return '$role के लिए सेव: $module।';
+  }
+
+  @override
+  String get permSaveFailed => 'प्रतिबंध सहेजा नहीं जा सका।';
+
+  @override
+  String deptIntroHospital(String hospital) {
+    return '$hospital के विभाग और क्लिनिक।';
+  }
+
+  @override
+  String get deptAdd => 'विभाग जोड़ें';
+
+  @override
+  String get deptAddTitle => 'विभाग जोड़ें';
+
+  @override
+  String get deptEditTitle => 'विभाग संपादित करें';
+
+  @override
+  String get deptUpdate => 'विभाग अपडेट करें';
+
+  @override
+  String get deptEdit => 'बदलें';
+
+  @override
+  String get deptName => 'विभाग का नाम';
+
+  @override
+  String get deptCode => 'कोड';
+
+  @override
+  String get deptHeadOf => 'विभागाध्यक्ष';
+
+  @override
+  String get deptNotAssigned => 'नियुक्त नहीं';
+
+  @override
+  String get deptDescriptionField => 'विवरण';
+
+  @override
+  String get deptStatus => 'स्थिति';
+
+  @override
+  String get deptTotal => 'कुल विभाग';
+
+  @override
+  String get deptDoctorsAssigned => 'नियुक्त डॉक्टर';
+
+  @override
+  String get deptSearch => 'नाम, कोड या प्रमुख से खोजें';
+
+  @override
+  String get deptAllStatus => 'सभी स्थितियाँ';
+
+  @override
+  String get deptNameRequired => 'विभाग का नाम डालें';
+
+  @override
+  String get deptSaveFailed => 'विभाग सहेजा नहीं गया।';
+
+  @override
+  String get deptStatusFailed => 'स्थिति नहीं बदली।';
+
+  @override
+  String get deptNoneYet => 'अभी कोई विभाग नहीं।';
+
+  @override
+  String get hospListAdd => 'अस्पताल जोड़ें';
+
+  @override
+  String get hospAddTitle => 'अस्पताल जोड़ें';
+
+  @override
+  String get hospEditTitle => 'अस्पताल संपादित करें';
+
+  @override
+  String get hospUpdate => 'अस्पताल अपडेट करें';
+
+  @override
+  String get hospFormIntro => 'अस्पताल की जानकारी दर्ज करें';
+
+  @override
+  String get hospTotal => 'कुल अस्पताल';
+
+  @override
+  String get hospActiveTotal => 'सक्रिय अस्पताल';
+
+  @override
+  String get hospGovernment => 'सरकारी';
+
+  @override
+  String get hospPrivate => 'निजी';
+
+  @override
+  String get hospSearch => 'अस्पताल खोजें...';
+
+  @override
+  String get hospAllTypes => 'सभी प्रकार';
+
+  @override
+  String get hospNoneFound => 'कोई अस्पताल नहीं मिला';
+
+  @override
+  String get hospDelete => 'हटाएँ';
+
+  @override
+  String get hospDeleteConfirm => 'क्या आप सच में यह अस्पताल हटाना चाहते हैं?';
+
+  @override
+  String get hospNameLabel => 'अस्पताल का नाम';
+
+  @override
+  String get hospCodeLabel => 'अस्पताल कोड';
+
+  @override
+  String get hospCodeHint => 'उदाहरण: CHB001';
+
+  @override
+  String get hospUhidPrefix => 'UHID उपसर्ग';
+
+  @override
+  String hospUhidHint(String example) {
+    return 'केवल अक्षर और अंक। नए मरीज़ों को $example जैसे UHID मिलेंगे। ख़ाली छोड़ने पर अस्पताल कोड लिया जाएगा।';
+  }
+
+  @override
+  String get hospGrievanceTitle => 'शिकायत अधिकारी (डेटा सुरक्षा)';
+
+  @override
+  String get hospGrievanceName => 'शिकायत अधिकारी का नाम';
+
+  @override
+  String get hospGrievanceEmail => 'शिकायत अधिकारी का ईमेल';
+
+  @override
+  String get hospGrievancePhone => 'शिकायत अधिकारी का फ़ोन';
+
+  @override
+  String get hospAddressLabel => 'पता';
+
+  @override
+  String get hospContactNumber => 'संपर्क नंबर';
+
+  @override
+  String get hospEmailLabel => 'ईमेल';
+
+  @override
+  String get hospTypeLabel => 'अस्पताल का प्रकार';
+
+  @override
+  String get hospNameRequired => 'अस्पताल का नाम डालें';
+
+  @override
+  String get hospCodeRequired => 'अस्पताल कोड डालें';
+
+  @override
+  String get hospPhoneInvalid => '10 अंकों का सही फ़ोन नंबर डालें';
+
+  @override
+  String get hospSaveFailed => 'अस्पताल सहेजा नहीं जा सका।';
+
+  @override
+  String get hospDeleteFailed => 'अस्पताल हटाया नहीं जा सका।';
+
+  @override
+  String get hospStatusFailed => 'अस्पताल की स्थिति नहीं बदली।';
+
+  @override
+  String hospCounts(String departments, String doctors, String nurses) {
+    return '$departments विभाग · $doctors डॉक्टर · $nurses नर्स';
+  }
+
+  @override
+  String dutyIntro(String hospital) {
+    return '$hospital की वार्ड और शिफ़्ट ड्यूटी। नर्स अपनी ड्यूटी के मरीज़ देखती है।';
+  }
+
+  @override
+  String dutyUnlinked(String names) {
+    return 'स्टाफ़ लॉगिन से जुड़ी नहीं, इसलिए अभी वार्ड के मरीज़ नहीं दिखते: $names। Nursing पेज पर हर नर्स का ईमेल उसके लॉगिन ईमेल जैसा रखें।';
+  }
+
+  @override
+  String get dutyAssignTitle => 'ड्यूटी लगाएँ';
+
+  @override
+  String get dutyAssignIntro => 'चुने गए दिन की एक नर्स, एक वार्ड, एक शिफ़्ट।';
+
+  @override
+  String get dutyDate => 'तारीख';
+
+  @override
+  String get dutyNurse => 'नर्स';
+
+  @override
+  String get dutyWard => 'वार्ड';
+
+  @override
+  String get dutyShift => 'शिफ़्ट';
+
+  @override
+  String get dutyMorning => 'सुबह';
+
+  @override
+  String get dutyEvening => 'शाम';
+
+  @override
+  String get dutyNight => 'रात';
+
+  @override
+  String get dutyAssign => 'सौंपें';
+
+  @override
+  String dutyOn(String day) {
+    return '$day की ड्यूटी';
+  }
+
+  @override
+  String get dutyNone => 'इस दिन के लिए कोई ड्यूटी नहीं।';
+
+  @override
+  String get dutyOnDuty => 'ड्यूटी पर';
+
+  @override
+  String get dutyCancelled => 'रद्द';
+
+  @override
+  String get dutyCancel => 'रद्द करें';
+
+  @override
+  String get dutyRestore => 'वापस करें';
+
+  @override
+  String get dutyAssigned => 'ड्यूटी सौंप दी गई।';
+
+  @override
+  String get dutyLoadFailed => 'ड्यूटी सूची लोड नहीं हो सकी।';
+
+  @override
+  String get dutyAssignFailed => 'ड्यूटी नहीं सौंपी जा सकी।';
+
+  @override
+  String get dutyChangeFailed => 'ड्यूटी नहीं बदली जा सकी।';
+
+  @override
+  String get dutyNoWards =>
+      'अभी कोई वार्ड नहीं। Hospital setup में वार्ड जोड़ें।';
+
+  @override
+  String auditIntroHospital(String hospital) {
+    return '$hospital में दर्ज हर बदलाव, नवीनतम पहले। केवल पढ़ने के लिए।';
+  }
+
+  @override
+  String get auditIntro => 'दर्ज हर बदलाव, नवीनतम पहले। केवल पढ़ने के लिए।';
+
+  @override
+  String get auditAction => 'कार्य';
+
+  @override
+  String get auditRecordType => 'रिकॉर्ड का प्रकार';
+
+  @override
+  String get auditUser => 'यूज़र';
+
+  @override
+  String get auditFrom => 'से';
+
+  @override
+  String get auditTo => 'तक';
+
+  @override
+  String get auditActionHint => 'जैसे delete';
+
+  @override
+  String get auditModelHint => 'जैसे Patient';
+
+  @override
+  String get auditUserHint => 'यूज़रनेम';
+
+  @override
+  String get auditClear => 'साफ़ करें';
+
+  @override
+  String get auditRemoved => 'हटाए गए रिकॉर्ड';
+
+  @override
+  String get auditApply => 'फ़िल्टर लगाएँ';
+
+  @override
+  String get auditNoMatch => 'कोई मेल खाती गतिविधि नहीं';
+
+  @override
+  String get auditForbidden =>
+      'केवल इस अस्पताल के प्रशासक ऑडिट ट्रेल पढ़ सकते हैं।';
+
+  @override
+  String get auditSystem => 'सिस्टम';
+
+  @override
+  String get auditReason => 'कारण';
+
+  @override
+  String get auditValuesBefore => 'पहले के मान';
+
+  @override
+  String auditPageOf(String page, String pages, String count) {
+    return 'पेज $page / $pages · $count रिकॉर्ड';
+  }
+
+  @override
+  String get auditNext => 'अगला';
+
+  @override
+  String get auditPrevious => 'पिछला';
+
+  @override
+  String get auditAnyDate => 'कोई भी तारीख';
+
+  @override
+  String auditIp(String ip) {
+    return 'IP $ip';
+  }
+
+  @override
+  String get secTitle => 'सुरक्षा सेटिंग्स';
+
+  @override
+  String get secIntro =>
+      'इस अस्पताल के सत्र, साइन-इन, अनुमतियाँ और अलर्ट। सिर्फ़ पढ़ने के लिए।';
+
+  @override
+  String secAlertCount(String count) {
+    return '$count सुरक्षा अलर्ट';
+  }
+
+  @override
+  String get secNoAlerts => 'कोई सुरक्षा अलर्ट नहीं';
+
+  @override
+  String get secVerifiedRequired =>
+      'डॉक्टर अपना पंजीकरण सत्यापित होने के बाद ही हस्ताक्षर करते हैं।';
+
+  @override
+  String secUnverified(String count) {
+    return '$count डॉक्टर अभी सत्यापित नहीं; सत्यापन अभी ज़रूरी नहीं।';
+  }
+
+  @override
+  String get secAlerts => 'सुरक्षा अलर्ट';
+
+  @override
+  String get secAlertsEmpty => 'ध्यान देने लायक कुछ नहीं।';
+
+  @override
+  String get secSessions => 'सक्रिय सत्र';
+
+  @override
+  String get secSessionsEmpty => 'कोई स्टाफ़ साइन इन नहीं है।';
+
+  @override
+  String get secSignIns => 'साइन-इन इतिहास (30 दिन)';
+
+  @override
+  String get secSignInsEmpty => 'कोई साइन-इन दर्ज नहीं।';
+
+  @override
+  String get secStaff => 'स्टाफ़ अनुमतियाँ';
+
+  @override
+  String get secStaffEmpty => 'कोई स्टाफ़ नहीं।';
+
+  @override
+  String secSignedInLast(String signedIn, String lastUsed) {
+    return 'साइन इन $signedIn · आख़िरी इस्तेमाल $lastUsed';
+  }
+
+  @override
+  String get secServer => 'सर्वर कॉन्फ़िगरेशन (प्लेटफ़ॉर्म स्टाफ़)';
+
+  @override
+  String secWeak(String weak) {
+    return '$weak सेटिंग प्रोडक्शन के लिए उपयुक्त नहीं';
+  }
+
+  @override
+  String get secAllGood => 'जाँची गई सभी सेटिंग्स अनुशंसित मान पर हैं';
+
+  @override
+  String get secRecommended => 'अनुशंसित';
+
+  @override
+  String get secNotProduction => 'प्रोडक्शन के लिए नहीं';
+
+  @override
+  String get secInformation => 'जानकारी';
+
+  @override
+  String get secOn => 'चालू';
+
+  @override
+  String get secOff => 'बंद';
+
+  @override
+  String get secForbidden =>
+      'केवल इस अस्पताल का Admin इसका सुरक्षा विवरण देख सकता है।';
+
+  @override
+  String get secUnavailable => 'सुरक्षा सेटिंग्स उपलब्ध नहीं';
+
+  @override
+  String get setupTitle => 'अस्पताल सेटअप';
+
+  @override
+  String get setupIntro =>
+      'अस्पताल, उसके विभाग, वार्ड और बेड जोड़ें, और उसके स्टाफ़ को उनकी भूमिकाओं के साथ आमंत्रित करें।';
+
+  @override
+  String get setupStepHospital => 'अस्पताल';
+
+  @override
+  String get setupStepDepartments => 'विभाग';
+
+  @override
+  String get setupStepWards => 'वार्ड और बेड';
+
+  @override
+  String get setupStepStaff => 'स्टाफ़';
+
+  @override
+  String setupStepLabel(String number, String title) {
+    return '$number. $title';
+  }
+
+  @override
+  String setupSettingUp(String hospital) {
+    return '$hospital का सेटअप। इसके विभाग, वार्ड और स्टाफ़ जोड़ने के लिए आगे बढ़ें।';
+  }
+
+  @override
+  String get setupAddNew => 'इसके बजाय नया अस्पताल जोड़ें';
+
+  @override
+  String get setupOnlyAdmin => 'केवल एडमिन अस्पताल जोड़ सकते हैं';
+
+  @override
+  String get setupOnlyAdminBody =>
+      'अपने प्लेटफ़ॉर्म एडमिनिस्ट्रेटर से एडमिन खाता माँगें, या अपने लिए अस्पताल जुड़वाएँ।';
+
+  @override
+  String get setupBecomeAdmin => 'आप नए अस्पताल के एडमिन बन जाएँगे।';
+
+  @override
+  String get setupHospitalName => 'अस्पताल का नाम';
+
+  @override
+  String get setupRegCode => 'पंजीकरण कोड';
+
+  @override
+  String get setupRegCodeHint => 'सूचियों में दिखने वाला छोटा कोड, जैसे CCH01';
+
+  @override
+  String get setupType => 'प्रकार';
+
+  @override
+  String get setupTrust => 'ट्रस्ट';
+
+  @override
+  String get setupPhone => 'फ़ोन';
+
+  @override
+  String get setupCity => 'शहर';
+
+  @override
+  String get setupState => 'राज्य';
+
+  @override
+  String get setupPhoneInvalid =>
+      '10 अंकों का फ़ोन नंबर डालें, या खाली छोड़ें।';
+
+  @override
+  String get setupCreateHospital => 'अस्पताल बनाएँ';
+
+  @override
+  String get setupCreateFailed => 'अस्पताल नहीं बना।';
+
+  @override
+  String get setupDeptName => 'विभाग का नाम';
+
+  @override
+  String get setupDeptHint => 'जैसे जनरल मेडिसिन';
+
+  @override
+  String get setupAdd => 'जोड़ें';
+
+  @override
+  String get setupDeptFailed => 'विभाग नहीं जुड़ा।';
+
+  @override
+  String get setupNoDepts => 'अभी कोई विभाग नहीं।';
+
+  @override
+  String get setupNoWards => 'अभी कोई वार्ड नहीं।';
+
+  @override
+  String setupWardCreated(String name, String rooms, String beds) {
+    return '$name बनाया गया: $rooms कमरे और $beds बेड।';
+  }
+
+  @override
+  String get setupWardName => 'वार्ड का नाम';
+
+  @override
+  String get setupWardHint => 'जैसे जनरल वार्ड A';
+
+  @override
+  String get setupWardType => 'वार्ड का प्रकार';
+
+  @override
+  String get setupRoomsBeds => 'कमरे और बेड';
+
+  @override
+  String setupRoom(String number) {
+    return 'कमरा $number';
+  }
+
+  @override
+  String get setupBeds => 'बेड';
+
+  @override
+  String get setupAddRoom => 'कमरा जोड़ें';
+
+  @override
+  String setupRemoveRoom(String number) {
+    return 'कमरा $number हटाएँ';
+  }
+
+  @override
+  String get setupRoomRequired => 'हर कमरे को नंबर या नाम दें।';
+
+  @override
+  String setupCreateWard(String count) {
+    return '$count बेड वाला वार्ड बनाएँ';
+  }
+
+  @override
+  String get setupWardFailed => 'वार्ड सहेजा नहीं गया।';
+
+  @override
+  String get setupBedsLater =>
+      'बेड का नाम बदलना या रखरखाव में डालना बाद में IPD पेज पर हो सकता है।';
+
+  @override
+  String get setupInvitedOne =>
+      '1 व्यक्ति को आमंत्रित किया गया। सबके रोल Users पेज पर बदलें।';
+
+  @override
+  String setupInvitedMany(String count) {
+    return '$count लोगों को आमंत्रित किया गया। सबके रोल Users पेज पर बदलें।';
+  }
+
+  @override
+  String get setupBack => 'पीछे';
+
+  @override
+  String get setupNext => 'आगे';
+
+  @override
+  String get setupFinish => 'पूरा करें';
+
+  @override
+  String setupSwitchFailed(String hospital) {
+    return 'ऐप $hospital पर नहीं बदल सका।';
+  }
+
+  @override
+  String setupSwitchFailedBody(String hospital) {
+    return 'इन चरणों के विभाग, वार्ड और निमंत्रण फिर भी $hospital में ही सहेजे जाते हैं। बदलाव पूरा करने के लिए फिर से कोशिश करें।';
+  }
+
+  @override
+  String setupNotMember(String hospital) {
+    return 'आप $hospital के सदस्य नहीं हैं';
+  }
+
+  @override
+  String get setupNotMemberBody =>
+      'इसके विभाग, वार्ड और स्टाफ़ इसके एडमिन जोड़ते हैं। इसमें जोड़े जाने के लिए अपने प्लेटफ़ॉर्म एडमिनिस्ट्रेटर से कहें।';
+
+  @override
+  String get bgTitle => 'आपातकालीन पहुँच';
+
+  @override
+  String get bgIntro =>
+      'चिकित्सक की देखरेख से बाहर के मरीज़ों तक आपातकालीन (ब्रेक-ग्लास) पहुँच, कारण और समीक्षा के साथ।';
+
+  @override
+  String get bgSelectHospital => 'अस्पताल चुनें';
+
+  @override
+  String get bgNotForRoleBody =>
+      'डॉक्टर और नर्स आपातकालीन पहुँच खोलते हैं; एडमिन और हॉस्पिटल मैनेजर उसकी समीक्षा करते हैं।';
+
+  @override
+  String get bgOpenTitle => 'आपातकालीन पहुँच खोलें';
+
+  @override
+  String get bgOpenIntro =>
+      'आपकी देखरेख से बाहर के उस मरीज़ के लिए जिसे अभी आपकी ज़रूरत है। पहुँच सीमित समय के लिए है, आपके द्वारा खोला गया हर रिकॉर्ड दर्ज होता है, और एडमिन उसकी समीक्षा करता है।';
+
+  @override
+  String get bgPatientNumber => 'मरीज़ संख्या';
+
+  @override
+  String get bgReason => 'कारण';
+
+  @override
+  String bgReasonHint(String count) {
+    return 'कम से कम $count अक्षर।';
+  }
+
+  @override
+  String get bgPatientInvalid => 'मरीज़ संख्या दर्ज करें, जैसे P012।';
+
+  @override
+  String bgReasonShort(String count) {
+    return 'आपात स्थिति का वर्णन कम से कम $count अक्षरों में करें।';
+  }
+
+  @override
+  String get bgOpen => 'पहुँच खोलें';
+
+  @override
+  String get bgYours => 'आपकी आपातकालीन पहुँच';
+
+  @override
+  String bgGrantsAt(String hospital) {
+    return '$hospital में दी गई पहुँच';
+  }
+
+  @override
+  String get bgAwaiting => 'समीक्षा की प्रतीक्षा';
+
+  @override
+  String get bgAll => 'सभी';
+
+  @override
+  String get bgNothingAwaiting => 'समीक्षा के लिए कुछ नहीं';
+
+  @override
+  String get bgNone => 'अभी कोई आपातकालीन पहुँच नहीं';
+
+  @override
+  String get bgActive => 'सक्रिय';
+
+  @override
+  String get bgEnded => 'समाप्त';
+
+  @override
+  String get bgExpired => 'समय पूरा';
+
+  @override
+  String bgUntil(String opened, String until) {
+    return '$opened से $until तक';
+  }
+
+  @override
+  String get bgEndNow => 'अभी समाप्त करें';
+
+  @override
+  String get bgReview => 'समीक्षा';
+
+  @override
+  String get bgReviewTitle => 'आपातकालीन पहुँच की समीक्षा';
+
+  @override
+  String get bgReviewNote => 'समीक्षा नोट (आपने क्या जाँचा)';
+
+  @override
+  String get bgSignOff => 'स्वीकृत करें';
+
+  @override
+  String bgReviewedBy(String name) {
+    return '$name ने समीक्षा की';
+  }
+
+  @override
+  String get queueRequeue => 'वापस कतार में';
+
+  @override
+  String get queueMissedGroup => 'छोड़े गए या नहीं आए';
+
+  @override
+  String get queueSearchHint => 'मरीज़, डॉक्टर या टोकन';
+
+  @override
+  String get queueAllDepartments => 'सभी विभाग';
+
+  @override
+  String get queueTileWaiting => 'प्रतीक्षा में';
+
+  @override
+  String get queueTileCalled => 'बुलाए गए';
+
+  @override
+  String get queueTileInConsultation => 'परामर्श में';
+
+  @override
+  String get queueTileCompleted => 'पूरे हुए';
+
+  @override
+  String get queueNoMatch => 'इन फ़िल्टर से कोई टोकन नहीं मिला';
+
+  @override
+  String deskQueueIntro(String hospital) {
+    return '$hospital में टोकन और परामर्श प्रवाह।';
+  }
+
+  @override
+  String get queueCallNext => 'अगले मरीज़ को बुलाएँ';
+
+  @override
+  String get queueIssueToken => 'टोकन जारी करें';
+
+  @override
+  String queueIssueTokenCount(String count) {
+    return 'टोकन जारी करें ($count)';
+  }
+
+  @override
+  String get queueIssueTitle => 'बुक की गई अपॉइंटमेंट की हाज़िरी';
+
+  @override
+  String get queueIssueIntro =>
+      'डेस्क पर मौजूद मरीज़ चुनें। हर अपॉइंटमेंट को एक टोकन मिलता है।';
+
+  @override
+  String queueIssueFor(String patient) {
+    return '$patient को टोकन दें';
+  }
+
+  @override
+  String get queueNoBooked =>
+      'कोई बुक अपॉइंटमेंट टोकन की प्रतीक्षा में नहीं है।';
+
+  @override
+  String queueTokenIssued(String tokenNumber, String patient) {
+    return '$patient के लिए टोकन #$tokenNumber बनाया गया।';
+  }
+
+  @override
+  String queueCalledNext(String token) {
+    return 'टोकन #$token बुलाया गया। मरीज़ के आने पर परामर्श शुरू करें।';
+  }
+
+  @override
+  String get queueBookedFailed =>
+      'बुक अपॉइंटमेंट लोड नहीं हो सकीं, इसलिए अभी टोकन जारी नहीं हो सकते।';
+
+  @override
+  String get queueNobodyToCall => 'कतार में कोई मरीज़ प्रतीक्षा में नहीं है।';
+
+  @override
+  String get apptNew => 'नया अपॉइंटमेंट';
+
+  @override
+  String apptIntro(String hospital) {
+    return '$hospital में बुकिंग।';
+  }
+
+  @override
+  String get apptSearchHint => 'मरीज़, फ़ोन या अपॉइंटमेंट आईडी';
+
+  @override
+  String get apptAllDoctors => 'सभी डॉक्टर';
+
+  @override
+  String get apptAllDates => 'सभी तारीखें';
+
+  @override
+  String apptStatusCount(String status, String count) {
+    return '$status ($count)';
+  }
+
+  @override
+  String get apptNoMatch => 'इन फ़िल्टर से कोई अपॉइंटमेंट मेल नहीं खाता';
+
+  @override
+  String get apptNoMatchHint => 'स्थिति, डॉक्टर या तारीख फ़िल्टर बदलें।';
+
+  @override
+  String apptShowing(String shown, String total) {
+    return '$total में से $shown अपॉइंटमेंट दिख रहे हैं';
+  }
+
+  @override
+  String apptEditTitle(String appointmentId) {
+    return 'अपॉइंटमेंट $appointmentId संपादित करें';
+  }
+
+  @override
+  String get apptSaveChanges => 'बदलाव सहेजें';
+
+  @override
+  String get apptBook => 'अपॉइंटमेंट बुक करें';
+
+  @override
+  String get apptNotSaved => 'सहेजा नहीं गया';
+
+  @override
+  String get apptNoDoctors => 'कोई डॉक्टर पंजीकृत नहीं';
+
+  @override
+  String get apptNoDoctorsHint =>
+      'बुकिंग से पहले इस अस्पताल के लिए डॉक्टर जोड़ें।';
+
+  @override
+  String get apptDoctorsFailed =>
+      'अस्पताल के डॉक्टर लोड नहीं हो सके। यह फ़ॉर्म बंद करके फिर से कोशिश करें।';
+
+  @override
+  String get apptPatientHint =>
+      'मौजूदा मरीज़ चुनने के लिए टाइप करें; कोई मेल न मिले तभी नया रिकॉर्ड बनता है।';
+
+  @override
+  String get apptPatientName => 'मरीज़ का नाम';
+
+  @override
+  String get apptTenDigits => '10 अंक';
+
+  @override
+  String get apptVillage => 'गाँव / मोहल्ला';
+
+  @override
+  String get apptVisitSection => 'विज़िट';
+
+  @override
+  String get apptTimeHint => 'HH:MM, 24 घंटे';
+
+  @override
+  String get apptPickTime => 'समय चुनें';
+
+  @override
+  String get apptDetails => 'अपॉइंटमेंट का विवरण';
+
+  @override
+  String get apptDelete => 'हटाएँ';
+
+  @override
+  String get apptCancel => 'अपॉइंटमेंट रद्द करें';
+
+  @override
+  String get apptEdit => 'संपादित करें';
+
+  @override
+  String get apptMobile => 'मोबाइल';
+
+  @override
+  String get apptDeleteTitle => 'अपॉइंटमेंट हटाएँ?';
+
+  @override
+  String get apptCancelTitle => 'अपॉइंटमेंट रद्द करें?';
+
+  @override
+  String get apptKeep => 'रहने दें';
+
+  @override
+  String apptDeleteMessage(String patient, String date, String time) {
+    return '$date को $time बजे $patient का अपॉइंटमेंट हमेशा के लिए हट जाएगा। इसे वापस नहीं किया जा सकता।';
+  }
+
+  @override
+  String apptCancelMessage(String patient, String date, String time) {
+    return '$date को $time बजे $patient का अपॉइंटमेंट रद्द हो जाएगा।';
+  }
+
+  @override
+  String get apptBooked => 'अपॉइंटमेंट बुक हो गया।';
+
+  @override
+  String get apptUpdated => 'अपॉइंटमेंट अपडेट हो गया।';
+
+  @override
+  String get apptDeleted => 'अपॉइंटमेंट हटा दिया गया।';
+
+  @override
+  String get apptCancelled => 'अपॉइंटमेंट रद्द हो गया।';
+
+  @override
+  String apptNotDeleted(String reason) {
+    return 'हटाया नहीं गया: $reason';
+  }
+
+  @override
+  String apptNotCancelled(String reason) {
+    return 'रद्द नहीं हुआ: $reason';
+  }
+
+  @override
+  String get apptContactInvalid =>
+      'कृपया 10 अंकों का सही संपर्क नंबर दर्ज करें।';
+
+  @override
+  String get apptFillRequired => '* वाले सभी फ़ील्ड भरें।';
+
+  @override
+  String get apptTimeInvalid => 'समय HH:MM (24 घंटे) में लिखें।';
+
+  @override
+  String get apptPastDate => 'नई बुकिंग पिछली तारीख की नहीं हो सकती।';
+
+  @override
+  String get ptListTitle => 'इस अस्पताल के मरीज़';
+
+  @override
+  String ptPageOf(String page, String pages, String count) {
+    return 'पेज $page / $pages · $count मरीज़';
+  }
+
+  @override
+  String get ptNoneYet => 'अभी तक कोई मरीज़ पंजीकृत नहीं';
+
+  @override
+  String get ptNoneYetHint => 'इस अस्पताल के पंजीकृत मरीज़ यहाँ दिखेंगे।';
+
+  @override
+  String get ptClearSearch => 'खोज साफ़ करें';
+
+  @override
+  String get ptDetails => 'मरीज़ का विवरण';
+
+  @override
+  String get ptEditTitle => 'मरीज़ संपादित करें';
+
+  @override
+  String get ptEdit => 'संपादित करें';
+
+  @override
+  String get ptRemove => 'हटाएँ';
+
+  @override
+  String get ptUpdated => 'मरीज़ की जानकारी अपडेट हो गई।';
+
+  @override
+  String get ptNotIssued => 'जारी नहीं';
+
+  @override
+  String get ptMaritalStatus => 'वैवाहिक स्थिति';
+
+  @override
+  String get ptIdLabel => 'पहचान पत्र';
+
+  @override
+  String ptIdEnding(String type, String last4) {
+    return '$type, आख़िरी अंक $last4';
+  }
+
+  @override
+  String get ptPayer => 'भुगतानकर्ता';
+
+  @override
+  String get ptRemoveTitle => 'मरीज़ को हटाएँ?';
+
+  @override
+  String ptRemoveMessage(String patient, String uhid) {
+    return '$patient ($uhid) को मरीज़ों की सूची और खोज से हटा देगा। इसका इस्तेमाल सिर्फ़ गलती से हुए रजिस्ट्रेशन के लिए करें।';
+  }
+
+  @override
+  String get ptRemoveKept =>
+      'रिकॉर्ड छिपाया जाता है, मिटाया नहीं जाता। आपका नाम, समय और कारण सुरक्षित रहते हैं।';
+
+  @override
+  String get ptRemoveReason => 'यह गलती से क्यों दर्ज हुआ?';
+
+  @override
+  String get ptRemoveReasonHint => 'जैसे: गलत मरीज़ के लिए दर्ज हुआ';
+
+  @override
+  String get ptRemoveTypeName => 'पुष्टि के लिए मरीज़ का नाम लिखें';
+
+  @override
+  String get ptRemoved =>
+      'मरीज़ हटाया गया। रिकॉर्ड आपके नाम और कारण के साथ सुरक्षित है।';
+
+  @override
+  String ptNotRemoved(String reason) {
+    return 'नहीं हटाया गया: $reason';
+  }
+
+  @override
+  String ptNotSaved(String reason) {
+    return 'सहेजा नहीं गया: $reason';
+  }
+
+  @override
+  String get ptNameHint => 'पहचान पत्र के अनुसार';
+
+  @override
+  String get ptPhoneHint =>
+      '10 अंकों का नंबर; अपॉइंटमेंट और टोकन की सूचना के लिए।';
+
+  @override
+  String get ptConditionHint => 'जैसे 3 दिन से बुखार';
+
+  @override
+  String get ptEmergencySection => 'आपातकालीन संपर्क (वैकल्पिक)';
+
+  @override
+  String get ptRelation => 'रिश्ता';
+
+  @override
+  String get ptRelationHint => 'जैसे पति/पत्नी';
+
+  @override
+  String get ptPhone => 'फ़ोन';
+
+  @override
+  String get ptMoreDetails => 'और विवरण (वैकल्पिक)';
+
+  @override
+  String get ptNotRecorded => 'दर्ज नहीं';
+
+  @override
+  String get ptAddressHint => 'मकान, गली, मोहल्ला';
+
+  @override
+  String get ptCityVillage => 'शहर / गाँव';
+
+  @override
+  String get ptDistrict => 'ज़िला';
+
+  @override
+  String get ptState => 'राज्य';
+
+  @override
+  String get ptPincode => 'पिन कोड';
+
+  @override
+  String get ptIdType => 'पहचान पत्र का प्रकार';
+
+  @override
+  String get ptIdLast4 => 'पहचान पत्र के आख़िरी 4 अंक';
+
+  @override
+  String get ptIdLast4Hint =>
+      'केवल आख़िरी 4 अक्षर रखे जाते हैं, पूरा नंबर कभी नहीं।';
+
+  @override
+  String get ptWhoPays => 'भुगतान कौन करेगा';
+
+  @override
+  String get ptPayerName => 'बीमा कंपनी / योजना / संस्था';
+
+  @override
+  String get ptPolicy => 'पॉलिसी / कार्ड नंबर';
+
+  @override
+  String get ptErrName => 'मरीज़ का नाम ज़रूरी है।';
+
+  @override
+  String get ptErrAge => '0 से 130 के बीच उम्र लिखें।';
+
+  @override
+  String get ptErrGender => 'कृपया लिंग चुनें।';
+
+  @override
+  String get ptErrPhone => 'फ़ोन नंबर में कम से कम 10 अंक होने चाहिए।';
+
+  @override
+  String get ptErrEmergencyPhone => 'आपातकालीन संपर्क का फ़ोन नंबर जोड़ें।';
+
+  @override
+  String get ptErrPincode => 'पिन कोड 6 अंकों का होता है।';
+
+  @override
+  String get ptErrIdLast4 => 'सिर्फ़ आख़िरी 4 अक्षर लिखें।';
+
+  @override
+  String get ptErrIdType => 'पहचान पत्र का प्रकार चुनें।';
+
+  @override
+  String get ptErrPayerName => 'बीमा कंपनी, योजना या संस्था का नाम लिखें।';
+
+  @override
+  String drIntro(String hospital) {
+    return '$hospital में डॉक्टर, विशेषज्ञता और उपलब्धता।';
+  }
+
+  @override
+  String get drWritePrescription => 'पर्चा लिखें';
+
+  @override
+  String get drAdd => 'डॉक्टर जोड़ें';
+
+  @override
+  String get drSearchHint => 'नाम, विशेषज्ञता या आईडी';
+
+  @override
+  String drAllCount(String count) {
+    return 'सभी ($count)';
+  }
+
+  @override
+  String drAvailableCount(String count) {
+    return 'उपलब्ध ($count)';
+  }
+
+  @override
+  String drOnLeaveCount(String count) {
+    return 'छुट्टी पर ($count)';
+  }
+
+  @override
+  String get drNoneYet => 'अभी कोई डॉक्टर नहीं';
+
+  @override
+  String get drNoneYetHint => 'इस अस्पताल में काम करने वाले डॉक्टर जोड़ें।';
+
+  @override
+  String get drNoMatch => 'कोई डॉक्टर मेल नहीं खाता';
+
+  @override
+  String get drNoMatchHint => 'कोई दूसरा नाम, विशेषज्ञता या फ़िल्टर आज़माएँ।';
+
+  @override
+  String get drSpecialityNotSet => 'विशेषज्ञता तय नहीं';
+
+  @override
+  String get drHoursNotSet => 'समय तय नहीं';
+
+  @override
+  String get drDetails => 'डॉक्टर का विवरण';
+
+  @override
+  String get drId => 'डॉक्टर आईडी';
+
+  @override
+  String get drExperience => 'अनुभव';
+
+  @override
+  String get drExperienceHint => 'जैसे 8 साल';
+
+  @override
+  String get drOpdHours => 'ओपीडी समय';
+
+  @override
+  String get drOpdHoursHint => 'जैसे सोम–शनि, 10:00–14:00';
+
+  @override
+  String get drDeleteTitle => 'डॉक्टर को हटाएँ?';
+
+  @override
+  String get drDeleteConfirm => 'डॉक्टर हटाएँ';
+
+  @override
+  String drDeleteMessage(String name) {
+    return '$name को हटाने से उनके सभी अपॉइंटमेंट और शेड्यूल भी हमेशा के लिए हट जाएँगे। इसे वापस नहीं किया जा सकता। इतिहास रखते हुए नई बुकिंग रोकनी हो तो डॉक्टर को संपादित करके स्थिति “छुट्टी पर” (On Leave) करें।';
+  }
+
+  @override
+  String get drAdded => 'डॉक्टर जोड़ा गया।';
+
+  @override
+  String get drUpdated => 'डॉक्टर की जानकारी अपडेट हो गई।';
+
+  @override
+  String get drDeleted => 'डॉक्टर हटाया गया।';
+
+  @override
+  String drNotDeleted(String reason) {
+    return 'हटाया नहीं गया: $reason';
+  }
+
+  @override
+  String drEditTitle(String name) {
+    return '$name संपादित करें';
+  }
+
+  @override
+  String drAt(String hospital) {
+    return '$hospital में';
+  }
+
+  @override
+  String get drNameHint => 'डॉ. …';
+
+  @override
+  String get drSpeciality => 'विशेषज्ञता';
+
+  @override
+  String get drRegistration => 'पंजीकरण संख्या';
+
+  @override
+  String get drRegistrationHint =>
+      'मेडिकल काउंसिल पंजीकरण; शेड्यूल H1 रजिस्टर में छपता है';
+
+  @override
+  String get drLoginEmail => 'लॉगिन ईमेल';
+
+  @override
+  String get drLoginLinked => 'इस डॉक्टर के स्टाफ़ लॉगिन से जुड़ा है।';
+
+  @override
+  String get drLoginHint =>
+      'डॉक्टर का स्टाफ़ लॉगिन ईमेल। इससे लॉगिन जुड़ता है ताकि डॉक्टर अपने मरीज़ देख सकें।';
+
+  @override
+  String get drStatusAvailable => 'उपलब्ध';
+
+  @override
+  String get drStatusOnLeave => 'छुट्टी पर';
+
+  @override
+  String get docTitle => 'प्रमाणपत्र और रेफ़रल';
+
+  @override
+  String docListHint(String patient) {
+    return '$patient के सभी, नए पहले';
+  }
+
+  @override
+  String get docNoneYet => 'अभी कोई नहीं';
+
+  @override
+  String get docNoneYetHint => 'जारी प्रमाणपत्र और रेफ़रल यहाँ दिखेंगे।';
+
+  @override
+  String get docCertTitle => 'मेडिकल प्रमाणपत्र जारी करें';
+
+  @override
+  String docCertIntro(String patient) {
+    return '$patient के लिए। आपके हस्ताक्षर से; बाद में संपादित नहीं हो सकता।';
+  }
+
+  @override
+  String get docType => 'प्रकार';
+
+  @override
+  String get docKindSickLeave => 'बीमारी की छुट्टी';
+
+  @override
+  String get docKindFitness => 'फ़िटनेस';
+
+  @override
+  String get docKindOther => 'अन्य';
+
+  @override
+  String get docDiagnosis => 'निदान';
+
+  @override
+  String get docFrom => 'से';
+
+  @override
+  String get docTo => 'तक';
+
+  @override
+  String get docNotSet => 'तय नहीं';
+
+  @override
+  String get docRemarks => 'टिप्पणी';
+
+  @override
+  String get docIssue => 'प्रमाणपत्र जारी करें';
+
+  @override
+  String get docEndRequired =>
+      'बीमारी की छुट्टी के प्रमाणपत्र में अंतिम तारीख ज़रूरी है।';
+
+  @override
+  String get docEndBeforeStart =>
+      'अंतिम तारीख शुरुआत की तारीख से पहले नहीं हो सकती।';
+
+  @override
+  String get docIssued => 'प्रमाणपत्र जारी हो गया।';
+
+  @override
+  String docCertificateRow(String kind) {
+    return 'प्रमाणपत्र: $kind';
+  }
+
+  @override
+  String get docReferTitle => 'मरीज़ को रेफ़र करें';
+
+  @override
+  String get docReferIntro =>
+      'यहाँ के किसी साथी को, या बाहर के डॉक्टर या संस्थान को।';
+
+  @override
+  String get docReferTo => 'किसे रेफ़र करें';
+
+  @override
+  String get docInternal => 'इसी अस्पताल के डॉक्टर';
+
+  @override
+  String get docExternal => 'बाहर के डॉक्टर या संस्थान';
+
+  @override
+  String get docChooseDoctor => 'डॉक्टर चुनें';
+
+  @override
+  String get docFacility => 'डॉक्टर या संस्थान';
+
+  @override
+  String get docSpecialty => 'विशेषज्ञता';
+
+  @override
+  String get docUrgency => 'तात्कालिकता';
+
+  @override
+  String get docUrgencyRoutine => 'सामान्य';
+
+  @override
+  String get docUrgencyUrgent => 'तत्काल';
+
+  @override
+  String get docUrgencyEmergency => 'आपातकालीन';
+
+  @override
+  String get docReason => 'कारण';
+
+  @override
+  String get docSend => 'रेफ़रल भेजें';
+
+  @override
+  String get docSent => 'रेफ़रल भेज दिया गया।';
+
+  @override
+  String docReferralRow(String to) {
+    return 'रेफ़रल: $to';
+  }
+
+  @override
+  String get docStatusPending => 'लंबित';
+
+  @override
+  String get docStatusAccepted => 'स्वीकार';
+
+  @override
+  String get docStatusDeclined => 'अस्वीकार';
+
+  @override
+  String get docStatusCompleted => 'पूरा';
+
+  @override
+  String docStatusMarked(String status) {
+    return 'रेफ़रल $status चिह्नित किया गया।';
+  }
+
+  @override
+  String docStatusOf(String id) {
+    return 'रेफ़रल $id की स्थिति';
+  }
+
+  @override
+  String get vacTitle => 'टीकाकरण का इतिहास';
+
+  @override
+  String vacListHint(String patient) {
+    return '$patient की सभी खुराकें, नई पहले';
+  }
+
+  @override
+  String get vacNone => 'अभी कोई टीकाकरण दर्ज नहीं';
+
+  @override
+  String get vacRecordTitle => 'टीकाकरण दर्ज करें';
+
+  @override
+  String get vacCorrectTitle => 'खुराक सुधारें';
+
+  @override
+  String vacFor(String patient) {
+    return '$patient के लिए।';
+  }
+
+  @override
+  String get vacCorrectIntro => 'सुधार ऑडिट लॉग में रखे जाते हैं।';
+
+  @override
+  String get vacVaccine => 'टीका';
+
+  @override
+  String get vacVaccineHint => 'जैसे हेपेटाइटिस B';
+
+  @override
+  String get vacDoseNo => 'खुराक नं.';
+
+  @override
+  String get vacGivenOn => 'दिया गया';
+
+  @override
+  String get vacRoute => 'तरीका';
+
+  @override
+  String get vacSite => 'जगह';
+
+  @override
+  String get vacSiteHint => 'जैसे बायाँ कंधा';
+
+  @override
+  String get vacBatch => 'बैच नं.';
+
+  @override
+  String get vacManufacturer => 'निर्माता';
+
+  @override
+  String get vacNextDue => 'अगली खुराक';
+
+  @override
+  String get vacNotes => 'टिप्पणी';
+
+  @override
+  String get vacClear => 'हटाएँ';
+
+  @override
+  String get vacSaveCorrection => 'सुधार सहेजें';
+
+  @override
+  String get vacRecordDose => 'खुराक दर्ज करें';
+
+  @override
+  String get vacCorrect => 'सुधारें';
+
+  @override
+  String vacDoseLine(String number, String date) {
+    return 'खुराक $number · $date';
+  }
+
+  @override
+  String vacBatchLine(String batch) {
+    return 'बैच $batch';
+  }
+
+  @override
+  String vacNextLine(String date) {
+    return 'अगली बार $date';
+  }
+
+  @override
+  String get vacRouteIM => 'मांसपेशी में';
+
+  @override
+  String get vacRouteSC => 'त्वचा के नीचे';
+
+  @override
+  String get vacRouteID => 'त्वचा में';
+
+  @override
+  String get vacRouteOral => 'मुँह से';
+
+  @override
+  String get vacRouteNasal => 'नाक से';
+
+  @override
+  String get vacNameRequired => 'टीके का नाम लिखें।';
+
+  @override
+  String get vacDoseInvalid => 'खुराक नंबर कम से कम 1 है।';
+
+  @override
+  String get vacNextAfter => 'अगली खुराक इस खुराक के बाद की होनी चाहिए।';
+
+  @override
+  String get vacRecorded => 'खुराक दर्ज हो गई।';
+
+  @override
+  String get vacCorrected => 'खुराक सुधार दी गई।';
+
+  @override
+  String get vacDue => 'बाकी';
+
+  @override
+  String get vacOverdue => 'समय निकल गया';
+
+  @override
+  String get soTitle => 'सेवा ऑर्डर';
+
+  @override
+  String get soNone => 'इस विज़िट के लिए कोई सेवा ऑर्डर नहीं';
+
+  @override
+  String get soAddTitle => 'सेवा ऑर्डर जोड़ें';
+
+  @override
+  String get soEditTitle => 'सेवा ऑर्डर संपादित करें';
+
+  @override
+  String get soService => 'सेवा';
+
+  @override
+  String get soServiceHint => 'जैसे CBC खून जाँच';
+
+  @override
+  String get soQuantity => 'मात्रा';
+
+  @override
+  String get soRemarks => 'टिप्पणी';
+
+  @override
+  String get soAdd => 'ऑर्डर जोड़ें';
+
+  @override
+  String soQtyLine(String quantity) {
+    return 'मात्रा $quantity';
+  }
+
+  @override
+  String get soNameRequired => 'सेवा का नाम ज़रूरी है।';
+
+  @override
+  String get soQuantityInvalid => 'मात्रा कम से कम 1 होनी चाहिए।';
+
+  @override
+  String get soAdded => 'सेवा ऑर्डर जोड़ा गया।';
+
+  @override
+  String get soUpdated => 'सेवा ऑर्डर अपडेट हो गया।';
+
+  @override
+  String get soDeleted => 'सेवा ऑर्डर हटाया गया।';
+
+  @override
+  String get soRemoveTitle => 'यह सेवा ऑर्डर हटाएँ?';
+
+  @override
+  String get soRemoveMessage => 'यह रिकॉर्ड मरीज़ की विज़िट से हट जाएगा।';
+
+  @override
+  String get soStatusPending => 'लंबित';
+
+  @override
+  String get soStatusCompleted => 'पूरा';
+
+  @override
+  String get soStatusCancelled => 'रद्द';
+
+  @override
+  String get aiAcceptSection => 'स्वीकार करें';
+
+  @override
+  String get aiRejectSection => 'अस्वीकार करें';
+
+  @override
+  String get aiSectionAccepted => 'स्वीकार किया';
+
+  @override
+  String get aiSectionRejected => 'अस्वीकार किया';
+
+  @override
+  String get aiSectionEdited => 'डॉक्टर द्वारा बदला गया';
+
+  @override
+  String get aiReviewHistory => 'समीक्षा इतिहास';
+
+  @override
+  String get aiNoReviews => 'अभी कोई समीक्षा दर्ज नहीं।';
+
+  @override
+  String aiReviewLine(String section, String doctor) {
+    return '$section · $doctor द्वारा';
+  }
+
+  @override
+  String aiReviewAiValue(String value) {
+    return 'AI मान: $value';
+  }
+
+  @override
+  String aiReviewDoctorValue(String value) {
+    return 'डॉक्टर का मान: $value';
+  }
+
+  @override
+  String get aiReviewRecorded => 'समीक्षा दर्ज हो गई';
+
+  @override
+  String get wardAssessTitle => 'मरीज़ का आकलन';
+
+  @override
+  String get wardAssessHint => 'नर्सिंग आकलन';
+
+  @override
+  String get wardAssessNew => 'नया आकलन';
+
+  @override
+  String get wardAssessNewTitle => 'नया मरीज़ आकलन';
+
+  @override
+  String get wardAssessField => 'आकलन और देखभाल की योजना';
+
+  @override
+  String get wardAssessRequired => 'आकलन लिखें।';
+
+  @override
+  String get wardAssessNone => 'अभी कोई शिफ़्ट आकलन नहीं';
+
+  @override
+  String get wardAssessSaved => 'आकलन सहेजा गया।';
+
+  @override
+  String wardAssessNotSaved(String reason) {
+    return 'आकलन सहेजा नहीं गया: $reason';
+  }
+
+  @override
+  String get wardStartDischarge => 'डिस्चार्ज शुरू करें';
+
+  @override
+  String wardStartDischargeAsk(String patient) {
+    return '$patient की डिस्चार्ज प्रक्रिया शुरू करें?';
+  }
+
+  @override
+  String get wardDischargeStarted => 'डिस्चार्ज शुरू हो गया।';
+
+  @override
+  String wardDischargeNotStarted(String reason) {
+    return 'डिस्चार्ज शुरू नहीं हुआ: $reason';
+  }
+
+  @override
+  String rosterNursesIntro(String hospital) {
+    return '$hospital की नर्सें।';
+  }
+
+  @override
+  String rosterCompoundersIntro(String hospital) {
+    return '$hospital के कंपाउंडर।';
+  }
+
+  @override
+  String get rosterSearchHint => 'नाम, विभाग या फ़ोन';
+
+  @override
+  String rosterOnDutyCount(String onDuty, String total) {
+    return 'ड्यूटी पर: $total में से $onDuty';
+  }
+
+  @override
+  String get rosterNone => 'अभी कोई सूची में नहीं';
+
+  @override
+  String get rosterNoMatch => 'इस खोज से कोई मेल नहीं';
+
+  @override
+  String get rosterAddNurse => 'नर्स जोड़ें';
+
+  @override
+  String rosterAddNurseTo(String hospital) {
+    return '$hospital में नर्स जोड़ें';
+  }
+
+  @override
+  String get rosterNurseName => 'नर्स का नाम';
+
+  @override
+  String get rosterDepartment => 'विभाग';
+
+  @override
+  String get rosterShift => 'शिफ़्ट';
+
+  @override
+  String get rosterQualification => 'योग्यता';
+
+  @override
+  String get rosterJoiningDate => 'जॉइन करने की तारीख़';
+
+  @override
+  String get rosterNameRequired => 'नर्स का नाम लिखें।';
+
+  @override
+  String get rosterAdded => 'नर्स जोड़ी गई।';
+
+  @override
+  String rosterNotAdded(String reason) {
+    return 'नर्स नहीं जोड़ी जा सकी: $reason';
+  }
+
+  @override
+  String get rosterOnDuty => 'ड्यूटी पर';
+
+  @override
+  String get rosterOffDuty => 'ड्यूटी से बाहर';
+
+  @override
+  String get rosterMorning => 'सुबह';
+
+  @override
+  String get rosterEvening => 'शाम';
+
+  @override
+  String get rosterNight => 'रात';
+
+  @override
+  String labCriticalTitle(String count) {
+    return 'डॉक्टर की प्रतीक्षा में गंभीर परिणाम ($count)';
+  }
+
+  @override
+  String labCriticalLoadFailed(String reason) {
+    return 'गंभीर परिणाम लोड नहीं हो सके: $reason';
+  }
+
+  @override
+  String labCriticalOrderedBy(String doctor) {
+    return 'ऑर्डर देने वाले $doctor';
+  }
+
+  @override
+  String get labAcknowledge => 'स्वीकार करें';
+
+  @override
+  String get labAcknowledgeAsk => 'इस गंभीर मान पर क्या किया गया?';
+
+  @override
+  String get labAcknowledged => 'गंभीर मान स्वीकार किया गया।';
+
+  @override
+  String labNotAcknowledged(String reason) {
+    return 'स्वीकार नहीं हुआ: $reason';
+  }
+
+  @override
+  String labRangesFailed(String reason) {
+    return 'संदर्भ सीमाएँ लोड नहीं हो सकीं, इसलिए मानों पर निशान नहीं लगेगा: $reason';
+  }
+
+  @override
+  String labParamLabel(String parameter, String unit) {
+    return '$parameter ($unit)';
+  }
+
+  @override
+  String labParamRange(String low, String high) {
+    return 'सीमा $low–$high; न मापा हो तो खाली छोड़ें';
+  }
+
+  @override
+  String get labParamNotMeasured => 'न मापा हो तो खाली छोड़ें';
+
+  @override
+  String get labResultComment => 'टिप्पणी (वैकल्पिक)';
+
+  @override
+  String get labResultOneValue => 'कम से कम एक मान या टिप्पणी लिखें।';
+
+  @override
+  String imgIntro(String hospital) {
+    return '$hospital में इमेजिंग ऑर्डर, स्कैन और रिपोर्ट।';
+  }
+
+  @override
+  String get imgNew => 'नया इमेजिंग ऑर्डर';
+
+  @override
+  String imgTabToPerform(String count) {
+    return 'करना बाकी ($count)';
+  }
+
+  @override
+  String imgTabAwaiting(String count) {
+    return 'रिपोर्ट की प्रतीक्षा ($count)';
+  }
+
+  @override
+  String imgTabReported(String count) {
+    return 'रिपोर्ट हो चुकी ($count)';
+  }
+
+  @override
+  String imgTabAll(String count) {
+    return 'सभी ($count)';
+  }
+
+  @override
+  String get imgNothing => 'यहाँ कुछ नहीं है';
+
+  @override
+  String get imgSchedule => 'समय तय करें';
+
+  @override
+  String get imgPerformed => 'हो गया';
+
+  @override
+  String get imgReport => 'रिपोर्ट';
+
+  @override
+  String get imgImages => 'इमेज';
+
+  @override
+  String get imgCancel => 'रद्द करें';
+
+  @override
+  String get imgPlaceOrder => 'ऑर्डर दें';
+
+  @override
+  String get imgPatient => 'मरीज़';
+
+  @override
+  String get imgPatientSearch => 'नाम, फ़ोन या UHID';
+
+  @override
+  String get imgFind => 'खोजें';
+
+  @override
+  String get imgChange => 'बदलें';
+
+  @override
+  String get imgVisit => 'विज़िट (वैकल्पिक)';
+
+  @override
+  String get imgNoVisit => 'कोई विज़िट नहीं';
+
+  @override
+  String get imgModality => 'जाँच का प्रकार';
+
+  @override
+  String get imgPriority => 'प्राथमिकता';
+
+  @override
+  String get imgBodyPart => 'शरीर का हिस्सा';
+
+  @override
+  String get imgBodyPartHint => 'जैसे Chest PA';
+
+  @override
+  String get imgQuestion => 'क्लिनिकल प्रश्न';
+
+  @override
+  String get imgOrderMissing =>
+      'मरीज़ चुनें और शरीर का हिस्सा व क्लिनिकल प्रश्न भरें।';
+
+  @override
+  String get imgScheduleTitle => 'स्कैन का समय तय करें';
+
+  @override
+  String get imgDateTime => 'तारीख़ और समय';
+
+  @override
+  String get imgPerformTitle => 'स्कैन हो गया दर्ज करें';
+
+  @override
+  String get imgMarkPerformed => 'हो गया दर्ज करें';
+
+  @override
+  String get imgTechNotes => 'टेक्नीशियन के नोट्स';
+
+  @override
+  String get imgReportTitle => 'रिपोर्ट लिखें और हस्ताक्षर करें';
+
+  @override
+  String get imgFindings => 'निष्कर्ष';
+
+  @override
+  String get imgImpression => 'राय';
+
+  @override
+  String get imgReportLocks =>
+      'हस्ताक्षर के बाद रिपोर्ट लॉक हो जाती है; फिर बदली नहीं जा सकती।';
+
+  @override
+  String get imgSignReport => 'रिपोर्ट पर हस्ताक्षर करें';
+
+  @override
+  String get imgReportMissing => 'निष्कर्ष और राय दोनों लिखें।';
+
+  @override
+  String imgTechnicianSaid(String notes) {
+    return 'टेक्नीशियन: $notes';
+  }
+
+  @override
+  String get imgCancelTitle => 'इमेजिंग ऑर्डर रद्द करें?';
+
+  @override
+  String get imgCancelBody => 'ऑर्डर रद्द के रूप में रिकॉर्ड में रहेगा।';
+
+  @override
+  String get imgCancelOrder => 'ऑर्डर रद्द करें';
+
+  @override
+  String get imgImagesTitle => 'स्टडी की इमेज';
+
+  @override
+  String get imgNoImages => 'कोई इमेज नहीं जुड़ी';
+
+  @override
+  String get imgImagesWebOnly => 'इमेज अभी वेब पर ही जोड़ी और खोली जाती हैं।';
+
+  @override
+  String get imgOrdered => 'इमेजिंग का ऑर्डर दिया गया।';
+
+  @override
+  String get imgScheduled => 'स्कैन का समय तय हुआ।';
+
+  @override
+  String get imgPerformedDone => 'स्कैन हो गया; रिपोर्ट की प्रतीक्षा।';
+
+  @override
+  String get imgSigned => 'रिपोर्ट पर हस्ताक्षर हो गए।';
+
+  @override
+  String get imgCancelled => 'ऑर्डर रद्द हुआ।';
+
+  @override
+  String get imgLoadFailed => 'इमेजिंग लोड नहीं हो सकी';
+
+  @override
+  String get phRecordsTab => 'वापसी और रजिस्टर';
+
+  @override
+  String get phReturnsTitle => 'दवा वापसी';
+
+  @override
+  String get phReturnsHint =>
+      'मरीज़ द्वारा लौटाई गई दवा। सिर्फ़ सील बंद और बिना एक्सपायरी वाली दवा ही स्टॉक में वापस जाती है।';
+
+  @override
+  String get phReturnsSearch => 'मरीज़, दवा या SALE-नंबर खोजें';
+
+  @override
+  String get phNoSales => 'दिखाने के लिए कोई बिक्री नहीं';
+
+  @override
+  String phSaleLine(String sold, String returned) {
+    return 'बेचा $sold · लौटाया $returned';
+  }
+
+  @override
+  String phInsteadOf(String name) {
+    return '$name की जगह';
+  }
+
+  @override
+  String get phReturn => 'वापसी';
+
+  @override
+  String get phReturnTitle => 'दवा वापस लें';
+
+  @override
+  String phReturnUpTo(String medicine, String patient, String left) {
+    return '$medicine · $patient · अधिकतम $left';
+  }
+
+  @override
+  String get phReturnQty => 'लौटाई गई मात्रा';
+
+  @override
+  String get phReturnReason => 'कारण';
+
+  @override
+  String get phReturnReasonHint => 'जैसे: डॉक्टर ने दवा बंद की';
+
+  @override
+  String get phReturnRestock =>
+      'सील बंद और फिर से देने लायक: स्टॉक में वापस रखें';
+
+  @override
+  String get phRecordReturn => 'वापसी दर्ज करें';
+
+  @override
+  String phReturnQtyRange(String left) {
+    return '1 से $left तक की मात्रा लिखें।';
+  }
+
+  @override
+  String get phReturnReasonRequired => 'वापसी का कारण लिखें।';
+
+  @override
+  String phReturnRefund(String amount) {
+    return 'वापसी दर्ज हो गई। लौटाने की राशि $amount।';
+  }
+
+  @override
+  String phReturnOffBill(String invoice) {
+    return 'वापसी दर्ज हुई और बिल $invoice से घटाई गई।';
+  }
+
+  @override
+  String phReturnBillRefund(String amount, String invoice) {
+    return 'वापसी दर्ज हुई। बिल $invoice पर $amount लौटाए गए।';
+  }
+
+  @override
+  String get phH1Title => 'शेड्यूल H1 रजिस्टर';
+
+  @override
+  String get phH1Hint =>
+      'शेड्यूल H1, X और NDPS दवाओं की बिक्री: लिखने वाले डॉक्टर, मरीज़, बैच और मात्रा सहित। तीन साल तक रखें।';
+
+  @override
+  String phH1From(String date) {
+    return '$date से';
+  }
+
+  @override
+  String phH1To(String date) {
+    return '$date तक';
+  }
+
+  @override
+  String get phH1None => 'इन तारीखों में शेड्यूल दवाओं की कोई बिक्री नहीं';
+
+  @override
+  String phH1Medicine(String medicine, String schedule) {
+    return '$medicine ($schedule)';
+  }
+
+  @override
+  String phH1Line(String date, String patient, String prescriber) {
+    return '$date · $patient · $prescriber';
+  }
+
+  @override
+  String phH1Batch(String batch, String quantity, String sale) {
+    return 'बैच $batch · मात्रा $quantity · $sale';
+  }
+
+  @override
+  String get phTranscribe => 'पर्चे की नकल दर्ज करें';
+
+  @override
+  String get phTranscribeIntro =>
+      'हस्ताक्षरित पर्चे को हूबहू उतारें। दवा देने से पहले कोई दूसरा फ़ार्मासिस्ट या एडमिन इसे जाँचेगा।';
+
+  @override
+  String get phTranscribeSave => 'जाँच के लिए सहेजें';
+
+  @override
+  String get phTpPatient => 'मरीज़';
+
+  @override
+  String get phTpFindHint => 'नाम, फ़ोन या UHID (कम से कम 3 अक्षर)';
+
+  @override
+  String get phTpFind => 'खोजें';
+
+  @override
+  String get phTpChange => 'बदलें';
+
+  @override
+  String get phTpMinChars => 'नाम, फ़ोन या UHID के कम से कम 3 अक्षर लिखें।';
+
+  @override
+  String get phTpSignedBy => 'हस्ताक्षर करने वाले';
+
+  @override
+  String get phTpOutside => 'बाहर के डॉक्टर';
+
+  @override
+  String get phTpStaff => 'इस अस्पताल के डॉक्टर';
+
+  @override
+  String get phTpDoctorName => 'डॉक्टर का नाम';
+
+  @override
+  String get phTpRegistration => 'पंजीकरण संख्या';
+
+  @override
+  String get phTpDoctor => 'डॉक्टर';
+
+  @override
+  String get phTpChooseDoctor => 'डॉक्टर चुनें';
+
+  @override
+  String phTpPaperDate(String date) {
+    return 'पर्चे की तारीख़: $date';
+  }
+
+  @override
+  String get phTpMedicines => 'दवाएँ';
+
+  @override
+  String get phTpMedicine => 'दवा';
+
+  @override
+  String get phTpDose => 'खुराक';
+
+  @override
+  String get phTpFrequency => 'कितनी बार';
+
+  @override
+  String get phTpDuration => 'अवधि';
+
+  @override
+  String get phTpInstructions => 'निर्देश';
+
+  @override
+  String get phTpQty => 'मात्रा';
+
+  @override
+  String get phTpAddMedicine => 'दवा जोड़ें';
+
+  @override
+  String get phTpRemove => 'हटाएँ';
+
+  @override
+  String get phTpNeedPatient => 'पर्चे पर लिखे मरीज़ को चुनें।';
+
+  @override
+  String get phTpNeedMedicine => 'कम से कम एक दवा जोड़ें।';
+
+  @override
+  String get phTpNeedPrescriber =>
+      'हस्ताक्षर करने वाले डॉक्टर का नाम और पंजीकरण संख्या लिखें।';
+
+  @override
+  String get phTpNeedDoctor => 'हस्ताक्षर करने वाले डॉक्टर को चुनें।';
+
+  @override
+  String phTpNotSaved(String reason) {
+    return 'सहेजा नहीं गया: $reason';
+  }
+
+  @override
+  String phPaperSigned(String doctor, String date, String by) {
+    return 'कागज़ी पर्चा: $doctor के हस्ताक्षर, तारीख़ $date। नकल: $by।';
+  }
+
+  @override
+  String phPaperVerifiedBy(String name) {
+    return 'जाँच: $name।';
+  }
+
+  @override
+  String get phPaperNotVerified =>
+      'अभी जाँच नहीं हुई: कोई दूसरा पर्चे से मिलान करे, तब तक दवा नहीं दी जा सकती।';
+
+  @override
+  String get phVerifyPaper => 'पर्चे से मिलान करके जाँचें';
+
+  @override
+  String get phVerifyNotSelf => 'नकल करने वाले के अलावा कोई और इसे जाँचे।';
+
+  @override
+  String phVerified(String rx) {
+    return '$rx जाँचा गया; अब दवा दी जा सकती है।';
+  }
+
+  @override
+  String invIntro(String hospital) {
+    return '$hospital का स्टॉक स्तर।';
+  }
+
+  @override
+  String get invTabStock => 'स्टॉक';
+
+  @override
+  String invTabSuppliers(String count) {
+    return 'सप्लायर ($count)';
+  }
+
+  @override
+  String get invItems => 'आइटम';
+
+  @override
+  String get invUnits => 'स्टॉक में यूनिट';
+
+  @override
+  String get invLow => 'कम स्टॉक';
+
+  @override
+  String get invOut => 'स्टॉक ख़त्म';
+
+  @override
+  String get invSearch => 'आइटम, श्रेणी या सप्लायर से खोजें';
+
+  @override
+  String get invNone => 'कोई आइटम मेल नहीं खाता';
+
+  @override
+  String get invInStock => 'स्टॉक में';
+
+  @override
+  String get invLowStock => 'कम स्टॉक';
+
+  @override
+  String get invOutOfStock => 'स्टॉक ख़त्म';
+
+  @override
+  String invItemLine(String quantity, String unit, String reorder) {
+    return '$quantity $unit · $reorder पर दोबारा मँगाएँ';
+  }
+
+  @override
+  String get invUpdateStock => 'स्टॉक अपडेट करें';
+
+  @override
+  String get invAddStock => 'स्टॉक जोड़ें';
+
+  @override
+  String get invRemoveStock => 'स्टॉक घटाएँ';
+
+  @override
+  String get invQuantity => 'मात्रा';
+
+  @override
+  String get invReason => 'कारण';
+
+  @override
+  String get invReasonHint => 'स्टॉक में हाथ से बदलाव';
+
+  @override
+  String get invQtyPositive => 'मात्रा 0 से ज़्यादा होनी चाहिए।';
+
+  @override
+  String invOnlyAvailable(String quantity, String unit) {
+    return 'सिर्फ़ $quantity $unit उपलब्ध।';
+  }
+
+  @override
+  String invUpdated(String name) {
+    return '$name का स्टॉक सफलतापूर्वक अपडेट हुआ।';
+  }
+
+  @override
+  String get supAdd => 'सप्लायर जोड़ें';
+
+  @override
+  String supEditTitle(String name) {
+    return '$name संपादित करें';
+  }
+
+  @override
+  String get supName => 'सप्लायर का नाम';
+
+  @override
+  String get supContact => 'संपर्क व्यक्ति';
+
+  @override
+  String get supEmail => 'ईमेल';
+
+  @override
+  String get supAddress => 'पता';
+
+  @override
+  String get supActiveHint =>
+      'सक्रिय (निष्क्रिय सप्लायर नए खरीद ऑर्डर में नहीं दिखते)';
+
+  @override
+  String get supNameRequired => 'सप्लायर का नाम लिखें।';
+
+  @override
+  String get supAdded => 'सप्लायर जोड़ा गया।';
+
+  @override
+  String get supUpdated => 'सप्लायर अपडेट हुआ।';
+
+  @override
+  String get supNone => 'अभी कोई सप्लायर नहीं';
+
+  @override
+  String get supNoneHint =>
+      'जिनसे आप खरीदते हैं उन कंपनियों को जोड़ें, फिर उन्हें खरीद ऑर्डर भेजें।';
+
+  @override
+  String get supActive => 'सक्रिय';
+
+  @override
+  String get supInactive => 'निष्क्रिय';
+
+  @override
+  String poTab(String count) {
+    return 'खरीद ऑर्डर ($count)';
+  }
+
+  @override
+  String get poNew => 'नया खरीद ऑर्डर';
+
+  @override
+  String get poNone => 'अभी कोई खरीद ऑर्डर नहीं';
+
+  @override
+  String get poNoneHint =>
+      'आपूर्तिकर्ता को ऑर्डर दें, फिर माल यहाँ प्राप्त करें।';
+
+  @override
+  String get poAddSupplierFirst => 'पहले आपूर्तिकर्ता जोड़ें।';
+
+  @override
+  String get poReference => 'ऑर्डर संदर्भ';
+
+  @override
+  String get poReferenceHint => 'जैसे PO-2026-014';
+
+  @override
+  String get poDate => 'ऑर्डर की तारीख';
+
+  @override
+  String get poConsignment => 'कंसाइनमेंट';
+
+  @override
+  String get poConsignmentHint =>
+      'कंसाइनमेंट: सप्लायर को सिर्फ़ इस्तेमाल हुए सामान का भुगतान';
+
+  @override
+  String poItem(String number) {
+    return 'आइटम $number';
+  }
+
+  @override
+  String get poSelectItem => 'वस्तु चुनें';
+
+  @override
+  String get poUnitCost => 'इकाई लागत (₹)';
+
+  @override
+  String get poAddItem => 'सामान जोड़ें';
+
+  @override
+  String poRemoveItem(String number) {
+    return 'आइटम $number हटाएँ';
+  }
+
+  @override
+  String get poRaise => 'ऑर्डर दें';
+
+  @override
+  String get poNeedBasics =>
+      'आपूर्तिकर्ता चुनें, संदर्भ दर्ज करें और कम से कम एक आइटम जोड़ें।';
+
+  @override
+  String get poNeedLineValues =>
+      'हर आइटम की मात्रा 0 से अधिक और इकाई लागत होनी चाहिए।';
+
+  @override
+  String poRaised(String reference) {
+    return 'खरीद ऑर्डर $reference बनाया गया।';
+  }
+
+  @override
+  String poTotal(String amount) {
+    return 'कुल $amount';
+  }
+
+  @override
+  String get poReceive => 'प्राप्त करें';
+
+  @override
+  String poReceiveTitle(String reference) {
+    return 'माल प्राप्त करें — $reference';
+  }
+
+  @override
+  String get poInvoiceNo => 'आपूर्तिकर्ता बिल / डिलीवरी नोट नं.';
+
+  @override
+  String get poInvoiceHint =>
+      'एक ही नंबर दो बार दर्ज नहीं होता, ताकि स्टॉक दो बार न जुड़े।';
+
+  @override
+  String get poReceivedBy => 'किसने प्राप्त किया';
+
+  @override
+  String poStillToReceive(String count) {
+    return '$count अभी प्राप्त होना बाकी';
+  }
+
+  @override
+  String get poQtyNow => 'अभी की मात्रा';
+
+  @override
+  String get poRecord => 'प्राप्ति दर्ज करें';
+
+  @override
+  String get poNeedInvoice =>
+      'आपूर्तिकर्ता का बिल या डिलीवरी नोट नंबर दर्ज करें।';
+
+  @override
+  String get poNeedQty => 'कम से कम एक आइटम की मात्रा दर्ज करें।';
+
+  @override
+  String poOverReceive(String name, String remaining) {
+    return '$name: केवल $remaining प्राप्त होना बाकी।';
+  }
+
+  @override
+  String poReceived(String reference) {
+    return '$reference के सामने माल प्राप्त हुआ। स्टॉक अपडेट हुआ।';
+  }
+
+  @override
+  String get poCancelOrder => 'ऑर्डर रद्द करें';
+
+  @override
+  String poCancelTitle(String reference) {
+    return '$reference रद्द करें';
+  }
+
+  @override
+  String poCancelled(String reference) {
+    return 'खरीद ऑर्डर $reference रद्द हो गया।';
+  }
+
+  @override
+  String get reqTab => 'माँग पत्र';
+
+  @override
+  String get reqIntro =>
+      'स्टॉक की माँग, जिसे ऑर्डर से पहले एडमिन या मैनेजर स्वीकृत करते हैं।';
+
+  @override
+  String get reqNew => 'नया माँग पत्र';
+
+  @override
+  String get reqRaise => 'माँग पत्र भेजें';
+
+  @override
+  String get reqRaised => 'माँग पत्र स्वीकृति के लिए भेज दिया गया।';
+
+  @override
+  String get reqStore => 'स्टोर';
+
+  @override
+  String get reqStoreNone => 'स्टोर (कोई विभाग नहीं)';
+
+  @override
+  String get reqReasonHint => 'जैसे: वार्ड का मासिक स्टॉक';
+
+  @override
+  String get reqNeedLine => 'कम से कम एक सामान मात्रा के साथ जोड़ें।';
+
+  @override
+  String get reqRemoveLine => 'पंक्ति हटाएँ';
+
+  @override
+  String get reqNone => 'अभी कोई माँग पत्र नहीं';
+
+  @override
+  String reqRequestedBy(String name) {
+    return 'माँगने वाले: $name';
+  }
+
+  @override
+  String get reqApprove => 'स्वीकृत करें';
+
+  @override
+  String get reqReject => 'अस्वीकार करें';
+
+  @override
+  String reqRejectTitle(String reference) {
+    return '$reference अस्वीकार करें';
+  }
+
+  @override
+  String get reqApproved => 'माँग पत्र स्वीकृत।';
+
+  @override
+  String get reqRejected => 'माँग पत्र अस्वीकृत।';
+
+  @override
+  String get reqOrder => 'ऑर्डर करें';
+
+  @override
+  String reqOrderTitle(String reference) {
+    return '$reference का ऑर्डर';
+  }
+
+  @override
+  String get reqValidUntil => 'मान्य तक';
+
+  @override
+  String reqValidUntilValue(String date) {
+    return '$date तक मान्य';
+  }
+
+  @override
+  String get reqDirect => 'सीधे ऑर्डर करें';
+
+  @override
+  String get reqQuote => 'कोटेशन दर्ज करें';
+
+  @override
+  String get reqQuoteRef => 'कोटेशन संदर्भ';
+
+  @override
+  String reqLineCost(String name, String quantity) {
+    return '$name × $quantity: इकाई लागत (₹)';
+  }
+
+  @override
+  String get reqPlaceOrder => 'खरीद ऑर्डर दें';
+
+  @override
+  String get reqSaveQuote => 'कोटेशन सेव करें';
+
+  @override
+  String get reqOrdered => 'खरीद ऑर्डर दे दिया गया।';
+
+  @override
+  String get reqQuoteAccepted => 'कोटेशन स्वीकार; खरीद ऑर्डर दे दिया गया।';
+
+  @override
+  String get reqAccept => 'स्वीकार करें';
+
+  @override
+  String get reqChoose => 'चुनें…';
+
+  @override
+  String get mvTab => 'जारी और वापसी';
+
+  @override
+  String get mvIssueTitle => 'विभाग को जारी करें';
+
+  @override
+  String get mvIssue => 'जारी करें';
+
+  @override
+  String get mvNeedIssue => 'विभाग और सामान चुनें और मात्रा लिखें।';
+
+  @override
+  String get mvIssued => 'स्टॉक जारी हो गया।';
+
+  @override
+  String get mvNoIssues => 'अभी कुछ जारी नहीं हुआ';
+
+  @override
+  String mvIssueLine(String quantity, String item, String department) {
+    return '$quantity $item → $department';
+  }
+
+  @override
+  String mvIssuedBy(String name) {
+    return 'जारी करने वाले: $name';
+  }
+
+  @override
+  String get mvReceivedTitle => 'प्राप्त स्टॉक: वापसी या भुगतान';
+
+  @override
+  String get mvNoReceived => 'वापसी के लिए कोई प्राप्त स्टॉक नहीं';
+
+  @override
+  String mvOpen(String open, String received) {
+    return 'खुला $open / $received';
+  }
+
+  @override
+  String get mvReturn => 'सप्लायर को लौटाएँ';
+
+  @override
+  String get mvRecordUse => 'उपयोग दर्ज करें';
+
+  @override
+  String get mvSettleTitle => 'कंसाइनमेंट उपयोग दर्ज करें';
+
+  @override
+  String mvUpTo(String left) {
+    return 'अधिकतम $left';
+  }
+
+  @override
+  String mvEach(String amount) {
+    return '$amount प्रति';
+  }
+
+  @override
+  String get mvReasonHint => 'जैसे: खराब पैक';
+
+  @override
+  String get mvBillRef => 'सप्लायर बिल संदर्भ';
+
+  @override
+  String mvNeedQty(String left) {
+    return '1 से $left तक मात्रा लिखें।';
+  }
+
+  @override
+  String get mvNeedReason => 'वापसी का कारण लिखें।';
+
+  @override
+  String get mvReturned => 'सप्लायर को लौटा दिया गया।';
+
+  @override
+  String get mvSettled => 'कंसाइनमेंट उपयोग दर्ज हो गया।';
+
+  @override
+  String get mvItem => 'सामान';
+
+  @override
+  String get itemAddTitle => 'भंडार वस्तु जोड़ें';
+
+  @override
+  String itemEditTitle(String name) {
+    return '$name बदलें';
+  }
+
+  @override
+  String get itemName => 'सामान का नाम';
+
+  @override
+  String get itemSalt => 'साल्ट (जेनेरिक नाम)';
+
+  @override
+  String get itemSaltHint =>
+      'जैसे ibuprofen, या मिश्रण के लिए paracetamol, caffeine। पर्चे की सुरक्षा जाँच में इस्तेमाल होता है।';
+
+  @override
+  String get itemSelectCategory => 'श्रेणी चुनें';
+
+  @override
+  String get catMedicalSupplies => 'चिकित्सा सामग्री';
+
+  @override
+  String get catSurgical => 'सर्जिकल';
+
+  @override
+  String get catEquipment => 'उपकरण';
+
+  @override
+  String get catGeneral => 'सामान्य';
+
+  @override
+  String get itemQtyInStock => 'स्टॉक में मात्रा';
+
+  @override
+  String get itemUnit => 'इकाई';
+
+  @override
+  String get itemUnitHint => 'जैसे टैबलेट, डिब्बा, बोतल, पीस';
+
+  @override
+  String get itemReorderHint => 'इतना या इससे कम होने पर कम स्टॉक दिखेगा';
+
+  @override
+  String get itemUsualSupplier => 'सामान्य आपूर्तिकर्ता';
+
+  @override
+  String get itemExpiryMonth => 'समाप्ति (महीना)';
+
+  @override
+  String get itemLedgerNote =>
+      'कारण के साथ स्टॉक जोड़ने या घटाने के लिए सूची में “समायोजित करें” का उपयोग करें, या खरीद ऑर्डर प्राप्त करें; दोनों स्टॉक खाते में दर्ज होते हैं।';
+
+  @override
+  String get itemNeedName => 'सामान का नाम लिखें।';
+
+  @override
+  String get itemNeedCategory => 'श्रेणी चुनें।';
+
+  @override
+  String get itemNeedQty => 'स्टॉक में मात्रा लिखें।';
+
+  @override
+  String get itemDeleteConfirm => 'क्या आप सच में यह दवा हटाना चाहते हैं?';
+
+  @override
+  String get itemViewTitle => 'स्टॉक का सामान';
+
+  @override
+  String get itemId => 'सामान आईडी';
+
+  @override
+  String get itemView => 'देखें';
+
+  @override
+  String get invHistoryTitle => 'स्टॉक इतिहास';
+
+  @override
+  String get invHistoryNone => 'अभी स्टॉक में कोई बदलाव दर्ज नहीं';
+
+  @override
+  String get invHistoryUnknown => 'अज्ञात वस्तु';
+
+  @override
+  String get invAllCategories => 'सभी श्रेणियाँ';
+
+  @override
+  String get invAllStock => 'सभी स्टॉक';
+
+  @override
+  String invShown(String shown, String total) {
+    return '$total में से $shown वस्तुएँ';
+  }
+
+  @override
+  String get invNoItems => 'अभी कोई भंडार वस्तु नहीं';
+
+  @override
+  String get advTitle => 'अग्रिम भुगतान';
+
+  @override
+  String get advIntro =>
+      'मरीज़ों की जमा राशि, जो उनके बिलों में समायोजित होती है।';
+
+  @override
+  String get advReceive => 'अग्रिम राशि लें';
+
+  @override
+  String get advNone => 'अभी कोई अग्रिम भुगतान नहीं';
+
+  @override
+  String advBalance(String amount) {
+    return 'शेष राशि $amount';
+  }
+
+  @override
+  String get advAdjust => 'बिल में समायोजित करें';
+
+  @override
+  String get advRefund => 'रिफ़ंड';
+
+  @override
+  String get advAdjustTitle => 'अग्रिम राशि को बिल में समायोजित करें';
+
+  @override
+  String get advRefundTitle => 'अग्रिम राशि लौटाएँ';
+
+  @override
+  String advAccountLine(String name, String amount) {
+    return '$name · अग्रिम शेष: $amount';
+  }
+
+  @override
+  String get advBill => 'बिल';
+
+  @override
+  String advDueOnBill(String due) {
+    return 'इस बिल पर बकाया: $due';
+  }
+
+  @override
+  String get advNoBills => 'इस मरीज़ का कोई बकाया बिल नहीं';
+
+  @override
+  String advBillOption(String number, String amount) {
+    return '$number · बकाया $amount';
+  }
+
+  @override
+  String get advAmount => 'राशि (₹)';
+
+  @override
+  String get advPaidBackBy => 'किस तरह लौटाया';
+
+  @override
+  String get advReceivedBy => 'किस तरह मिला';
+
+  @override
+  String get advReference => 'संदर्भ (वैकल्पिक)';
+
+  @override
+  String get advReferenceHint => 'UPI या चेक संदर्भ';
+
+  @override
+  String get advReasonHint => 'जैसे: छुट्टी हो गई, अग्रिम राशि बची';
+
+  @override
+  String get advNeedAmount => 'शून्य से बड़ी राशि लिखें।';
+
+  @override
+  String get advNeedPatient => 'मरीज़ चुनें।';
+
+  @override
+  String get advNeedBill => 'बिल चुनें।';
+
+  @override
+  String get advNeedReason => 'रिफ़ंड का कारण लिखें।';
+
+  @override
+  String get advReceived => 'अग्रिम राशि मिल गई।';
+
+  @override
+  String get advAdjusted => 'अग्रिम राशि बिल में समायोजित हो गई।';
+
+  @override
+  String get advRefunded => 'अग्रिम राशि लौटा दी गई।';
+
+  @override
+  String get advKindDeposit => 'जमा';
+
+  @override
+  String get advKindApplied => 'बिल में लगाया';
+
+  @override
+  String get advKindReturned => 'बिल से वापस';
+
+  @override
+  String get advKindRefund => 'मरीज़ को लौटाया';
+
+  @override
+  String unbTitle(String count) {
+    return 'बिना बिल का काम ($count)';
+  }
+
+  @override
+  String get unbIntro =>
+      'जिन परामर्श और लैब जाँचों का दाम न होने से बिल नहीं बना, और रद्द बिलों के शुल्क।';
+
+  @override
+  String get unbSince => 'कब से (अधिकतम 90 दिन पहले)';
+
+  @override
+  String unbBillPriced(String count) {
+    return 'दाम वाला काम बिल करें ($count)';
+  }
+
+  @override
+  String get unbConsultation => 'परामर्श';
+
+  @override
+  String get unbImaging => 'इमेजिंग जाँच';
+
+  @override
+  String get unbLab => 'लैब जाँच';
+
+  @override
+  String unbOnCancelled(String invoice, String reason) {
+    return 'रद्द बिल $invoice पर: $reason';
+  }
+
+  @override
+  String get unbNoReason => 'कोई कारण दर्ज नहीं';
+
+  @override
+  String get unbPriced => 'दाम तय';
+
+  @override
+  String get unbNeedsPrice => 'पहले दाम जोड़ें';
+
+  @override
+  String get unbBill => 'बिल करें';
+
+  @override
+  String get unbBillAgainTitle => 'इसे फिर से बिल करें?';
+
+  @override
+  String unbBillAgainMsg(String invoice, String reason) {
+    return 'यह बिल $invoice पर था, जो इस कारण रद्द हुआ: $reason';
+  }
+
+  @override
+  String get unbBillIt => 'बिल करें';
+
+  @override
+  String unbBillAllTitle(String count) {
+    return '$count सेवाएँ बिल करें?';
+  }
+
+  @override
+  String get unbBillAllMsg =>
+      'हर सेवा आज के दाम पर मरीज़ के खुले बिल में जुड़ेगी। बिना दाम वाली सेवाएँ इसी सूची में रहेंगी।';
+
+  @override
+  String get unbBillThem => 'इन्हें बिल करें';
+
+  @override
+  String unbBilled(String count) {
+    return '$count सेवाएँ बिल हुईं।';
+  }
+
+  @override
+  String get plTitle => 'मूल्य सूची';
+
+  @override
+  String get plIntro =>
+      'आज लागू दाम। परामर्श, लैब जाँच और बेड के दिन यहीं से अपने-आप जुड़ते हैं।';
+
+  @override
+  String get plShow => 'दिखाएँ';
+
+  @override
+  String get plHide => 'छिपाएँ';
+
+  @override
+  String get plNone =>
+      'अभी कोई दाम नहीं। जब तक किसी सेवा का दाम न हो, उसका काम बिना बिल के दर्ज होता है।';
+
+  @override
+  String get plForAll => 'सभी';
+
+  @override
+  String plRowLine(String category, String who, String tax, String from) {
+    return '$category · $who · GST $tax% · $from से';
+  }
+
+  @override
+  String get plRetire => 'बंद करें';
+
+  @override
+  String plRetireTitle(String name) {
+    return '$name का शुल्क बंद करें?';
+  }
+
+  @override
+  String get plRetireMsg =>
+      'आज इसका आखिरी दिन है। बन चुके बिलों में यही दाम रहेगा।';
+
+  @override
+  String get plRetirePrice => 'दाम बंद करें';
+
+  @override
+  String get plRetired => 'दाम बंद किया गया।';
+
+  @override
+  String get plAdd => 'दाम जोड़ें';
+
+  @override
+  String get plCode => 'कोड';
+
+  @override
+  String get plName => 'नाम';
+
+  @override
+  String get plNameHint => 'OPD परामर्श';
+
+  @override
+  String get plAppliesTo => 'किस पर लागू';
+
+  @override
+  String get plOptional => 'वैकल्पिक';
+
+  @override
+  String get plHintConsultation =>
+      'विज़िट का प्रकार, जैसे OPD; हर विज़िट के लिए खाली छोड़ें';
+
+  @override
+  String get plHintLaboratory =>
+      'जाँच का नाम ठीक वैसा जैसा ऑर्डर होता है, जैसे Lipid Profile';
+
+  @override
+  String get plHintImaging =>
+      'मोडैलिटी और अंग, जैसे X-ray Chest PA; या केवल मोडैलिटी, जैसे X-ray';
+
+  @override
+  String get plHintBed => 'बेड का प्रकार, जैसे ICU; हर बेड के लिए खाली छोड़ें';
+
+  @override
+  String get plPrice => 'दाम (₹)';
+
+  @override
+  String get plGst => 'GST %';
+
+  @override
+  String get plAddPrice => 'दाम जोड़ें';
+
+  @override
+  String get plNeed => 'कोड, नाम और ₹0 से अधिक दाम दें।';
+
+  @override
+  String get plGstInvalid => 'GST 0 से 100 के बीच होना चाहिए।';
+
+  @override
+  String get plAdded => 'दाम जोड़ा गया।';
+
+  @override
+  String get plCatConsultation => 'परामर्श';
+
+  @override
+  String get plCatLaboratory => 'लैब जाँच';
+
+  @override
+  String get plCatImaging => 'इमेजिंग / रेडियोलॉजी';
+
+  @override
+  String get plCatBed => 'प्रति दिन बेड शुल्क';
+
+  @override
+  String get plCatInpatient => 'भर्ती सेवा';
+
+  @override
+  String get plCatProcedure => 'प्रक्रिया';
+
+  @override
+  String get plCatOther => 'अन्य सेवा';
+
+  @override
+  String get psTitle => 'मूल्य सूची से सेवाएँ';
+
+  @override
+  String get psService => 'सेवा';
+
+  @override
+  String get psAdd => 'सेवा जोड़ें';
+
+  @override
+  String get psNone => 'मूल्य सूची में अभी कोई और सेवा नहीं है।';
+
+  @override
+  String psEach(String amount) {
+    return '$amount प्रति';
+  }
+
+  @override
+  String psGst(String rate) {
+    return '+ GST $rate%';
+  }
+
+  @override
+  String get psNeedLine => 'कोई पंक्ति या मूल्य सूची से सेवा जोड़ें।';
+
+  @override
+  String bbIntro(String hospital) {
+    return '$hospital में स्टॉक और अनुरोध।';
+  }
+
+  @override
+  String get bbNewRequest => 'नया अनुरोध';
+
+  @override
+  String get bbStockTitle => 'ब्लड ग्रुप के अनुसार स्टॉक';
+
+  @override
+  String get bbStockIntro =>
+      'सभी घटक, यूनिट में। 7 दिन में समाप्त होने वाले स्टॉक वाले ग्रुप चिह्नित हैं।';
+
+  @override
+  String get bbExpiringSoon => 'जल्द समाप्त';
+
+  @override
+  String get bbNoneInStock => 'स्टॉक में कुछ नहीं';
+
+  @override
+  String get bbUnits => 'यूनिट';
+
+  @override
+  String get bbRequests => 'अनुरोध';
+
+  @override
+  String bbOpenCount(String count) {
+    return '$count खुले';
+  }
+
+  @override
+  String get bbNoRequests => 'अभी कोई रक्त अनुरोध नहीं';
+
+  @override
+  String bbRequestLine(String group, String component, String units) {
+    return '$group · $component · $units यूनिट';
+  }
+
+  @override
+  String get bbApprove => 'स्वीकृत करें';
+
+  @override
+  String get bbReject => 'अस्वीकार करें';
+
+  @override
+  String get bbIssue => 'जारी करें';
+
+  @override
+  String get bbEditRequest => 'अनुरोध बदलें';
+
+  @override
+  String get bbDeleteRequest => 'अनुरोध हटाएँ';
+
+  @override
+  String get bbLots => 'स्टॉक लॉट';
+
+  @override
+  String get bbNoLots => 'कोई स्टॉक दर्ज नहीं';
+
+  @override
+  String get bbExpired => ' (समाप्त)';
+
+  @override
+  String bbLotLine(String group, String component, String units, String date) {
+    return '$group · $component · $units यूनिट · समाप्ति $date';
+  }
+
+  @override
+  String get bbNewTitle => 'नया रक्त अनुरोध';
+
+  @override
+  String get bbEditTitle => 'रक्त अनुरोध संपादित करें';
+
+  @override
+  String get bbCreate => 'अनुरोध बनाएँ';
+
+  @override
+  String get bbBloodGroup => 'ब्लड ग्रुप';
+
+  @override
+  String get bbComponent => 'घटक';
+
+  @override
+  String get bbUnitsLabel => 'यूनिट';
+
+  @override
+  String get bbCompWhole => 'संपूर्ण रक्त';
+
+  @override
+  String get bbCompPrbc => 'पैक्ड रेड सेल्स';
+
+  @override
+  String get bbCompPlatelets => 'प्लेटलेट्स';
+
+  @override
+  String get bbCompFfp => 'फ्रेश फ्रोज़न प्लाज़्मा';
+
+  @override
+  String get bbCompCryo => 'क्रायोप्रेसिपिटेट';
+
+  @override
+  String get bbNeedFields =>
+      'मरीज़ और ब्लड ग्रुप चुनें और कम से कम 1 यूनिट लिखें।';
+
+  @override
+  String get bbDeleteTitle => 'रक्त अनुरोध हटाएँ?';
+
+  @override
+  String bbDeleteMsg(String patient) {
+    return '$patient का अनुरोध हटाएँ? इसे पूर्ववत नहीं किया जा सकता।';
+  }
+
+  @override
+  String get bbApproveTitle => 'अनुरोध स्वीकृत करें?';
+
+  @override
+  String bbApproveMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  ) {
+    return '$patient के लिए $bloodGroup $component की $units यूनिट स्वीकृत करें? स्टॉक जाँचा गया है पर अभी घटाया नहीं गया।';
+  }
+
+  @override
+  String get bbIssueTitle => 'रक्त जारी करें?';
+
+  @override
+  String bbIssueMsg(
+    String units,
+    String bloodGroup,
+    String component,
+    String patient,
+  ) {
+    return '$patient को $bloodGroup $component की $units यूनिट जारी करें? इससे यूनिट स्टॉक से घट जाएँगी।';
+  }
+
+  @override
+  String get bbRejectTitle => 'अनुरोध अस्वीकार करें?';
+
+  @override
+  String bbRejectMsg(String patient) {
+    return '$patient का अनुरोध अस्वीकार करें?';
+  }
+
+  @override
+  String get bbApproved => 'अनुरोध स्वीकृत';
+
+  @override
+  String get bbIssued => 'रक्त जारी हुआ और स्टॉक अपडेट हुआ';
+
+  @override
+  String get bbRejected => 'अनुरोध अस्वीकृत';
+
+  @override
+  String get bbCreated => 'रक्त अनुरोध बनाया गया';
+
+  @override
+  String get bbUpdated => 'रक्त अनुरोध अपडेट हुआ';
+
+  @override
+  String get bbDeleted => 'रक्त अनुरोध हटाया गया';
+
+  @override
+  String get svTitle => 'अस्पताल सेवाएँ';
+
+  @override
+  String get svTabOt => 'ऑपरेशन थिएटर';
+
+  @override
+  String get svTabAmbulance => 'एम्बुलेंस';
+
+  @override
+  String get svTabMortuary => 'शवगृह';
+
+  @override
+  String get svTabCssd => 'CSSD';
+
+  @override
+  String get svTabLaundry => 'लॉन्ड्री';
+
+  @override
+  String get svTabLeave => 'छुट्टी';
+
+  @override
+  String get svTabFeedback => 'प्रतिक्रिया';
+
+  @override
+  String get svTabTemplates => 'टेम्पलेट';
+
+  @override
+  String get svOtIntro =>
+      'थिएटर का शेड्यूल। एक थिएटर एक ही समय के लिए दो बार बुक नहीं हो सकता।';
+
+  @override
+  String get svTheatresIntro => 'इस अस्पताल के थिएटर और प्रोसीजर रूम।';
+
+  @override
+  String get svTripsIntro =>
+      'एम्बुलेंस की कॉल। एक एम्बुलेंस एक समय में एक ही यात्रा पर जाती है।';
+
+  @override
+  String get svAmbulancesIntro => 'अस्पताल की एम्बुलेंस।';
+
+  @override
+  String get svMortuaryIntro =>
+      'अस्पताल की अभिरक्षा में शव। सौंपने के लिए डॉक्टर या मैनेजर, और पुलिस केस में मंज़ूरी संदर्भ ज़रूरी है।';
+
+  @override
+  String get svCyclesIntro =>
+      'स्टेरिलाइज़ेशन साइकिल। सिर्फ़ स्टेराइल, बिना एक्सपायरी और पास इंडिकेटर वाले सेट ही जारी होते हैं।';
+
+  @override
+  String get svSetsIntro => 'उपकरण सेट।';
+
+  @override
+  String get svLaundryIntro => 'लॉन्ड्री भेजी गई चादरें और जो वापस आईं।';
+
+  @override
+  String get svLeaveIntro =>
+      'आपके छुट्टी के आवेदन। एडमिन और मैनेजर सबके आवेदन देखते और तय करते हैं।';
+
+  @override
+  String get svFeedbackIntro =>
+      'मरीज़ों की प्रतिक्रिया, जिसका उत्तर एडमिन या मैनेजर देते हैं।';
+
+  @override
+  String get svBookTheatre => 'थिएटर बुक करें';
+
+  @override
+  String get svAddTheatre => 'थिएटर जोड़ें';
+
+  @override
+  String get svNewCall => 'नई कॉल';
+
+  @override
+  String get svAddAmbulance => 'एम्बुलेंस जोड़ें';
+
+  @override
+  String get svReceiveBody => 'शव प्राप्त करें';
+
+  @override
+  String get svRecordCycle => 'साइकिल दर्ज करें';
+
+  @override
+  String get svAddSet => 'सेट जोड़ें';
+
+  @override
+  String get svSendLinen => 'चादरें भेजें';
+
+  @override
+  String get svApplyLeave => 'छुट्टी का आवेदन';
+
+  @override
+  String get svRecordFeedback => 'प्रतिक्रिया दर्ज करें';
+
+  @override
+  String get svNewTemplate => 'नया टेम्पलेट';
+
+  @override
+  String get svStarts => 'शुरुआत';
+
+  @override
+  String get svEnds => 'समाप्ति';
+
+  @override
+  String get svTheatre => 'थिएटर';
+
+  @override
+  String get svPatient => 'मरीज़';
+
+  @override
+  String get svProcedure => 'प्रक्रिया';
+
+  @override
+  String get svSurgeon => 'सर्जन';
+
+  @override
+  String get svAnaesthesia => 'एनेस्थीसिया';
+
+  @override
+  String get svNotes => 'नोट्स';
+
+  @override
+  String get svInUse => 'उपयोग में';
+
+  @override
+  String get svName => 'नाम';
+
+  @override
+  String get svCalled => 'कॉल का समय';
+
+  @override
+  String get svCaller => 'कॉल करने वाले';
+
+  @override
+  String get svCallerName => 'कॉल करने वाले का नाम';
+
+  @override
+  String get svCallerPhone => 'कॉल करने वाले का फ़ोन';
+
+  @override
+  String get svPickup => 'पिकअप';
+
+  @override
+  String get svPickupAddress => 'पिकअप पता';
+
+  @override
+  String get svDestination => 'गंतव्य';
+
+  @override
+  String get svCrew => 'दल';
+
+  @override
+  String get svVehicle => 'वाहन';
+
+  @override
+  String get svVehicleNumber => 'वाहन नंबर';
+
+  @override
+  String get svType => 'प्रकार';
+
+  @override
+  String get svDeceasedName => 'मृतक का नाम';
+
+  @override
+  String get svTimeOfDeath => 'मृत्यु का समय';
+
+  @override
+  String get svStorageUnit => 'भंडारण इकाई';
+
+  @override
+  String get svUnit => 'इकाई';
+
+  @override
+  String get svCause => 'प्रमाणित कारण';
+
+  @override
+  String get svMedicoLegal => 'मेडिको-लीगल (पुलिस) केस';
+
+  @override
+  String get svPoliceCase => 'पुलिस केस';
+
+  @override
+  String get svPoliceReference => 'पुलिस संदर्भ';
+
+  @override
+  String get svReleasedTo => 'किसे सौंपा';
+
+  @override
+  String get svRelation => 'संबंध';
+
+  @override
+  String get svIdLast4 => 'पहचान पत्र के आखिरी 4 अंक';
+
+  @override
+  String get svPoliceClearance => 'पुलिस मंज़ूरी संदर्भ';
+
+  @override
+  String get svSet => 'सेट';
+
+  @override
+  String get svMethod => 'विधि';
+
+  @override
+  String get svLoad => 'लोड';
+
+  @override
+  String get svLoadNumber => 'लोड नंबर';
+
+  @override
+  String get svSterilizedAt => 'स्टेरिलाइज़ करने का समय';
+
+  @override
+  String get svSterileUntil => 'कब तक स्टेराइल';
+
+  @override
+  String get svIndicatorPassed => 'इंडिकेटर पास';
+
+  @override
+  String get svIssuedTo => 'किसे जारी';
+
+  @override
+  String get svIssueTo => 'किसे जारी करें';
+
+  @override
+  String get svCode => 'कोड';
+
+  @override
+  String get svSent => 'भेजा';
+
+  @override
+  String get svDepartment => 'विभाग';
+
+  @override
+  String get svItem => 'सामान';
+
+  @override
+  String get svItemHint => 'जैसे: चादरें';
+
+  @override
+  String get svQuantity => 'मात्रा';
+
+  @override
+  String get svReturned => 'लौटाया';
+
+  @override
+  String get svShort => 'कम';
+
+  @override
+  String get svQuantityBack => 'वापस आई मात्रा';
+
+  @override
+  String get svNote => 'नोट';
+
+  @override
+  String get svStaff => 'स्टाफ़';
+
+  @override
+  String get svFrom => 'से';
+
+  @override
+  String get svTo => 'तक';
+
+  @override
+  String get svReason => 'कारण';
+
+  @override
+  String get svWhen => 'कब';
+
+  @override
+  String get svRating => 'रेटिंग';
+
+  @override
+  String get svRatingField => 'रेटिंग (1–5)';
+
+  @override
+  String get svAbout => 'विषय';
+
+  @override
+  String get svComments => 'टिप्पणी';
+
+  @override
+  String get svResponse => 'उत्तर';
+
+  @override
+  String get svResponseField => 'उत्तर या की गई कार्रवाई';
+
+  @override
+  String get svCloseIt => 'बंद करें';
+
+  @override
+  String get svKind => 'प्रकार';
+
+  @override
+  String get svText => 'टेक्स्ट';
+
+  @override
+  String get svStart => 'शुरू करें';
+
+  @override
+  String get svComplete => 'पूरा करें';
+
+  @override
+  String get svCancel => 'रद्द करें';
+
+  @override
+  String get svDispatch => 'रवाना करें';
+
+  @override
+  String get svRelease => 'सौंपें';
+
+  @override
+  String get svIssue => 'जारी करें';
+
+  @override
+  String get svReceivedBack => 'वापस मिला';
+
+  @override
+  String get svApprove => 'स्वीकृत करें';
+
+  @override
+  String get svReject => 'अस्वीकार करें';
+
+  @override
+  String get svRespond => 'उत्तर दें';
+
+  @override
+  String get svOptGeneral => 'जनरल';
+
+  @override
+  String get svOptSpinal => 'स्पाइनल';
+
+  @override
+  String get svOptRegional => 'रीजनल';
+
+  @override
+  String get svOptLocal => 'लोकल';
+
+  @override
+  String get svOptSedation => 'सेडेशन';
+
+  @override
+  String get svOptAutoclave => 'ऑटोक्लेव';
+
+  @override
+  String get svOptPlasma => 'प्लाज़्मा';
+
+  @override
+  String get svOptCasual => 'आकस्मिक';
+
+  @override
+  String get svOptSick => 'बीमारी';
+
+  @override
+  String get svOptEarned => 'अर्जित';
+
+  @override
+  String get svOptOther => 'अन्य';
+
+  @override
+  String get svOptCare => 'देखभाल';
+
+  @override
+  String get svOptCleanliness => 'साफ़-सफ़ाई';
+
+  @override
+  String get svOptWaiting => 'इंतज़ार का समय';
+
+  @override
+  String get svOptStaff => 'स्टाफ़ का व्यवहार';
+
+  @override
+  String get svOptBilling => 'बिलिंग';
+
+  @override
+  String get svOptClinicalNote => 'क्लिनिकल नोट';
+
+  @override
+  String get svOptDischarge => 'डिस्चार्ज सलाह';
+
+  @override
+  String get svOptLetter => 'पत्र';
+
+  @override
+  String get svOptMessage => 'संदेश';
+
+  @override
+  String get svYes => 'हाँ';
+
+  @override
+  String get svNo => 'नहीं';
+
+  @override
+  String get svNothing => 'अभी कुछ दर्ज नहीं';
+
+  @override
+  String get svNotForRole => 'आपकी भूमिका के लिए उपलब्ध नहीं।';
+
+  @override
+  String get svSaved => 'सेव हो गया।';
+
+  @override
+  String svIntro(String hospital) {
+    return '$hospital में थिएटर, एम्बुलेंस, शवगृह, CSSD, लॉन्ड्री, छुट्टी, प्रतिक्रिया और टेम्पलेट।';
+  }
+
+  @override
+  String svTemplatesIntro(String token) {
+    return 'दोबारा इस्तेमाल होने वाला टेक्स्ट: नोट, डिस्चार्ज सलाह, पत्र और संदेश। इस्तेमाल के समय $token भरे जाते हैं।';
+  }
+
+  @override
+  String svNeedField(String field) {
+    return '$field भरें।';
+  }
+
+  @override
+  String rpIntro(String hospital) {
+    return '$hospital के संचालन और वित्तीय आँकड़े, सर्वर पर गिने गए।';
+  }
+
+  @override
+  String get rpToday => 'आज';
+
+  @override
+  String get rpWeek => 'इस सप्ताह';
+
+  @override
+  String get rpMonth => 'इस महीने';
+
+  @override
+  String get rpYear => 'इस वर्ष';
+
+  @override
+  String get rpLoading => 'रिपोर्ट के आँकड़े लोड हो रहे हैं…';
+
+  @override
+  String get rpPartial => 'रिपोर्ट का कुछ डेटा लोड नहीं हो सका।';
+
+  @override
+  String get rpOverview => 'सारांश';
+
+  @override
+  String get rpPatients => 'मरीज़';
+
+  @override
+  String get rpPatientsSub => 'पंजीकृत मरीज़';
+
+  @override
+  String get rpDoctors => 'डॉक्टर';
+
+  @override
+  String get rpDoctorsSub => 'सक्रिय डॉक्टर';
+
+  @override
+  String get rpAppointments => 'अपॉइंटमेंट';
+
+  @override
+  String rpInPeriod(String period) {
+    return '$period में';
+  }
+
+  @override
+  String get rpPrescriptions => 'पर्चे';
+
+  @override
+  String get rpPrescriptionsSub => 'डॉक्टर के पर्चे';
+
+  @override
+  String get rpFinancial => 'वित्तीय रिपोर्ट';
+
+  @override
+  String get rpTotalRevenue => 'कुल आय';
+
+  @override
+  String get rpTotalRevenueSub => 'कुल आय';
+
+  @override
+  String get rpPharmacy => 'फ़ार्मेसी';
+
+  @override
+  String get rpPharmacySub => 'दवा बिक्री';
+
+  @override
+  String get rpLaboratory => 'लैब';
+
+  @override
+  String get rpLaboratorySub => 'लैब आय';
+
+  @override
+  String get rpNotTracked => 'दर्ज नहीं किया जाता';
+
+  @override
+  String get rpRestricted => 'प्रतिबंधित';
+
+  @override
+  String get rpBills => 'बिल';
+
+  @override
+  String rpBillsSub(String paid, String pending) {
+    return '$paid भुगतान हुए • $pending लंबित';
+  }
+
+  @override
+  String get rpAppointmentReport => 'अपॉइंटमेंट रिपोर्ट';
+
+  @override
+  String get rpAppointmentIntro => 'अपॉइंटमेंट की मौजूदा स्थिति।';
+
+  @override
+  String get rpCompleted => 'पूरे हुए';
+
+  @override
+  String get rpWaiting => 'प्रतीक्षा में';
+
+  @override
+  String get rpConfirmed => 'पक्के';
+
+  @override
+  String get rpBedReport => 'बेड रिपोर्ट';
+
+  @override
+  String get rpBedIntro => 'अस्पताल में बेड की मौजूदा भराई।';
+
+  @override
+  String get rpTotal => 'कुल';
+
+  @override
+  String get rpAvailable => 'उपलब्ध';
+
+  @override
+  String get rpOccupied => 'भरे हुए';
+
+  @override
+  String rpOccupancy(String percent) {
+    return 'भराई $percent%';
+  }
+
+  @override
+  String get rpDoctorDepartments => 'डॉक्टरों के विभाग';
+
+  @override
+  String get rpDoctorDepartmentsIntro => 'इस अस्पताल में काम करने वाले डॉक्टर।';
+
+  @override
+  String get rpLabReport => 'लैब रिपोर्ट';
+
+  @override
+  String get rpLabIntro => 'इस अस्पताल की लैब गतिविधि।';
+
+  @override
+  String rpLabLine(String id, String patient) {
+    return 'LAB-$id · $patient';
+  }
+
+  @override
+  String get rpActivity => 'अस्पताल की हाल की गतिविधि';
+
+  @override
+  String rpActivityFor(String hospital) {
+    return 'हाल की गतिविधियाँ: $hospital।';
+  }
+
+  @override
+  String get rpPeriod => 'रिपोर्ट की अवधि';
+
+  @override
+  String get rpIsolated =>
+      'हर अस्पताल का डेटा अस्पताल आईडी से अलग रखा जाता है।';
+
+  @override
+  String get rpNone => 'दिखाने को कुछ नहीं';
+
+  @override
+  String get ercAddOrder => 'ऑर्डर जोड़ें';
+
+  @override
+  String get ercOrderType => 'ऑर्डर का प्रकार';
+
+  @override
+  String get ercOrderLab => 'लैब जाँच';
+
+  @override
+  String get ercOrderImaging => 'इमेजिंग';
+
+  @override
+  String get ercOrderMedication => 'दवा';
+
+  @override
+  String get ercOrderProcedure => 'प्रक्रिया';
+
+  @override
+  String get ercOrderConsult => 'विशेषज्ञ परामर्श';
+
+  @override
+  String get ercDescription => 'विवरण';
+
+  @override
+  String get ercOrderedBy => 'ऑर्डर देने वाले';
+
+  @override
+  String get ercNotSpecified => 'नहीं बताया';
+
+  @override
+  String get ercOrderAdded => 'ऑर्डर जोड़ा गया';
+
+  @override
+  String get ercPrescribe => 'दवा लिखें';
+
+  @override
+  String get ercMedicine => 'दवा';
+
+  @override
+  String get ercDose => 'खुराक';
+
+  @override
+  String get ercRoute => 'मार्ग';
+
+  @override
+  String get ercFrequency => 'आवृत्ति';
+
+  @override
+  String get ercFrequencyHint => 'जैसे Q8H, BID';
+
+  @override
+  String get ercDuration => 'अवधि';
+
+  @override
+  String get ercDurationHint => 'जैसे 5 दिन';
+
+  @override
+  String get ercPrescribedBy => 'लिखने वाले';
+
+  @override
+  String get ercPrescribeAction => 'लिखें';
+
+  @override
+  String get ercMedPrescribed => 'दवा लिखी गई';
+
+  @override
+  String get ercNeedOrder => 'ऑर्डर का विवरण लिखें।';
+
+  @override
+  String get ercNeedMed => 'दवा, खुराक और आवृत्ति लिखें।';
+
+  @override
+  String get ercGive => 'प्राप्त और दिया गया';
+
+  @override
+  String ercGivenNotice(String name) {
+    return '$name प्राप्त और दी गई के रूप में चिह्नित।';
+  }
+
+  @override
+  String get ercChargeSlip => 'इमरजेंसी चार्ज स्लिप';
+
+  @override
+  String get ercNothingCharged => 'अभी कोई शुल्क नहीं';
+
+  @override
+  String get ercPricesNote => 'दाम बिलिंग में बिल बनाते समय लगते हैं।';
+
+  @override
+  String get ercOrderButton => 'ऑर्डर';
+
+  @override
+  String get ipdReleaseBed => 'बेड खाली करें';
+
+  @override
+  String get ipdReleaseTitle => 'बेड खाली करें?';
+
+  @override
+  String ipdReleaseMsg(String bed, String patient) {
+    return '$patient का $bed खाली करें?';
+  }
+
+  @override
+  String get ipdBedReleasedNotice => 'बिस्तर खाली किया गया';
+
+  @override
+  String get consultationIntroHospital =>
+      'इस अस्पताल की विज़िट। वाइटल्स, नोट्स, निदान, पर्चे और ऑर्डर देखने के लिए कोई विज़िट खोलें।';
+
+  @override
+  String get visitSearchHint => 'मरीज़ या विज़िट #';
+
+  @override
+  String visitsAtHospital(String count) {
+    return 'इस अस्पताल में $count';
+  }
+
+  @override
+  String get noVisitMatches => 'कोई विज़िट मेल नहीं खाती';
+
+  @override
+  String get prescriptionsIntroHospital =>
+      'इस अस्पताल के पर्चे। डॉक्टर इन्हें परामर्श में लिखते हैं।';
+
+  @override
+  String get csTitle => 'सहमति और साझा करना';
+
+  @override
+  String get csIntro =>
+      'सहमति पत्र देखें और हस्ताक्षर करें, और तय करें कि आपके रिकॉर्ड कौन देख सकता है।';
+
+  @override
+  String get csLoadFailed => 'आपकी सहमति की जानकारी लोड नहीं हो सकी।';
+
+  @override
+  String get csNoForms => 'कोई सहमति पत्र उपलब्ध नहीं';
+
+  @override
+  String get csNoFormsHint => 'अभी आपका कोई सहमति पत्र लंबित नहीं है।';
+
+  @override
+  String csVersion(String version) {
+    return 'संस्करण $version';
+  }
+
+  @override
+  String get csRequired => 'आवश्यक';
+
+  @override
+  String csSignedOn(String date) {
+    return 'हस्ताक्षर की तारीख $date';
+  }
+
+  @override
+  String get csNotSigned => 'हस्ताक्षर नहीं';
+
+  @override
+  String get csReviewSign => 'पढ़ें और हस्ताक्षर करें';
+
+  @override
+  String get csWithdraw => 'वापस लें';
+
+  @override
+  String csSignedBy(String who) {
+    return 'हस्ताक्षरकर्ता: $who';
+  }
+
+  @override
+  String get csSignedByPatient => 'मरीज़';
+
+  @override
+  String csSignedByProxy(String relationship) {
+    return 'प्रतिनिधि ($relationship)';
+  }
+
+  @override
+  String csSignTitle(String name) {
+    return 'सहमति पत्र पर हस्ताक्षर करें: $name';
+  }
+
+  @override
+  String csWithdrawLater(String version) {
+    return 'संस्करण $version। आप बाद में इसी पेज पर यह सहमति वापस ले सकते हैं।';
+  }
+
+  @override
+  String get csSignatureLabel =>
+      'इलेक्ट्रॉनिक हस्ताक्षर के लिए अपना पूरा नाम लिखें';
+
+  @override
+  String get csSignaturePlaceholder => 'अपना पूरा नाम लिखें';
+
+  @override
+  String get csAgree =>
+      'मैंने यह सहमति पत्र पढ़ और समझ लिया है और इसकी शर्तों से सहमत हूँ।';
+
+  @override
+  String get csSignDocument => 'दस्तावेज़ पर हस्ताक्षर करें';
+
+  @override
+  String csSignedNotice(String name) {
+    return 'हस्ताक्षर किए गए: $name';
+  }
+
+  @override
+  String csWithdrawAsk(String name) {
+    return '\"$name\" के लिए अपनी सहमति वापस लें?';
+  }
+
+  @override
+  String csWithdrawn(String name) {
+    return 'सहमति वापस ली गई: $name';
+  }
+
+  @override
+  String get csShareTitle => 'मेरे रिकॉर्ड साझा करें';
+
+  @override
+  String get csShareIntro =>
+      'किसी दूसरे अस्पताल को आपकी चुनी तारीख तक इस अस्पताल के चुने हुए रिकॉर्ड देखने दें। हर बार जब वे आपके रिकॉर्ड खोलते हैं, यहाँ दर्ज होता है।';
+
+  @override
+  String get csShareWith => 'अस्पताल के साथ साझा करें';
+
+  @override
+  String get csSelectHospital => 'अस्पताल चुनें';
+
+  @override
+  String csAccessEnds(String date) {
+    return 'पहुँच समाप्त होगी: $date';
+  }
+
+  @override
+  String get csRecordsToShare => 'साझा करने के रिकॉर्ड';
+
+  @override
+  String get csScopeVisits => 'विज़िट इतिहास';
+
+  @override
+  String get csScopeDiagnoses => 'निदान';
+
+  @override
+  String get csScopePrescriptions => 'पर्चे';
+
+  @override
+  String get csScopeLabResults => 'जारी लैब परिणाम';
+
+  @override
+  String get csScopeDischarge => 'डिस्चार्ज सारांश';
+
+  @override
+  String get csScopeAllergies => 'एलर्जी';
+
+  @override
+  String get csReason => 'कारण';
+
+  @override
+  String get csReasonPlaceholder => 'जैसे हृदय रोग विशेषज्ञ से दूसरी राय';
+
+  @override
+  String get csShareRecords => 'रिकॉर्ड साझा करें';
+
+  @override
+  String get csShareMissing =>
+      'अस्पताल, कम से कम एक रिकॉर्ड प्रकार और साझा करने का कारण चुनें।';
+
+  @override
+  String get csShared =>
+      'रिकॉर्ड साझा किए गए। आप कभी भी साझा करना बंद कर सकते हैं।';
+
+  @override
+  String get csNoShares =>
+      'आप किसी अस्पताल के साथ रिकॉर्ड साझा नहीं कर रहे हैं।';
+
+  @override
+  String get csShareActive => 'सक्रिय';
+
+  @override
+  String get csShareStopped => 'बंद';
+
+  @override
+  String get csShareExpired => 'समाप्त';
+
+  @override
+  String csShareLine(String scope, String date, String count) {
+    return '$scope · $date तक · $count बार खोला गया';
+  }
+
+  @override
+  String get csStopSharing => 'साझा करना बंद करें';
+
+  @override
+  String csStopAsk(String hospital) {
+    return '$hospital के साथ साझा करना बंद करें? उनकी पहुँच तुरंत समाप्त हो जाएगी।';
+  }
+
+  @override
+  String csStopped(String hospital) {
+    return '$hospital के साथ साझा करना बंद किया गया।';
+  }
+
+  @override
+  String get csContactTitle => 'हम आपसे कैसे संपर्क करें';
+
+  @override
+  String get csContactIntro =>
+      'इस अस्पताल से रिमाइंडर और अपडेट। आप इसे कभी भी बदल सकते हैं।';
+
+  @override
+  String get csContactNote =>
+      'इस पोर्टल के अंदर संदेश हमेशा दिखते हैं। टेक्स्ट, WhatsApp और कॉल तभी भेजे जाते हैं जब अस्पताल ने इन्हें सेट किया हो।';
+
+  @override
+  String get csChannelSms => 'टेक्स्ट मैसेज (SMS)';
+
+  @override
+  String get csChannelWhatsapp => 'WhatsApp';
+
+  @override
+  String get csChannelVoice => 'स्वचालित वॉइस कॉल';
+
+  @override
+  String get csChannelEmail => 'ईमेल';
+
+  @override
+  String get csContactLoadFailed => 'आपकी संपर्क पसंद लोड नहीं हो सकी।';
+
+  @override
+  String get csRightsTitle => 'आपके डेटा अधिकार';
+
+  @override
+  String get csRightsIntro =>
+      'अपने डेटा का सारांश, सुधार या मिटाने का अनुरोध करें, या शिकायत दर्ज करें।';
+
+  @override
+  String csOfficer(String name) {
+    return 'शिकायत अधिकारी: $name';
+  }
+
+  @override
+  String get csNoOfficer =>
+      'इस अस्पताल ने अभी शिकायत अधिकारी नियुक्त नहीं किया है; रिसेप्शन पर पूछें।';
+
+  @override
+  String csAnswersWithin(String days) {
+    return '$days दिनों के भीतर जवाब मिलेगा।';
+  }
+
+  @override
+  String get csAskingFor => 'आप क्या माँग रहे हैं';
+
+  @override
+  String get csDetails => 'विवरण';
+
+  @override
+  String get csDetailsHint => 'क्या बदलना चाहिए, या शिकायत किस बारे में है।';
+
+  @override
+  String get csSendRequest => 'अनुरोध भेजें';
+
+  @override
+  String csRequestSent(String date) {
+    return 'अनुरोध भेजा गया। अस्पताल $date तक जवाब देगा।';
+  }
+
+  @override
+  String get csRightsLoadFailed => 'आपके डेटा अनुरोध लोड नहीं हो सके।';
+
+  @override
+  String get csRequestNotSent => 'अनुरोध नहीं भेजा गया।';
+
+  @override
+  String get csStatusReceived => 'प्राप्त';
+
+  @override
+  String get csStatusInProgress => 'प्रगति में';
+
+  @override
+  String get csStatusCompleted => 'पूर्ण';
+
+  @override
+  String get csStatusRefused => 'अस्वीकृत';
+
+  @override
+  String get csOverdue => 'समय से अधिक';
+
+  @override
+  String get csFamilyTitle => 'परिवार की पहुँच';
+
+  @override
+  String get csFamilyIntro =>
+      'परिवार के किसी सदस्य या देखभाल करने वाले को अपनी अपॉइंटमेंट, पर्चे, लैब रिपोर्ट और बिल देखने दें। वे अपने मोबाइल पर OTP से साइन इन करते हैं और कुछ भी बदल नहीं सकते।';
+
+  @override
+  String get csFamilyName => 'नाम';
+
+  @override
+  String get csFamilyRelationship => 'रिश्ता';
+
+  @override
+  String get csFamilyPhone => 'उनका मोबाइल नंबर';
+
+  @override
+  String get csFamilyNamePlaceholder => 'जैसे रवि कुमार';
+
+  @override
+  String get csFamilyRelationshipPlaceholder => 'जैसे बेटा';
+
+  @override
+  String get csFamilyPhonePlaceholder => '10 अंकों का नंबर';
+
+  @override
+  String get csGiveAccess => 'पहुँच दें';
+
+  @override
+  String get csNoFamily =>
+      'परिवार के किसी सदस्य को आपके रिकॉर्ड की पहुँच नहीं है।';
+
+  @override
+  String get csRemoveAccess => 'पहुँच हटाएँ';
+
+  @override
+  String get csFamilyPhoneInvalid =>
+      'परिवार के सदस्य का 10 अंकों का मोबाइल नंबर लिखें।';
+
+  @override
+  String csFamilyGranted(String name, String phone) {
+    return '$name अब +91 $phone से साइन इन करके आपके रिकॉर्ड देख सकते हैं।';
+  }
+
+  @override
+  String csFamilyRemoveAsk(String name) {
+    return '$name की आपके रिकॉर्ड तक पहुँच तुरंत समाप्त हो जाएगी।';
+  }
+
+  @override
+  String csFamilyRemoved(String name) {
+    return '$name की पहुँच अब नहीं है।';
+  }
+
+  @override
+  String get csFamilyViewOnly =>
+      'परिवार के सदस्य यह पेज देख सकते हैं, पर हस्ताक्षर, साझा या पहुँच का प्रबंधन नहीं कर सकते।';
+
+  @override
+  String get docPrint => 'प्रिंट / PDF सहेजें';
+
+  @override
+  String get docPrintFailed =>
+      'दस्तावेज़ प्रिंट के लिए तैयार नहीं हो सका। फिर से कोशिश करें।';
+
+  @override
+  String get imgAttach => 'इमेज जोड़ें';
+
+  @override
+  String get imgAttachHint => 'PNG, JPEG, DICOM या PDF, 50 MB तक।';
+
+  @override
+  String get imgClosedForImages =>
+      'हस्ताक्षरित या रद्द जाँच में और इमेज नहीं जोड़ी जा सकतीं।';
+
+  @override
+  String get imgOpen => 'खोलें';
+
+  @override
+  String imgUploaded(String name) {
+    return '$name जोड़ी गई।';
+  }
+
+  @override
+  String get imgUploadWrongType =>
+      'PNG, JPEG, DICOM (.dcm) या PDF फ़ाइल चुनें।';
+
+  @override
+  String get imgUploadTooLarge => 'फ़ाइल खाली है या 50 MB से बड़ी है।';
+
+  @override
+  String get imgCannotShow =>
+      'यह फ़ाइल प्रकार फ़ोन पर नहीं दिखाया जा सकता। इसे वेब पर खोलें।';
 }

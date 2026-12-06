@@ -8,10 +8,13 @@ a real server.
 """
 
 import os
+from datetime import time
 
 # development.py refuses to start without these; the e2e server needs no real ones.
 os.environ.setdefault("DJANGO_SECRET_KEY", "e2e-only-not-a-secret")
 os.environ.setdefault("GOOGLE_CLIENT_ID", "e2e-google-client")
+# The fresh-hospital journey signs a new Admin up; e2e/final-validation.spec.js uses the same code.
+os.environ.setdefault("ADMIN_INVITE_CODE", "e2e-admin-invite")
 
 from .development import *  # noqa: E402,F403,F401
 
@@ -19,6 +22,11 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": os.environ.get("E2E_DB_PATH", str(BASE_DIR / "e2e.sqlite3")),  # noqa: F405
+        # The threaded dev server answers several browser requests at once. A
+        # deferred transaction that turns into a write while another request
+        # writes fails at once with "database is locked"; taking the write lock
+        # up front makes it wait (up to the timeout) instead.
+        "OPTIONS": {"transaction_mode": "IMMEDIATE", "timeout": 20},
     }
 }
 
@@ -34,6 +42,12 @@ DEV_LOGIN_ENABLED = False
 AI_SCRIBE_ENABLED = False
 FHIR_ENABLED = HL7_ENABLED = ABDM_ENABLED = False
 CELERY_TASK_ALWAYS_EAGER = True
+
+# Booking slots all day (a real hospital keeps 09:00-17:00): the fresh-hospital
+# journey books, checks in and treats a patient "today" whenever CI runs. Only
+# the last quarter hour of the hospital's day has no slot left.
+APPOINTMENT_DAY_START = time(0, 0)
+APPOINTMENT_DAY_END = time(23, 59)
 
 RATE_LIMIT_ENABLED = False
 REST_FRAMEWORK["DEFAULT_THROTTLE_CLASSES"] = []  # noqa: F405

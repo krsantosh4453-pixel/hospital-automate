@@ -22,6 +22,7 @@ class Medicine {
     this.reorderLevel,
     this.drugSchedule,
     this.supplierName,
+    this.supplierId,
   });
 
   factory Medicine.fromJson(Map<String, Object?> json) => Medicine(
@@ -40,6 +41,7 @@ class Medicine {
     reorderLevel: readInt(json['reorder_level']),
     drugSchedule: readText(json['drug_schedule']),
     supplierName: readText(json['supplier_name']),
+    supplierId: readInt(json['supplier']),
   );
 
   final int id;
@@ -59,6 +61,9 @@ class Medicine {
   /// "", H, H1, X or NDPS (Drugs and Cosmetics Rules).
   final String? drugSchedule;
   final String? supplierName;
+
+  /// The usual supplier (`procurement/suppliers/`), when one is set.
+  final int? supplierId;
 
   /// The server refuses to dispense a batch that expired before [today].
   bool isExpired(DateTime today) =>
@@ -245,4 +250,138 @@ abstract final class PharmacyQueue {
 
   /// Statuses the server refuses to dispense (pharmacy/dispensing.py).
   static const blocked = {'Cancelled', 'Pending Verification'};
+}
+
+/// What `pharmacy-sales/:id/return/` answers (F5/F9): the refund, and the
+/// bill it was taken off when the sale was billed.
+@immutable
+class SaleReturnResult {
+  const SaleReturnResult({
+    this.refundAmount,
+    this.invoiceRefund,
+    this.invoiceNumber,
+  });
+
+  factory SaleReturnResult.fromJson(Map<String, Object?> json) {
+    final invoice = json['invoice'];
+    return SaleReturnResult(
+      refundAmount: readMoney(json['refund_amount']),
+      invoiceRefund: readMoney(json['invoice_refund']),
+      invoiceNumber: invoice is Map
+          ? readText(invoice['invoice_number'])
+          : null,
+    );
+  }
+
+  final double? refundAmount;
+  final double? invoiceRefund;
+  final String? invoiceNumber;
+}
+
+/// One line of the Schedule H1 register (P1-10; Schedule H1, X and NDPS).
+@immutable
+class H1RegisterRow {
+  const H1RegisterRow({
+    required this.sale,
+    this.date = '',
+    this.patient = '',
+    this.patientUhid = '',
+    this.prescriber = '',
+    this.prescriberRegistration = '',
+    this.medicine = '',
+    this.schedule = '',
+    this.batch = '',
+    this.quantity = 0,
+  });
+
+  factory H1RegisterRow.fromJson(Map<String, Object?> json) => H1RegisterRow(
+    sale: readText(json['sale']) ?? '',
+    date: readText(json['date']) ?? '',
+    patient: readText(json['patient']) ?? '',
+    patientUhid: readText(json['patient_uhid']) ?? '',
+    prescriber: readText(json['prescriber']) ?? '',
+    prescriberRegistration: readText(json['prescriber_registration']) ?? '',
+    medicine: readText(json['medicine']) ?? '',
+    schedule: readText(json['schedule']) ?? '',
+    batch: readText(json['batch']) ?? '',
+    quantity: readInt(json['quantity']) ?? 0,
+  );
+
+  final String sale;
+  final String date;
+  final String patient;
+  final String patientUhid;
+  final String prescriber;
+  final String prescriberRegistration;
+  final String medicine;
+  final String schedule;
+  final String batch;
+  final int quantity;
+}
+
+/// One medicine line copied from a paper prescription (F13).
+@immutable
+class PaperLine {
+  const PaperLine({
+    required this.name,
+    this.dosage = '',
+    this.frequency = '',
+    this.duration = '',
+    this.instructions = '',
+    this.quantity = 1,
+  });
+
+  final String name;
+  final String dosage;
+  final String frequency;
+  final String duration;
+  final String instructions;
+  final int quantity;
+
+  Map<String, Object?> toJson() => {
+    'name': name.trim(),
+    'dosage': dosage.trim(),
+    'frequency': frequency.trim(),
+    'duration': duration.trim(),
+    'instructions': instructions.trim(),
+    'quantity': quantity,
+  };
+}
+
+/// Web TranscribeDialog: a signed paper prescription copied exactly. The
+/// server saves it Pending Verification; someone else must release it.
+@immutable
+class PaperPrescriptionDraft {
+  const PaperPrescriptionDraft({
+    required this.patientId,
+    required this.paperDate,
+    required this.lines,
+    this.doctorId,
+    this.prescriberName = '',
+    this.prescriberRegistration = '',
+  });
+
+  final int patientId;
+
+  /// A doctor of this hospital, or null for an outside prescriber.
+  final int? doctorId;
+  final String prescriberName;
+  final String prescriberRegistration;
+  final DateTime paperDate;
+  final List<PaperLine> lines;
+
+  Map<String, Object?> toJson(int hospitalId) => {
+    'hospital': hospitalId,
+    'patient': patientId,
+    'doctor': doctorId,
+    'original_prescriber_name': doctorId == null ? prescriberName.trim() : '',
+    'original_prescriber_registration': doctorId == null
+        ? prescriberRegistration.trim()
+        : '',
+    'original_prescription_date': isoDay(paperDate),
+    'items': [for (final line in lines) line.toJson()],
+  };
+
+  @override
+  String toString() => 'PaperPrescriptionDraft(<redacted>)';
 }

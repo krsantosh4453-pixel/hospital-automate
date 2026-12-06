@@ -67,6 +67,7 @@ class Visit {
     this.visitType,
     this.chiefComplaint,
     this.visitDate,
+    this.queueStatus,
   });
 
   factory Visit.fromJson(Map<String, Object?> json) => Visit(
@@ -80,6 +81,7 @@ class Visit {
     visitType: readText(json['visit_type']),
     chiefComplaint: readText(json['chief_complaint']),
     visitDate: readDateTime(json['visit_date']),
+    queueStatus: readText(json['queue_status']),
   );
 
   /// `Visit.status` values (web Consultation `VISIT_STATUSES`).
@@ -99,7 +101,29 @@ class Visit {
   final String? chiefComplaint;
   final DateTime? visitDate;
 
+  /// Where the patient is in the queue (the visit's latest token).
+  final String? queueStatus;
+
   bool get isOpen => status == waiting || status == inConsultation;
+
+  /// A waiting visit shows the queue's word once the patient is called, so
+  /// Consultation and the queue agree (web visitQueueStatus.js, BUG-011).
+  String get shownStatus =>
+      status == waiting && _calledStates.contains(queueStatus)
+      ? queueStatus!
+      : status;
+
+  static const _calledStates = {'Called', 'Acknowledged', 'Ready'};
+
+  /// Web Consultation visit search: patient, visit number or doctor.
+  bool matches(String query) {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return true;
+    final number = q.startsWith('#') ? q.substring(1) : q;
+    return (patientName ?? '').toLowerCase().contains(q) ||
+        (doctorName ?? '').toLowerCase().contains(q) ||
+        '$id'.contains(number);
+  }
 }
 
 /// A vital the app records, with the unit the web form uses and the limits

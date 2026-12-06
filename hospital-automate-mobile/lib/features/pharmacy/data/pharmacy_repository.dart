@@ -1,5 +1,6 @@
 import '../../../core/network/api_client.dart';
 import '../../../core/network/paged_rows.dart';
+import '../../doctor/data/doctor_models.dart';
 import '../../patient/data/json_read.dart';
 import '../../patient/data/record_models.dart';
 import 'pharmacy_models.dart';
@@ -38,6 +39,31 @@ abstract interface class PharmacyRepository {
 
   /// Issues medicines in one server transaction: every line, or none.
   Future<DispenseResult> dispense(Map<String, Object?> body);
+
+  /// F13: saves a paper prescription Pending Verification.
+  Future<Prescription> transcribe(PaperPrescriptionDraft draft, int hospitalId);
+
+  /// F13: someone other than the transcriber releases it for dispensing.
+  Future<Prescription> verifyPrescription(int id);
+
+  /// `patients/lookup/`: three or more characters, at most 20 matches.
+  Future<List<PatientSummary>> lookupPatients(String query);
+
+  /// Medicine handed back (F5): the server caps it at what was sold and
+  /// restocks only when [restock] (sealed, unexpired).
+  Future<SaleReturnResult> returnSale(
+    int saleId, {
+    required int quantity,
+    required String reason,
+    required bool restock,
+  });
+
+  /// The Schedule H1 / X / NDPS register between two days (P1-10).
+  Future<List<H1RegisterRow>> h1Register(
+    int hospitalId, {
+    required DateTime from,
+    required DateTime to,
+  });
 }
 
 class ApiPharmacyRepository implements PharmacyRepository {
@@ -131,5 +157,56 @@ class ApiPharmacyRepository implements PharmacyRepository {
     'pharmacy-sales/dispense-prescription/',
     body: body,
     decode: (json) => DispenseResult.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<SaleReturnResult> returnSale(
+    int saleId, {
+    required int quantity,
+    required String reason,
+    required bool restock,
+  }) => _api.post(
+    'pharmacy-sales/$saleId/return/',
+    body: {'quantity': quantity, 'reason': reason.trim(), 'restock': restock},
+    decode: (json) => SaleReturnResult.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<List<H1RegisterRow>> h1Register(
+    int hospitalId, {
+    required DateTime from,
+    required DateTime to,
+  }) => _api.get(
+    'pharmacy-sales/h1-register/',
+    query: {'hospital': hospitalId, 'from': isoDay(from), 'to': isoDay(to)},
+    decode: (json) => [
+      for (final row in readRows(json)) H1RegisterRow.fromJson(row),
+    ],
+  );
+
+  @override
+  Future<Prescription> transcribe(
+    PaperPrescriptionDraft draft,
+    int hospitalId,
+  ) => _api.post(
+    'clinical/prescriptions/transcribe/',
+    body: draft.toJson(hospitalId),
+    decode: (json) => Prescription.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<Prescription> verifyPrescription(int id) => _api.post(
+    'clinical/prescriptions/$id/verify/',
+    body: const <String, Object?>{},
+    decode: (json) => Prescription.fromJson(asMap(json)),
+  );
+
+  @override
+  Future<List<PatientSummary>> lookupPatients(String query) => _api.get(
+    'patients/lookup/',
+    query: {'search': query.trim()},
+    decode: (json) => [
+      for (final row in readRows(json)) PatientSummary.fromJson(row),
+    ],
   );
 }

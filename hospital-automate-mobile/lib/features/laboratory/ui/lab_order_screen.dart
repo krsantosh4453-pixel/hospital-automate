@@ -14,6 +14,7 @@ import '../../../shared/widgets/tone.dart';
 import '../../patient/data/record_models.dart';
 import '../../patient/record_loader.dart';
 import '../../patient/ui/patient_ui.dart';
+import '../data/lab_repository.dart';
 import '../data/lab_workflow.dart';
 import 'lab_step_forms.dart';
 import 'lab_ui.dart';
@@ -39,6 +40,9 @@ class _LabOrderScreenState extends State<LabOrderScreen> {
   String? _error;
   String? _done;
 
+  /// Shown when the reference ranges could not be loaded (web: a warning).
+  String? _warning;
+
   @override
   void initState() {
     super.initState();
@@ -54,7 +58,27 @@ class _LabOrderScreenState extends State<LabOrderScreen> {
   Future<void> _run(LabTest test, LabStep step) async {
     if (_busy) return;
     final t = context.l10n;
-    final body = await askForLabStep(context, test, step);
+    var ranges = const <ReferenceRange>[];
+    if (step == LabStep.enterResult) {
+      // H-14: ask per parameter when the hospital has ranges for this test.
+      final hospital = _services.session.activeHospitalId;
+      try {
+        if (hospital != null) {
+          ranges = await _services.laboratory.referenceRanges(
+            hospital,
+            test.name,
+          );
+        }
+      } on Object catch (error) {
+        if (mounted) {
+          setState(
+            () => _warning = t.labRangesFailed(labErrorMessage(t, error)),
+          );
+        }
+      }
+      if (!mounted) return;
+    }
+    final body = await askForLabStep(context, test, step, ranges: ranges);
     if (body == null || !mounted) return;
     await _write(
       () => _services.laboratory.advance(test.id, step, body),
@@ -117,6 +141,10 @@ class _LabOrderScreenState extends State<LabOrderScreen> {
           ],
         ),
         const SizedBox(height: AppSpacing.x4),
+        if (_warning != null) ...[
+          HmsAlert(tone: AlertTone.warning, title: _warning!),
+          const SizedBox(height: AppSpacing.x3),
+        ],
         if (_error != null) ...[
           HmsAlert(tone: AlertTone.danger, title: _error!),
           const SizedBox(height: AppSpacing.x3),
@@ -139,6 +167,9 @@ class _LabOrderScreenState extends State<LabOrderScreen> {
     final step = nextLabStep(test.status);
     final canStep = step != null && mayRunLabStep(session, step);
     final canCancel = mayCancelLabOrder(session, test.status);
+    final canReject =
+        mayRejectLabResult(test.status) &&
+        mayRunLabStep(session, LabStep.reject);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -171,7 +202,7 @@ class _LabOrderScreenState extends State<LabOrderScreen> {
                   DetailRow(label: t.hospital, value: test.hospitalName),
                 ],
               ),
-              if (canStep || canCancel)
+              if (canStep || canCancel || canReject)
                 Padding(
                   padding: const EdgeInsets.all(AppSpacing.x4),
                   child: Wrap(
@@ -185,6 +216,16 @@ class _LabOrderScreenState extends State<LabOrderScreen> {
                           surface: HmsSurface.card,
                           loading: _busy,
                           onPressed: _busy ? null : () => _run(test, step),
+                        ),
+                      if (canReject)
+                        HmsButton(
+                          key: const Key('lab-reject'),
+                          label: t.labStepReject,
+                          variant: HmsButtonVariant.secondary,
+                          surface: HmsSurface.card,
+                          onPressed: _busy
+                              ? null
+                              : () => _run(test, LabStep.reject),
                         ),
                       if (canCancel)
                         HmsButton(

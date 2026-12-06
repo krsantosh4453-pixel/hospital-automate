@@ -188,6 +188,49 @@ enum DraftSection {
 /// The vital-sign fields the draft schema allows.
 const draftVitalKeys = ['blood_pressure', 'heart_rate', 'temperature', 'spo2'];
 
+/// The doctor's review actions on one section (DoctorReview.Action).
+abstract final class ReviewAction {
+  static const accepted = 'accepted_section';
+  static const edited = 'edited_section';
+  static const rejected = 'rejected_section';
+}
+
+/// One entry of `ai/reviews/?draft=`: what the doctor did with a section,
+/// for the audit trail (web AI scribe "Review History").
+@immutable
+class DraftReview {
+  const DraftReview({
+    required this.id,
+    required this.action,
+    this.section = '',
+    this.aiValue,
+    this.doctorValue,
+    this.notes = '',
+    this.doctorName = '',
+    this.createdAt,
+  });
+
+  factory DraftReview.fromJson(Map<String, Object?> json) => DraftReview(
+    id: readInt(json['id']) ?? 0,
+    action: readText(json['action']) ?? '',
+    section: readText(json['section']) ?? '',
+    aiValue: json['ai_value'],
+    doctorValue: json['doctor_value'],
+    notes: readText(json['notes']) ?? '',
+    doctorName: readText(json['doctor_name']) ?? '',
+    createdAt: readDateTime(json['created_at']),
+  );
+
+  final int id;
+  final String action;
+  final String section;
+  final Object? aiValue;
+  final Object? doctorValue;
+  final String notes;
+  final String doctorName;
+  final DateTime? createdAt;
+}
+
 /// An AI clinical draft (`ai/drafts/`). Nothing in it is part of the medical
 /// record until the doctor approves it.
 @immutable

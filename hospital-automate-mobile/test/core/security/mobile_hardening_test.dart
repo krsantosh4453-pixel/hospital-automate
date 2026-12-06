@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hms_mobile/core/security/privacy_cover.dart';
 import 'package:hms_mobile/core/security/token_store.dart';
@@ -19,6 +20,30 @@ class _MemoryMarker implements InstallMarker {
 
   @override
   Future<void> set() async => _set = true;
+}
+
+/// A Keychain that refuses every call, as iOS does without the entitlement
+/// (error -34018) or when the device keychain is unavailable.
+class _RefusingStore implements TokenStore {
+  static Never _refuse() => throw PlatformException(
+    code: 'Unexpected security result code',
+    message: 'Code: -34018',
+  );
+
+  @override
+  Future<String?> readAccessToken() async => _refuse();
+  @override
+  Future<String?> readRefreshToken() async => _refuse();
+  @override
+  Future<void> save(AuthTokens tokens) async => _refuse();
+  @override
+  Future<int?> readHospitalId() async => _refuse();
+  @override
+  Future<void> saveHospitalId(int? hospitalId) async => _refuse();
+  @override
+  Future<String> deviceId(String Function() create) async => _refuse();
+  @override
+  Future<void> clear() async => _refuse();
 }
 
 const _tokens = AuthTokens(
@@ -82,6 +107,31 @@ void main() {
         expect(await marker.isSet(), isTrue);
       },
     );
+
+    test(
+      'a Keychain that refuses to clear never crashes the start-up',
+      () async {
+        final marker = _MemoryMarker();
+
+        final store = await startupTokenStore(_RefusingStore(), marker);
+
+        // This run starts signed out in memory; the next start tries again,
+        // so a previous install's tokens are never read.
+        expect(store, isA<InMemoryTokenStore>());
+        expect(await store.readRefreshToken(), isNull);
+        expect(await marker.isSet(), isFalse);
+      },
+    );
+
+    test('a working Keychain is used and the install is marked', () async {
+      final secure = InMemoryTokenStore();
+      final marker = _MemoryMarker();
+
+      final store = await startupTokenStore(secure, marker);
+
+      expect(store, same(secure));
+      expect(await marker.isSet(), isTrue);
+    });
 
     test('later starts keep the signed-in session', () async {
       final store = InMemoryTokenStore();

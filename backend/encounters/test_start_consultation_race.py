@@ -250,19 +250,20 @@ class StartConsultationRaceTests(QueueFixture, TransactionTestCase):
         self.assertEqual((self.status_of(starting), self.status_of(next_up)), (SERVING, WAITING))
 
     def test_b_call_next_first_then_start_consultation_waits_and_rechecks(self):
+        # BUG-011 allows one called patient per doctor, so nobody is called yet:
+        # Call Next calls this patient while the doctor starts their consultation.
         next_up = self.token(self.patients[0], self.doctor, 1, WAITING)
-        starting = self.token(self.patients[1], self.doctor, 2, CALLED)
 
         (call, _), (start, start_took) = self.race(
             lambda: post(self.desk_user, call_next_url(self.hospital)),
-            lambda: post(self.doctor_user, start_url(starting, self.hospital)),
+            lambda: post(self.doctor_user, start_url(next_up, self.hospital)),
         )
 
-        # Call Next found the doctor free and called the next patient; Start
-        # Consultation waited, re-read the token and found it still Called.
+        # Start Consultation waited for Call Next's lock, then re-read the token:
+        # still Waiting when it arrived, Called by the time it could start.
         self.assertEqual((call, start), (200, 200))
         self.assertGreaterEqual(start_took, MIN_WAIT_SECONDS, "Start Consultation must wait for the doctor lock")
-        self.assertEqual((self.status_of(next_up), self.status_of(starting)), (CALLED, SERVING))
+        self.assertEqual(self.status_of(next_up), SERVING)
         self.assertEqual(QueueToken.objects.filter(doctor=self.doctor, status=SERVING).count(), 1)
 
     def test_c_two_start_consultations_for_one_doctor_open_one(self):

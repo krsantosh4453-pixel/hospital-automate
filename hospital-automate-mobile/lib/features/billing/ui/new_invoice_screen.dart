@@ -17,6 +17,7 @@ import '../../laboratory/ui/lab_new_order_screen.dart' show patientSubtitle;
 import '../../laboratory/ui/lab_ui.dart' show outcomeUnknown;
 import '../data/billing_models.dart';
 import 'billing_ui.dart';
+import 'priced_services_picker.dart';
 
 /// Line presets the desk may add by hand. Medicine is billed by the
 /// pharmacy itself (one invoice line per sale), so it is not offered here.
@@ -90,6 +91,7 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
     _LineInput(chargeSourceDescriptions[ChargeSource.consultation]!),
   ];
   final _discount = TextEditingController(text: '0');
+  List<PickedService> _priced = const [];
   PatientSummary? _patient;
   bool _saving = false;
 
@@ -116,6 +118,8 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
       _error = t.billingChoosePatient;
     } else if (lines.contains(null)) {
       _error = t.fixHighlightedFields;
+    } else if (lines.isEmpty && _priced.isEmpty) {
+      _error = t.psNeedLine;
     } else if (discount == null) {
       _error = t.billingDiscountRefused;
     } else {
@@ -127,6 +131,9 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
       patientId: patient!.id,
       lines: lines.whereType<InvoiceDraftLine>().toList(),
       discount: discount!,
+      pricedLines: [
+        for (final p in _priced) (priceId: p.price.id, quantity: p.quantity),
+      ],
     );
   }
 
@@ -229,6 +236,12 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
         const SizedBox(height: AppSpacing.x2),
         Text(t.billingPharmacyAutomatic, style: small),
         const SizedBox(height: AppSpacing.x4),
+        PricedServicesPicker(
+          picked: _priced,
+          enabled: !_saving,
+          onChanged: (picked) => setState(() => _priced = picked),
+        ),
+        const SizedBox(height: AppSpacing.x4),
         HmsCard(
           padding: const EdgeInsets.all(AppSpacing.x4),
           child: Column(
@@ -279,7 +292,8 @@ class _NewInvoiceScreenState extends State<NewInvoiceScreen> {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
               ),
-              if (_lines.length > 1)
+              // A bill may hold price-list services only, as on the web.
+              if (_lines.length > 1 || _priced.isNotEmpty)
                 IconButton(
                   tooltip: t.billingRemoveLine,
                   icon: const Icon(LucideIcons.trash2),

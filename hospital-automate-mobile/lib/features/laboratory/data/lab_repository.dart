@@ -55,6 +55,31 @@ class SampleCollectionInput {
   };
 }
 
+/// One parameter's limits for a test (H-14 `laboratory/reference-ranges/`).
+/// Limits come as decimals in text; they are shown, never computed here:
+/// the server flags the values.
+@immutable
+class ReferenceRange {
+  const ReferenceRange({
+    required this.parameter,
+    this.unit = '',
+    this.low,
+    this.high,
+  });
+
+  factory ReferenceRange.fromJson(Map<String, Object?> json) => ReferenceRange(
+    parameter: readText(json['parameter']) ?? '',
+    unit: readText(json['unit']) ?? '',
+    low: readText(json['low']),
+    high: readText(json['high']),
+  );
+
+  final String parameter;
+  final String unit;
+  final String? low;
+  final String? high;
+}
+
 /// Laboratory orders for the acting hospital (`X-Hospital-ID`), over the
 /// endpoints the web laboratory page uses. Every step is checked again on
 /// the server: role, hospital and the test's current status.
@@ -72,6 +97,15 @@ abstract interface class LabRepository {
 
   /// `patients/lookup/`: at least three characters, at most 20 matches.
   Future<List<PatientSummary>> lookupPatients(String query);
+
+  /// The hospital's active ranges for [testName] (one per parameter and sex).
+  Future<List<ReferenceRange>> referenceRanges(int hospitalId, String testName);
+
+  /// Verified results with a critical value no doctor has acknowledged.
+  Future<List<LabTest>> criticalResults(int hospitalId);
+
+  /// A doctor records what was done about the critical value (audited).
+  Future<void> acknowledgeCritical(int testId, String note);
 }
 
 class ApiLabRepository implements LabRepository {
@@ -118,6 +152,36 @@ class ApiLabRepository implements LabRepository {
     '$_base$id/cancel/',
     body: const <String, Object?>{},
     decode: _labTestOf,
+  );
+
+  @override
+  Future<List<ReferenceRange>> referenceRanges(
+    int hospitalId,
+    String testName,
+  ) async => [
+    for (final row in await getAllRows(
+      _api,
+      '${_base}reference-ranges/',
+      query: {'active': 1, 'hospital': hospitalId, 'test': testName},
+    ))
+      ReferenceRange.fromJson(row),
+  ];
+
+  @override
+  Future<List<LabTest>> criticalResults(int hospitalId) async => [
+    for (final row in await getAllRows(
+      _api,
+      '${_base}critical-results/',
+      query: {'hospital': hospitalId},
+    ))
+      LabTest.fromJson(row),
+  ];
+
+  @override
+  Future<void> acknowledgeCritical(int testId, String note) => _api.post(
+    '$_base$testId/acknowledge_critical/',
+    body: {'note': note.trim()},
+    decode: (_) {},
   );
 
   @override

@@ -19,6 +19,13 @@ const pharmacyRoles = {'Pharmacist', 'Compounder'};
 bool isPharmacyStaff(SessionState session) =>
     session.isStaff && pharmacyRoles.contains(session.activeRole);
 
+/// Roles that may open the pharmacy desk: the dispensing roles, and the
+/// Admin and Hospital Manager, whom SaleViewSet admits too.
+const pharmacyDeskRoles = {...pharmacyRoles, 'Admin', 'Hospital Manager'};
+
+bool mayOpenPharmacy(SessionState session) =>
+    session.isStaff && pharmacyDeskRoles.contains(session.activeRole);
+
 bool maySubstitute(SessionState session) =>
     session.isStaff && session.activeRole == 'Pharmacist';
 

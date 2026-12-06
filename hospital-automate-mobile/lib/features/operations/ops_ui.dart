@@ -45,10 +45,16 @@ class StaffModulePage extends StatelessWidget {
     super.key,
     required this.location,
     required this.child,
+    this.remountOnHospitalSwitch = true,
   });
 
   final String location;
   final Widget child;
+
+  /// False for a page that follows hospital switches itself and must keep
+  /// its state through them: Hospital setup switches to the hospital it has
+  /// just created and has to stay on its step.
+  final bool remountOnHospitalSwitch;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +62,9 @@ class StaffModulePage extends StatelessWidget {
     return ListenableBuilder(
       listenable: session,
       builder: (context, _) => _HubHolder(
-        key: ValueKey('hospital-${session.activeHospitalId}'),
+        key: remountOnHospitalSwitch
+            ? ValueKey('hospital-${session.activeHospitalId}')
+            : null,
         location: location,
         child: child,
       ),

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:hms_mobile/features/patient/data/record_models.dart';
+import 'package:hms_mobile/features/doctor/data/doctor_models.dart';
 import 'package:hms_mobile/features/pharmacy/data/pharmacy_models.dart';
 import 'package:hms_mobile/features/pharmacy/data/pharmacy_repository.dart';
 
@@ -36,6 +37,17 @@ class FakePharmacyRepository implements PharmacyRepository {
 
   final List<Map<String, Object?>> dispensed = [];
   final List<List<String>> queueRequests = [];
+
+  // F5 returns and the P1-10 H1 register.
+  SaleReturnResult returnResult = const SaleReturnResult(refundAmount: 25);
+  List<H1RegisterRow> h1Rows = const [];
+
+  // F13 paper prescriptions.
+  List<PatientSummary> lookupRows = const [];
+  final List<PaperPrescriptionDraft> transcribed = [];
+  final List<int> verified = [];
+  final List<({int sale, int quantity, String reason, bool restock})> returns =
+      [];
 
   Future<T> _read<T>(T value) async {
     if (readError != null) throw readError!;
@@ -97,4 +109,74 @@ class FakePharmacyRepository implements PharmacyRepository {
     if (writeError != null) throw writeError!;
     return dispenseResult!;
   }
+
+  @override
+  Future<SaleReturnResult> returnSale(
+    int saleId, {
+    required int quantity,
+    required String reason,
+    required bool restock,
+  }) async {
+    returns.add((
+      sale: saleId,
+      quantity: quantity,
+      reason: reason,
+      restock: restock,
+    ));
+    if (writeError != null) throw writeError!;
+    return returnResult;
+  }
+
+  @override
+  Future<List<H1RegisterRow>> h1Register(
+    int hospitalId, {
+    required DateTime from,
+    required DateTime to,
+  }) => _read(h1Rows);
+
+  @override
+  Future<Prescription> transcribe(
+    PaperPrescriptionDraft draft,
+    int hospitalId,
+  ) async {
+    transcribed.add(draft);
+    if (writeError != null) throw writeError!;
+    final saved = Prescription(
+      id: 80 + transcribed.length,
+      status: Prescription.pendingVerification,
+      patientId: draft.patientId,
+      source: Prescription.paperSource,
+      originalPrescriberName: draft.prescriberName,
+      transcribedBy: 92,
+    );
+    prescriptionRows = [...prescriptionRows, saved];
+    return saved;
+  }
+
+  @override
+  Future<Prescription> verifyPrescription(int id) async {
+    verified.add(id);
+    if (writeError != null) throw writeError!;
+    final old = prescriptionRows.firstWhere((rx) => rx.id == id);
+    final done = Prescription(
+      id: id,
+      status: 'Confirmed',
+      patientId: old.patientId,
+      patientName: old.patientName,
+      items: old.items,
+      source: old.source,
+      originalPrescriberName: old.originalPrescriberName,
+      transcribedBy: old.transcribedBy,
+      transcribedByName: old.transcribedByName,
+      verifiedByName: 'Synthetic Verifier',
+    );
+    prescriptionRows = [
+      for (final rx in prescriptionRows) rx.id == id ? done : rx,
+    ];
+    return done;
+  }
+
+  @override
+  Future<List<PatientSummary>> lookupPatients(String query) =>
+      _read(lookupRows);
 }

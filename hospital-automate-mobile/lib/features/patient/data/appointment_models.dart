@@ -13,6 +13,19 @@ abstract final class AppointmentStatus {
 
   /// Still ahead of the patient (web `UPCOMING_STATUSES`).
   static const upcoming = {scheduled, checkedIn, inConsultation};
+
+  /// Finished: cannot be edited or cancelled (web `CLOSED_STATUSES`).
+  static const closed = {completed, cancelled, noShow};
+
+  /// Every status, in the web's order (`APPOINTMENT_STATUSES`).
+  static const all = [
+    scheduled,
+    checkedIn,
+    inConsultation,
+    completed,
+    cancelled,
+    noShow,
+  ];
 }
 
 /// One row of `GET appointments/` (AppointmentSerializer).
@@ -30,6 +43,9 @@ class Appointment {
     this.hospitalName,
     this.reason,
     this.slotSeat,
+    this.doctorId,
+    this.village,
+    this.contact,
   });
 
   factory Appointment.fromJson(Map<String, Object?> json) => Appointment(
@@ -44,6 +60,9 @@ class Appointment {
     hospitalName: readText(json['hospital_name']),
     reason: readText(json['reason']),
     slotSeat: readInt(json['slot_seat']),
+    doctorId: readInt(json['doctor']),
+    village: readText(json['village']),
+    contact: readText(json['contact']),
   );
 
   final int id;
@@ -63,6 +82,17 @@ class Appointment {
 
   /// The place this booking holds in the doctor's slot, from the server.
   final int? slotSeat;
+
+  /// Staff-side booking details (the front desk's form and search).
+  final int? doctorId;
+  final String? village;
+  final String? contact;
+
+  /// The reference staff see and search by ("A007"; web appointmentRef).
+  String get ref => 'A${'$id'.padLeft(3, '0')}';
+
+  /// Completed, cancelled or no-show: no edit or cancel any more.
+  bool get isClosed => AppointmentStatus.closed.contains(status);
 
   bool get isUpcoming => AppointmentStatus.upcoming.contains(status);
 

@@ -6,6 +6,7 @@ import '../../../core/app_scope.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/security/session_controller.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_typography.dart';
 import '../../../shared/widgets/hms_button.dart';
 import '../../../shared/widgets/hms_card.dart';
 import '../../../shared/widgets/hms_dialog.dart';
@@ -17,9 +18,11 @@ import '../../patient/data/record_models.dart';
 import '../../patient/record_loader.dart';
 import '../../patient/ui/patient_ui.dart';
 import '../data/dispense_plan.dart';
+import '../../reception/ui/appointment_form.dart' show bookingErrorMessage;
 import '../data/pharmacy_models.dart';
 import '../data/pharmacy_repository.dart';
 import 'dispense_line_card.dart';
+import 'transcribe_form.dart';
 import 'pharmacy_home_panel.dart' show SaleRow;
 import 'pharmacy_ui.dart';
 
@@ -86,6 +89,30 @@ class _DispenseScreenState extends State<DispenseScreen> {
   List<DispenseProblem> _problems = const [];
   String? _error;
   DispenseResult? _result;
+  bool _verifying = false;
+  String? _verified;
+
+  /// F13: someone other than the transcriber checks the paper and releases
+  /// it for dispensing (web "Verify against the paper").
+  Future<void> _verify(Prescription rx) async {
+    final t = context.l10n;
+    setState(() {
+      _verifying = true;
+      _error = null;
+      _verified = null;
+    });
+    try {
+      final done = await _repo.verifyPrescription(rx.id);
+      if (mounted) {
+        setState(() => _verified = t.phVerified(t.prescriptionCode(done.id)));
+      }
+    } on Object catch (error) {
+      if (mounted) setState(() => _error = bookingErrorMessage(t, error));
+    } finally {
+      if (mounted) setState(() => _verifying = false);
+    }
+    await _loader.load();
+  }
 
   Future<DispenseData> _fetch() async {
     final rx = await _repo.prescription(widget.prescriptionId);
@@ -215,6 +242,59 @@ class _DispenseScreenState extends State<DispenseScreen> {
     );
   }
 
+  /// F13: where a paper prescription came from, who copied it and who
+  /// checked it; the verify button for another Admin or Pharmacist.
+  Widget _paperAlert(
+    AppLocalizations t,
+    Prescription rx,
+    SessionState session,
+  ) {
+    final pending = rx.status == Prescription.pendingVerification;
+    final doctor = [
+      rx.originalPrescriberName ?? rx.doctorName ?? '—',
+      if ((rx.originalPrescriberRegistration ?? '').isNotEmpty)
+        '(${rx.originalPrescriberRegistration})',
+    ].join(' ');
+    final mine =
+        rx.transcribedBy != null && rx.transcribedBy == session.user?.id;
+    final mayVerify = pending && transcribeRoles.contains(session.activeRole);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        HmsAlert(
+          key: const ValueKey('rx-paper'),
+          tone: pending ? AlertTone.warning : AlertTone.info,
+          title: t.phPaperSigned(
+            doctor,
+            formatDay(t, rx.originalPrescriptionDate),
+            rx.transcribedByName ?? '—',
+          ),
+          message: rx.verifiedByName != null
+              ? t.phPaperVerifiedBy(rx.verifiedByName!)
+              : t.phPaperNotVerified,
+        ),
+        if (mayVerify) ...[
+          const SizedBox(height: AppSpacing.x2),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: HmsButton(
+              key: const ValueKey('rx-verify'),
+              label: t.phVerifyPaper,
+              icon: LucideIcons.fileCheck,
+              loading: _verifying,
+              onPressed: mine || _verifying ? null : () => _verify(rx),
+            ),
+          ),
+          if (mine)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.x1),
+              child: Text(t.phVerifyNotSelf, style: AppTypography.small()),
+            ),
+        ],
+      ],
+    );
+  }
+
   Widget _body(
     BuildContext context,
     AppLocalizations t,
@@ -247,6 +327,8 @@ class _DispenseScreenState extends State<DispenseScreen> {
             tone: AlertTone.danger,
             title: t.prescriptionCancelledNoDispense,
           )
+        else if (rx.isPaper)
+          _paperAlert(t, rx, session)
         else if (rx.status == 'Pending Verification')
           HmsAlert(
             tone: AlertTone.warning,
@@ -254,6 +336,10 @@ class _DispenseScreenState extends State<DispenseScreen> {
           )
         else if (!data.canDispense)
           HmsAlert(tone: AlertTone.info, title: t.nothingLeftToDispense),
+        if (_verified != null) ...[
+          const SizedBox(height: AppSpacing.x3),
+          HmsAlert(tone: AlertTone.success, title: _verified!),
+        ],
         if (_result != null) ...[
           const SizedBox(height: AppSpacing.x3),
           HmsAlert(
