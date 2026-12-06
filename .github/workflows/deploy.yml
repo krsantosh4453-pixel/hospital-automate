@@ -1,0 +1,131 @@
+# Reusable: deploy one published release to one environment's host over SSH.
+# Called by release.yml (staging, then production). Nothing here runs on its own.
+#
+# Each GitHub environment (Settings -> Environments) holds its OWN values under
+# the same names:
+#   secrets:   DEPLOY_SSH_HOST, DEPLOY_SSH_USER, DEPLOY_SSH_KEY (private key of a
+#              deploy-only account), DEPLOY_SSH_KNOWN_HOSTS (ssh-keyscan output,
+#              checked by hand)
+#   variables: DEPLOY_PATH (the repository checkout on the host, e.g. /opt/hms),
+#              DEPLOY_DOMAIN (public host name, e.g. staging.<hospital-domain>)
+# The host must already be prepared (docs/STAGING_DEPLOYMENT.md §3-§6:
+# .env.production, TLS certificate, docker login to the registry if the images
+# are private). An environment without these values fails here; it never
+# reports a deployment that did not happen.
+
+name: Deploy
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: GitHub environment name (staging or production)
+        required: true
+        type: string
+      release:
+        description: Image tag to deploy (the commit SHA)
+        required: true
+        type: string
+      image_prefix:
+        description: Registry prefix, e.g. ghcr.io/<owner>/
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # Required reviewers on the environment are the approval gate.
+    environment:
+      name: ${{ inputs.environment }}
+      url: https://${{ vars.DEPLOY_DOMAIN }}
+    # One deployment per environment at a time; never cancel one half-way.
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    env:
+      DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+      DEPLOY_SSH_USER: ${{ secrets.DEPLOY_SSH_USER }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      DEPLOY_DOMAIN: ${{ vars.DEPLOY_DOMAIN }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check the environment is configured
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
+          ENVIRONMENT: ${{ inputs.environment }}
+        run: |
+          missing=""
+          for name in DEPLOY_SSH_HOST DEPLOY_SSH_USER DEPLOY_SSH_KEY DEPLOY_SSH_KNOWN_HOSTS DEPLOY_PATH DEPLOY_DOMAIN; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Environment '$ENVIRONMENT' is not configured (missing:$missing). Nothing was deployed. See docs/DEPLOYMENT_GUIDE.md."
+            exit 1
+          fi
+
+      - name: Set up SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          ( umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key )
+          printf '%s\n' "$DEPLOY_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      # On the host: check out the released commit (compose file, nginx config,
+      # scripts), then scripts/deploy/deploy.sh: pull images, encrypted backup,
+      # migration preview, up, verify_host.sh, automatic image rollback when no
+      # migrations ran. Exit 3 (rolled back) or 4 (needs a human) fails this job.
+      - name: Deploy on the host
+        env:
+          RELEASE: ${{ inputs.release }}
+          IMAGE_PREFIX: ${{ inputs.image_prefix }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "$DEPLOY_SSH_USER@$DEPLOY_SSH_HOST" \
+            bash -s -- "$DEPLOY_PATH" "$RELEASE" "$IMAGE_PREFIX" <<'REMOTE'
+          set -euo pipefail
+          cd "$1"
+          git fetch --quiet --tags origin
+          git checkout --quiet --detach "$2"
+          HMS_IMAGE_SOURCE=pull HMS_IMAGE_PREFIX="$3" scripts/deploy/deploy.sh "$2"
+          REMOTE
+
+      - name: Public checks from outside the host
+        run: scripts/deploy/verify_public.sh "$DEPLOY_DOMAIN"
+
+      - name: Remove the SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
+
+      # The run page shows this; GitHub e-mails the person who started the
+      # release when the job fails.
+      - name: Deployment summary
+        if: always()
+        env:
+          ENVIRONMENT: ${{ inputs.environment }}
+          RELEASE: ${{ inputs.release }}
+          OUTCOME: ${{ job.status }}
+        run: |
+          {
+            echo "### Deployment to $ENVIRONMENT: $OUTCOME"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Release | \`$RELEASE\` |"
+            echo "| Host | ${DEPLOY_DOMAIN:-not configured} |"
+            echo "| Finished | $(date -u +%Y-%m-%dT%H:%M:%SZ) |"
+            if [ "$OUTCOME" != success ]; then
+              echo ""
+              echo "Read the 'Deploy on the host' step: exit 3 means the previous release is running again;"
+              echo "exit 4 means a person must decide (docs/ROLLBACK_GUIDE.md)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
