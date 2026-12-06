@@ -7,7 +7,25 @@ import { hospitalToday, pickPatient, signInAs, uniqueName } from "./helpers.js"
 test.describe.configure({ mode: "serial" })
 
 const patient = uniqueName("E2E Patient")
-const DOCTOR = "Dr Asha Mehta"
+// The demo doctors work Mon-Sat, but this walk books for today, on any day of
+// the week (it failed every Sunday). Its own doctor gets a daily rota first;
+// Dr Asha Mehta keeps Mon-Sat for the day-off test (BUG-003).
+const DOCTOR = "Dr Rohan Verma"
+const DOCTOR_LOGIN = "demo.doctor2"
+
+test("the hospital admin puts this walk's doctor on a daily rota", async ({ page }) => {
+  await signInAs(page, "demo.admin")
+  const csrf = (await (await page.request.get("/api/auth/csrf/")).json()).csrfToken
+  const listed = await (await page.request.get("/api/doctors/")).json()
+  const doctor = (listed.results ?? listed).find((d) => d.name === DOCTOR)
+  expect(doctor, `${DOCTOR} in the demo hospital`).toBeTruthy()
+  const updated = await page.request.patch(`/api/doctors/${doctor.id}/`, {
+    headers: { "X-CSRFToken": csrf },
+    data: { availability: "Daily 09:00-17:00" },
+  })
+  expect(updated.status()).toBe(200)
+  expect((await updated.json()).availability).toBe("Daily 09:00-17:00")
+})
 
 test("front desk books an appointment", async ({ page }) => {
   await signInAs(page, "demo.desk.main")
@@ -47,7 +65,7 @@ test("front desk issues the queue token", async ({ page }) => {
 })
 
 test("doctor calls, sees and completes the patient", async ({ page }) => {
-  await signInAs(page, "demo.doctor1")
+  await signInAs(page, DOCTOR_LOGIN)
   await page.goto("/queue")
 
   const row = page.getByRole("row", { name: new RegExp(patient) })
