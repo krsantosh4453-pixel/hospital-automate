@@ -1,11 +1,11 @@
 # CD Audit Report — 2026-12-06
 
-> Dated report: the state on 2026-12-06. The CD files described here are **uncommitted** at the time of writing, and none of them has run on GitHub.
+> Dated report: the state on 2026-12-06. The CD files are on branch `ci/release-pipeline-2026-12-06` (draft PR #11). CI on that branch is green on GitHub, including the production-stack, backup and rollback rehearsal; `release.yml` itself has not run (it runs on a `v*` tag, and needs a staging host).
 > Related: [CI_VERIFICATION_REPORT.md](CI_VERIFICATION_REPORT.md), [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md), [ROLLBACK_GUIDE.md](ROLLBACK_GUIDE.md), [PRODUCTION_READINESS_CHECKLIST.md](PRODUCTION_READINESS_CHECKLIST.md). The host procedure stays in [STAGING_DEPLOYMENT.md](STAGING_DEPLOYMENT.md).
 
 ## Summary
 
-- **Deployment target: none exists.** There is no staging or production server, domain, certificate, or GitHub `staging`/`production` environment, and the repository has no secrets. No deployment of any kind was made.
+- **Deployment target: none exists.** There is no staging or production server, domain or certificate, and the repository has no deploy secrets. The GitHub environments `staging` and `production` were created on 2026-12-06 (production: required reviewer, `v*` tags only). No deployment of any kind was made.
 - **What existed:** a sound, locally rehearsed (2026-11-18) single-host Docker Compose procedure (`docker-compose.prod.yml`, `scripts/deploy/{backup,verify_host,verify_public}.sh`, `STAGING_DEPLOYMENT.md`). The operator builds images on the server. The GitHub deploy jobs were placeholders that printed a message and passed.
 - **What was added:** a release pipeline that re-runs CI on the tag, publishes images to GHCR, and deploys over SSH with a backup first, a migration preview, health checks and automatic image rollback, with a human approval gate before production. The deploy script it uses is exercised by CI on every run.
 - **Staging deployment: BLOCKED.** It needs the inputs in §5.
@@ -24,8 +24,8 @@
 | Static and media | collectstatic into a volume, nginx serves `/static/`; `/media/` never served (404), downloads through the API | Good |
 | Reverse proxy and TLS | nginx container, TLS 1.2+, HSTS, CSP, rate limits, unknown hosts dropped | Good; certificates via certbot (manual) |
 | Production settings | refuse to start without a strong `DJANGO_SECRET_KEY`, real `ALLOWED_HOSTS`, JWT pair, e-mail, Google client id, Twilio (unless OTP is off); `DEBUG=False`; Secure cookies; HSTS | Verified again on 2026-12-06: `check --deploy` clean, 31/31 host checks |
-| Monitoring and error reporting | health endpoints and JSON logs only; Sentry optional, unconfigured | **Missing** |
-| Deployment notifications | none | Missing (GitHub's own run notifications only) |
+| Monitoring and error reporting | health endpoints and JSON logs only; Sentry optional, unconfigured | Partly addressed (`monitor.yml`) |
+| Deployment notifications | none | Addressed (run summary + GitHub notifications) |
 | Mobile release | debug APK artifact only; release signing guarded; no iOS build | No release pipeline (deliberate: store publishing stays manual) |
 
 ## 2. CD architecture after this change
@@ -61,11 +61,11 @@ Design choices:
 | Staging deployment | Done (`deploy.yml`); **blocked** on infrastructure |
 | Staging health checks | `verify_host.sh` (on the host) and `verify_public.sh` (from the runner) |
 | Smoke and integration tests against staging | Partly: health, TLS, headers, auth refusal, login endpoint. The clinical end-to-end workflow against staging is **not automated** (§6). |
-| Production approval gate | Done in YAML; effective only once the owner adds required reviewers to the `production` environment |
+| Production approval gate | Done: `production` environment requires the owner's approval and accepts only `v*` tags (configured 2026-12-06). Repository admins can bypass it (GitHub default). |
 | Post-deployment verification | the same two scripts |
 | Rollback on failure | automatic for non-migrating releases (rehearsed in CI); manual guide otherwise |
-| Deployment notifications | missing (P2) |
-| Monitoring, alerting, error reporting | missing (P1; tools are the hospital's choice) |
+| Deployment notifications | Each deploy job writes a summary (environment, release, outcome, next step) to the run page; GitHub e-mails on failure. Chat/e-mail integrations need credentials (not configured). |
+| Monitoring, alerting, error reporting | Basic: `monitor.yml` runs the public checks every 30 minutes for `MONITOR_DOMAINS` (empty until a host exists) and fails visibly. Paging uptime monitoring and error reporting are still the hospital's choice. |
 | Mobile store release | not automated by design; needs signing material ([DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) §6) |
 | Image vulnerability fixes | done (Dockerfile distro updates) |
 

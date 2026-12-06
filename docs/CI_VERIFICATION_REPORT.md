@@ -1,16 +1,24 @@
 # CI Verification Report — 2026-12-06
 
 > Dated report: describes the state on 2026-12-06 and is not rewritten later.
-> Scope: the GitHub Actions CI of commit `0f33039` (branch `ui/redesign-2026-10-25`, PR #10) and the CI changes made on 2026-12-06, which are **uncommitted** at the time of writing.
+> Scope: the GitHub Actions CI of commit `0f33039` (branch `ui/redesign-2026-10-25`, PR #10), and the CI changes made on 2026-12-06 on branch `ci/release-pipeline-2026-12-06` (draft PR #11, head `365b6d5`).
 > Related: [CD_AUDIT_REPORT.md](CD_AUDIT_REPORT.md), [PRODUCTION_READINESS_CHECKLIST.md](PRODUCTION_READINESS_CHECKLIST.md), [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).
 
 ## Final status
 
-**CI STATUS: PARTIALLY VERIFIED**
+**CI STATUS: VERIFIED** — for commit `365b6d5` (PR #11), on GitHub, 2026-12-06.
 
-- Every job that existed at `0f33039` ran on GitHub and passed (evidence below).
-- The new CI jobs and steps added on 2026-12-06 passed when run **locally**, word for word. They have **not yet run on GitHub**. The new Android release compile and the macOS iOS build have not run anywhere: they need a push, which has not been authorised yet.
-- CI becomes **VERIFIED** only after one GitHub run of the changed workflows passes every job, including `ios` and the Android release step.
+| Workflow | Run | Result |
+|---|---|---|
+| CI Pipeline | `47608546627` | all 6 jobs passed: backend 1,569 tests on SQLite (38 PostgreSQL-only skips) and 1,569 on PostgreSQL 16; Playwright 78 passed, 1 flaky (the known theatre test, passed on retry); Trivy filesystem gate and image scans passed; production stack deployed, 120 host/public checks PASS and 0 FAIL, backup restore check passed, broken release rolled back automatically |
+| Mobile CI | `47608546632` | Android: analyze clean, 783 tests passed (59 live tests skipped by design), debug APK and **release bundle** (`app-release.aab`, 70.9 MB) built. **iOS on macOS** (Xcode 26.6, Flutter 3.47.9): `Runner.app` built, release, unsigned |
+| Mobile integration | `47608546772` | 8-role walk on an Android emulator against a synthetic seed backend: passed=1 skipped=0 failed=0 |
+
+The first run of the changes (`47606830286`/`…284`/`…335`, commit `4fc09ae`) failed twice, and both causes are fixed:
+- iOS: `flutter pub get` hit a network socket error reaching pub.dev on the macOS runner. Transient; it passed on the next run.
+- E2E: `opd-to-bill` booked "today" with a Mon–Sat demo doctor, so it failed **every Sunday** (IST). This bug predates this work and also affects PR #10. Fixed in `365b6d5` (the test gives its own doctor a daily rota; no assertion removed).
+
+Not covered by this status: the other sessions' uncommitted working-tree changes (§1) until they are committed and run through CI.
 
 ## 1. Initial repository state (2026-12-06, before any change)
 
@@ -57,10 +65,10 @@ Evidence for "GitHub" rows: CI run `46673359047` and Mobile run `46673359117` (P
 | Flutter | l10n up to date, format, analyze | `flutter gen-l10n && git diff --exit-code`, `dart format --set-exit-if-changed`, `flutter analyze` | clean | "No issues found!" | PASS (GitHub) |
 | Flutter | Unit and widget tests | `flutter test` | all pass | 783 passed, 59 skipped (live-server tests that need `HMS_LIVE_*` credentials) | PASS (GitHub) |
 | Android | Debug build | `flutter build apk --debug` | builds | `app-debug.apk` built | PASS (GitHub) |
-| Android | Release compile (R8) | `flutter build appbundle --release` (new) | builds | not run yet | **BLOCKED** (needs a GitHub run) |
+| Android | Release compile (R8) | `flutter build appbundle --release` (new) | builds | `app-release.aab` 70.9 MB (run 47608546632) | PASS (GitHub) |
 | Android | Signing safety | read `android/app/build.gradle.kts` | release never falls back to the debug key silently | stops without `key.properties` unless `hmsAllowDebugReleaseSigning=true` is passed explicitly | PASS (inspection) |
-| iOS | Release build on macOS | `flutter build ios --release --no-codesign` on `macos-latest` (new) | builds | not run yet | **BLOCKED** (needs a GitHub run) |
-| Flutter | Integration tests on device/simulator | — | — | not in CI (needs a simulator/emulator plus a seeded backend). Run by hand on 2026-12-01 (8 roles, 123 pages, iOS simulator) | NOT CONFIGURED |
+| iOS | Release build on macOS | `flutter build ios --release --no-codesign` on `macos-latest` (new) | builds | `Runner.app` 31.2 MB, Xcode 26.6 (run 47608546632) | PASS (GitHub) |
+| Flutter | Integration test on an emulator | `mobile-integration.yml`: `flutter test integration_test/role_walk_test.dart` on API 34 x86_64 against `seed_demo` (new) | every role walked | passed=1 skipped=0 failed=0 (run 47608546772) | PASS (GitHub) |
 | Docker | Compose files valid | `docker compose -f docker-compose.prod.yml config -q` (+ blank-password refusal, dev file) | valid; blank `REDIS_PASSWORD` refused | as expected | PASS (GitHub) |
 | Docker | Backend and frontend images build | `docker/build-push-action` targets `runtime` | build | built | PASS (GitHub, local) |
 | Docker | Production stack starts and is healthy | `scripts/deploy/deploy.sh test` → `verify_host.sh` (new) | all checks pass | 31/31 PASS, 7 services healthy, 82 s | PASS (local) |
@@ -83,7 +91,7 @@ Evidence for "GitHub" rows: CI run `46673359047` and Mobile run `46673359117` (P
 
 - **Passed on GitHub at `0f33039`:** all 6 CI jobs and the Mobile job.
 - **Failed:** none at `0f33039`. Earlier failures were real defects, fixed in later commits (§3, failure propagation).
-- **Blocked:** a GitHub run of the changed workflows, including the Android release compile and the iOS macOS build. This needs a push.
+- **Blocked:** none.
 - **Not covered:** the uncommitted working-tree changes from other sessions (§1).
 
 ## 5. Issues found in the existing CI
@@ -92,16 +100,17 @@ Evidence for "GitHub" rows: CI run `46673359047` and Mobile run `46673359117` (P
 |---|---|---|---|
 | CI-1 | `deploy-staging` and `deploy-production` only ran `echo`; a successful run implied a deployment that never happened. `deploy-production` could never trigger: it needs a `v*` tag, but `on.push` lists only branches. | High (false green) | Fixed: removed. CD moved to `release.yml`/`deploy.yml` ([CD_AUDIT_REPORT.md](CD_AUDIT_REPORT.md)). |
 | CI-2 | No job started the production stack. `docker-build` only built the images and ran `manage.py check` under *testing* settings. | High | Fixed: production stack deploy, host and public checks, backup/restore and rollback rehearsal in `docker-build`. |
-| CI-3 | No iOS build anywhere; Android built only in debug (R8/minify never exercised). | High | Added (`ios` job on macOS, Android release compile). Not yet run on GitHub. |
+| CI-3 | No iOS build anywhere; Android built only in debug (R8/minify never exercised). | High | Fixed and passing on GitHub (`ios` job on macOS, Android release compile, emulator role walk). |
 | CI-4 | Built images were never scanned. | Medium | Added Trivy image scans (fail on fixable CRITICAL). |
 | CI-5 | Fixable HIGH OS vulnerabilities in both runtime images (OpenSSL, zstd, busybox, libxml2). | Medium | Fixed: distro security updates in both runtime stages; verified by rescan. |
 | CI-6 | No job timeouts (a hung job could run 6 hours); no concurrency (superseded PR runs kept running). | Low | Fixed. |
 | CI-7 | No explicit `permissions` in `ci.yml`. The repository default is read-only, so this was not exploitable. | Low | Fixed (explicit least privilege). |
-| CI-8 | Trivy filesystem scan is advisory (no exit code); findings appear only in code scanning. | Info | Unchanged: 0 open alerts. Gating it is a separate decision. |
-| CI-9 | No branch protection on `master`; Dependabot alerts disabled. | Medium | Needs the owner (repository settings). |
+| CI-8 | Trivy filesystem scan is advisory (no exit code); findings appear only in code scanning. | Info | Fixed: a gate step fails on fixable HIGH/CRITICAL and secrets (passing). |
+| CI-9 | No branch protection on `master`; Dependabot alerts disabled. | Medium | Fixed 2026-12-06: `master` requires the 6 CI checks (no force push, no deletion); Dependabot alerts on. |
 | CI-10 | Full Ruff style rules are off (~1,500 pre-existing findings, documented in `ci.yml`). | Info | Unchanged. |
+| CI-11 | E2E `opd-to-bill` failed every Sunday (books today with a Mon–Sat doctor). | High (red CI one day a week) | Fixed in `365b6d5`. |
 
-## 6. Fixes implemented (uncommitted)
+## 6. Fixes implemented (branch `ci/release-pipeline-2026-12-06`, PR #11)
 
 | File | Change |
 |---|---|
@@ -111,6 +120,11 @@ Evidence for "GitHub" rows: CI run `46673359047` and Mobile run `46673359117` (P
 | `scripts/deploy/deploy.sh` (new) | host deployment script used by CI and CD (see [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md)) |
 | `docker-compose.prod.yml` | optional `HMS_IMAGE_PREFIX` on the two app images (empty by default, so behaviour is unchanged) |
 | `backend/Dockerfile`, `Dockerfile.frontend` | runtime stages apply distro security updates |
+| `ci.yml` security-scan | Trivy filesystem gate: fixable HIGH/CRITICAL and secrets fail the build |
+| `.github/workflows/mobile-integration.yml` (new) | emulator role walk against a synthetic `seed_demo` backend; fails if the walk is skipped |
+| `.github/workflows/monitor.yml` (new) | scheduled `verify_public.sh` of the hosts in `MONITOR_DOMAINS` |
+| `e2e/opd-to-bill.spec.js` | Sunday failure fixed (CI-11) |
+| Repository settings | `master` protected by the 6 CI checks; Dependabot alerts on; environments `staging` and `production` (required reviewer, `v*` tags only) |
 
 ## 7. Re-verification after the fixes
 
@@ -125,9 +139,10 @@ The local runs used host ports 58080/58443/55440/58000, because this Mac already
 
 ## 8. Remaining CI limitations
 
-1. **The GitHub run of the changed workflows is outstanding** (blocks VERIFIED).
-2. `macos-latest` decides the Xcode version for the iOS job. If Flutter 3.47.9 needs a newer Xcode than that image has, pin a `macos-*` image with Xcode 26.
+1. ~~The GitHub run of the changed workflows~~: done, all green (see Final status).
+2. `macos-latest` currently gives Xcode 26.6, which works with Flutter 3.47.9. The job prints the toolchain, so a future image change is visible in the log; pin a `macos-*` label if it ever breaks.
 3. Backend image: one fixable HIGH is reported for `setuptools 70.3.0` (CVE-2025-47273, path traversal in `PackageIndex` downloads). Trivy gives no file path for it and no `70.3.0` file exists in the image. The application's venv has `setuptools 84.2.1`. This is a build-time tool issue, not reachable at run time. Triaged, not gated.
 4. Trivy's Java DB download failed locally (network EOF); the local backend rescan skipped the two Debian `gettext` jar directories. CI scans with the default scope.
-5. Mobile integration tests on simulators and emulators are not in CI.
+5. Mobile integration runs weekly and on changes to the test (not on every push: about 15 minutes). The `test/live/*` suites, which need hand-made seed fixtures, stay manual.
 6. CI does not cover the uncommitted working-tree changes until they are committed and pushed.
+7. The E2E theatre test is still flaky (passes on retry).

@@ -2,7 +2,7 @@
 
 How a release travels from a commit to a host through GitHub Actions. The host procedure itself (preparing the server, TLS, environment file, first administrator, backups, monitoring) is in [DEPLOYMENT.md](DEPLOYMENT.md) and [STAGING_DEPLOYMENT.md](STAGING_DEPLOYMENT.md); this guide does not repeat it.
 
-**Last verified:** 2026-12-06, against the working tree (the pipeline files are uncommitted). `scripts/deploy/deploy.sh` was run locally in every path below except a failing migrating release. The GitHub workflows have **not run yet**, and no staging or production host exists. Status: [CD_AUDIT_REPORT.md](CD_AUDIT_REPORT.md).
+**Last verified:** 2026-12-06 (branch `ci/release-pipeline-2026-12-06`, PR #11). CI on GitHub runs `deploy.sh` on every run (first deploy, redeploy with backup, automatic rollback); the failing-migration path (exit 4) was reviewed, not executed. `release.yml`/`deploy.yml` have not run: no staging or production host exists. Status: [CD_AUDIT_REPORT.md](CD_AUDIT_REPORT.md).
 
 Related: [ROLLBACK_GUIDE.md](ROLLBACK_GUIDE.md), [PRODUCTION_READINESS_CHECKLIST.md](PRODUCTION_READINESS_CHECKLIST.md), [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md), [DISASTER_RECOVERY.md](DISASTER_RECOVERY.md).
 
@@ -12,6 +12,8 @@ Related: [ROLLBACK_GUIDE.md](ROLLBACK_GUIDE.md), [PRODUCTION_READINESS_CHECKLIST
 |---|---|---|
 | `ci.yml` | push or PR to `master`/`main`/`develop`; called by `release.yml` | lint, tests (SQLite and PostgreSQL), Playwright, security scans, image build and scan, production-stack deploy with synthetic secrets, backup/restore and rollback rehearsal |
 | `mobile.yml` | push or PR touching `hospital-automate-mobile/**` | analyze, tests, Android debug APK, Android release compile, iOS unsigned release build (macOS) |
+| `mobile-integration.yml` | weekly, by hand, PRs changing the integration test | 8-role walk on an Android emulator against a synthetic backend |
+| `monitor.yml` | every 30 minutes (from `master`) | `verify_public.sh` for each host in the repository variable `MONITOR_DOMAINS` |
 | `release.yml` | push of a `v*` tag, or Actions → Release → Run workflow | CI on that commit → publish images to GHCR → staging → production (tags only, after approval) |
 | `deploy.yml` | only when `release.yml` calls it | SSH to the environment's host, run `scripts/deploy/deploy.sh`, then the public checks |
 
@@ -19,8 +21,7 @@ Nothing deploys on an ordinary push or pull request.
 
 ## 2. One-time setup (repository owner)
 
-1. **Environments** (Settings → Environments): create `staging` and `production`.
-   - `production`: add **required reviewers**. This is the approval gate; without it, a tag deploys to production as soon as staging passes. Optionally restrict deployments to tags `v*`.
+1. **Environments** (Settings → Environments): `staging` and `production` exist (created 2026-12-06). `production` requires the owner's approval and accepts only `v*` tags. Add more reviewers there when the team grows.
 2. **Per environment, the same names with different values:**
 
    | Kind | Name | Value |
@@ -35,7 +36,7 @@ Nothing deploys on an ordinary push or pull request.
    No value belongs in the repository. `deploy.yml` fails with "Environment … is not configured" when any of them is missing.
 3. **Registry access.** Images go to `ghcr.io/<owner>/hms-backend` and `hms-frontend`. If the packages are private, log in once on each host: `docker login ghcr.io -u <github-user>` with a token that has only `read:packages`.
 4. **Each host** is prepared per [STAGING_DEPLOYMENT.md](STAGING_DEPLOYMENT.md) §3–§6: Docker, firewall, a clone at `DEPLOY_PATH` (not in a synced folder), `.env.production` (`chmod 600`), TLS certificate in `ssl/`, and `BACKUP_DIR` (default `/var/backups/hms`) writable by the deploy account.
-5. Recommended: protect `master` (required checks: the CI and Mobile CI jobs), and enable Dependabot alerts.
+5. Done 2026-12-06: `master` requires the 6 CI Pipeline checks (Mobile CI is path-filtered, so it is not required); Dependabot alerts are on. Set `MONITOR_DOMAINS` once hosts exist.
 
 ## 3. Releasing
 
