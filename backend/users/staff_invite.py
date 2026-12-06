@@ -30,11 +30,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.services import record_audit
-from hospital.models import Department
 
 from .models import StaffHospitalMembership, StaffProfile, StaffRole
 from .patient_auth import normalize_phone
-from .staff_admin import _acting_hospital, _role, _row
+from .staff_admin import _acting_hospital, _role, _row, department_in_hospital
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -111,10 +110,10 @@ def _invite_fields(data, hospital_id):
         except DjangoValidationError:
             errors["email"] = "Enter a valid email address."
     department = None
-    if data.get("department"):
-        department = Department.objects.filter(pk=data["department"], hospital_id=hospital_id).first()
-        if department is None:
-            errors["department"] = "Department not found in this hospital."
+    try:
+        department = department_in_hospital(data.get("department"), hospital_id)
+    except ValidationError as exc:
+        errors.update(exc.detail)
     if errors:
         raise ValidationError(errors)
     return name, email, phone, department
