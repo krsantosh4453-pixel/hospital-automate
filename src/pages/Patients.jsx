@@ -6,6 +6,7 @@ import api from "../services/api.js"
 import { useLinkedPatient } from "../utils/linkedPatient.js"
 import PatientTimeline from "../components/clinical/PatientTimeline.jsx"
 import EnrolExistingPatientDialog from "../components/patients/EnrolExistingPatientDialog.jsx"
+import PortalInviteCard from "../components/patients/PortalInviteCard.jsx"
 import Pagination from "../components/Pagination.jsx"
 import {
   Alert,
@@ -769,6 +770,13 @@ function Patients() {
                 },
               ]}
             />
+            {canEnrolExisting && viewPatient.source === "api" && (
+              <PortalInviteCard
+                key={viewPatient.id}
+                patientId={viewPatient.id}
+                hospitalId={viewPatient.hospitalId || selectedHospital?.id}
+              />
+            )}
           </div>
         )}
       </Modal>

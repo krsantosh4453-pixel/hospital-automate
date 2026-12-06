@@ -303,7 +303,8 @@ def accept_staff_invite(request, uidb64, token):
     the password; the person then signs in normally.
     """
     user = _invited_user(uidb64, token)
-    if user is None:
+    # A patient portal invitation is accepted at its own page (users/portal_invite.py).
+    if user is None or not StaffProfile.objects.filter(user=user).exists():
         return Response({"error": INVALID_LINK}, status=status.HTTP_400_BAD_REQUEST)
 
     if request.method == "GET":

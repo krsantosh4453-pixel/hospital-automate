@@ -64,8 +64,9 @@ class PatientViewSet(HospitalScopedViewSet):
             return [(IsReceptionist | IsDoctor | IsNurse | IsAdmin | IsLinkedPatient)()]
         if action_name == "allergy_status":
             return [(IsDoctor | IsNurse)()]
-        if action_name == "link":
-            # Registering an existing patient here: the front desk and administrators.
+        if action_name in ("link", "portal_invite"):
+            # Registering an existing patient here, or inviting them to the
+            # portal: the front desk and administrators.
             return [(IsReceptionist | IsAdmin)()]
         if action_name == "lookup":
             # Finding a patient to order for; Lab Staff may not browse the list.
@@ -370,6 +371,19 @@ class PatientViewSet(HospitalScopedViewSet):
         record_audit(request, "patients.allergy_status.set", patient,
                      hospital=self.get_object_hospital_id(patient), details={"status": wanted})
         return Response({"allergy_status": patient.effective_allergy_status})
+
+    @action(detail=True, methods=["post"], url_path="portal-invite")
+    def portal_invite(self, request, pk=None):
+        """
+        POST /api/patients/{id}/portal-invite/ {"email": "..."}: e-mail a
+        desk-registered patient a link to set a portal password (users/portal_invite.py).
+        """
+        from hospital.models import Hospital
+        from users.portal_invite import send_portal_invite
+
+        patient = self.get_object()
+        hospital = Hospital.objects.get(pk=self.get_object_hospital_id(patient))
+        return send_portal_invite(request, patient, hospital)
 
     @staticmethod
     def _portal_account_elsewhere(data):

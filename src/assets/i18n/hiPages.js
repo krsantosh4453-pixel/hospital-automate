@@ -2489,6 +2489,14 @@ const HI_PAGES = {
   "Issue token for {patient}": "{patient} को टोकन दें",
   "Call token #{token}, {patient}": "टोकन #{token}, {patient} को बुलाएँ",
   "Skip token #{token}, {patient}": "टोकन #{token}, {patient} छोड़ें",
+  // Patient portal invitation (users/portal_invite.py)
+  "Patient portal": "मरीज़ पोर्टल",
+  "Your password is set. Sign in with your email address and password.": "आपका पासवर्ड सेट हो गया है। अपने ईमेल पते और पासवर्ड से साइन इन करें।",
+  "Go to patient sign-in": "मरीज़ साइन-इन पर जाएँ",
+  "Patient portal access": "मरीज़ पोर्टल एक्सेस",
+  "Confirm the patient's identity and email address in person. The link to set a password goes only to this email.": "मरीज़ की पहचान और ईमेल पता सामने से पक्का करें। पासवर्ड सेट करने का लिंक केवल इसी ईमेल पर जाएगा।",
+  "Patient's email": "मरीज़ का ईमेल",
+  "Send portal invitation": "पोर्टल आमंत्रण भेजें",
 }
 
 export default HI_PAGES

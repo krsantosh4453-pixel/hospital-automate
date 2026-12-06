@@ -595,6 +595,10 @@ CELERY_TASK_ROUTES = {
 # When True, staff password sign-in never issues tokens: the SMS OTP step is mandatory.
 STAFF_LOGIN_REQUIRE_OTP = os.environ.get('STAFF_LOGIN_REQUIRE_OTP', 'False').lower() == 'true'
 
+# Staff password reset: SMS when Twilio Verify is configured and the account has a
+# mobile number; otherwise a one-time code by e-mail. False turns the e-mail route off.
+STAFF_PASSWORD_RESET_EMAIL = os.environ.get('STAFF_PASSWORD_RESET_EMAIL', 'True').lower() == 'true'
+
 # Audit rows older than this are purged daily; 0 keeps them forever.
 AUDIT_LOG_RETENTION_DAYS = int(os.environ.get('AUDIT_LOG_RETENTION_DAYS', '0'))
 

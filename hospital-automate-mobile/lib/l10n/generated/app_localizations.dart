@@ -1157,7 +1157,7 @@ abstract class AppLocalizations {
   /// No description provided for @authResetUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Password reset by SMS is not set up on this server. Contact your hospital administrator.'**
+  /// **'Password reset is not set up on this server. Contact your hospital administrator.'**
   String get authResetUnavailable;
 
   /// No description provided for @authSmsUnavailable.
@@ -6652,7 +6652,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetCodeSent.
   ///
   /// In en, this message translates to:
-  /// **'If an active staff account matches, a code was sent to its registered mobile number.'**
+  /// **'If an active staff account matches, a code was sent to its registered mobile number or email address.'**
   String get resetCodeSent;
 
   /// No description provided for @resetConfirmIntro.

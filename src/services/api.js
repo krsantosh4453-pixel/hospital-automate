@@ -266,6 +266,7 @@ function shouldAttemptRefresh(url) {
     '/auth/patient/email-otp/',
     '/auth/patient/login/',
     '/auth/patient/token/',
+    '/auth/patient/portal-invite/',
     '/auth/proxy/',
     '/auth/google/',
     '/auth/dev/',
@@ -2060,6 +2061,19 @@ api.staffInvite = {
   get: async (uid, token) => request(`${API_BASE_URL}/auth/staff/invite/${uid}/${token}/`),
   accept: async (uid, token, data) =>
     request(`${API_BASE_URL}/auth/staff/invite/${uid}/${token}/`, { method: "POST", ...jsonBody(data) }),
+}
+
+// Patient portal invitation: the front desk e-mails a desk-registered patient
+// a link to set a password (users/portal_invite.py).
+api.portalInvite = {
+  send: async (patientId, hospitalId, email) =>
+    request(`${API_BASE_URL}/patients/${patientId}/portal-invite/?hospital=${encodeURIComponent(hospitalId)}`, {
+      method: "POST",
+      ...jsonBody({ email }),
+    }),
+  get: async (uid, token) => request(`${API_BASE_URL}/auth/patient/portal-invite/${uid}/${token}/`),
+  accept: async (uid, token, data) =>
+    request(`${API_BASE_URL}/auth/patient/portal-invite/${uid}/${token}/`, { method: "POST", ...jsonBody(data) }),
 }
 
 // A ward with its rooms and numbered beds in one step (hospital setup).

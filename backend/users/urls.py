@@ -8,6 +8,7 @@ from .proxy_views import family_access, proxy_login, proxy_otp_request, proxy_ot
 from .security_settings import security_settings
 from .sessions_views import logout_all, me_contexts, session_list, session_revoke
 from .staff_invite import accept_staff_invite
+from .portal_invite import accept_patient_portal_invite
 from .views import (
     google_login,
     patient_email_login,
@@ -64,6 +65,8 @@ urlpatterns = [
     path("patient/login/", patient_email_login, name="patient-email-login"),
     path("patient/token/", patient_token_login, name="patient-token-login"),
     path("patient/me/", patient_me, name="patient-me"),
+    path("patient/portal-invite/<str:uidb64>/<str:token>/", accept_patient_portal_invite,
+         name="patient-portal-invite-accept"),
     path("patient/hospitals/", patient_hospitals, name="patient-hospitals"),
     path("patient/hospitals/join/", patient_join_hospital, name="patient-join-hospital"),
     # Family / caregiver (proxy) access: granted by the patient, view-only

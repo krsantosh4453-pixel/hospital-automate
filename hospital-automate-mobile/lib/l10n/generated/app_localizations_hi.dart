@@ -628,7 +628,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get authResetUnavailable =>
-      'इस सर्वर पर एसएमएस से पासवर्ड रीसेट सेट नहीं है। अपने अस्पताल प्रशासक से संपर्क करें।';
+      'इस सर्वर पर पासवर्ड रीसेट सेट नहीं है। अपने अस्पताल प्रशासक से संपर्क करें।';
 
   @override
   String get authSmsUnavailable =>
@@ -3678,7 +3678,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get resetCodeSent =>
-      'यदि कोई सक्रिय स्टाफ़ खाता मेल खाता है, तो उसके दर्ज मोबाइल नंबर पर कोड भेजा गया है।';
+      'यदि कोई सक्रिय स्टाफ़ खाता मेल खाता है, तो उसके दर्ज मोबाइल नंबर या ईमेल पते पर कोड भेजा गया है।';
 
   @override
   String get resetConfirmIntro =>
