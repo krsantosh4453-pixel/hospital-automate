@@ -30,6 +30,23 @@ User = get_user_model()
 MANAGER_ROLES = {StaffRole.ADMIN, StaffRole.HOSPITAL_MANAGER}
 
 
+def department_in_hospital(value, hospital_id):
+    """
+    The hospital's Department for an id sent by a client, or None when no
+    department was given. Anything that is not the id of one of this
+    hospital's departments (a name, a fraction, a list...) is a field error,
+    never a server error.
+    """
+    if value in (None, ""):
+        return None
+    text = str(value).strip() if isinstance(value, (int, str)) and not isinstance(value, bool) else ""
+    department = (
+        Department.objects.filter(pk=int(text), hospital_id=hospital_id).first() if text.isdigit() else None
+    )
+    if department is None:
+        raise ValidationError({"department": "Choose a department of this hospital from the list."})
+    return department
+
 def _acting_hospital(request):
     """The single hospital being administered; the caller must manage it."""
     if not is_active_staff(request.user):
@@ -130,13 +147,8 @@ class StaffMembershipView(APIView):
             membership.is_active = str(request.data["is_active"]).lower() in ("true", "1", "yes")
             changes["is_active"] = membership.is_active
         if "department" in request.data:
-            dept_id = request.data["department"]
-            membership.department = (
-                Department.objects.filter(pk=dept_id, hospital_id=hospital_id).first() if dept_id else None
-            )
-            if dept_id and membership.department is None:
-                raise ValidationError({"department": "Department not found in this hospital."})
-            changes["department"] = dept_id
+            membership.department = department_in_hospital(request.data["department"], hospital_id)
+            changes["department"] = membership.department_id
         if not changes:
             raise ValidationError("Nothing to change.")
         membership.save()

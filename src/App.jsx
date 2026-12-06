@@ -43,6 +43,7 @@ const Reports = lazy(() => import("./pages/reports.jsx"))
 const Settings = lazy(() => import("./pages/settings.jsx"))
 const Register = lazy(() => import("./pages/Register.jsx"))
 const StaffInvite = lazy(() => import("./pages/StaffInvite.jsx"))
+const PatientPortalInvite = lazy(() => import("./pages/PatientPortalInvite.jsx"))
 const HospitalSelection = lazy(() => import("./pages/HospitalSelection.jsx"))
 const Emergency = lazy(() => import("./pages/Emergency.jsx"))
 const BloodBank = lazy(() => import("./pages/BloodBank.jsx"))
@@ -115,6 +116,7 @@ function App() {
                       <Route path="/login" element={<PatientLogin />} />
                       <Route path="/register" element={<Register />} />
                       <Route path="/staff-invite/:uid/:token" element={<StaffInvite />} />
+                      <Route path="/portal-invite/:uid/:token" element={<PatientPortalInvite />} />
 
                       <Route element={<ProtectedRoute audience="patient" />}>
                       <Route element={<PatientLayout />}>

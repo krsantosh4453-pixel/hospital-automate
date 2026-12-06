@@ -31,6 +31,7 @@ TENANCY_EXEMPTIONS = {
     "users.sessions_views.session_list": (AUTH, "The caller's own sessions"),
     "users.sessions_views.session_revoke": (AUTH, "The caller's own sessions (404 for others)"),
     "users.staff_invite.accept_staff_invite": (AUTH, "Signed one-time invite link"),
+    "users.portal_invite.accept_patient_portal_invite": (AUTH, "Signed one-time patient portal invite link"),
     "users.views.google_login": (AUTH, "Patient sign-in"),
     "users.views.patient_email_login": (AUTH, "Patient sign-in"),
     "users.views.patient_email_otp_request": (AUTH, "Patient OTP"),

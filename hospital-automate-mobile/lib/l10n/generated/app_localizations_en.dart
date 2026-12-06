@@ -629,7 +629,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authResetUnavailable =>
-      'Password reset by SMS is not set up on this server. Contact your hospital administrator.';
+      'Password reset is not set up on this server. Contact your hospital administrator.';
 
   @override
   String get authSmsUnavailable =>
@@ -3691,7 +3691,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetCodeSent =>
-      'If an active staff account matches, a code was sent to its registered mobile number.';
+      'If an active staff account matches, a code was sent to its registered mobile number or email address.';
 
   @override
   String get resetConfirmIntro =>

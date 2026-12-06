@@ -55,6 +55,37 @@ class StaffInviteTests(TestCase):
         self.assertTrue(resp.data["emailed"])
         self.assertIn(resp.data["invite_url"], mail.outbox[0].body)
 
+    # --- A department must be the id of one of this hospital's departments ------
+
+    def test_department_name_instead_of_id_is_a_field_error_not_a_crash(self):
+        for bad in ("Cardiology", "General", "1.5", "-1", ["x"], {"id": 1}, True):
+            resp = self._invite(department=bad)
+            self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST, (bad, resp.content))
+            self.assertIn("department", resp.data.get("details", resp.data), bad)
+        self.assertFalse(User.objects.filter(email="asha@example.com").exists())
+        self.assertEqual(mail.outbox, [])
+
+    def test_department_of_another_hospital_is_refused(self):
+        theirs = Department.objects.create(hospital=self.other, name="Theirs")
+        resp = self._invite(department=theirs.id)
+        self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("department", resp.data.get("details", resp.data))
+
+    def test_department_id_sent_as_text_still_works(self):
+        resp = self._invite(department=str(self.cardio.id))
+        self.assertEqual(resp.status_code, status.HTTP_201_CREATED, resp.content)
+
+    def test_membership_update_with_a_department_name_is_a_field_error(self):
+        nurse = make_staff("nurse1", [(self.hospital, StaffRole.NURSE)])
+        url = f"/api/users/{nurse.id}/membership/?hospital={self.hospital.id}"
+        resp = self.client.patch(url, {"department": "Cardiology"}, format="json")
+        self.assertEqual(resp.status_code, status.HTTP_400_BAD_REQUEST, resp.content)
+        self.assertIn("department", resp.data.get("details", resp.data))
+        ok = self.client.patch(url, {"department": self.cardio.id}, format="json")
+        self.assertEqual(ok.status_code, status.HTTP_200_OK, ok.content)
+        cleared = self.client.patch(url, {"department": None}, format="json")
+        self.assertEqual(cleared.status_code, status.HTTP_200_OK, cleared.content)
+
     # --- P1-06: an invited doctor can be booked at once -------------------------
 
     def test_inviting_a_doctor_creates_their_bookable_profile(self):

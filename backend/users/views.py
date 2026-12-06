@@ -45,6 +45,7 @@ from .sms import SMSService
 from .twilio_verify import get_twilio_verify_service
 from .tokens import issue_session_tokens, revoke_all_sessions, revoke_sessions, session_id_of
 from . import security
+from . import staff_reset_email
 from audit.services import record_audit
 
 
@@ -1144,13 +1145,17 @@ def patient_me(request):
 
 
 # ----------------------------------------------------------------------
-# Staff password reset by SMS one-time code (Twilio Verify)
+# Staff password reset by one-time code: SMS (Twilio Verify) when it is
+# configured and the account has a mobile number, otherwise by e-mail
+# (users/staff_reset_email.py) unless STAFF_PASSWORD_RESET_EMAIL is off.
 # ----------------------------------------------------------------------
 
-_RESET_SENT = "If an active staff account matches, a code was sent to its registered mobile number."
+_RESET_SENT = "If an active staff account matches, a code was sent to its registered mobile number or email address."
+_RESET_UNAVAILABLE = "Password reset is not configured on this server. Contact your hospital administrator."
 
 
 def _staff_user_for_reset(identifier):
+    """(user, phone) for an active staff account; phone may be "" when none is on record."""
     identifier = str(identifier or "").strip()
     if not identifier:
         return None, None
@@ -1159,29 +1164,42 @@ def _staff_user_for_reset(identifier):
         or User.objects.filter(email__iexact=identifier, is_active=True).first()
     )
     staff_data = _get_staff_data(user) if user else None
-    phone = normalize_phone(staff_data.get("phone")) if staff_data else ""
-    if not phone:
+    if staff_data is None:
         return None, None
-    return user, phone
+    return user, normalize_phone(staff_data.get("phone"))
 
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def staff_password_reset_request(request):
-    """Send a reset code to the staff member's registered mobile. Never reveals whether the account exists."""
+    """Send a reset code by SMS, or by e-mail without SMS. Never reveals whether the account exists."""
     user, phone = _staff_user_for_reset(request.data.get("username") or request.data.get("email"))
     verify_service = get_twilio_verify_service()
-    if not verify_service.is_configured():
-        return Response(
-            {"error": "Password reset by SMS is not configured. Contact your hospital administrator."},
-            status=status.HTTP_503_SERVICE_UNAVAILABLE,
-        )
+    sms_ready = verify_service.is_configured()
+    if not sms_ready and not staff_reset_email.email_route_enabled():
+        return Response({"error": _RESET_UNAVAILABLE}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
     if user is not None:
-        result = verify_service.start_verification(phone, channel="sms")
-        if not result.ok:
-            logger.warning("Password reset code could not be sent")
+        if sms_ready and phone:
+            result = verify_service.start_verification(phone, channel="sms")
+            if not result.ok:
+                logger.warning("Password reset code could not be sent")
+        elif staff_reset_email.email_route_enabled():
+            staff_reset_email.send_reset_code(user)
         record_audit(request, "auth.password_reset.requested", user=user)
     return Response({"message": _RESET_SENT})
+
+
+def _reset_code_ok(user, phone, code):
+    """
+    (ok, email_record). An e-mailed code when one is outstanding, otherwise
+    the SMS code. An e-mailed code is spent only after the new password passes.
+    """
+    if staff_reset_email.has_live_code(user):
+        record = staff_reset_email.match_reset_code(user, code)
+        return record is not None, record
+    verify_service = get_twilio_verify_service()
+    ok = bool(phone) and verify_service.is_configured() and verify_service.check_verification(phone, code).ok
+    return ok, None
 
 
 @api_view(["POST"])
@@ -1202,8 +1220,8 @@ def staff_password_reset_confirm(request):
         return Response({"error": "Too many attempts. Try again later."}, status=status.HTTP_429_TOO_MANY_REQUESTS)
 
     user, phone = _staff_user_for_reset(identifier)
-    verify_service = get_twilio_verify_service()
-    if user is None or not verify_service.is_configured() or not verify_service.check_verification(phone, code).ok:
+    code_ok, email_record = _reset_code_ok(user, phone, code) if user is not None else (False, None)
+    if not code_ok:
         security.record_failure(f"reset:{identifier}")
         return Response({"error": "The code is invalid or has expired."}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -1211,6 +1229,8 @@ def staff_password_reset_confirm(request):
         validate_password(new_password, user=user)
     except ValidationError as exc:
         return Response({"error": " ".join(exc.messages)}, status=status.HTTP_400_BAD_REQUEST)
+    if email_record is not None and not staff_reset_email.consume(email_record):
+        return Response({"error": "The code is invalid or has expired."}, status=status.HTTP_400_BAD_REQUEST)
 
     user.set_password(new_password)
     user.save(update_fields=["password"])

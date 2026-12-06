@@ -30,11 +30,10 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from audit.services import record_audit
-from hospital.models import Department
 
 from .models import StaffHospitalMembership, StaffProfile, StaffRole
 from .patient_auth import normalize_phone
-from .staff_admin import _acting_hospital, _role, _row
+from .staff_admin import _acting_hospital, _role, _row, department_in_hospital
 
 logger = logging.getLogger(__name__)
 User = get_user_model()
@@ -111,10 +110,10 @@ def _invite_fields(data, hospital_id):
         except DjangoValidationError:
             errors["email"] = "Enter a valid email address."
     department = None
-    if data.get("department"):
-        department = Department.objects.filter(pk=data["department"], hospital_id=hospital_id).first()
-        if department is None:
-            errors["department"] = "Department not found in this hospital."
+    try:
+        department = department_in_hospital(data.get("department"), hospital_id)
+    except ValidationError as exc:
+        errors.update(exc.detail)
     if errors:
         raise ValidationError(errors)
     return name, email, phone, department
@@ -303,7 +302,8 @@ def accept_staff_invite(request, uidb64, token):
     the password; the person then signs in normally.
     """
     user = _invited_user(uidb64, token)
-    if user is None:
+    # A patient portal invitation is accepted at its own page (users/portal_invite.py).
+    if user is None or not StaffProfile.objects.filter(user=user).exists():
         return Response({"error": INVALID_LINK}, status=status.HTTP_400_BAD_REQUEST)
 
     if request.method == "GET":
