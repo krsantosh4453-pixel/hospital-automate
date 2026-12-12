@@ -1,5 +1,7 @@
 # Target system (proposal, awaiting approval)
 
+> **Status on 2026-12-02:** this was a proposal (2026-11-09, last edited 2026-11-15). Parts were approved and built — `/api/v1/` (Decision A), `PlatformStaff` (B), the Flutter app in `hospital-automate-mobile/` (E), device sessions and tenant context (Phase 3). Read the remaining items as proposals, not as built. Current architecture: [../ARCHITECTURE.md](../ARCHITECTURE.md).
+
 Status: **proposal**. Nothing here is built yet. Items marked **DECISION** need the owner's approval before work starts.
 Related: [current-system.md](current-system.md) · [implementation-roadmap.md](implementation-roadmap.md) · [risks-and-dependencies.md](risks-and-dependencies.md)
 

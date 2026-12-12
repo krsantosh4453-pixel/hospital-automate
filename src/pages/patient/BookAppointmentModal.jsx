@@ -4,6 +4,7 @@ import { Alert, Button, Field, Modal, Select, Textarea, Input } from "../../comp
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
 import { JoinHospitalForm } from "../../components/patient/HospitalMembership.jsx"
 import { nextWorkingDate } from "../../utils/hospitalDate.js"
+import DateCalendar from "../../components/patient/DateCalendar.jsx"
 
 /** Today's date in the browser's time zone, as YYYY-MM-DD. */
 function todayIso(offsetDays = 0) {
@@ -145,6 +146,15 @@ function BookAppointmentModal({ open, onClose, onBooked }) {
             ))}
           </Select>
         </Field>
+        <DateCalendar
+          value={form.date}
+          onChange={(iso) => set("date", iso)}
+          min={todayIso(0)}
+          max={todayIso(options.window_days || 60)}
+          today={todayIso(0)}
+          workingDays={options.doctors.find((d) => String(d.id) === form.doctor)?.working_days}
+          label="Appointment date"
+        />
         <Field label="Date" required>
           <Input
             type="date"

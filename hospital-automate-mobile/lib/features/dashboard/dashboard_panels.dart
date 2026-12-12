@@ -14,6 +14,164 @@ import '../../shared/widgets/tone.dart';
 import 'dashboard_stats.dart';
 import 'role_homes.dart';
 
+/// WelcomeBanner (home/DashboardWidgets.jsx): a full-width teal gradient
+/// welcome strip shown at the top of the staff dashboard. Mirrors the web's
+/// `.dash-banner` with a doctor portrait on the left.
+class WelcomeBanner extends StatelessWidget {
+  const WelcomeBanner({
+    super.key,
+    required this.greeting,
+    required this.today,
+    required this.hospitalName,
+    this.firstName,
+    this.roleName,
+  });
+
+  final String greeting;
+  final String today;
+  final String hospitalName;
+  final String? firstName;
+  final String? roleName;
+
+  // Gradient from dashboard.css .dash-banner.
+  static const _bannerGradient = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [
+      Color(0xFF0B4F60),
+      Color(0xFF036B84),
+      Color(0xFF0A7F9A),
+      Color(0xFF035F74),
+      Color(0xFF00485B),
+    ],
+    stops: [0.0, 0.3, 0.5, 0.75, 1.0],
+  );
+
+  // Cyan accent matching `text-[#3fd8f2]`.
+  static const _nameColor = Color(0xFF3FD8F2);
+
+  @override
+  Widget build(BuildContext context) {
+    final subtitle = [
+      today,
+      hospitalName,
+      ?roleName,
+    ].join(' · ');
+
+    return Container(
+      decoration: BoxDecoration(
+        gradient: _bannerGradient,
+        border: const Border(
+          bottom: BorderSide(color: Color(0x593FC4D8), width: 1),
+        ),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1A000000),
+            blurRadius: 24,
+            offset: Offset(0, 10),
+          ),
+        ],
+      ),
+      height: 120,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Doctor portrait — right edge fades as on the web.
+          SizedBox(
+            height: 112,
+            width: 76,
+            child: ShaderMask(
+              shaderCallback: (rect) => const LinearGradient(
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+                colors: [
+                  Colors.transparent,
+                  Colors.black,
+                  Colors.black,
+                  Colors.transparent,
+                ],
+                stops: [0.0, 0.14, 0.80, 1.0],
+              ).createShader(rect),
+              blendMode: BlendMode.dstIn,
+              child: Image.asset(
+                'assets/images/banner-doctor.webp',
+                height: 112,
+                width: 76,
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
+            ),
+          ),
+          // Vertical separator.
+          Container(
+            width: 1,
+            height: 84,
+            margin: const EdgeInsets.symmetric(vertical: 18),
+            color: const Color(0xB3FFFFFF),
+          ),
+          // Greeting text.
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.x5,
+                vertical: AppSpacing.x4,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  firstName == null || firstName!.isEmpty
+                      ? Text(
+                          greeting,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.style(
+                            24,
+                            weight: FontWeight.w600,
+                            height: 30,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Text.rich(
+                          TextSpan(
+                            style: AppTypography.style(
+                              24,
+                              weight: FontWeight.w600,
+                              height: 30,
+                              color: Colors.white,
+                            ),
+                            children: [
+                              TextSpan(text: '$greeting, '),
+                              TextSpan(
+                                text: firstName!,
+                                style: const TextStyle(color: _nameColor),
+                              ),
+                            ],
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                  const SizedBox(height: 6),
+                  Text(
+                    subtitle,
+                    style: AppTypography.style(
+                      14,
+                      height: 20,
+                      color: const Color(0xF2FFFFFF),
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Indian digit grouping, as the web's `Intl.NumberFormat("en-IN")`.
 final indianNumber = NumberFormat.decimalPattern('en_IN');
 final indianRupees = NumberFormat.currency(

@@ -481,7 +481,7 @@ function Laboratory() {
     return i === -1 ? 0 : i
   }
 
-  const TEST_CHOICES = ["Complete Blood Count", "Blood Sugar", "Lipid Profile", "Liver Function Test", "Kidney Function Test", "Thyroid Profile"]
+  const TEST_CHOICES = ["Complete Blood Count", "Blood Grouping (ABO)", "Rh Typing", "Blood Sugar", "Lipid Profile", "Liver Function Test", "Kidney Function Test", "Thyroid Profile"]
 
   const openNew = () => {
     if (!selectedHospital) {

@@ -1,5 +1,7 @@
 # Disaster Recovery Plan - Hospital Management System
 
+> **Status on 2026-12-02:** the RPO/RTO figures below are **targets, not measured results**. There is no database replication, so the "0 minutes (synchronous)" RPO is not met by the current single-server Compose design; the achievable RPO is the backup interval. What has been verified: an encrypted backup → verify → restore cycle on PostgreSQL 16 in local rehearsals (2026-10-25, 2026-11-18). The supported tools are `scripts/deploy/backup.sh` (Docker only) and `backend/scripts/backup.py` (the note below says `scripts/backup.py`; the file is under `backend/`). `TEST_REPORT.md`, cited below, is present at `HEAD` but **deleted in the working tree on 2026-12-02** (read with `git show HEAD:docs/<file>`). No disaster-recovery drill has run on a real host.
+
 > **Read with DEPLOYMENT.md (2026-10-25).** The supported deployment is Docker Compose; `kubectl` commands
 > here apply only if you move to Kubernetes. Run `scripts/backup.py` from the host with PostgreSQL 16 client
 > tools and `cryptography` installed. The backend image contains neither `pg_dump` nor `cryptography`.

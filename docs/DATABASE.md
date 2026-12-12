@@ -1,6 +1,59 @@
 # Database
 
-## Engines
+**Last verified:** 2026-12-02, branch `ui/redesign-2026-10-25` at `0f33039`. Sections 1–3 below describe the current state. Everything from "Engines (2026-10-25)" onwards is the original 2026-10-25 write-up, kept for history; where it is now wrong, a note says so.
+
+## 1. Current state (2026-12-02)
+
+| Item | Value | Evidence |
+|---|---|---|
+| Models | 133 models in 25 apps (per-app list in [ARCHITECTURE.md](ARCHITECTURE.md) §4.1) | Django app registry, testing settings |
+| Migrations | 156 app migrations: abdm 1, ai_scribe 2, appointments 9, audit 4, billing 13, bloodbank 3, clinical 16, compounder 2, consent 2, doctors 10, emergency 5, encounters 5, hospital 11, hospital_services 1, ipd 4, laboratory 9, notifications 8, nurses 14, patients 17, pharmacy 8, procurement 2, reports 2, terminology 1, users 7 | `ls */migrations/0*.py` |
+| Model/migration drift | None: `makemigrations --check --dry-run` → "No changes detected" | Run 2026-12-02 |
+| Migrations applied from empty | Yes, on SQLite: the 2026-12-02 backend suite (1,569 tests) builds its database from all migrations | `manage.py test`, testing settings |
+| PostgreSQL | CI runs the backend suite against a PostgreSQL 16 service; passed on `0f33039` (2026-12-01). Not run on PostgreSQL in this audit | GitHub Actions run 46673359047 |
+
+### Engines
+
+| Environment | Engine | Settings |
+|---|---|---|
+| Production | PostgreSQL 16 (`postgres:16-alpine` in `docker-compose.prod.yml`), `DATABASE_URL` required, `CONN_MAX_AGE=60`, statement timeout `DB_STATEMENT_TIMEOUT_MS` (default 30 000 ms) | `config/settings/production.py` |
+| Development (native) | SQLite `backend/db.sqlite3` (git-ignored); `scripts/dev.sh` backs it up and migrates on start | `config/settings/development.py` |
+| Development (Docker) | PostgreSQL 16 in the `hms-dev` compose project when `DATABASE_URL` is set; **uncommitted on 2026-12-02** | [DOCKER.md](DOCKER.md) |
+| Tests | SQLite in memory; PostgreSQL when `TEST_DATABASE_URL` is set (row-lock tests need it; `REQUIRE_ROW_LOCK_TESTS=1` fails instead of skipping) | `config/settings/testing.py` |
+| Playwright E2E | SQLite file `backend/e2e.sqlite3` (deleted and recreated by the E2E run) | `config/settings/e2e.py` |
+
+### Data-model gaps listed in 2026-10-25, now closed in code
+
+| Gap (2026-10-25) | Now |
+|---|---|
+| No emergency contacts or payer on Patient | `Patient.emergency_contact_name/_relation/_phone`, `payer_type`, `payer_name` |
+| No structured complaint, history, examination | `ClinicalNote.chief_complaint`, `history_of_present_illness`, `examination` (and further sections) |
+| No ICD-10 terminology table | `terminology.ICD10Code` (~190 common codes loaded when empty; `load_icd10` for a full release) |
+| No proxy-access model | `patients.ProxyAccess` (family / caregiver view-only access) |
+| No advance-payment model | `billing.AdvanceAccount`, `billing.AdvanceTransaction` (append-only ledger) |
+
+### Tables added since 2026-10-25 (selection)
+
+Laboratory reference ranges and result rejections (`laboratory/0008` onwards), radiology `ImagingStudy`, PRN limits on `MAR` (`nurses/0014`), price list `ServicePrice` and `InvoiceWaiver`, the 13 procurement models, the 11 `hospital_services` models, `consent.DataRightsRequest`, `users.DeviceSession` and `PlatformStaff`, `hospital.RoleModuleRestriction`, `abdm.ABHALink`, `clinical.MedicalCertificate`, `Referral`, `Immunization`, `PrescriptionRevision`, `pharmacy.SaleReturn`. "Entered in error" columns were added to patients and clinical records (records are never erased). The UHID is unique per hospital ignoring case (`patients/0011`).
+
+### Operational commands that touch data
+
+All are dry-run or report-only by default unless noted. **None was run on a real database in this audit.**
+
+| Command | Effect |
+|---|---|
+| `report_duplicate_uhids` | Read only; must be clean before `patients/0011` can apply |
+| `assign_tenant_hospital [--apply]` | Reports rows the tenancy backfill could not assign; `--apply` assigns unambiguous ones (audited) |
+| `assign_missing_uhids` | Assigns UHIDs where missing (read the command help first) |
+| `attribute_nursing_records [--apply]` | Attributes old nursing records to the nurse named in the audit log |
+| `report_duplicate_bookings`, `close_stale_queue_tokens` | Booking report; closes old queue tokens |
+| `load_icd10 <file>` | Loads an ICD-10-CM release |
+| `seed_demo --password …` | Synthetic demo hospital; refuses to run unless `DEBUG=True` |
+
+---
+
+## Engines (2026-10-25, historical)
+
 
 | Environment | Engine | Settings |
 |---|---|---|
@@ -88,6 +141,8 @@ All schema migrations reverse automatically. Data migrations reverse as no-ops, 
 - **Payments:** the invoice row is locked (`SELECT … FOR UPDATE`) before the balance check, so concurrent payments can't both pass.
 - **Beds:** the bed row is locked on allocation.
 
-## Known data-model gaps
+## Known data-model gaps (2026-10-25, historical)
+
+> **Superseded 2026-12-02:** every gap in the next sentence now exists in code; see "Data-model gaps listed in 2026-10-25, now closed in code" above.
 
 See `KNOWN_LIMITATIONS.md`. Gaps include: no emergency contacts or payer entities on Patient; no structured complaint, history or examination; no ICD-10 terminology table; no proxy-access model; no advance-payment model.

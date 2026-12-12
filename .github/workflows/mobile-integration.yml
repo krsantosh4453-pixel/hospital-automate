@@ -1,0 +1,126 @@
+# On-device integration test of the Flutter app: integration_test/role_walk_test.dart
+# signs in as each of the 8 demo roles and opens every page that role may see,
+# on an Android emulator, against a throwaway backend holding the synthetic
+# seed_demo hospital (config.settings.e2e: SQLite, every outside service off).
+#
+# Slow (emulator boot plus about 120 pages), so it does not run on every push:
+# weekly, by hand, and on pull requests that change the test or this workflow.
+
+name: Mobile integration
+
+on:
+  pull_request:
+    branches: [master, main, develop]
+    paths:
+      - 'hospital-automate-mobile/integration_test/**'
+      - '.github/workflows/mobile-integration.yml'
+  schedule:
+    - cron: '30 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-integration-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  FLUTTER_VERSION: '3.47.9'
+  PYTHON_VERSION: '3.12'
+  BACKEND_PORT: '8191'
+
+jobs:
+  role-walk:
+    name: Role walk on an Android emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      # Hardware acceleration for the x86_64 emulator on GitHub's Linux runners.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Start the e2e backend (synthetic demo hospital)
+        working-directory: backend
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.e2e
+          E2E_DB_PATH: ${{ runner.temp }}/mobile-e2e.sqlite3
+        run: |
+          pip install -r requirements-lock.txt
+          password=$(openssl rand -hex 16)
+          echo "::add-mask::$password"
+          echo "E2E_PASSWORD=$password" >> "$GITHUB_ENV"
+          python manage.py migrate --noinput
+          python manage.py seed_demo --password="$password"
+          nohup python manage.py runserver "127.0.0.1:$BACKEND_PORT" --noreload > "$RUNNER_TEMP/backend.log" 2>&1 &
+          for _ in $(seq 60); do
+            curl -fsS -o /dev/null "http://127.0.0.1:$BACKEND_PORT/health/live/" && break
+            sleep 2
+          done
+          curl -fsS "http://127.0.0.1:$BACKEND_PORT/health/live/"
+
+      - name: Install app dependencies
+        working-directory: hospital-automate-mobile
+        run: flutter pub get
+
+      # The emulator reaches the runner's loopback as 10.0.2.2.
+      - name: Role walk
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          working-directory: hospital-automate-mobile
+          script: flutter test integration_test/role_walk_test.dart -d emulator-5554 --dart-define=API_ORIGIN=http://10.0.2.2:${{ env.BACKEND_PORT }} --dart-define=E2E_PASSWORD=${{ env.E2E_PASSWORD }} --reporter expanded --file-reporter json:${{ runner.temp }}/role-walk.json
+
+      # The test skips itself without a password; a skipped walk must not pass.
+      - name: Every role was walked, none skipped
+        run: |
+          python3 - "$RUNNER_TEMP/role-walk.json" <<'EOF'
+          import json, sys
+          passed = skipped = failed = 0
+          for line in open(sys.argv[1]):
+              event = json.loads(line)
+              if event.get("type") != "testDone" or event.get("hidden"):
+                  continue
+              if event.get("skipped"):
+                  skipped += 1
+              elif event.get("result") == "success":
+                  passed += 1
+              else:
+                  failed += 1
+          print(f"passed={passed} skipped={skipped} failed={failed}")
+          if failed or skipped or not passed:
+              sys.exit("role walk did not run completely")
+          EOF
+
+      - name: Backend log
+        if: failure()
+        run: tail -n 200 "$RUNNER_TEMP/backend.log" || true

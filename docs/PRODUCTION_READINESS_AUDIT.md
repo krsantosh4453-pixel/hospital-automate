@@ -1,5 +1,7 @@
 # Production Readiness Audit
 
+> **Historical snapshot — audited 2026-10-25 (evening)**, last edited 2026-10-28. Kept as written; its verdict and open items describe that date. Its companion files `TEST_EXECUTION_REPORT.md` and `FINAL_PRODUCTION_READINESS_REPORT.md` exist at `HEAD` but are deleted in the working tree (2026-12-02). Current status: [DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md](DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), [PRODUCTION_READINESS_MASTER_PLAN.md](PRODUCTION_READINESS_MASTER_PLAN.md).
+
 - **Date:** 2026-10-25 (evening)
 - **Revision:** branch `ui/redesign-2026-10-25` at `e2900f2`, plus the owner's uncommitted changes (10 files), plus this audit's changes. Nothing is committed.
 - **Companion documents:** `DEFECT_REGISTER.md` (every defect, fixed or open), `TEST_EXECUTION_REPORT.md` (every command and result), `SECURITY_AUDIT.md`, `DEPLOYMENT_CHECKLIST.md`.

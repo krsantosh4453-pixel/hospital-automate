@@ -1,0 +1,2119 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/config/storage/private_media.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 126,
+      "nonEmptyLines": 97,
+      "functions": [
+        {
+          "name": "get_storage_for_model",
+          "startLine": 105,
+          "endLine": 126,
+          "params": [
+            "model_name"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "PrivateMediaStorage",
+          "startLine": 15,
+          "endLine": 34,
+          "methods": [
+            "__init__",
+            "url"
+          ],
+          "properties": []
+        },
+        {
+          "name": "PatientDocumentStorage",
+          "startLine": 38,
+          "endLine": 55,
+          "methods": [
+            "__init__",
+            "get_available_name"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConsultationAudioStorage",
+          "startLine": 59,
+          "endLine": 75,
+          "methods": [
+            "__init__",
+            "get_available_name"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PrivateMediaStorage",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "PatientDocumentStorage",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "ConsultationAudioStorage",
+          "line": 58,
+          "isDefault": false
+        },
+        {
+          "name": "get_storage_for_model",
+          "line": 105,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "kwargs.pop",
+          "lineNumber": 25
+        },
+        {
+          "caller": "__init__",
+          "callee": "os.path.join",
+          "lineNumber": 25
+        },
+        {
+          "caller": "__init__",
+          "callee": "kwargs.pop",
+          "lineNumber": 26
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 27
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 27
+        },
+        {
+          "caller": "__init__",
+          "callee": "kwargs.pop",
+          "lineNumber": 46
+        },
+        {
+          "caller": "__init__",
+          "callee": "os.path.join",
+          "lineNumber": 46
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 47
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 47
+        },
+        {
+          "caller": "get_available_name",
+          "callee": "os.path.split",
+          "lineNumber": 52
+        },
+        {
+          "caller": "get_available_name",
+          "callee": "os.path.splitext",
+          "lineNumber": 53
+        },
+        {
+          "caller": "get_available_name",
+          "callee": "uuid.uuid4",
+          "lineNumber": 54
+        },
+        {
+          "caller": "get_available_name",
+          "callee": "os.path.join",
+          "lineNumber": 55
+        },
+        {
+          "caller": "__init__",
+          "callee": "kwargs.pop",
+          "lineNumber": 67
+        },
+        {
+          "caller": "__init__",
+          "callee": "os.path.join",
+          "lineNumber": 67
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 68
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 68
+        },
+        {
+          "caller": "get_available_name",
+          "callee": "os.path.split",
+          "lineNumber": 72
+        },
+        {
+          "caller": "get_available_name",
+          "callee": "os.path.splitext",
+          "lineNumber": 73
+        },
+        {
+          "caller": "get_available_name",
+          "callee": "uuid.uuid4",
+          "lineNumber": 74
+        },
+        {
+          "caller": "get_available_name",
+          "callee": "os.path.join",
+          "lineNumber": 75
+        },
+        {
+          "caller": "get_storage_for_model",
+          "callee": "storage_map.get",
+          "lineNumber": 120
+        },
+        {
+          "caller": "get_storage_for_model",
+          "callee": "storage_path.rsplit",
+          "lineNumber": 123
+        },
+        {
+          "caller": "get_storage_for_model",
+          "callee": "__import__",
+          "lineNumber": 124
+        },
+        {
+          "caller": "get_storage_for_model",
+          "callee": "getattr",
+          "lineNumber": 125
+        },
+        {
+          "caller": "get_storage_for_model",
+          "callee": "storage_class",
+          "lineNumber": 126
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 1,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/config/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 142,
+      "nonEmptyLines": 108,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "csrf_failure",
+          "startLine": 6,
+          "endLine": 8,
+          "params": [
+            "request",
+            "reason"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "csrf_failure",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "csrf_failure",
+          "callee": "render",
+          "lineNumber": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/views/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 4,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/views/csrf.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "csrf_failure",
+          "startLine": 26,
+          "endLine": 34,
+          "params": [
+            "request",
+            "reason"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CsrfFailureView",
+          "startLine": 12,
+          "endLine": 23,
+          "methods": [
+            "dispatch"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CsrfFailureView",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "csrf_failure",
+          "line": 26,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "dispatch",
+          "callee": "JsonResponse",
+          "lineNumber": 18
+        },
+        {
+          "caller": "csrf_failure",
+          "callee": "JsonResponse",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/config/wsgi.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 10,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/consent/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/consent/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/consent/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 4,
+      "classes": [
+        {
+          "name": "ConsentConfig",
+          "startLine": 4,
+          "endLine": 6,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsentConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/consent/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 199,
+      "nonEmptyLines": 194,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 199,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/consent/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/consent/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 110,
+      "nonEmptyLines": 93,
+      "classes": [
+        {
+          "name": "ConsentRecord",
+          "startLine": 37,
+          "endLine": 62,
+          "methods": [
+            "is_active"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RecordShare",
+          "startLine": 65,
+          "endLine": 97,
+          "methods": [
+            "is_active"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RecordShareAccess",
+          "startLine": 100,
+          "endLine": 110,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsentRecord",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "RecordShare",
+          "line": 65,
+          "isDefault": false
+        },
+        {
+          "name": "RecordShareAccess",
+          "line": 100,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "is_active",
+          "callee": "timezone.now",
+          "lineNumber": 97
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/consent/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 16,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/consent/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 391,
+      "nonEmptyLines": 333,
+      "functions": [
+        {
+          "name": "_registered",
+          "startLine": 40,
+          "endLine": 43,
+          "params": [
+            "patient",
+            "hospital_id"
+          ]
+        },
+        {
+          "name": "_hospital_param",
+          "startLine": 92,
+          "endLine": 96,
+          "params": [
+            "request",
+            "actor"
+          ]
+        },
+        {
+          "name": "_record_payload",
+          "startLine": 99,
+          "endLine": 114,
+          "params": [
+            "record"
+          ]
+        },
+        {
+          "name": "_share_payload",
+          "startLine": 117,
+          "endLine": 133,
+          "params": [
+            "share"
+          ]
+        },
+        {
+          "name": "_consent_record",
+          "startLine": 197,
+          "endLine": 206,
+          "params": [
+            "request",
+            "id"
+          ]
+        },
+        {
+          "name": "_own_share",
+          "startLine": 284,
+          "endLine": 293,
+          "params": [
+            "request",
+            "id"
+          ]
+        },
+        {
+          "name": "shared_records",
+          "startLine": 334,
+          "endLine": 368,
+          "params": [
+            "share"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "_Actor",
+          "startLine": 46,
+          "endLine": 89,
+          "methods": [
+            "__init__",
+            "is_staff",
+            "has_role",
+            "patient_for"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConsentBaseView",
+          "startLine": 136,
+          "endLine": 137,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ConsentFormListView",
+          "startLine": 144,
+          "endLine": 146,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConsentFormDetailView",
+          "startLine": 149,
+          "endLine": 153,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConsentRecordListView",
+          "startLine": 156,
+          "endLine": 194,
+          "methods": [
+            "get",
+            "post"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConsentRecordDetailView",
+          "startLine": 209,
+          "endLine": 211,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConsentRecordRevokeView",
+          "startLine": 214,
+          "endLine": 225,
+          "methods": [
+            "post"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RecordShareListView",
+          "startLine": 232,
+          "endLine": 281,
+          "methods": [
+            "get",
+            "post"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RecordShareRevokeView",
+          "startLine": 296,
+          "endLine": 307,
+          "methods": [
+            "post"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RecordShareAccessLogView",
+          "startLine": 310,
+          "endLine": 318,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ReceivedShareListView",
+          "startLine": 321,
+          "endLine": 331,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        },
+        {
+          "name": "SharedRecordsView",
+          "startLine": 371,
+          "endLine": 391,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "_registered",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "_Actor",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "_hospital_param",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "_record_payload",
+          "line": 99,
+          "isDefault": false
+        },
+        {
+          "name": "_share_payload",
+          "line": 117,
+          "isDefault": false
+        },
+        {
+          "name": "ConsentBaseView",
+          "line": 136,
+          "isDefault": false
+        },
+        {
+          "name": "ConsentFormListView",
+          "line": 144,
+          "isDefault": false
+        },
+        {
+          "name": "ConsentFormDetailView",
+          "line": 149,
+          "isDefault": false
+        },
+        {
+          "name": "ConsentRecordListView",
+          "line": 156,
+          "isDefault": false
+        },
+        {
+          "name": "_consent_record",
+          "line": 197,
+          "isDefault": false
+        },
+        {
+          "name": "ConsentRecordDetailView",
+          "line": 209,
+          "isDefault": false
+        },
+        {
+          "name": "ConsentRecordRevokeView",
+          "line": 214,
+          "isDefault": false
+        },
+        {
+          "name": "RecordShareListView",
+          "line": 232,
+          "isDefault": false
+        },
+        {
+          "name": "_own_share",
+          "line": 284,
+          "isDefault": false
+        },
+        {
+          "name": "RecordShareRevokeView",
+          "line": 296,
+          "isDefault": false
+        },
+        {
+          "name": "RecordShareAccessLogView",
+          "line": 310,
+          "isDefault": false
+        },
+        {
+          "name": "ReceivedShareListView",
+          "line": 321,
+          "isDefault": false
+        },
+        {
+          "name": "shared_records",
+          "line": 334,
+          "isDefault": false
+        },
+        {
+          "name": "SharedRecordsView",
+          "line": 371,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_registered",
+          "callee": "patient.hospital_memberships.filter(\n        hospital_id=hospital_id, is_active=True\n    ).exists",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_registered",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 41
+        },
+        {
+          "caller": "__init__",
+          "callee": "is_active_staff",
+          "lineNumber": 53
+        },
+        {
+          "caller": "__init__",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 54
+        },
+        {
+          "caller": "__init__",
+          "callee": "get_request_hospital_id",
+          "lineNumber": 55
+        },
+        {
+          "caller": "__init__",
+          "callee": "PermissionDenied",
+          "lineNumber": 57
+        },
+        {
+          "caller": "__init__",
+          "callee": "get_linked_patient",
+          "lineNumber": 60
+        },
+        {
+          "caller": "__init__",
+          "callee": "PermissionDenied",
+          "lineNumber": 62
+        },
+        {
+          "caller": "has_role",
+          "callee": "bool",
+          "lineNumber": 69
+        },
+        {
+          "caller": "has_role",
+          "callee": "set",
+          "lineNumber": 69
+        },
+        {
+          "caller": "has_role",
+          "callee": "get_user_roles",
+          "lineNumber": 69
+        },
+        {
+          "caller": "patient_for",
+          "callee": "str",
+          "lineNumber": 74
+        },
+        {
+          "caller": "patient_for",
+          "callee": "NotFound",
+          "lineNumber": 75
+        },
+        {
+          "caller": "patient_for",
+          "callee": "_registered",
+          "lineNumber": 76
+        },
+        {
+          "caller": "patient_for",
+          "callee": "ValidationError",
+          "lineNumber": 77
+        },
+        {
+          "caller": "patient_for",
+          "callee": "PermissionDenied",
+          "lineNumber": 80
+        },
+        {
+          "caller": "patient_for",
+          "callee": "self.has_role",
+          "lineNumber": 81
+        },
+        {
+          "caller": "patient_for",
+          "callee": "PermissionDenied",
+          "lineNumber": 82
+        },
+        {
+          "caller": "patient_for",
+          "callee": "Patient.objects.get",
+          "lineNumber": 84
+        },
+        {
+          "caller": "patient_for",
+          "callee": "int",
+          "lineNumber": 84
+        },
+        {
+          "caller": "patient_for",
+          "callee": "NotFound",
+          "lineNumber": 86
+        },
+        {
+          "caller": "patient_for",
+          "callee": "_registered",
+          "lineNumber": 87
+        },
+        {
+          "caller": "patient_for",
+          "callee": "NotFound",
+          "lineNumber": 88
+        },
+        {
+          "caller": "_hospital_param",
+          "callee": "get_request_hospital_id",
+          "lineNumber": 93
+        },
+        {
+          "caller": "_hospital_param",
+          "callee": "len",
+          "lineNumber": 94
+        },
+        {
+          "caller": "_record_payload",
+          "callee": "CONSENT_FORMS.get",
+          "lineNumber": 100
+        },
+        {
+          "caller": "_record_payload",
+          "callee": "form.get",
+          "lineNumber": 106
+        },
+        {
+          "caller": "_share_payload",
+          "callee": "share.accesses.count",
+          "lineNumber": 132
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 146
+        },
+        {
+          "caller": "get",
+          "callee": "CONSENT_FORMS.items",
+          "lineNumber": 146
+        },
+        {
+          "caller": "get",
+          "callee": "NotFound",
+          "lineNumber": 152
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 153
+        },
+        {
+          "caller": "get",
+          "callee": "_Actor",
+          "lineNumber": 160
+        },
+        {
+          "caller": "get",
+          "callee": "ConsentRecord.objects.filter",
+          "lineNumber": 162
+        },
+        {
+          "caller": "get",
+          "callee": "request.query_params.get",
+          "lineNumber": 163
+        },
+        {
+          "caller": "get",
+          "callee": "rows.filter",
+          "lineNumber": 165
+        },
+        {
+          "caller": "get",
+          "callee": "ConsentRecord.objects.filter",
+          "lineNumber": 167
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 168
+        },
+        {
+          "caller": "get",
+          "callee": "_record_payload",
+          "lineNumber": 168
+        },
+        {
+          "caller": "post",
+          "callee": "_Actor",
+          "lineNumber": 171
+        },
+        {
+          "caller": "post",
+          "callee": "_hospital_param",
+          "lineNumber": 172
+        },
+        {
+          "caller": "post",
+          "callee": "actor.patient_for",
+          "lineNumber": 173
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 173
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 174
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 176
+        },
+        {
+          "caller": "post",
+          "callee": "str(request.data.get(\"signed_name\") or \"\").strip",
+          "lineNumber": 177
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 177
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 177
+        },
+        {
+          "caller": "post",
+          "callee": "len",
+          "lineNumber": 178
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 179
+        },
+        {
+          "caller": "post",
+          "callee": "str(request.data.get(\"confirm\", \"\")).lower",
+          "lineNumber": 180
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 180
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 180
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 181
+        },
+        {
+          "caller": "post",
+          "callee": "str(request.data.get(\"signed_by_proxy\", \"\")).lower",
+          "lineNumber": 182
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 182
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 182
+        },
+        {
+          "caller": "post",
+          "callee": "ConsentRecord.objects.create",
+          "lineNumber": 183
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 190
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 190
+        },
+        {
+          "caller": "post",
+          "callee": "record_audit",
+          "lineNumber": 193
+        },
+        {
+          "caller": "post",
+          "callee": "Response",
+          "lineNumber": 194
+        },
+        {
+          "caller": "post",
+          "callee": "_record_payload",
+          "lineNumber": 194
+        },
+        {
+          "caller": "_consent_record",
+          "callee": "_Actor",
+          "lineNumber": 198
+        },
+        {
+          "caller": "_consent_record",
+          "callee": "ConsentRecord.objects.filter",
+          "lineNumber": 200
+        },
+        {
+          "caller": "_consent_record",
+          "callee": "ConsentRecord.objects.filter",
+          "lineNumber": 201
+        },
+        {
+          "caller": "_consent_record",
+          "callee": "rows.get",
+          "lineNumber": 204
+        },
+        {
+          "caller": "_consent_record",
+          "callee": "int",
+          "lineNumber": 204
+        },
+        {
+          "caller": "_consent_record",
+          "callee": "NotFound",
+          "lineNumber": 206
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 211
+        },
+        {
+          "caller": "get",
+          "callee": "_record_payload",
+          "lineNumber": 211
+        },
+        {
+          "caller": "get",
+          "callee": "_consent_record",
+          "lineNumber": 211
+        },
+        {
+          "caller": "post",
+          "callee": "_consent_record",
+          "lineNumber": 216
+        },
+        {
+          "caller": "post",
+          "callee": "actor.has_role",
+          "lineNumber": 217
+        },
+        {
+          "caller": "post",
+          "callee": "PermissionDenied",
+          "lineNumber": 218
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 220
+        },
+        {
+          "caller": "post",
+          "callee": "timezone.now",
+          "lineNumber": 221
+        },
+        {
+          "caller": "post",
+          "callee": "record.save",
+          "lineNumber": 223
+        },
+        {
+          "caller": "post",
+          "callee": "record_audit",
+          "lineNumber": 224
+        },
+        {
+          "caller": "post",
+          "callee": "Response",
+          "lineNumber": 225
+        },
+        {
+          "caller": "post",
+          "callee": "_record_payload",
+          "lineNumber": 225
+        },
+        {
+          "caller": "get",
+          "callee": "_Actor",
+          "lineNumber": 236
+        },
+        {
+          "caller": "get",
+          "callee": "RecordShare.objects.filter",
+          "lineNumber": 238
+        },
+        {
+          "caller": "get",
+          "callee": "RecordShare.objects.filter",
+          "lineNumber": 240
+        },
+        {
+          "caller": "get",
+          "callee": "rows.select_related",
+          "lineNumber": 241
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 242
+        },
+        {
+          "caller": "get",
+          "callee": "_share_payload",
+          "lineNumber": 242
+        },
+        {
+          "caller": "post",
+          "callee": "_Actor",
+          "lineNumber": 245
+        },
+        {
+          "caller": "post",
+          "callee": "_hospital_param",
+          "lineNumber": 246
+        },
+        {
+          "caller": "post",
+          "callee": "actor.patient_for",
+          "lineNumber": 247
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 247
+        },
+        {
+          "caller": "post",
+          "callee": "Hospital.objects.get",
+          "lineNumber": 249
+        },
+        {
+          "caller": "post",
+          "callee": "int",
+          "lineNumber": 249
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 249
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 251
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 253
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 254
+        },
+        {
+          "caller": "post",
+          "callee": "isinstance",
+          "lineNumber": 255
+        },
+        {
+          "caller": "post",
+          "callee": "any",
+          "lineNumber": 255
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 256
+        },
+        {
+          "caller": "post",
+          "callee": "', '.join",
+          "lineNumber": 256
+        },
+        {
+          "caller": "post",
+          "callee": "str(request.data.get(\"purpose\") or \"\").strip",
+          "lineNumber": 257
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 257
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 257
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 259
+        },
+        {
+          "caller": "post",
+          "callee": "parse_datetime",
+          "lineNumber": 260
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 260
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 260
+        },
+        {
+          "caller": "post",
+          "callee": "timezone.now",
+          "lineNumber": 261
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 263
+        },
+        {
+          "caller": "post",
+          "callee": "timezone.is_naive",
+          "lineNumber": 264
+        },
+        {
+          "caller": "post",
+          "callee": "timezone.make_aware",
+          "lineNumber": 265
+        },
+        {
+          "caller": "post",
+          "callee": "timedelta",
+          "lineNumber": 266
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 267
+        },
+        {
+          "caller": "post",
+          "callee": "str(request.data.get(\"patient_confirmed\", \"\")).lower",
+          "lineNumber": 268
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 268
+        },
+        {
+          "caller": "post",
+          "callee": "request.data.get",
+          "lineNumber": 268
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 269
+        },
+        {
+          "caller": "post",
+          "callee": "RecordShare.objects.create",
+          "lineNumber": 270
+        },
+        {
+          "caller": "post",
+          "callee": "sorted",
+          "lineNumber": 274
+        },
+        {
+          "caller": "post",
+          "callee": "set",
+          "lineNumber": 274
+        },
+        {
+          "caller": "post",
+          "callee": "record_audit",
+          "lineNumber": 279
+        },
+        {
+          "caller": "post",
+          "callee": "Response",
+          "lineNumber": 281
+        },
+        {
+          "caller": "post",
+          "callee": "_share_payload",
+          "lineNumber": 281
+        },
+        {
+          "caller": "_own_share",
+          "callee": "_Actor",
+          "lineNumber": 285
+        },
+        {
+          "caller": "_own_share",
+          "callee": "RecordShare.objects.filter",
+          "lineNumber": 287
+        },
+        {
+          "caller": "_own_share",
+          "callee": "RecordShare.objects.filter",
+          "lineNumber": 288
+        },
+        {
+          "caller": "_own_share",
+          "callee": "rows.select_related(\"patient\", \"source_hospital\", \"recipient_hospital\").get",
+          "lineNumber": 291
+        },
+        {
+          "caller": "_own_share",
+          "callee": "rows.select_related",
+          "lineNumber": 291
+        },
+        {
+          "caller": "_own_share",
+          "callee": "int",
+          "lineNumber": 291
+        },
+        {
+          "caller": "_own_share",
+          "callee": "NotFound",
+          "lineNumber": 293
+        },
+        {
+          "caller": "post",
+          "callee": "_own_share",
+          "lineNumber": 298
+        },
+        {
+          "caller": "post",
+          "callee": "actor.has_role",
+          "lineNumber": 299
+        },
+        {
+          "caller": "post",
+          "callee": "PermissionDenied",
+          "lineNumber": 300
+        },
+        {
+          "caller": "post",
+          "callee": "ValidationError",
+          "lineNumber": 302
+        },
+        {
+          "caller": "post",
+          "callee": "timezone.now",
+          "lineNumber": 303
+        },
+        {
+          "caller": "post",
+          "callee": "share.save",
+          "lineNumber": 305
+        },
+        {
+          "caller": "post",
+          "callee": "record_audit",
+          "lineNumber": 306
+        },
+        {
+          "caller": "post",
+          "callee": "Response",
+          "lineNumber": 307
+        },
+        {
+          "caller": "post",
+          "callee": "_share_payload",
+          "lineNumber": 307
+        },
+        {
+          "caller": "get",
+          "callee": "_own_share",
+          "lineNumber": 314
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 315
+        },
+        {
+          "caller": "get",
+          "callee": "getattr",
+          "lineNumber": 316
+        },
+        {
+          "caller": "get",
+          "callee": "share.accesses.select_related",
+          "lineNumber": 317
+        },
+        {
+          "caller": "get",
+          "callee": "_Actor",
+          "lineNumber": 325
+        },
+        {
+          "caller": "get",
+          "callee": "PermissionDenied",
+          "lineNumber": 327
+        },
+        {
+          "caller": "get",
+          "callee": "RecordShare.objects.filter(\n            recipient_hospital_id__in=actor.hospital_ids, revoked_at__isnull=True, expires_at__gt=timezone.now()\n        ).select_related",
+          "lineNumber": 328
+        },
+        {
+          "caller": "get",
+          "callee": "RecordShare.objects.filter",
+          "lineNumber": 328
+        },
+        {
+          "caller": "get",
+          "callee": "timezone.now",
+          "lineNumber": 329
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 331
+        },
+        {
+          "caller": "get",
+          "callee": "_share_payload",
+          "lineNumber": 331
+        },
+        {
+          "caller": "shared_records",
+          "callee": "list",
+          "lineNumber": 344
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Visit.objects.filter(patient_id=patient_id, hospital_id=hospital_id).values",
+          "lineNumber": 344
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Visit.objects.filter",
+          "lineNumber": 344
+        },
+        {
+          "caller": "shared_records",
+          "callee": "list",
+          "lineNumber": 347
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Diagnosis.objects.filter(\n            visit__patient_id=patient_id, visit__hospital_id=hospital_id\n        ).values",
+          "lineNumber": 347
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Diagnosis.objects.filter",
+          "lineNumber": 347
+        },
+        {
+          "caller": "shared_records",
+          "callee": "list",
+          "lineNumber": 353
+        },
+        {
+          "caller": "shared_records",
+          "callee": "p.items.values",
+          "lineNumber": 353
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Prescription.objects.filter(patient_id=patient_id, hospital_id=hospital_id).prefetch_related",
+          "lineNumber": 354
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Prescription.objects.filter",
+          "lineNumber": 354
+        },
+        {
+          "caller": "shared_records",
+          "callee": "list",
+          "lineNumber": 357
+        },
+        {
+          "caller": "shared_records",
+          "callee": "LabTest.objects.filter(\n            patient_id=patient_id, hospital_id=hospital_id, status=\"Released\"\n        ).values",
+          "lineNumber": 357
+        },
+        {
+          "caller": "shared_records",
+          "callee": "LabTest.objects.filter",
+          "lineNumber": 357
+        },
+        {
+          "caller": "shared_records",
+          "callee": "list",
+          "lineNumber": 361
+        },
+        {
+          "caller": "shared_records",
+          "callee": "DischargeSummary.objects.filter(\n            admission__patient_id=patient_id, admission__hospital_id=hospital_id, finalized=True\n        ).values",
+          "lineNumber": 361
+        },
+        {
+          "caller": "shared_records",
+          "callee": "DischargeSummary.objects.filter",
+          "lineNumber": 361
+        },
+        {
+          "caller": "shared_records",
+          "callee": "list",
+          "lineNumber": 365
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Allergy.objects.filter(\n            patient_id=patient_id\n        ).filter(Q(hospital_id=hospital_id)).values",
+          "lineNumber": 365
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Allergy.objects.filter(\n            patient_id=patient_id\n        ).filter",
+          "lineNumber": 365
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Allergy.objects.filter",
+          "lineNumber": 365
+        },
+        {
+          "caller": "shared_records",
+          "callee": "Q",
+          "lineNumber": 367
+        },
+        {
+          "caller": "get",
+          "callee": "_Actor",
+          "lineNumber": 375
+        },
+        {
+          "caller": "get",
+          "callee": "PermissionDenied",
+          "lineNumber": 377
+        },
+        {
+          "caller": "get",
+          "callee": "RecordShare.objects.select_related(\"patient\", \"source_hospital\", \"recipient_hospital\").get",
+          "lineNumber": 379
+        },
+        {
+          "caller": "get",
+          "callee": "RecordShare.objects.select_related",
+          "lineNumber": 379
+        },
+        {
+          "caller": "get",
+          "callee": "int",
+          "lineNumber": 380
+        },
+        {
+          "caller": "get",
+          "callee": "NotFound",
+          "lineNumber": 383
+        },
+        {
+          "caller": "get",
+          "callee": "actor.has_role",
+          "lineNumber": 384
+        },
+        {
+          "caller": "get",
+          "callee": "PermissionDenied",
+          "lineNumber": 385
+        },
+        {
+          "caller": "get",
+          "callee": "record_audit",
+          "lineNumber": 387
+        },
+        {
+          "caller": "get",
+          "callee": "PermissionDenied",
+          "lineNumber": 388
+        },
+        {
+          "caller": "get",
+          "callee": "RecordShareAccess.objects.create",
+          "lineNumber": 389
+        },
+        {
+          "caller": "get",
+          "callee": "record_audit",
+          "lineNumber": 390
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 391
+        },
+        {
+          "caller": "get",
+          "callee": "_share_payload",
+          "lineNumber": 391
+        },
+        {
+          "caller": "get",
+          "callee": "shared_records",
+          "lineNumber": 391
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 19,
+        "functionCount": 7,
+        "classCount": 12
+      }
+    },
+    {
+      "path": "backend/doctors/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/doctors/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/doctors/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "DoctorsConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DoctorsConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/doctors/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 28,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/doctors/migrations/0002_doctor_hospital.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 20,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/doctors/migrations/0003_doctor_availability_doctor_experience_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 23,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 28,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/doctors/migrations/0004_alter_doctor_created_at_alter_doctor_name_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 46,
+      "nonEmptyLines": 42,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 46,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/doctors/migrations/0005_doctor_department_doctor_email_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 32,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 36,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/doctors/migrations/0006_doctor_user_doctor_doctor_unique_user_per_hospital.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 35,
+      "nonEmptyLines": 31,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 35,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/doctors/migrations/0007_link_doctor_user_by_email.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 37,
+      "nonEmptyLines": 31,
+      "functions": [
+        {
+          "name": "link",
+          "startLine": 12,
+          "endLine": 28,
+          "params": [
+            "apps",
+            "schema_editor"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 31,
+          "endLine": 37,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "link",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "Migration",
+          "line": 31,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "link",
+          "callee": "apps.get_model",
+          "lineNumber": 13
+        },
+        {
+          "caller": "link",
+          "callee": "apps.get_model",
+          "lineNumber": 14
+        },
+        {
+          "caller": "link",
+          "callee": "apps.get_model",
+          "lineNumber": 15
+        },
+        {
+          "caller": "link",
+          "callee": "Doctor.objects.filter(user__isnull=True).exclude(email=\"\").exclude",
+          "lineNumber": 16
+        },
+        {
+          "caller": "link",
+          "callee": "Doctor.objects.filter(user__isnull=True).exclude",
+          "lineNumber": 16
+        },
+        {
+          "caller": "link",
+          "callee": "Doctor.objects.filter",
+          "lineNumber": 16
+        },
+        {
+          "caller": "link",
+          "callee": "list",
+          "lineNumber": 17
+        },
+        {
+          "caller": "link",
+          "callee": "User.objects.filter",
+          "lineNumber": 17
+        },
+        {
+          "caller": "link",
+          "callee": "len",
+          "lineNumber": 18
+        },
+        {
+          "caller": "link",
+          "callee": "Membership.objects.filter(\n            staff__user=user, hospital_id=doctor.hospital_id, role=\"Doctor\", is_active=True\n        ).exists",
+          "lineNumber": 21
+        },
+        {
+          "caller": "link",
+          "callee": "Membership.objects.filter",
+          "lineNumber": 21
+        },
+        {
+          "caller": "link",
+          "callee": "Doctor.objects.filter(user=user, hospital_id=doctor.hospital_id).exists",
+          "lineNumber": 25
+        },
+        {
+          "caller": "link",
+          "callee": "Doctor.objects.filter",
+          "lineNumber": 25
+        },
+        {
+          "caller": "link",
+          "callee": "doctor.save",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/doctors/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

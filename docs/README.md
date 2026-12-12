@@ -1,115 +1,70 @@
-# Hospital Management System — Documentation Index
+# Hospital Automate — Documentation Index
 
-This directory contains the complete documentation for the Hospital Management System (HMS).
+**Last verified:** 2026-12-02 against branch `ui/redesign-2026-10-25` at `0f33039`. Start with the synchronization report: it states what is implemented, tested, partial, mocked and deferred, with evidence.
 
-## Documentation Overview
+**Current status in one line:** web, mobile and backend are functionally broad and their automated suites pass (backend 1,569 tests, web 278 Vitest + 78 Playwright, mobile 783), but the system is **NOT PRODUCTION READY**: no real-host staging, no clinical safety sign-off, no penetration test or DPDP assessment, and Twilio/SMS/WhatsApp/voice, Whisper and LLM integrations are **DEFERRED / ON HOLD**.
 
-| Document | Purpose |
-|----------|---------|
-| [Final production acceptance 2026-11-19](FINAL_PRODUCTION_ACCEPTANCE_REPORT.md) | **Current status:** release decision (staging only), mobile live tests, Android/iOS release status, bundle size, load and concurrency results |
-| [Production readiness audit 2026-11-18](PRODUCTION_READINESS_AUDIT_2026-11-18.md) | Previous status: security fixes, test evidence, open items (supersedes the 2026-11-03 release-candidate audit) |
-| [Environment](ENVIRONMENT.md) | Environment variables, configuration, and secrets management for all deployment environments |
-| [Architecture](ARCHITECTURE.md) | System architecture: frontend, backend, database, authentication, authorization, and deployment |
-| [Database](DATABASE.md) | Database schema: models, relationships, indexes, and constraints |
-| [API](API.md) | Complete API reference: endpoints, authentication, permissions, request/response schemas |
-| [Roles & Permissions](ROLES_AND_PERMISSIONS.md) | Role definitions, permission classes, frontend/backend authorization separation |
-| [User Guide](USER_GUIDE.md) | Role-based user workflows: login, navigation, available modules, limitations |
-| [Module Status](MODULE_STATUS.md) | Module completion matrix: frontend, backend, API, database, integration, testing status |
-| [AI/ML Status](AI_ML_STATUS.md) | AI/ML implementation audit: AI Scribe, STT, LLM, RAG, embeddings, vector DB status |
-| [Testing](TESTING.md) | Testing system: backend, frontend, E2E, build, lint, CI/CD commands and current state |
-| [Security](SECURITY.md) | Security architecture: auth, authorization, data protection, audit logging, known limitations |
-| [Deployment](DEPLOYMENT.md) | Production deployment: Docker, Nginx, PostgreSQL, SSL, environment configuration |
-| [Disaster Recovery](DISASTER_RECOVERY.md) | Backup, restore, and disaster recovery procedures |
-| [Rollback Strategy](ROLLBACK_STRATEGY.md) | Deployment rollback procedures and criteria |
+## Start here
 
-## Quick Start
+| Document | What it is |
+|---|---|
+| [DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md](DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md) | Current status and the audit of every document (dated report) |
+| [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) | Release blockers, deferred integrations, web/mobile differences, measured results |
+| [PRODUCTION_READINESS_MASTER_PLAN.md](PRODUCTION_READINESS_MASTER_PLAN.md) | Task inventory and decision (status update 2026-12-02 on top) |
 
-### For Developers
-1. Read [Architecture](ARCHITECTURE.md) to understand the system structure
-2. Check [Environment](ENVIRONMENT.md) for local development setup
-3. Review [API](API.md) for endpoint specifications
-4. Run tests per [Testing](TESTING.md)
+## Living documents (kept current; each says when it was last verified)
 
-### For Operations
-1. Review [Deployment](DEPLOYMENT.md) for production deployment steps
-2. Check [Environment](ENVIRONMENT.md) for production variables
-3. Read [Security](SECURITY.md) for security posture
-4. Review [Disaster Recovery](DISASTER_RECOVERY.md) and [Rollback Strategy](ROLLBACK_STRATEGY.md)
+| Area | Document |
+|---|---|
+| Architecture | [ARCHITECTURE.md](ARCHITECTURE.md) — web, mobile, backend, tenancy, auth, jobs, integrations |
+| Data model | [DATABASE.md](DATABASE.md) |
+| API | [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — conventions, workflows, generated route table; live schema at `/api/schema/` |
+| Configuration | [ENVIRONMENT.md](ENVIRONMENT.md) — every environment variable, generated from the code |
+| Requirements | [REQUIREMENTS_TRACEABILITY.md](REQUIREMENTS_TRACEABILITY.md) |
+| Defects | [DEFECT_REGISTER.md](DEFECT_REGISTER.md) |
+| Security | [SECURITY_AUDIT.md](SECURITY_AUDIT.md) (status block on top), [SECURITY_AUDIT_CHECKLIST.md](SECURITY_AUDIT_CHECKLIST.md) (sign-off template) |
+| Privacy | [DPDP_COMPLIANCE.md](DPDP_COMPLIANCE.md), [PRIVACY_AND_PENTEST_PACK.md](PRIVACY_AND_PENTEST_PACK.md) |
+| Clinical safety | [CLINICAL_SAFETY_REVIEW_PACK.md](CLINICAL_SAFETY_REVIEW_PACK.md), [CLINICAL_HAZARD_REGISTER.md](CLINICAL_HAZARD_REGISTER.md) — both unsigned drafts |
+| Local development | [DOCKER.md](DOCKER.md) (uncommitted Docker dev stack), [MANUAL_TEST_GUIDE.md](MANUAL_TEST_GUIDE.md) (Hinglish, role-by-role checks), root [README.md](../README.md), mobile [README](../hospital-automate-mobile/README.md) |
+| Deployment and operations | [DEPLOYMENT.md](DEPLOYMENT.md), [STAGING_DEPLOYMENT.md](STAGING_DEPLOYMENT.md), [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md), [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) (pointer), [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md), [ROLLBACK_STRATEGY.md](ROLLBACK_STRATEGY.md), [DISASTER_RECOVERY.md](DISASTER_RECOVERY.md) (RPO/RTO are targets), [LOAD_TEST.md](LOAD_TEST.md) |
 
-### For Product/Clinical Teams
-1. Read [User Guide](USER_GUIDE.md) for role-based workflows
-2. Check [Module Status](MODULE_STATUS.md) for feature availability
-3. Review [AI/ML Status](AI_ML_STATUS.md) for AI capabilities
-4. For clinical safety sign-off: [Clinical Safety Review Pack](CLINICAL_SAFETY_REVIEW_PACK.md), [Clinical Hazard Register](CLINICAL_HAZARD_REGISTER.md) and [Clinical Workflow Validation](CLINICAL_WORKFLOW_VALIDATION_2026-11-19.md)
+## Historical snapshots (kept as written; dated)
 
-## Version Information
+Each has a banner saying when it was assessed and where the current status is.
 
-- **Backend**: Django 5.2 + Django REST Framework 3.15
-- **Frontend**: React 19 + Vite + Tailwind CSS 4
-- **Database**: PostgreSQL (production), SQLite (development)
-- **Authentication**: JWT (djangorestframework-simplejwt)
-- **API Documentation**: drf-spectacular (OpenAPI 3)
+| Date | Document |
+|---|---|
+| 2026-10-05 | [SECURITY_AUDIT_CHECKLIST.md](SECURITY_AUDIT_CHECKLIST.md) (template part) |
+| 2026-10-25 | [PRODUCTION_READINESS_AUDIT.md](PRODUCTION_READINESS_AUDIT.md), [IMPLEMENTATION_CHANGELOG.md](IMPLEMENTATION_CHANGELOG.md) |
+| 2026-11-09 | [architecture/current-system.md](architecture/current-system.md), [architecture/phase-3-plan.md](architecture/phase-3-plan.md), [architecture/phase-3-rbac-decisions-plan.md](architecture/phase-3-rbac-decisions-plan.md); proposals with a 2026-12-02 status note: [architecture/target-system.md](architecture/target-system.md), [architecture/implementation-roadmap.md](architecture/implementation-roadmap.md), [architecture/risks-and-dependencies.md](architecture/risks-and-dependencies.md) |
+| 2026-11-18 | [PRODUCTION_READINESS_AUDIT_2026-11-18.md](PRODUCTION_READINESS_AUDIT_2026-11-18.md) |
+| 2026-11-19 | [SECURITY_HARDENING_2026-11-19.md](SECURITY_HARDENING_2026-11-19.md), [CLINICAL_WORKFLOW_VALIDATION_2026-11-19.md](CLINICAL_WORKFLOW_VALIDATION_2026-11-19.md), [DPDP_ASSESSMENT_PREP_2026-11-19.md](DPDP_ASSESSMENT_PREP_2026-11-19.md) |
 
-## Repository Structure
+### Historical reports deleted in the working tree
 
-```
-hospital-automate/
-├── backend/           # Django application
-│   ├── config/        # Project settings, URLs, health checks
-│   ├── users/         # Authentication, authorization, staff/patient management
-│   ├── patients/      # Patient management
-│   ├── doctors/       # Doctor management
-│   ├── appointments/  # Appointment scheduling
-│   ├── nurses/        # Nursing workflows, vitals, MAR, care tasks
-│   ├── pharmacy/      # Medicine inventory, sales
-│   ├── laboratory/    # Lab tests, samples, results
-│   ├── clinical/      # Clinical notes, prescriptions, diagnoses
-│   ├── encounters/    # Visits, queue tokens, doctor schedules
-│   ├── hospital/      # Hospital, department, ward, bed management
-│   ├── billing/       # Invoices, payments, insurance claims
-│   ├── bloodbank/     # Blood inventory, requests, transactions
-│   ├── ipd/           # Admissions, bed allocations, discharge
-│   ├── emergency/     # Emergency visits, triage, orders
-│   ├── procurement/   # Purchase orders, goods receipts, stock
-│   ├── ai_scribe/     # AI Medical Scribe (STT + LLM)
-│   ├── audit/         # Audit logging
-│   ├── notifications/ # Notification system
-│   ├── reports/       # Reports (stubbed)
-│   └── ...            # Additional apps (fhir, hl7, abdm, consent, documents - unmounted)
-├── src/               # React frontend
-│   ├── pages/         # Page components (role-based)
-│   ├── components/    # Reusable components (Sidebar, Navbar, etc.)
-│   ├── services/      # API service layer
-│   ├── assets/context/# React Context providers (Auth, Role, etc.)
-│   └── layouts/       # Layout components
-└── docs/              # This documentation
-```
+These 12 files are committed at `HEAD` but were deleted in the working tree before 2026-12-02 (an uncommitted change this audit did not make and did not undo). Read them with `git show HEAD:docs/<name>`:
 
-## Status Legend
+`DOCUMENTATION_AUDIT.md` (2026-10-06), `INITIAL_AUDIT_REPORT.md` (2026-10-24), `FINAL_PRODUCTION_READINESS_REPORT.md`, `PROGRESS_LOG.md`, `TEST_REPORT.md`, `TEST_EXECUTION_REPORT.md`, `UI_REDESIGN_REPORT.md` (2026-10-25), `POST_AUDIT_RECONCILIATION_2026-11-03.md`, `RELEASE_CANDIDATE_AUDIT_2026-11-03.md`, `architecture/repository-audit.md` (2026-11-09), `STAGING_DEPLOYMENT_REPORT_2026-11-18.md`, `FINAL_PRODUCTION_ACCEPTANCE_REPORT.md` (2026-11-19).
 
-Throughout documentation, components are labeled with status indicators:
+Further evidence reports live in `../reports/` (for example `REMAINING_WORK_COMPLETION_2026-11-25.md`, `FINAL_END_TO_END_VALIDATION_AND_REMAINING_WORK.md`, `mobile-web-parity-2026-11-25.md`).
+
+## Status vocabulary
 
 | Status | Meaning |
-|--------|---------|
-| **ACTIVE** | Fully implemented and mounted |
-| **PARTIAL** | Partially implemented |
-| **MOCK** | Uses mock/demo data, not production-ready |
-| **UNMOUNTED** | Code exists but not wired in URLs/router |
-| **STUB** | Minimal implementation, placeholder |
-| **PLANNED** | Designed but not implemented |
-| **BROKEN** | Known non-functional |
-| **NOT VERIFIED** | Status unknown, needs investigation |
+|---|---|
+| CURRENT AND VERIFIED | Checked against code and backed by a test or run cited in the document |
+| IMPLEMENTED, NOT FULLY VERIFIED | Code exists and is wired up; not exercised end to end |
+| PARTIAL | Some of it exists |
+| MOCK / PLACEHOLDER | Screen or code exists but shows or stores nothing real |
+| NOT IMPLEMENTED | Missing |
+| DEFERRED / ON HOLD | Waiting for the owner's credentials or decision (Twilio, SMS/WhatsApp/voice, Whisper, LLM) |
+| BLOCKED | Needs an external party (staging host, clinician, assessor, keystore) |
+| NOT VERIFIED | Could not be checked; no claim is made |
+| HISTORICAL | Describes an earlier date; kept for the record |
 
-## Contributing to Documentation
+## Rules for editing these documents
 
-- Documentation must describe the **actual** repository state
-- If something is unknown: write `UNKNOWN / NOT VERIFIED`
-- If something is mock: write `MOCK`
-- If something is unmounted: write `UNMOUNTED`
-- If something is planned: write `PLANNED`
-- If something is broken: write `BROKEN`
-- Accuracy > completeness — never invent information
-
----
-
-*Last updated: Stage 8 Documentation Completion*
+- Describe the code as it is; cite the file, test or run.
+- Write NOT VERIFIED rather than guess. Never invent test results, endpoints, fields or percentages.
+- Do not rewrite a dated report; add a status note or write a new dated report.
+- Regenerate the API route table with `cd backend && python scripts/generate_api_docs.py`.

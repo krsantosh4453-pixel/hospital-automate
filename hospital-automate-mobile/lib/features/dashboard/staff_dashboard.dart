@@ -8,7 +8,6 @@ import '../../core/security/session_controller.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../shared/widgets/hms_button.dart';
 import '../../shared/widgets/hms_card.dart';
-import '../../shared/widgets/page_header.dart';
 import '../../shared/widgets/stat_tile.dart';
 import '../../shared/widgets/states.dart';
 import '../../shared/widgets/tone.dart';
@@ -160,33 +159,45 @@ class _DashboardLayout extends StatelessWidget {
     ];
     final twoColumns = MediaQuery.sizeOf(context).width >= AppBreakpoints.xl;
 
+    final greetingText = _greetingOnly(t, now.hour);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageHeader(
-          title: _title(t, session.user?.firstName),
-          description: [
-            if (roleHome != null) roleHome.title(t),
-            DateFormat('EEEE, d MMMM', t.localeName).format(now),
-            hospitalName,
-            if (role != null) roleLabel(t, role),
-          ].join(' · '),
-          actions: [
-            if (roleHome == null && canView('Appointments'))
-              HmsButton(
-                label: t.actionNewAppointment,
-                icon: LucideIcons.calendarPlus,
-                variant: HmsButtonVariant.secondary,
-                onPressed: () => open('/appointments'),
-              ),
-            if (roleHome == null && canView('Patients'))
-              HmsButton(
-                label: t.actionRegisterPatient,
-                icon: LucideIcons.userPlus,
-                onPressed: () => open('/patients'),
-              ),
-          ],
+        // WelcomeBanner — mirrors home/DashboardWidgets.jsx WelcomeBanner.
+        WelcomeBanner(
+          greeting: greetingText,
+          firstName: session.user?.firstName,
+          today: DateFormat('EEEE, d MMMM', t.localeName).format(now),
+          hospitalName: hospitalName,
+          roleName: role != null ? roleLabel(t, role) : null,
         ),
+        // Quick-action buttons below the banner (kept from the original PageHeader actions).
+        if (roleHome == null &&
+            (canView('Appointments') || canView('Patients'))) ...[
+          const SizedBox(height: AppSpacing.x4),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 0),
+            child: Wrap(
+              spacing: AppSpacing.x3,
+              runSpacing: AppSpacing.x2,
+              children: [
+                if (canView('Appointments'))
+                  HmsButton(
+                    label: t.actionNewAppointment,
+                    icon: LucideIcons.calendarPlus,
+                    variant: HmsButtonVariant.secondary,
+                    onPressed: () => open('/appointments'),
+                  ),
+                if (canView('Patients'))
+                  HmsButton(
+                    label: t.actionRegisterPatient,
+                    icon: LucideIcons.userPlus,
+                    onPressed: () => open('/patients'),
+                  ),
+              ],
+            ),
+          ),
+        ],
         if (error != null) ...[
           const SizedBox(height: AppSpacing.x6),
           HmsAlert(
@@ -232,16 +243,11 @@ class _DashboardLayout extends StatelessWidget {
     );
   }
 
-  String _title(AppLocalizations t, String? firstName) {
-    final hour = now.hour;
-    final greeting = hour < 12
-        ? t.goodMorning
-        : hour < 17
-        ? t.goodAfternoon
-        : t.goodEvening;
-    return firstName == null || firstName.isEmpty
-        ? greeting
-        : t.greetingWithName(greeting, firstName);
+  /// Returns the greeting word only (without the name), for WelcomeBanner.
+  String _greetingOnly(AppLocalizations t, int hour) {
+    if (hour < 12) return t.goodMorning;
+    if (hour < 17) return t.goodAfternoon;
+    return t.goodEvening;
   }
 
   List<AttentionItem> _attention(

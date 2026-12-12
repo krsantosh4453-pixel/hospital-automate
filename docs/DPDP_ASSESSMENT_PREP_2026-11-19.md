@@ -1,5 +1,7 @@
 # DPDP privacy assessment — preparation report (2026-11-19)
 
+> **Historical snapshot — prepared 2026-11-19** (committed in `51572f0`). Kept as written. As of 2026-12-02 no DPDP assessment has been performed (KNOWN_LIMITATIONS L5). Current status: [DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md](DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
 **Purpose.** Brief the privacy assessor and counsel on what the software does today for each obligation in the Digital Personal Data Protection Act, 2023 (DPDP Act) and the DPDP Rules, 2025. Each entry also says what still needs a decision or evidence from the hospital (the Data Fiduciary).
 
 **This is not legal advice and makes no claim of compliance.**

@@ -13,6 +13,8 @@ How to use it:
 
 Test names point to `backend/security_tests/`.
 
+**Status on 2026-12-02:** not signed. No section of this pack has been reviewed by a clinician. Rules added after 2026-11-19 are not described in sections 1–12: PRN minimum interval and 24-hour maximum (2026-11-21), laboratory reference ranges, server flags and critical-value acknowledgement (2026-11-21), rejecting an unreleased lab result (2026-11-23), OPD nurse triage vitals (2026-11-25). Their engineering descriptions are in `PRODUCTION_READINESS_MASTER_PLAN.md` §4 and `reports/REMAINING_WORK_COMPLETION_2026-11-25.md`; the reviewer should read those alongside this pack. The mobile app now carries the same clinical workflows as the web app (MAR, PRN, lab entry, discharge start), so review both clients.
+
 ## 0. What the system does NOT do (must be acknowledged)
 
 - **Only limited medication checking (section 9).** Allergy, duplicate-salt and a starter list of 8 interactions are checked; there is no full drug database and no dose-range checking.

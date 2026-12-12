@@ -122,6 +122,11 @@ class HandwrittenViewsIsolationTests(HospitalBRecords, TestCase):
             self.assertIn(client.patch(f"{prefix}users/{self.user_b.id}/membership/", {"is_active": False},
                                        format="json").status_code, (403, 404), prefix)
             self.assertIn(client.post(f"{prefix}users/{self.user_b.id}/invite/").status_code, (403, 404), prefix)
+            # Sign-in lock status and unlock (2026-12-02).
+            self.assertIn(client.get(f"{prefix}users/{self.user_b.id}/sign-in-lock/").status_code, (403, 404), prefix)
+            self.assertIn(client.delete(f"{prefix}users/{self.user_b.id}/sign-in-lock/").status_code, (403, 404),
+                          prefix)
+            self.assertEqual(forged.delete(f"{prefix}users/{self.user_b.id}/sign-in-lock/").status_code, 403, prefix)
         self.assertTrue(self.user_b.staff_profile.hospital_memberships.get(hospital=self.hospital_b).is_active)
 
     def test_staff_list_shows_only_the_acting_hospital(self):

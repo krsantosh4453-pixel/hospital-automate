@@ -1,0 +1,5479 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/interoperability/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 8,
+      "classes": [
+        {
+          "name": "InteroperabilityConfig",
+          "startLine": 4,
+          "endLine": 11,
+          "methods": [
+            "ready"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "InteroperabilityConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 4,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/allergy.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 147,
+      "nonEmptyLines": 116,
+      "functions": [
+        {
+          "name": "map_allergy_to_fhir",
+          "startLine": 144,
+          "endLine": 147,
+          "params": [
+            "allergy",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AllergyIntoleranceResourceBuilder",
+          "startLine": 13,
+          "endLine": 15,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AllergyIntoleranceMapper",
+          "startLine": 29,
+          "endLine": 141,
+          "methods": [
+            "__init__",
+            "map",
+            "_infer_category"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AllergyIntoleranceResourceBuilder",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "AllergyIntoleranceMapper",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "map_allergy_to_fhir",
+          "line": 144,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 37
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 37
+        },
+        {
+          "caller": "__init__",
+          "callee": "AllergyIntoleranceResourceBuilder",
+          "lineNumber": 38
+        },
+        {
+          "caller": "map",
+          "callee": "hasattr",
+          "lineNumber": 44
+        },
+        {
+          "caller": "map",
+          "callee": "patient.hospital_memberships.filter(is_active=True).first",
+          "lineNumber": 45
+        },
+        {
+          "caller": "map",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 45
+        },
+        {
+          "caller": "map",
+          "callee": "ValueError",
+          "lineNumber": 50
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 52
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 54
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 64
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 65
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 73
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 74
+        },
+        {
+          "caller": "map",
+          "callee": "self._infer_category",
+          "lineNumber": 86
+        },
+        {
+          "caller": "map",
+          "callee": "SEVERITY_MAP.get",
+          "lineNumber": 91
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 94
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 95
+        },
+        {
+          "caller": "map",
+          "callee": "allergy.name.lower().replace",
+          "lineNumber": 97
+        },
+        {
+          "caller": "map",
+          "callee": "allergy.name.lower",
+          "lineNumber": 97
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 104
+        },
+        {
+          "caller": "map",
+          "callee": "allergy.created_at.isoformat",
+          "lineNumber": 109
+        },
+        {
+          "caller": "map",
+          "callee": "allergy.created_at.isoformat",
+          "lineNumber": 112
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 120
+        },
+        {
+          "caller": "map",
+          "callee": "SEVERITY_MAP.get",
+          "lineNumber": 121
+        },
+        {
+          "caller": "_infer_category",
+          "callee": "name.lower",
+          "lineNumber": 132
+        },
+        {
+          "caller": "_infer_category",
+          "callee": "any",
+          "lineNumber": 133
+        },
+        {
+          "caller": "_infer_category",
+          "callee": "any",
+          "lineNumber": 135
+        },
+        {
+          "caller": "_infer_category",
+          "callee": "any",
+          "lineNumber": 137
+        },
+        {
+          "caller": "_infer_category",
+          "callee": "any",
+          "lineNumber": 139
+        },
+        {
+          "caller": "map_allergy_to_fhir",
+          "callee": "AllergyIntoleranceMapper",
+          "lineNumber": 146
+        },
+        {
+          "caller": "map_allergy_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 147
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/base.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 225,
+      "nonEmptyLines": 181,
+      "functions": [
+        {
+          "name": "register_fhir_mapper",
+          "startLine": 220,
+          "endLine": 225,
+          "params": [
+            "resource_type"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MappingContext",
+          "startLine": 17,
+          "endLine": 31,
+          "methods": [
+            "get_resource_url"
+          ],
+          "properties": [
+            "hospital_id",
+            "base_url",
+            "include_narrative",
+            "user_id"
+          ]
+        },
+        {
+          "name": "FHIRMapper",
+          "startLine": 34,
+          "endLine": 184,
+          "methods": [
+            "__init__",
+            "map",
+            "map_multiple",
+            "build_bundle",
+            "validate_source",
+            "_get_stable_id",
+            "_get_hospital_identifier",
+            "_get_patient_identifier",
+            "_get_practitioner_identifier"
+          ],
+          "properties": [
+            "source_model",
+            "target_resource_type",
+            "required_source_fields"
+          ]
+        },
+        {
+          "name": "FHIRMappingRegistry",
+          "startLine": 187,
+          "endLine": 217,
+          "methods": [
+            "register",
+            "get_mapper",
+            "get_all_mappers",
+            "create_mapper"
+          ],
+          "properties": [
+            "_mappers"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "MappingContext",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRMapper",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRMappingRegistry",
+          "line": 187,
+          "isDefault": false
+        },
+        {
+          "name": "register_fhir_mapper",
+          "line": 220,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "map_multiple",
+          "callee": "self.map",
+          "lineNumber": 70
+        },
+        {
+          "caller": "build_bundle",
+          "callee": "FHIRBundleBuilder",
+          "lineNumber": 76
+        },
+        {
+          "caller": "build_bundle",
+          "callee": "self.map",
+          "lineNumber": 79
+        },
+        {
+          "caller": "build_bundle",
+          "callee": "resource.get",
+          "lineNumber": 80
+        },
+        {
+          "caller": "build_bundle",
+          "callee": "self.context.get_resource_url",
+          "lineNumber": 81
+        },
+        {
+          "caller": "build_bundle",
+          "callee": "bundle_builder.add_entry",
+          "lineNumber": 82
+        },
+        {
+          "caller": "build_bundle",
+          "callee": "bundle_builder.build",
+          "lineNumber": 84
+        },
+        {
+          "caller": "validate_source",
+          "callee": "hasattr",
+          "lineNumber": 93
+        },
+        {
+          "caller": "validate_source",
+          "callee": "getattr",
+          "lineNumber": 93
+        },
+        {
+          "caller": "validate_source",
+          "callee": "missing.append",
+          "lineNumber": 94
+        },
+        {
+          "caller": "_get_stable_id",
+          "callee": "getattr",
+          "lineNumber": 104
+        },
+        {
+          "caller": "_get_stable_id",
+          "callee": "getattr",
+          "lineNumber": 104
+        },
+        {
+          "caller": "_get_stable_id",
+          "callee": "ValueError",
+          "lineNumber": 106
+        },
+        {
+          "caller": "_get_stable_id",
+          "callee": "self.target_resource_type.lower",
+          "lineNumber": 109
+        },
+        {
+          "caller": "_get_patient_identifier",
+          "callee": "identifiers.append",
+          "lineNumber": 131
+        },
+        {
+          "caller": "_get_patient_identifier",
+          "callee": "patient.hospital_memberships.filter(\n                hospital=hospital, is_active=True\n            ).first",
+          "lineNumber": 139
+        },
+        {
+          "caller": "_get_patient_identifier",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 139
+        },
+        {
+          "caller": "_get_patient_identifier",
+          "callee": "identifiers.append",
+          "lineNumber": 143
+        },
+        {
+          "caller": "_get_patient_identifier",
+          "callee": "hasattr",
+          "lineNumber": 159
+        },
+        {
+          "caller": "_get_patient_identifier",
+          "callee": "any",
+          "lineNumber": 160
+        },
+        {
+          "caller": "_get_patient_identifier",
+          "callee": "i[\"system\"].endswith",
+          "lineNumber": 160
+        },
+        {
+          "caller": "_get_patient_identifier",
+          "callee": "identifiers.append",
+          "lineNumber": 161
+        },
+        {
+          "caller": "_get_practitioner_identifier",
+          "callee": "identifiers.append",
+          "lineNumber": 178
+        },
+        {
+          "caller": "get_mapper",
+          "callee": "cls._mappers.get",
+          "lineNumber": 204
+        },
+        {
+          "caller": "get_all_mappers",
+          "callee": "cls._mappers.copy",
+          "lineNumber": 209
+        },
+        {
+          "caller": "create_mapper",
+          "callee": "cls.get_mapper",
+          "lineNumber": 214
+        },
+        {
+          "caller": "create_mapper",
+          "callee": "mapper_class",
+          "lineNumber": 216
+        },
+        {
+          "caller": "decorator",
+          "callee": "FHIRMappingRegistry.register",
+          "lineNumber": 223
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 4,
+        "functionCount": 1,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/condition.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 247,
+      "nonEmptyLines": 192,
+      "functions": [
+        {
+          "name": "map_diagnosis_to_fhir",
+          "startLine": 238,
+          "endLine": 241,
+          "params": [
+            "diagnosis",
+            "context"
+          ]
+        },
+        {
+          "name": "map_er_discharge_to_fhir",
+          "startLine": 244,
+          "endLine": 247,
+          "params": [
+            "visit",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConditionResourceBuilder",
+          "startLine": 13,
+          "endLine": 15,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "DiagnosisConditionMapper",
+          "startLine": 40,
+          "endLine": 148,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        },
+        {
+          "name": "EmergencyDischargeConditionMapper",
+          "startLine": 152,
+          "endLine": 235,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConditionResourceBuilder",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "DiagnosisConditionMapper",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "EmergencyDischargeConditionMapper",
+          "line": 151,
+          "isDefault": false
+        },
+        {
+          "name": "map_diagnosis_to_fhir",
+          "line": 238,
+          "isDefault": false
+        },
+        {
+          "name": "map_er_discharge_to_fhir",
+          "line": 244,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 48
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 48
+        },
+        {
+          "caller": "__init__",
+          "callee": "ConditionResourceBuilder",
+          "lineNumber": 49
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 57
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 59
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 69
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 70
+        },
+        {
+          "caller": "map",
+          "callee": "CLINICAL_STATUS_MAP.get",
+          "lineNumber": 72
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 78
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 79
+        },
+        {
+          "caller": "map",
+          "callee": "VERIFICATION_STATUS_MAP.get",
+          "lineNumber": 81
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 87
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 88
+        },
+        {
+          "caller": "map",
+          "callee": "coding.append",
+          "lineNumber": 103
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 103
+        },
+        {
+          "caller": "map",
+          "callee": "coding.append",
+          "lineNumber": 108
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 108
+        },
+        {
+          "caller": "map",
+          "callee": "diagnosis.name.lower().replace",
+          "lineNumber": 110
+        },
+        {
+          "caller": "map",
+          "callee": "diagnosis.name.lower",
+          "lineNumber": 110
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 113
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 116
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 121
+        },
+        {
+          "caller": "map",
+          "callee": "diagnosis.created_at.isoformat",
+          "lineNumber": 126
+        },
+        {
+          "caller": "map",
+          "callee": "diagnosis.created_at.isoformat",
+          "lineNumber": 129
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 133
+        },
+        {
+          "caller": "map",
+          "callee": "resource.get",
+          "lineNumber": 139
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 160
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 160
+        },
+        {
+          "caller": "__init__",
+          "callee": "ConditionResourceBuilder",
+          "lineNumber": 161
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 177
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 179
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 187
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 188
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 195
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 196
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 203
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 204
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 211
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 213
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 217
+        },
+        {
+          "caller": "map",
+          "callee": "visit.arrival_time.isoformat",
+          "lineNumber": 222
+        },
+        {
+          "caller": "map",
+          "callee": "visit.discharge_time.isoformat",
+          "lineNumber": 223
+        },
+        {
+          "caller": "map",
+          "callee": "visit.discharge_time.isoformat",
+          "lineNumber": 225
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 228
+        },
+        {
+          "caller": "map",
+          "callee": "conditions.append",
+          "lineNumber": 233
+        },
+        {
+          "caller": "map_diagnosis_to_fhir",
+          "callee": "DiagnosisConditionMapper",
+          "lineNumber": 240
+        },
+        {
+          "caller": "map_diagnosis_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 241
+        },
+        {
+          "caller": "map_er_discharge_to_fhir",
+          "callee": "EmergencyDischargeConditionMapper",
+          "lineNumber": 246
+        },
+        {
+          "caller": "map_er_discharge_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 247
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 5,
+        "functionCount": 2,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/consent.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 158,
+      "nonEmptyLines": 123,
+      "functions": [
+        {
+          "name": "map_consent_to_fhir",
+          "startLine": 155,
+          "endLine": 158,
+          "params": [
+            "consent",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConsentResourceBuilder",
+          "startLine": 13,
+          "endLine": 15,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ConsentMapper",
+          "startLine": 19,
+          "endLine": 132,
+          "methods": [
+            "__init__",
+            "map",
+            "_build_provision"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConsentRecordMapper",
+          "startLine": 136,
+          "endLine": 152,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsentResourceBuilder",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "ConsentMapper",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "ConsentRecordMapper",
+          "line": 135,
+          "isDefault": false
+        },
+        {
+          "name": "map_consent_to_fhir",
+          "line": 155,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 27
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 27
+        },
+        {
+          "caller": "__init__",
+          "callee": "ConsentResourceBuilder",
+          "lineNumber": 28
+        },
+        {
+          "caller": "map",
+          "callee": "hasattr",
+          "lineNumber": 34
+        },
+        {
+          "caller": "map",
+          "callee": "patient.hospital_memberships.filter(is_active=True).first",
+          "lineNumber": 35
+        },
+        {
+          "caller": "map",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 35
+        },
+        {
+          "caller": "map",
+          "callee": "ValueError",
+          "lineNumber": 40
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 42
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 44
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 57
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 58
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 66
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 67
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 75
+        },
+        {
+          "caller": "map",
+          "callee": "consent.created_at.isoformat",
+          "lineNumber": 80
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 84
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 90
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 95
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 96
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 108
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 109
+        },
+        {
+          "caller": "map",
+          "callee": "self._build_provision",
+          "lineNumber": 117
+        },
+        {
+          "caller": "_build_provision",
+          "callee": "self.builder._period",
+          "lineNumber": 125
+        },
+        {
+          "caller": "_build_provision",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 126
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 144
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 144
+        },
+        {
+          "caller": "__init__",
+          "callee": "ConsentResourceBuilder",
+          "lineNumber": 145
+        },
+        {
+          "caller": "map_consent_to_fhir",
+          "callee": "ConsentMapper",
+          "lineNumber": 157
+        },
+        {
+          "caller": "map_consent_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 158
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 4,
+        "functionCount": 1,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/diagnosticreport.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 178,
+      "nonEmptyLines": 145,
+      "functions": [
+        {
+          "name": "map_lab_test_to_fhir",
+          "startLine": 175,
+          "endLine": 178,
+          "params": [
+            "lab_test",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DiagnosticReportResourceBuilder",
+          "startLine": 13,
+          "endLine": 15,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "LabTestDiagnosticReportMapper",
+          "startLine": 41,
+          "endLine": 172,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DiagnosticReportResourceBuilder",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "LabTestDiagnosticReportMapper",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "map_lab_test_to_fhir",
+          "line": 175,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 49
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 49
+        },
+        {
+          "caller": "__init__",
+          "callee": "DiagnosticReportResourceBuilder",
+          "lineNumber": 50
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 59
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 61
+        },
+        {
+          "caller": "map",
+          "callee": "DIAGNOSTIC_REPORT_STATUS_MAP.get",
+          "lineNumber": 71
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 74
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 75
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 83
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 84
+        },
+        {
+          "caller": "map",
+          "callee": "lab_test.name.lower().replace",
+          "lineNumber": 86
+        },
+        {
+          "caller": "map",
+          "callee": "lab_test.name.lower",
+          "lineNumber": 86
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 93
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 99
+        },
+        {
+          "caller": "map",
+          "callee": "lab_test.test_date.isoformat",
+          "lineNumber": 104
+        },
+        {
+          "caller": "map",
+          "callee": "datetime.utcnow",
+          "lineNumber": 107
+        },
+        {
+          "caller": "map",
+          "callee": "issued_time.isoformat",
+          "lineNumber": 108
+        },
+        {
+          "caller": "map",
+          "callee": "getattr",
+          "lineNumber": 112
+        },
+        {
+          "caller": "map",
+          "callee": "performers.append",
+          "lineNumber": 115
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 116
+        },
+        {
+          "caller": "map",
+          "callee": "lab_result.entered_by.get_full_name",
+          "lineNumber": 118
+        },
+        {
+          "caller": "map",
+          "callee": "performers.append",
+          "lineNumber": 122
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 123
+        },
+        {
+          "caller": "map",
+          "callee": "lab_result.verified_by.get_full_name",
+          "lineNumber": 125
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 132
+        },
+        {
+          "caller": "map",
+          "callee": "getattr",
+          "lineNumber": 137
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 139
+        },
+        {
+          "caller": "map",
+          "callee": "lab_result.result_data.keys",
+          "lineNumber": 146
+        },
+        {
+          "caller": "map",
+          "callee": "test_name.replace",
+          "lineNumber": 147
+        },
+        {
+          "caller": "map",
+          "callee": "observations.append",
+          "lineNumber": 148
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 148
+        },
+        {
+          "caller": "map",
+          "callee": "codes.append",
+          "lineNumber": 161
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 161
+        },
+        {
+          "caller": "map",
+          "callee": "{\"H\": \"High\", \"L\": \"Low\", \"A\": \"Abnormal\", \"N\": \"Normal\"}.get",
+          "lineNumber": 164
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 167
+        },
+        {
+          "caller": "map_lab_test_to_fhir",
+          "callee": "LabTestDiagnosticReportMapper",
+          "lineNumber": 177
+        },
+        {
+          "caller": "map_lab_test_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 178
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/documentreference.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 555,
+      "nonEmptyLines": 460,
+      "functions": [
+        {
+          "name": "map_clinical_note_to_fhir",
+          "startLine": 534,
+          "endLine": 537,
+          "params": [
+            "clinical_note",
+            "context"
+          ]
+        },
+        {
+          "name": "map_discharge_summary_to_fhir",
+          "startLine": 540,
+          "endLine": 543,
+          "params": [
+            "discharge_summary",
+            "context"
+          ]
+        },
+        {
+          "name": "map_patient_document_to_fhir",
+          "startLine": 546,
+          "endLine": 549,
+          "params": [
+            "doc",
+            "context"
+          ]
+        },
+        {
+          "name": "map_ai_draft_to_fhir",
+          "startLine": 552,
+          "endLine": 555,
+          "params": [
+            "ai_draft",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DocumentReferenceResourceBuilder",
+          "startLine": 14,
+          "endLine": 16,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ClinicalNoteDocumentReferenceMapper",
+          "startLine": 50,
+          "endLine": 173,
+          "methods": [
+            "__init__",
+            "map",
+            "_build_context"
+          ],
+          "properties": []
+        },
+        {
+          "name": "DischargeSummaryDocumentReferenceMapper",
+          "startLine": 177,
+          "endLine": 299,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        },
+        {
+          "name": "PatientDocumentDocumentReferenceMapper",
+          "startLine": 303,
+          "endLine": 393,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AIConsultationDraftDocumentReferenceMapper",
+          "startLine": 397,
+          "endLine": 531,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DocumentReferenceResourceBuilder",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "ClinicalNoteDocumentReferenceMapper",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "DischargeSummaryDocumentReferenceMapper",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "PatientDocumentDocumentReferenceMapper",
+          "line": 302,
+          "isDefault": false
+        },
+        {
+          "name": "AIConsultationDraftDocumentReferenceMapper",
+          "line": 396,
+          "isDefault": false
+        },
+        {
+          "name": "map_clinical_note_to_fhir",
+          "line": 534,
+          "isDefault": false
+        },
+        {
+          "name": "map_discharge_summary_to_fhir",
+          "line": 540,
+          "isDefault": false
+        },
+        {
+          "name": "map_patient_document_to_fhir",
+          "line": 546,
+          "isDefault": false
+        },
+        {
+          "name": "map_ai_draft_to_fhir",
+          "line": 552,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 58
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 58
+        },
+        {
+          "caller": "__init__",
+          "callee": "DocumentReferenceResourceBuilder",
+          "lineNumber": 59
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 68
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 70
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 91
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 92
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 101
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 102
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 110
+        },
+        {
+          "caller": "map",
+          "callee": "clinical_note.created_at.isoformat",
+          "lineNumber": 115
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 119
+        },
+        {
+          "caller": "map",
+          "callee": "resource.get",
+          "lineNumber": 124
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 127
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._attachment",
+          "lineNumber": 133
+        },
+        {
+          "caller": "map",
+          "callee": "self._build_context",
+          "lineNumber": 147
+        },
+        {
+          "caller": "_build_context",
+          "callee": "self.builder._reference",
+          "lineNumber": 154
+        },
+        {
+          "caller": "_build_context",
+          "callee": "self.builder._period",
+          "lineNumber": 157
+        },
+        {
+          "caller": "_build_context",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 158
+        },
+        {
+          "caller": "_build_context",
+          "callee": "self.builder._coding",
+          "lineNumber": 159
+        },
+        {
+          "caller": "_build_context",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 165
+        },
+        {
+          "caller": "_build_context",
+          "callee": "self.builder._coding",
+          "lineNumber": 166
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 185
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 185
+        },
+        {
+          "caller": "__init__",
+          "callee": "DocumentReferenceResourceBuilder",
+          "lineNumber": 186
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 195
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 197
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 218
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 219
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 228
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 229
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 237
+        },
+        {
+          "caller": "map",
+          "callee": "date_field.isoformat",
+          "lineNumber": 243
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 247
+        },
+        {
+          "caller": "map",
+          "callee": "resource.get",
+          "lineNumber": 252
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 255
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._attachment",
+          "lineNumber": 261
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 276
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._period",
+          "lineNumber": 279
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 283
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 284
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 290
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 291
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 311
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 311
+        },
+        {
+          "caller": "__init__",
+          "callee": "DocumentReferenceResourceBuilder",
+          "lineNumber": 312
+        },
+        {
+          "caller": "map",
+          "callee": "hasattr",
+          "lineNumber": 318
+        },
+        {
+          "caller": "map",
+          "callee": "patient.hospital_memberships.filter(is_active=True).first",
+          "lineNumber": 319
+        },
+        {
+          "caller": "map",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 319
+        },
+        {
+          "caller": "map",
+          "callee": "ValueError",
+          "lineNumber": 324
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 326
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 328
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 341
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 342
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 352
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 355
+        },
+        {
+          "caller": "map",
+          "callee": "doc.uploaded_at.isoformat",
+          "lineNumber": 360
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 363
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._attachment",
+          "lineNumber": 369
+        },
+        {
+          "caller": "map",
+          "callee": "self.context.get_resource_url",
+          "lineNumber": 371
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 384
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 385
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 405
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 405
+        },
+        {
+          "caller": "__init__",
+          "callee": "DocumentReferenceResourceBuilder",
+          "lineNumber": 406
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 422
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 424
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 437
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 438
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 447
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 448
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 456
+        },
+        {
+          "caller": "map",
+          "callee": "ai_draft.approved_at.isoformat",
+          "lineNumber": 461
+        },
+        {
+          "caller": "map",
+          "callee": "ai_draft.updated_at.isoformat",
+          "lineNumber": 461
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 470
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 475
+        },
+        {
+          "caller": "map",
+          "callee": "json.dumps",
+          "lineNumber": 481
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._attachment",
+          "lineNumber": 486
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 501
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._period",
+          "lineNumber": 504
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 505
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 506
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 512
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 513
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 524
+        },
+        {
+          "caller": "map_clinical_note_to_fhir",
+          "callee": "ClinicalNoteDocumentReferenceMapper",
+          "lineNumber": 536
+        },
+        {
+          "caller": "map_clinical_note_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 537
+        },
+        {
+          "caller": "map_discharge_summary_to_fhir",
+          "callee": "DischargeSummaryDocumentReferenceMapper",
+          "lineNumber": 542
+        },
+        {
+          "caller": "map_discharge_summary_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 543
+        },
+        {
+          "caller": "map_patient_document_to_fhir",
+          "callee": "PatientDocumentDocumentReferenceMapper",
+          "lineNumber": 548
+        },
+        {
+          "caller": "map_patient_document_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 549
+        },
+        {
+          "caller": "map_ai_draft_to_fhir",
+          "callee": "AIConsultationDraftDocumentReferenceMapper",
+          "lineNumber": 554
+        },
+        {
+          "caller": "map_ai_draft_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 555
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 9,
+        "functionCount": 4,
+        "classCount": 5
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/encounter.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 484,
+      "nonEmptyLines": 406,
+      "functions": [
+        {
+          "name": "_map_encounter_class",
+          "startLine": 18,
+          "endLine": 28,
+          "params": [
+            "visit_type"
+          ]
+        },
+        {
+          "name": "_map_encounter_status",
+          "startLine": 31,
+          "endLine": 59,
+          "params": [
+            "status",
+            "visit_type"
+          ]
+        },
+        {
+          "name": "map_visit_to_fhir",
+          "startLine": 469,
+          "endLine": 472,
+          "params": [
+            "visit",
+            "context"
+          ]
+        },
+        {
+          "name": "map_admission_to_fhir",
+          "startLine": 475,
+          "endLine": 478,
+          "params": [
+            "admission",
+            "context"
+          ]
+        },
+        {
+          "name": "map_emergency_to_fhir",
+          "startLine": 481,
+          "endLine": 484,
+          "params": [
+            "emergency_visit",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "EncounterResourceBuilder",
+          "startLine": 13,
+          "endLine": 15,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "VisitEncounterMapper",
+          "startLine": 63,
+          "endLine": 196,
+          "methods": [
+            "__init__",
+            "map",
+            "_build_hospitalization",
+            "_get_patient_mapper"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AdmissionEncounterMapper",
+          "startLine": 200,
+          "endLine": 332,
+          "methods": [
+            "__init__",
+            "map",
+            "_build_hospitalization"
+          ],
+          "properties": []
+        },
+        {
+          "name": "EmergencyEncounterMapper",
+          "startLine": 336,
+          "endLine": 466,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "EncounterResourceBuilder",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "_map_encounter_class",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "_map_encounter_status",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "VisitEncounterMapper",
+          "line": 62,
+          "isDefault": false
+        },
+        {
+          "name": "AdmissionEncounterMapper",
+          "line": 199,
+          "isDefault": false
+        },
+        {
+          "name": "EmergencyEncounterMapper",
+          "line": 335,
+          "isDefault": false
+        },
+        {
+          "name": "map_visit_to_fhir",
+          "line": 469,
+          "isDefault": false
+        },
+        {
+          "name": "map_admission_to_fhir",
+          "line": 475,
+          "isDefault": false
+        },
+        {
+          "name": "map_emergency_to_fhir",
+          "line": 481,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_map_encounter_class",
+          "callee": "class_map.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "_map_encounter_status",
+          "callee": "status_map.get",
+          "lineNumber": 59
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 71
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 71
+        },
+        {
+          "caller": "__init__",
+          "callee": "EncounterResourceBuilder",
+          "lineNumber": 72
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 80
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 82
+        },
+        {
+          "caller": "map",
+          "callee": "_map_encounter_status",
+          "lineNumber": 92
+        },
+        {
+          "caller": "map",
+          "callee": "_map_encounter_class",
+          "lineNumber": 95
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 98
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 99
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_patient_mapper",
+          "lineNumber": 108
+        },
+        {
+          "caller": "map",
+          "callee": "patient_mapper.map",
+          "lineNumber": 109
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 110
+        },
+        {
+          "caller": "map",
+          "callee": "participants.append",
+          "lineNumber": 118
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 119
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 120
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._period",
+          "lineNumber": 126
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 127
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._period",
+          "lineNumber": 139
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 142
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 148
+        },
+        {
+          "caller": "map",
+          "callee": "getattr",
+          "lineNumber": 153
+        },
+        {
+          "caller": "map",
+          "callee": "diagnoses.all",
+          "lineNumber": 156
+        },
+        {
+          "caller": "map",
+          "callee": "diag_list.append",
+          "lineNumber": 157
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 158
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 161
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 162
+        },
+        {
+          "caller": "map",
+          "callee": "self._build_hospitalization",
+          "lineNumber": 174
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 183
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "self.builder._coding",
+          "lineNumber": 184
+        },
+        {
+          "caller": "_get_patient_mapper",
+          "callee": "PatientMapper",
+          "lineNumber": 196
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 208
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 208
+        },
+        {
+          "caller": "__init__",
+          "callee": "EncounterResourceBuilder",
+          "lineNumber": 209
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 217
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 219
+        },
+        {
+          "caller": "map",
+          "callee": "status_map.get",
+          "lineNumber": 236
+        },
+        {
+          "caller": "map",
+          "callee": "_map_encounter_class",
+          "lineNumber": 239
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 242
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 243
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 252
+        },
+        {
+          "caller": "map",
+          "callee": "participants.append",
+          "lineNumber": 259
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 260
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 261
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._period",
+          "lineNumber": 267
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 268
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._period",
+          "lineNumber": 275
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 281
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 287
+        },
+        {
+          "caller": "map",
+          "callee": "self._build_hospitalization",
+          "lineNumber": 290
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 297
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "self.builder._coding",
+          "lineNumber": 298
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "getattr",
+          "lineNumber": 307
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "bed_allocation.filter(is_active=True).first",
+          "lineNumber": 309
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "bed_allocation.filter",
+          "lineNumber": 309
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "self.builder._reference",
+          "lineNumber": 312
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "self.builder._period",
+          "lineNumber": 316
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "getattr",
+          "lineNumber": 321
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 323
+        },
+        {
+          "caller": "_build_hospitalization",
+          "callee": "self.builder._coding",
+          "lineNumber": 324
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 344
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 344
+        },
+        {
+          "caller": "__init__",
+          "callee": "EncounterResourceBuilder",
+          "lineNumber": 345
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 353
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 355
+        },
+        {
+          "caller": "map",
+          "callee": "status_map.get",
+          "lineNumber": 379
+        },
+        {
+          "caller": "map",
+          "callee": "_map_encounter_class",
+          "lineNumber": 382
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 385
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 386
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 403
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 404
+        },
+        {
+          "caller": "map",
+          "callee": "priority_map.get",
+          "lineNumber": 406
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 412
+        },
+        {
+          "caller": "map",
+          "callee": "participants.append",
+          "lineNumber": 419
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 420
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 421
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._period",
+          "lineNumber": 427
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 428
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._period",
+          "lineNumber": 435
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 441
+        },
+        {
+          "caller": "map",
+          "callee": "getattr",
+          "lineNumber": 446
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 448
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 453
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 456
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 457
+        },
+        {
+          "caller": "map_visit_to_fhir",
+          "callee": "VisitEncounterMapper",
+          "lineNumber": 471
+        },
+        {
+          "caller": "map_visit_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 472
+        },
+        {
+          "caller": "map_admission_to_fhir",
+          "callee": "AdmissionEncounterMapper",
+          "lineNumber": 477
+        },
+        {
+          "caller": "map_admission_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 478
+        },
+        {
+          "caller": "map_emergency_to_fhir",
+          "callee": "EmergencyEncounterMapper",
+          "lineNumber": 483
+        },
+        {
+          "caller": "map_emergency_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 484
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 9,
+        "functionCount": 5,
+        "classCount": 4
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/medication.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 382,
+      "nonEmptyLines": 301,
+      "functions": [
+        {
+          "name": "map_prescription_to_fhir_medications",
+          "startLine": 367,
+          "endLine": 370,
+          "params": [
+            "prescription",
+            "context"
+          ]
+        },
+        {
+          "name": "map_prescription_to_fhir_requests",
+          "startLine": 373,
+          "endLine": 376,
+          "params": [
+            "prescription",
+            "context"
+          ]
+        },
+        {
+          "name": "map_er_medication_to_fhir_request",
+          "startLine": 379,
+          "endLine": 382,
+          "params": [
+            "er_med",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "MedicationResourceBuilder",
+          "startLine": 14,
+          "endLine": 16,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "MedicationRequestResourceBuilder",
+          "startLine": 19,
+          "endLine": 21,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "PrescriptionMedicationMapper",
+          "startLine": 25,
+          "endLine": 72,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        },
+        {
+          "name": "PrescriptionMedicationRequestMapper",
+          "startLine": 76,
+          "endLine": 263,
+          "methods": [
+            "__init__",
+            "map",
+            "_build_dosage_instruction",
+            "_parse_dosage",
+            "_build_dispense_request"
+          ],
+          "properties": []
+        },
+        {
+          "name": "EmergencyMedicationRequestMapper",
+          "startLine": 267,
+          "endLine": 364,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MedicationResourceBuilder",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "MedicationRequestResourceBuilder",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "PrescriptionMedicationMapper",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "PrescriptionMedicationRequestMapper",
+          "line": 75,
+          "isDefault": false
+        },
+        {
+          "name": "EmergencyMedicationRequestMapper",
+          "line": 266,
+          "isDefault": false
+        },
+        {
+          "name": "map_prescription_to_fhir_medications",
+          "line": 367,
+          "isDefault": false
+        },
+        {
+          "name": "map_prescription_to_fhir_requests",
+          "line": 373,
+          "isDefault": false
+        },
+        {
+          "name": "map_er_medication_to_fhir_request",
+          "line": 379,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 33
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 33
+        },
+        {
+          "caller": "__init__",
+          "callee": "MedicationResourceBuilder",
+          "lineNumber": 34
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 38
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 40
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 50
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 51
+        },
+        {
+          "caller": "map",
+          "callee": "item.name.lower().replace",
+          "lineNumber": 53
+        },
+        {
+          "caller": "map",
+          "callee": "item.name.lower",
+          "lineNumber": 53
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 64
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 84
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 84
+        },
+        {
+          "caller": "__init__",
+          "callee": "MedicationRequestResourceBuilder",
+          "lineNumber": 85
+        },
+        {
+          "caller": "map",
+          "callee": "prescription.items.all",
+          "lineNumber": 95
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 96
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 98
+        },
+        {
+          "caller": "map",
+          "callee": "status_map.get",
+          "lineNumber": 115
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 121
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 122
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 133
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 138
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 144
+        },
+        {
+          "caller": "map",
+          "callee": "prescription.created_at.isoformat",
+          "lineNumber": 149
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 153
+        },
+        {
+          "caller": "map",
+          "callee": "self._build_dosage_instruction",
+          "lineNumber": 161
+        },
+        {
+          "caller": "map",
+          "callee": "self._build_dispense_request",
+          "lineNumber": 166
+        },
+        {
+          "caller": "map",
+          "callee": "requests.append",
+          "lineNumber": 179
+        },
+        {
+          "caller": "_build_dosage_instruction",
+          "callee": "text_parts.append",
+          "lineNumber": 190
+        },
+        {
+          "caller": "_build_dosage_instruction",
+          "callee": "text_parts.append",
+          "lineNumber": 192
+        },
+        {
+          "caller": "_build_dosage_instruction",
+          "callee": "text_parts.append",
+          "lineNumber": 194
+        },
+        {
+          "caller": "_build_dosage_instruction",
+          "callee": "text_parts.append",
+          "lineNumber": 196
+        },
+        {
+          "caller": "_build_dosage_instruction",
+          "callee": "\"; \".join",
+          "lineNumber": 199
+        },
+        {
+          "caller": "_build_dosage_instruction",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 205
+        },
+        {
+          "caller": "_build_dosage_instruction",
+          "callee": "self._parse_dosage",
+          "lineNumber": 212
+        },
+        {
+          "caller": "_parse_dosage",
+          "callee": "re.match",
+          "lineNumber": 224
+        },
+        {
+          "caller": "_parse_dosage",
+          "callee": "float",
+          "lineNumber": 226
+        },
+        {
+          "caller": "_parse_dosage",
+          "callee": "match.group",
+          "lineNumber": 226
+        },
+        {
+          "caller": "_parse_dosage",
+          "callee": "match.group",
+          "lineNumber": 227
+        },
+        {
+          "caller": "_parse_dosage",
+          "callee": "self.builder._quantity",
+          "lineNumber": 228
+        },
+        {
+          "caller": "_parse_dosage",
+          "callee": "self.builder._quantity",
+          "lineNumber": 229
+        },
+        {
+          "caller": "_build_dispense_request",
+          "callee": "self.builder._quantity",
+          "lineNumber": 237
+        },
+        {
+          "caller": "_build_dispense_request",
+          "callee": "float",
+          "lineNumber": 238
+        },
+        {
+          "caller": "_build_dispense_request",
+          "callee": "self.builder._quantity",
+          "lineNumber": 242
+        },
+        {
+          "caller": "_build_dispense_request",
+          "callee": "re.match",
+          "lineNumber": 252
+        },
+        {
+          "caller": "_build_dispense_request",
+          "callee": "self.builder._quantity",
+          "lineNumber": 254
+        },
+        {
+          "caller": "_build_dispense_request",
+          "callee": "float",
+          "lineNumber": 255
+        },
+        {
+          "caller": "_build_dispense_request",
+          "callee": "match.group",
+          "lineNumber": 255
+        },
+        {
+          "caller": "_build_dispense_request",
+          "callee": "match.group",
+          "lineNumber": 256
+        },
+        {
+          "caller": "_build_dispense_request",
+          "callee": "match.group",
+          "lineNumber": 257
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 275
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 275
+        },
+        {
+          "caller": "__init__",
+          "callee": "MedicationRequestResourceBuilder",
+          "lineNumber": 276
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 285
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 287
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 307
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 308
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 316
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 317
+        },
+        {
+          "caller": "map",
+          "callee": "er_med.name.lower().replace",
+          "lineNumber": 319
+        },
+        {
+          "caller": "map",
+          "callee": "er_med.name.lower",
+          "lineNumber": 319
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 326
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 331
+        },
+        {
+          "caller": "map",
+          "callee": "er_med.prescribed_at.isoformat",
+          "lineNumber": 336
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 340
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 346
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 354
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 355
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._quantity",
+          "lineNumber": 357
+        },
+        {
+          "caller": "map_prescription_to_fhir_medications",
+          "callee": "PrescriptionMedicationMapper",
+          "lineNumber": 369
+        },
+        {
+          "caller": "map_prescription_to_fhir_medications",
+          "callee": "mapper.map",
+          "lineNumber": 370
+        },
+        {
+          "caller": "map_prescription_to_fhir_medications",
+          "callee": "prescription.items.all",
+          "lineNumber": 370
+        },
+        {
+          "caller": "map_prescription_to_fhir_requests",
+          "callee": "PrescriptionMedicationRequestMapper",
+          "lineNumber": 375
+        },
+        {
+          "caller": "map_prescription_to_fhir_requests",
+          "callee": "mapper.map",
+          "lineNumber": 376
+        },
+        {
+          "caller": "map_er_medication_to_fhir_request",
+          "callee": "EmergencyMedicationRequestMapper",
+          "lineNumber": 381
+        },
+        {
+          "caller": "map_er_medication_to_fhir_request",
+          "callee": "mapper.map",
+          "lineNumber": 382
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 8,
+        "functionCount": 3,
+        "classCount": 5
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/observation.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 387,
+      "nonEmptyLines": 317,
+      "functions": [
+        {
+          "name": "map_vitals_to_fhir",
+          "startLine": 372,
+          "endLine": 375,
+          "params": [
+            "vital_sign",
+            "context"
+          ]
+        },
+        {
+          "name": "map_lab_result_to_fhir",
+          "startLine": 378,
+          "endLine": 381,
+          "params": [
+            "lab_result",
+            "context"
+          ]
+        },
+        {
+          "name": "map_er_vitals_to_fhir",
+          "startLine": 384,
+          "endLine": 387,
+          "params": [
+            "er_vitals",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ObservationResourceBuilder",
+          "startLine": 13,
+          "endLine": 15,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "VitalSignObservationMapper",
+          "startLine": 33,
+          "endLine": 148,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        },
+        {
+          "name": "LabResultObservationMapper",
+          "startLine": 152,
+          "endLine": 298,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        },
+        {
+          "name": "EmergencyVitalsObservationMapper",
+          "startLine": 302,
+          "endLine": 369,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ObservationResourceBuilder",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "VitalSignObservationMapper",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "LabResultObservationMapper",
+          "line": 151,
+          "isDefault": false
+        },
+        {
+          "name": "EmergencyVitalsObservationMapper",
+          "line": 301,
+          "isDefault": false
+        },
+        {
+          "name": "map_vitals_to_fhir",
+          "line": 372,
+          "isDefault": false
+        },
+        {
+          "name": "map_lab_result_to_fhir",
+          "line": 378,
+          "isDefault": false
+        },
+        {
+          "name": "map_er_vitals_to_fhir",
+          "line": 384,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 41
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 41
+        },
+        {
+          "caller": "__init__",
+          "callee": "ObservationResourceBuilder",
+          "lineNumber": 42
+        },
+        {
+          "caller": "map",
+          "callee": "datetime.utcnow",
+          "lineNumber": 55
+        },
+        {
+          "caller": "map",
+          "callee": "VITAL_SIGN_LOINC.get",
+          "lineNumber": 72
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 76
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 78
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 84
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 85
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 93
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 94
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 103
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 108
+        },
+        {
+          "caller": "map",
+          "callee": "recorded_at.isoformat",
+          "lineNumber": 113
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._quantity",
+          "lineNumber": 118
+        },
+        {
+          "caller": "map",
+          "callee": "float",
+          "lineNumber": 119
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._quantity",
+          "lineNumber": 125
+        },
+        {
+          "caller": "map",
+          "callee": "float",
+          "lineNumber": 126
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 133
+        },
+        {
+          "caller": "map",
+          "callee": "observations.append",
+          "lineNumber": 146
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 160
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 160
+        },
+        {
+          "caller": "__init__",
+          "callee": "ObservationResourceBuilder",
+          "lineNumber": 161
+        },
+        {
+          "caller": "map",
+          "callee": "result_data.items",
+          "lineNumber": 176
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 177
+        },
+        {
+          "caller": "map",
+          "callee": "test_name.replace",
+          "lineNumber": 177
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 179
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 185
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 186
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 194
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 195
+        },
+        {
+          "caller": "map",
+          "callee": "test_name.lower().replace",
+          "lineNumber": 197
+        },
+        {
+          "caller": "map",
+          "callee": "test_name.lower",
+          "lineNumber": 197
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 204
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 210
+        },
+        {
+          "caller": "map",
+          "callee": "getattr",
+          "lineNumber": 215
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 217
+        },
+        {
+          "caller": "map",
+          "callee": "datetime.utcnow",
+          "lineNumber": 222
+        },
+        {
+          "caller": "map",
+          "callee": "effective_time.isoformat",
+          "lineNumber": 223
+        },
+        {
+          "caller": "map",
+          "callee": "effective_time.isoformat",
+          "lineNumber": 226
+        },
+        {
+          "caller": "map",
+          "callee": "isinstance",
+          "lineNumber": 229
+        },
+        {
+          "caller": "map",
+          "callee": "isinstance",
+          "lineNumber": 234
+        },
+        {
+          "caller": "map",
+          "callee": "ref.get",
+          "lineNumber": 235
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._quantity",
+          "lineNumber": 237
+        },
+        {
+          "caller": "map",
+          "callee": "float",
+          "lineNumber": 238
+        },
+        {
+          "caller": "map",
+          "callee": "isinstance",
+          "lineNumber": 242
+        },
+        {
+          "caller": "map",
+          "callee": "str",
+          "lineNumber": 245
+        },
+        {
+          "caller": "map",
+          "callee": "isinstance",
+          "lineNumber": 250
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._quantity",
+          "lineNumber": 253
+        },
+        {
+          "caller": "map",
+          "callee": "float",
+          "lineNumber": 254
+        },
+        {
+          "caller": "map",
+          "callee": "ref.get",
+          "lineNumber": 254
+        },
+        {
+          "caller": "map",
+          "callee": "ref.get",
+          "lineNumber": 254
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._quantity",
+          "lineNumber": 257
+        },
+        {
+          "caller": "map",
+          "callee": "float",
+          "lineNumber": 258
+        },
+        {
+          "caller": "map",
+          "callee": "ref.get",
+          "lineNumber": 258
+        },
+        {
+          "caller": "map",
+          "callee": "ref.get",
+          "lineNumber": 258
+        },
+        {
+          "caller": "map",
+          "callee": "ref.get",
+          "lineNumber": 261
+        },
+        {
+          "caller": "map",
+          "callee": "ref.get",
+          "lineNumber": 261
+        },
+        {
+          "caller": "map",
+          "callee": "ref.get",
+          "lineNumber": 261
+        },
+        {
+          "caller": "map",
+          "callee": "isinstance",
+          "lineNumber": 266
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 275
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 276
+        },
+        {
+          "caller": "map",
+          "callee": "interpretation_map.get",
+          "lineNumber": 278
+        },
+        {
+          "caller": "map",
+          "callee": "{\"H\": \"High\", \"L\": \"Low\", \"A\": \"Abnormal\", \"HH\": \"Critical High\", \"LL\": \"Critical Low\", \"N\": \"Normal\"}.get",
+          "lineNumber": 279
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 286
+        },
+        {
+          "caller": "map",
+          "callee": "lab_result.entered_by.get_full_name",
+          "lineNumber": 288
+        },
+        {
+          "caller": "map",
+          "callee": "observations.append",
+          "lineNumber": 296
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 310
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 310
+        },
+        {
+          "caller": "__init__",
+          "callee": "ObservationResourceBuilder",
+          "lineNumber": 311
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 332
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 334
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 336
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 337
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 343
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 344
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 351
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 352
+        },
+        {
+          "caller": "map",
+          "callee": "recorded_at.isoformat",
+          "lineNumber": 353
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._quantity",
+          "lineNumber": 355
+        },
+        {
+          "caller": "map",
+          "callee": "float",
+          "lineNumber": 356
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 361
+        },
+        {
+          "caller": "map",
+          "callee": "observations.append",
+          "lineNumber": 367
+        },
+        {
+          "caller": "map_vitals_to_fhir",
+          "callee": "VitalSignObservationMapper",
+          "lineNumber": 374
+        },
+        {
+          "caller": "map_vitals_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 375
+        },
+        {
+          "caller": "map_lab_result_to_fhir",
+          "callee": "LabResultObservationMapper",
+          "lineNumber": 380
+        },
+        {
+          "caller": "map_lab_result_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 381
+        },
+        {
+          "caller": "map_er_vitals_to_fhir",
+          "callee": "EmergencyVitalsObservationMapper",
+          "lineNumber": 386
+        },
+        {
+          "caller": "map_er_vitals_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 387
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 7,
+        "functionCount": 3,
+        "classCount": 4
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/organization.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 86,
+      "nonEmptyLines": 66,
+      "functions": [
+        {
+          "name": "map_hospital_to_fhir",
+          "startLine": 83,
+          "endLine": 86,
+          "params": [
+            "hospital",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "OrganizationResourceBuilder",
+          "startLine": 12,
+          "endLine": 14,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "OrganizationMapper",
+          "startLine": 18,
+          "endLine": 80,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "OrganizationResourceBuilder",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "OrganizationMapper",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "map_hospital_to_fhir",
+          "line": 83,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 26
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 26
+        },
+        {
+          "caller": "__init__",
+          "callee": "OrganizationResourceBuilder",
+          "lineNumber": 27
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 31
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 33
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 46
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 47
+        },
+        {
+          "caller": "map",
+          "callee": "telecom.append",
+          "lineNumber": 61
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._contact_point",
+          "lineNumber": 61
+        },
+        {
+          "caller": "map",
+          "callee": "telecom.append",
+          "lineNumber": 63
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._contact_point",
+          "lineNumber": 63
+        },
+        {
+          "caller": "map",
+          "callee": "address.append",
+          "lineNumber": 69
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._address",
+          "lineNumber": 69
+        },
+        {
+          "caller": "map_hospital_to_fhir",
+          "callee": "OrganizationMapper",
+          "lineNumber": 85
+        },
+        {
+          "caller": "map_hospital_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 86
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/patient.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 109,
+      "nonEmptyLines": 84,
+      "functions": [
+        {
+          "name": "map_patient_to_fhir",
+          "startLine": 106,
+          "endLine": 109,
+          "params": [
+            "patient",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "PatientResourceBuilder",
+          "startLine": 14,
+          "endLine": 20,
+          "methods": [
+            "build"
+          ],
+          "properties": []
+        },
+        {
+          "name": "PatientMapper",
+          "startLine": 24,
+          "endLine": 103,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PatientResourceBuilder",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "PatientMapper",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "map_patient_to_fhir",
+          "line": 106,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 32
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 32
+        },
+        {
+          "caller": "__init__",
+          "callee": "PatientResourceBuilder",
+          "lineNumber": 33
+        },
+        {
+          "caller": "map",
+          "callee": "hasattr",
+          "lineNumber": 38
+        },
+        {
+          "caller": "map",
+          "callee": "patient.hospital_memberships.filter(is_active=True).first",
+          "lineNumber": 39
+        },
+        {
+          "caller": "map",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 39
+        },
+        {
+          "caller": "map",
+          "callee": "ValueError",
+          "lineNumber": 44
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 46
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 48
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_patient_identifier",
+          "lineNumber": 51
+        },
+        {
+          "caller": "map",
+          "callee": "patient.name.split",
+          "lineNumber": 54
+        },
+        {
+          "caller": "map",
+          "callee": "len",
+          "lineNumber": 55
+        },
+        {
+          "caller": "map",
+          "callee": "len",
+          "lineNumber": 56
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._human_name",
+          "lineNumber": 57
+        },
+        {
+          "caller": "map",
+          "callee": "telecom.append",
+          "lineNumber": 62
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._contact_point",
+          "lineNumber": 62
+        },
+        {
+          "caller": "map",
+          "callee": "gender_map.get",
+          "lineNumber": 72
+        },
+        {
+          "caller": "map",
+          "callee": "patient.date_of_birth.isoformat",
+          "lineNumber": 77
+        },
+        {
+          "caller": "map",
+          "callee": "str",
+          "lineNumber": 79
+        },
+        {
+          "caller": "map",
+          "callee": "date.today",
+          "lineNumber": 79
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._address",
+          "lineNumber": 84
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._reference",
+          "lineNumber": 96
+        },
+        {
+          "caller": "map_patient_to_fhir",
+          "callee": "PatientMapper",
+          "lineNumber": 108
+        },
+        {
+          "caller": "map_patient_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 109
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/practitioner.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 165,
+      "nonEmptyLines": 130,
+      "functions": [
+        {
+          "name": "map_doctor_to_fhir",
+          "startLine": 156,
+          "endLine": 159,
+          "params": [
+            "doctor",
+            "context"
+          ]
+        },
+        {
+          "name": "map_nurse_to_fhir",
+          "startLine": 162,
+          "endLine": 165,
+          "params": [
+            "nurse",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "PractitionerResourceBuilder",
+          "startLine": 12,
+          "endLine": 14,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "PractitionerMapper",
+          "startLine": 18,
+          "endLine": 87,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        },
+        {
+          "name": "NursePractitionerMapper",
+          "startLine": 91,
+          "endLine": 153,
+          "methods": [
+            "__init__",
+            "map"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PractitionerResourceBuilder",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "PractitionerMapper",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "NursePractitionerMapper",
+          "line": 90,
+          "isDefault": false
+        },
+        {
+          "name": "map_doctor_to_fhir",
+          "line": 156,
+          "isDefault": false
+        },
+        {
+          "name": "map_nurse_to_fhir",
+          "line": 162,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 26
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 26
+        },
+        {
+          "caller": "__init__",
+          "callee": "PractitionerResourceBuilder",
+          "lineNumber": 27
+        },
+        {
+          "caller": "map",
+          "callee": "ValueError",
+          "lineNumber": 33
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 35
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 37
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_practitioner_identifier",
+          "lineNumber": 40
+        },
+        {
+          "caller": "map",
+          "callee": "doctor.name.split",
+          "lineNumber": 46
+        },
+        {
+          "caller": "map",
+          "callee": "len",
+          "lineNumber": 47
+        },
+        {
+          "caller": "map",
+          "callee": "len",
+          "lineNumber": 48
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._human_name",
+          "lineNumber": 49
+        },
+        {
+          "caller": "map",
+          "callee": "telecom.append",
+          "lineNumber": 58
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._contact_point",
+          "lineNumber": 58
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 64
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 65
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._period",
+          "lineNumber": 72
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 77
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 78
+        },
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 99
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 99
+        },
+        {
+          "caller": "__init__",
+          "callee": "PractitionerResourceBuilder",
+          "lineNumber": 100
+        },
+        {
+          "caller": "map",
+          "callee": "ValueError",
+          "lineNumber": 106
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 108
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 110
+        },
+        {
+          "caller": "map",
+          "callee": "nurse.name.split",
+          "lineNumber": 127
+        },
+        {
+          "caller": "map",
+          "callee": "len",
+          "lineNumber": 128
+        },
+        {
+          "caller": "map",
+          "callee": "len",
+          "lineNumber": 129
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._human_name",
+          "lineNumber": 130
+        },
+        {
+          "caller": "map",
+          "callee": "telecom.append",
+          "lineNumber": 135
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._contact_point",
+          "lineNumber": 135
+        },
+        {
+          "caller": "map",
+          "callee": "telecom.append",
+          "lineNumber": 137
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._contact_point",
+          "lineNumber": 137
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 143
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 144
+        },
+        {
+          "caller": "map_doctor_to_fhir",
+          "callee": "PractitionerMapper",
+          "lineNumber": 158
+        },
+        {
+          "caller": "map_doctor_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 159
+        },
+        {
+          "caller": "map_nurse_to_fhir",
+          "callee": "NursePractitionerMapper",
+          "lineNumber": 164
+        },
+        {
+          "caller": "map_nurse_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 165
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 5,
+        "functionCount": 2,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/mappings/provenance.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 217,
+      "nonEmptyLines": 185,
+      "functions": [
+        {
+          "name": "map_audit_log_to_fhir",
+          "startLine": 214,
+          "endLine": 217,
+          "params": [
+            "audit_log",
+            "context"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ProvenanceResourceBuilder",
+          "startLine": 13,
+          "endLine": 15,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AuditLogProvenanceMapper",
+          "startLine": 19,
+          "endLine": 211,
+          "methods": [
+            "__init__",
+            "map",
+            "_get_target_reference",
+            "_build_agent",
+            "_build_entity",
+            "_map_action_to_fhir"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ProvenanceResourceBuilder",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "AuditLogProvenanceMapper",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "map_audit_log_to_fhir",
+          "line": 214,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 27
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 27
+        },
+        {
+          "caller": "__init__",
+          "callee": "ProvenanceResourceBuilder",
+          "lineNumber": 28
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_stable_id",
+          "lineNumber": 32
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._base_resource",
+          "lineNumber": 34
+        },
+        {
+          "caller": "map",
+          "callee": "self._get_target_reference",
+          "lineNumber": 37
+        },
+        {
+          "caller": "map",
+          "callee": "audit_log.created_at.isoformat",
+          "lineNumber": 42
+        },
+        {
+          "caller": "map",
+          "callee": "datetime.utcnow().isoformat",
+          "lineNumber": 42
+        },
+        {
+          "caller": "map",
+          "callee": "datetime.utcnow",
+          "lineNumber": 42
+        },
+        {
+          "caller": "map",
+          "callee": "self._build_agent",
+          "lineNumber": 45
+        },
+        {
+          "caller": "map",
+          "callee": "self._build_entity",
+          "lineNumber": 50
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 55
+        },
+        {
+          "caller": "map",
+          "callee": "self.builder._coding",
+          "lineNumber": 56
+        },
+        {
+          "caller": "map",
+          "callee": "self._map_action_to_fhir",
+          "lineNumber": 58
+        },
+        {
+          "caller": "_get_target_reference",
+          "callee": "model_to_fhir.get",
+          "lineNumber": 91
+        },
+        {
+          "caller": "_get_target_reference",
+          "callee": "self.builder._reference",
+          "lineNumber": 93
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "Doctor.objects.filter(user=user).first",
+          "lineNumber": 106
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "Doctor.objects.filter",
+          "lineNumber": 106
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "self.builder._reference",
+          "lineNumber": 109
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "self.builder._reference",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 117
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "self.builder._coding",
+          "lineNumber": 118
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "Nurse.objects.filter(user=user).first",
+          "lineNumber": 130
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "Nurse.objects.filter",
+          "lineNumber": 130
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "self.builder._reference",
+          "lineNumber": 133
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 137
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "self.builder._coding",
+          "lineNumber": 138
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "user.get_full_name",
+          "lineNumber": 151
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "self.builder._codeable_concept",
+          "lineNumber": 153
+        },
+        {
+          "caller": "_build_agent",
+          "callee": "self.builder._coding",
+          "lineNumber": 154
+        },
+        {
+          "caller": "_build_entity",
+          "callee": "self._get_target_reference",
+          "lineNumber": 165
+        },
+        {
+          "caller": "_build_entity",
+          "callee": "json.loads",
+          "lineNumber": 173
+        },
+        {
+          "caller": "_build_entity",
+          "callee": "isinstance",
+          "lineNumber": 173
+        },
+        {
+          "caller": "_build_entity",
+          "callee": "isinstance",
+          "lineNumber": 174
+        },
+        {
+          "caller": "_map_action_to_fhir",
+          "callee": "action.upper",
+          "lineNumber": 193
+        },
+        {
+          "caller": "_map_action_to_fhir",
+          "callee": "action.upper",
+          "lineNumber": 194
+        },
+        {
+          "caller": "_map_action_to_fhir",
+          "callee": "action.lower",
+          "lineNumber": 197
+        },
+        {
+          "caller": "map_audit_log_to_fhir",
+          "callee": "AuditLogProvenanceMapper",
+          "lineNumber": 216
+        },
+        {
+          "caller": "map_audit_log_to_fhir",
+          "callee": "mapper.map",
+          "lineNumber": 217
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/resources/base.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 279,
+      "nonEmptyLines": 246,
+      "classes": [
+        {
+          "name": "FHIRResourceBuilder",
+          "startLine": 14,
+          "endLine": 216,
+          "methods": [
+            "__init__",
+            "build",
+            "_base_resource",
+            "_default_meta",
+            "_identifier",
+            "_human_name",
+            "_contact_point",
+            "_address",
+            "_reference",
+            "_codeable_concept",
+            "_coding",
+            "_period",
+            "_quantity",
+            "_attachment",
+            "_annotation",
+            "to_json",
+            "validate_required_fields"
+          ],
+          "properties": [
+            "resource_type",
+            "fhir_version"
+          ]
+        },
+        {
+          "name": "FHIRBundleBuilder",
+          "startLine": 219,
+          "endLine": 279,
+          "methods": [
+            "__init__",
+            "add_entry",
+            "add_link",
+            "build"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "FHIRResourceBuilder",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRBundleBuilder",
+          "line": 219,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_base_resource",
+          "callee": "self._default_meta",
+          "lineNumber": 47
+        },
+        {
+          "caller": "_default_meta",
+          "callee": "datetime.utcnow().isoformat",
+          "lineNumber": 55
+        },
+        {
+          "caller": "_default_meta",
+          "callee": "datetime.utcnow",
+          "lineNumber": 55
+        },
+        {
+          "caller": "_period",
+          "callee": "start.isoformat",
+          "lineNumber": 165
+        },
+        {
+          "caller": "_period",
+          "callee": "isinstance",
+          "lineNumber": 165
+        },
+        {
+          "caller": "_period",
+          "callee": "str",
+          "lineNumber": 165
+        },
+        {
+          "caller": "_period",
+          "callee": "end.isoformat",
+          "lineNumber": 167
+        },
+        {
+          "caller": "_period",
+          "callee": "isinstance",
+          "lineNumber": 167
+        },
+        {
+          "caller": "_period",
+          "callee": "str",
+          "lineNumber": 167
+        },
+        {
+          "caller": "_attachment",
+          "callee": "creation.isoformat",
+          "lineNumber": 190
+        },
+        {
+          "caller": "_attachment",
+          "callee": "isinstance",
+          "lineNumber": 190
+        },
+        {
+          "caller": "_attachment",
+          "callee": "str",
+          "lineNumber": 190
+        },
+        {
+          "caller": "_annotation",
+          "callee": "time.isoformat",
+          "lineNumber": 200
+        },
+        {
+          "caller": "_annotation",
+          "callee": "isinstance",
+          "lineNumber": 200
+        },
+        {
+          "caller": "_annotation",
+          "callee": "str",
+          "lineNumber": 200
+        },
+        {
+          "caller": "to_json",
+          "callee": "json.dumps",
+          "lineNumber": 206
+        },
+        {
+          "caller": "to_json",
+          "callee": "json.dumps",
+          "lineNumber": 207
+        },
+        {
+          "caller": "validate_required_fields",
+          "callee": "missing.append",
+          "lineNumber": 215
+        },
+        {
+          "caller": "__init__",
+          "callee": "ValueError",
+          "lineNumber": 235
+        },
+        {
+          "caller": "add_entry",
+          "callee": "self.entries.append",
+          "lineNumber": 256
+        },
+        {
+          "caller": "add_link",
+          "callee": "self.links.append",
+          "lineNumber": 261
+        },
+        {
+          "caller": "build",
+          "callee": "datetime.utcnow().timestamp",
+          "lineNumber": 268
+        },
+        {
+          "caller": "build",
+          "callee": "datetime.utcnow",
+          "lineNumber": 268
+        },
+        {
+          "caller": "build",
+          "callee": "datetime.utcnow().isoformat",
+          "lineNumber": 270
+        },
+        {
+          "caller": "build",
+          "callee": "datetime.utcnow",
+          "lineNumber": 270
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/interoperability/fhir/serializers.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 255,
+      "nonEmptyLines": 203,
+      "classes": [
+        {
+          "name": "FHIRResourceSerializer",
+          "startLine": 12,
+          "endLine": 24,
+          "methods": [
+            "to_representation"
+          ],
+          "properties": []
+        },
+        {
+          "name": "FHIRPatientSerializer",
+          "startLine": 27,
+          "endLine": 37,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRPractitionerSerializer",
+          "startLine": 40,
+          "endLine": 48,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIROrganizationSerializer",
+          "startLine": 51,
+          "endLine": 60,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIREncounterSerializer",
+          "startLine": 63,
+          "endLine": 77,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRObservationSerializer",
+          "startLine": 80,
+          "endLine": 97,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRConditionSerializer",
+          "startLine": 100,
+          "endLine": 114,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRAllergyIntoleranceSerializer",
+          "startLine": 117,
+          "endLine": 131,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRMedicationSerializer",
+          "startLine": 134,
+          "endLine": 140,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRMedicationRequestSerializer",
+          "startLine": 143,
+          "endLine": 161,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRDiagnosticReportSerializer",
+          "startLine": 164,
+          "endLine": 180,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRDocumentReferenceSerializer",
+          "startLine": 183,
+          "endLine": 198,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRConsentSerializer",
+          "startLine": 201,
+          "endLine": 214,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRProvenanceSerializer",
+          "startLine": 217,
+          "endLine": 225,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "FHIRBundleSerializer",
+          "startLine": 228,
+          "endLine": 243,
+          "methods": [
+            "to_representation"
+          ],
+          "properties": []
+        },
+        {
+          "name": "FHIRCapabilityStatementSerializer",
+          "startLine": 246,
+          "endLine": 255,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "FHIRResourceSerializer",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRPatientSerializer",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRPractitionerSerializer",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "FHIROrganizationSerializer",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "FHIREncounterSerializer",
+          "line": 63,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRObservationSerializer",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRConditionSerializer",
+          "line": 100,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRAllergyIntoleranceSerializer",
+          "line": 117,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRMedicationSerializer",
+          "line": 134,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRMedicationRequestSerializer",
+          "line": 143,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRDiagnosticReportSerializer",
+          "line": 164,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRDocumentReferenceSerializer",
+          "line": 183,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRConsentSerializer",
+          "line": 201,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRProvenanceSerializer",
+          "line": 217,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRBundleSerializer",
+          "line": 228,
+          "isDefault": false
+        },
+        {
+          "name": "FHIRCapabilityStatementSerializer",
+          "line": 246,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "to_representation",
+          "callee": "isinstance",
+          "lineNumber": 22
+        },
+        {
+          "caller": "to_representation",
+          "callee": "super().to_representation",
+          "lineNumber": 24
+        },
+        {
+          "caller": "to_representation",
+          "callee": "super",
+          "lineNumber": 24
+        },
+        {
+          "caller": "to_representation",
+          "callee": "isinstance",
+          "lineNumber": 241
+        },
+        {
+          "caller": "to_representation",
+          "callee": "super().to_representation",
+          "lineNumber": 243
+        },
+        {
+          "caller": "to_representation",
+          "callee": "super",
+          "lineNumber": 243
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 16,
+        "functionCount": 0,
+        "classCount": 16
+      }
+    },
+    {
+      "path": "backend/ipd/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/ipd/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/ipd/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "IpdConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "IpdConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/ipd/discharge.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 144,
+      "nonEmptyLines": 120,
+      "functions": [
+        {
+          "name": "billable_days",
+          "startLine": 25,
+          "endLine": 29,
+          "params": [
+            "admission",
+            "until"
+          ]
+        },
+        {
+          "name": "final_invoice",
+          "startLine": 32,
+          "endLine": 36,
+          "params": [
+            "admission"
+          ]
+        },
+        {
+          "name": "readiness",
+          "startLine": 39,
+          "endLine": 73,
+          "params": [
+            "admission"
+          ]
+        },
+        {
+          "name": "invoice_brief",
+          "startLine": 76,
+          "endLine": 85,
+          "params": [
+            "invoice"
+          ]
+        },
+        {
+          "name": "_decimal",
+          "startLine": 88,
+          "endLine": 95,
+          "params": [
+            "value",
+            "name"
+          ]
+        },
+        {
+          "name": "create_final_bill",
+          "startLine": 98,
+          "endLine": 144,
+          "params": [
+            "admission",
+            "daily_rate",
+            "extra_items"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "billable_days",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "final_invoice",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "readiness",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "invoice_brief",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "_decimal",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "create_final_bill",
+          "line": 98,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "billable_days",
+          "callee": "timezone.now",
+          "lineNumber": 27
+        },
+        {
+          "caller": "billable_days",
+          "callee": "max",
+          "lineNumber": 28
+        },
+        {
+          "caller": "billable_days",
+          "callee": "(end - admission.admission_date).total_seconds",
+          "lineNumber": 28
+        },
+        {
+          "caller": "billable_days",
+          "callee": "max",
+          "lineNumber": 29
+        },
+        {
+          "caller": "billable_days",
+          "callee": "math.ceil",
+          "lineNumber": 29
+        },
+        {
+          "caller": "final_invoice",
+          "callee": "admission.invoices.exclude(status=Invoice.Status.CANCELLED).order_by(\"-created_at\").first",
+          "lineNumber": 36
+        },
+        {
+          "caller": "final_invoice",
+          "callee": "admission.invoices.exclude(status=Invoice.Status.CANCELLED).order_by",
+          "lineNumber": 36
+        },
+        {
+          "caller": "final_invoice",
+          "callee": "admission.invoices.exclude",
+          "lineNumber": 36
+        },
+        {
+          "caller": "readiness",
+          "callee": "DischargePlan.objects.filter(admission=admission).first",
+          "lineNumber": 43
+        },
+        {
+          "caller": "readiness",
+          "callee": "DischargePlan.objects.filter",
+          "lineNumber": 43
+        },
+        {
+          "caller": "readiness",
+          "callee": "DischargeSummary.objects.filter(admission=admission).first",
+          "lineNumber": 44
+        },
+        {
+          "caller": "readiness",
+          "callee": "DischargeSummary.objects.filter",
+          "lineNumber": 44
+        },
+        {
+          "caller": "readiness",
+          "callee": "final_invoice",
+          "lineNumber": 45
+        },
+        {
+          "caller": "readiness",
+          "callee": "bool",
+          "lineNumber": 48
+        },
+        {
+          "caller": "readiness",
+          "callee": "getattr",
+          "lineNumber": 48
+        },
+        {
+          "caller": "readiness",
+          "callee": "blockers.append",
+          "lineNumber": 53
+        },
+        {
+          "caller": "readiness",
+          "callee": "blockers.append",
+          "lineNumber": 55
+        },
+        {
+          "caller": "readiness",
+          "callee": "blockers.append",
+          "lineNumber": 58
+        },
+        {
+          "caller": "readiness",
+          "callee": "blockers.append",
+          "lineNumber": 60
+        },
+        {
+          "caller": "readiness",
+          "callee": "blockers.append",
+          "lineNumber": 62
+        },
+        {
+          "caller": "readiness",
+          "callee": "bool",
+          "lineNumber": 70
+        },
+        {
+          "caller": "readiness",
+          "callee": "invoice_brief",
+          "lineNumber": 71
+        },
+        {
+          "caller": "readiness",
+          "callee": "billable_days",
+          "lineNumber": 72
+        },
+        {
+          "caller": "invoice_brief",
+          "callee": "str",
+          "lineNumber": 83
+        },
+        {
+          "caller": "invoice_brief",
+          "callee": "str",
+          "lineNumber": 84
+        },
+        {
+          "caller": "_decimal",
+          "callee": "Decimal",
+          "lineNumber": 90
+        },
+        {
+          "caller": "_decimal",
+          "callee": "str",
+          "lineNumber": 90
+        },
+        {
+          "caller": "_decimal",
+          "callee": "ValidationError",
+          "lineNumber": 92
+        },
+        {
+          "caller": "_decimal",
+          "callee": "number.is_finite",
+          "lineNumber": 93
+        },
+        {
+          "caller": "_decimal",
+          "callee": "ValidationError",
+          "lineNumber": 94
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "ValidationError",
+          "lineNumber": 107
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "_decimal",
+          "lineNumber": 109
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "billable_days",
+          "lineNumber": 110
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "enumerate",
+          "lineNumber": 112
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "str(item.get(\"description\", \"\")).strip",
+          "lineNumber": 113
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "str",
+          "lineNumber": 113
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "item.get",
+          "lineNumber": 113
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "ValidationError",
+          "lineNumber": 115
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "int",
+          "lineNumber": 117
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "item.get",
+          "lineNumber": 117
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "ValidationError",
+          "lineNumber": 121
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "lines.append",
+          "lineNumber": 122
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "_decimal",
+          "lineNumber": 122
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "item.get",
+          "lineNumber": 122
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "transaction.atomic",
+          "lineNumber": 124
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "type(admission).objects.select_for_update().filter(pk=admission.pk).first",
+          "lineNumber": 126
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "type(admission).objects.select_for_update().filter",
+          "lineNumber": 126
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "type(admission).objects.select_for_update",
+          "lineNumber": 126
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "type",
+          "lineNumber": 126
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "final_invoice",
+          "lineNumber": 127
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "ValidationError",
+          "lineNumber": 128
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "Invoice.objects.create",
+          "lineNumber": 129
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "new_reference",
+          "lineNumber": 133
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "InvoiceItem.objects.create",
+          "lineNumber": 136
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "line_subtotal",
+          "lineNumber": 141
+        },
+        {
+          "caller": "create_final_bill",
+          "callee": "recalculate",
+          "lineNumber": 143
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/ipd/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 64,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 70,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/ipd/migrations/0002_alter_admission_options_alter_bedallocation_options_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 68,
+      "nonEmptyLines": 63,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 68,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/ipd/migrations/0003_alter_admission_admission_date_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 99,
+      "nonEmptyLines": 95,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 99,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/ipd/migrations/0004_dischargeplan_documents_handed_over_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 28,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 32,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    }
+  ]
+}

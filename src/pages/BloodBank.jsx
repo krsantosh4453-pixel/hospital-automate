@@ -26,6 +26,7 @@ import { useLanguage } from "../assets/context/LanguageContext.jsx"
 const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"]
 const COMPONENTS = ["Whole Blood", "Packed Red Cells", "Platelets", "Fresh Frozen Plasma", "Cryoprecipitate"]
 const EMPTY_REQUEST = { patient: "", blood_group: "", component: "Whole Blood", units: 1 }
+const EMPTY_RECEIVE = { blood_group: "", component: "Whole Blood", units: 1, expiry_date: "", remarks: "" }
 const list = (data) => (Array.isArray(data) ? data : data?.results || [])
 
 const daysUntil = (date) => (date ? Math.ceil((new Date(date) - new Date()) / 86400000) : null)
@@ -47,6 +48,9 @@ function BloodBank() {
   const [requestForm, setRequestForm] = useState(linked.patientId ? { ...EMPTY_REQUEST, patient: linked.patientId } : EMPTY_REQUEST)
   const [saving, setSaving] = useState(false)
   const [busy, setBusy] = useState("")
+  const [showReceiveModal, setShowReceiveModal] = useState(false)
+  const [receiveForm, setReceiveForm] = useState(EMPTY_RECEIVE)
+  const [receiveSaving, setReceiveSaving] = useState(false)
 
   const fetchData = useCallback(async () => {
     if (!selectedHospital) {
@@ -87,7 +91,7 @@ function BloodBank() {
     setSaving(true)
     const payload = {
       hospital: selectedHospital.id,
-      patient: Number(requestForm.patient),
+      patient: requestForm.patient ? Number(requestForm.patient) : null,
       blood_group: requestForm.blood_group,
       component: requestForm.component,
       units: Number(requestForm.units),
@@ -114,6 +118,31 @@ function BloodBank() {
       units: req.units || 1,
     })
     setShowRequestModal(true)
+  }
+
+  const handleReceiveSubmit = async (e) => {
+    e.preventDefault()
+    if (!selectedHospital) return
+    setReceiveSaving(true)
+    const payload = {
+      hospital: selectedHospital.id,
+      blood_group: receiveForm.blood_group,
+      component: receiveForm.component,
+      units: Number(receiveForm.units),
+      ...(receiveForm.expiry_date && { expiry_date: receiveForm.expiry_date }),
+      ...(receiveForm.remarks && { remarks: receiveForm.remarks }),
+    }
+    try {
+      await api.bloodbank.transactions.receive(payload)
+      toast.success(t("Blood received and inventory updated"))
+      setShowReceiveModal(false)
+      setReceiveForm(EMPTY_RECEIVE)
+      fetchData()
+    } catch (err) {
+      toast.error(err.message || t("Failed to record blood receipt"))
+    } finally {
+      setReceiveSaving(false)
+    }
   }
 
   const handleDelete = async (req) => {
@@ -155,6 +184,7 @@ function BloodBank() {
         selectedHospital && (
           <>
             <Button variant="secondary" icon={RefreshCw} onClick={fetchData} disabled={loading}>{t("Refresh")}</Button>
+            <Button variant="secondary" icon={PackageCheck} onClick={() => { setReceiveForm(EMPTY_RECEIVE); setShowReceiveModal(true) }}>{t("Receive blood")}</Button>
             <Button icon={Plus} onClick={() => { resetForms(); setShowRequestModal(true) }}>{t("New request")}</Button>
           </>
         )
@@ -319,7 +349,7 @@ function BloodBank() {
         }
       >
         <form id="blood-form" onSubmit={handleRequestSubmit} className="space-y-4">
-          <Field label="Patient" required>
+          <Field label="Patient">
             <PatientPicker hospitalId={selectedHospital?.id} value={requestForm.patient}
               selected={editingRequest ? { id: editingRequest.patient, name: editingRequest.patient_name } : null}
               onChange={(id) => setRequestForm((form) => ({ ...form, patient: id }))} />
@@ -340,6 +370,43 @@ function BloodBank() {
               {COMPONENTS.map((c) => <option value={c} key={c}>{t(c)}</option>)}
               {requestForm.component && !COMPONENTS.includes(requestForm.component) && <option>{requestForm.component}</option>}
             </Select>
+          </Field>
+        </form>
+      </Modal>
+
+      <Modal
+        open={showReceiveModal}
+        onClose={() => setShowReceiveModal(false)}
+        title={t("Receive blood into inventory")}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setShowReceiveModal(false)}>{t("Cancel")}</Button>
+            <Button type="submit" form="receive-form" loading={receiveSaving}>{t("Record receipt")}</Button>
+          </>
+        }
+      >
+        <form id="receive-form" onSubmit={handleReceiveSubmit} className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <Field label="Blood group" required>
+              <Select value={receiveForm.blood_group} onChange={(e) => setReceiveForm({ ...receiveForm, blood_group: e.target.value })}>
+                <option value="">{t("Select")}</option>
+                {BLOOD_GROUPS.map((g) => <option value={g} key={g}>{t(g)}</option>)}
+              </Select>
+            </Field>
+            <Field label="Units" required>
+              <Input type="number" min="1" inputMode="numeric" value={receiveForm.units} onChange={(e) => setReceiveForm({ ...receiveForm, units: e.target.value })} />
+            </Field>
+          </div>
+          <Field label="Component" required>
+            <Select value={receiveForm.component} onChange={(e) => setReceiveForm({ ...receiveForm, component: e.target.value })}>
+              {COMPONENTS.map((c) => <option value={c} key={c}>{t(c)}</option>)}
+            </Select>
+          </Field>
+          <Field label="Expiry date">
+            <Input type="date" value={receiveForm.expiry_date} onChange={(e) => setReceiveForm({ ...receiveForm, expiry_date: e.target.value })} />
+          </Field>
+          <Field label="Remarks">
+            <Input value={receiveForm.remarks} onChange={(e) => setReceiveForm({ ...receiveForm, remarks: e.target.value })} placeholder={t("Donor ID, bag number, source…")} />
           </Field>
         </form>
       </Modal>

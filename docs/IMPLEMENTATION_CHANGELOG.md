@@ -1,5 +1,7 @@
 # Implementation Changelog
 
+> **Historical record — 2026-10-25**, branch `audit/production-readiness-2026-10-24`. It covers only that branch's 22 commits and has not been maintained since; use `git log` for later changes. Current status: [DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md](DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
 Branch `audit/production-readiness-2026-10-24`, from baseline tag `baseline-before-readiness-audit-2026-10-24` (e58280c). 22 code commits; 151 files changed, +8,517 / −6,497 lines (the large deletion count is mostly hard-coded demo data removed from pages). Roll back by checking out the tag; every new migration reverses.
 
 ## Security and tenancy

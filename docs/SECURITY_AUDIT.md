@@ -1,5 +1,32 @@
 # Security Audit
 
+## Status on 2026-12-02 (current)
+
+Checked against `0f33039`. This file's body is the 2026-10-25/26 audit; its "Open items (not fixed)" table is **out of date**. Current state of each item in it:
+
+| Item in "Open items" | State on 2026-12-02 | Evidence |
+|---|---|---|
+| Tokens in `localStorage` (High) | **Fixed 2026-10-26**: httpOnly cookies + CSRF (D-17); `localStorage` now holds only a signed-in flag, the account kind and the selected hospital | `backend/config/auth_cookies.py`, `src/services/api.js` |
+| `db.sqlite3` in git history (High) | **Fixed 2026-10-26** (history rewritten; see DEFECT_REGISTER R-02) | DEFECT_REGISTER.md |
+| Self-registration / pending staff visible to all admins (Medium) | **Fixed 2026-10-28**: staff join only by a hospital's invitation; `approve/` removed. Admin sign-up with `ADMIN_INVITE_CODE` kept by owner decision | `users/staff_invite.py`, `security_tests/test_staff_admin.py` |
+| No sensitive-read audit (Medium) | **Fixed 2026-11-03**: list and detail reads of patient data are audited | DEFECT_REGISTER R-05 |
+| No break-glass workflow (Medium) | **Fixed 2026-11-03**: `/emergency-access`, time-limited, reason required, admin sign-off | `security_tests/test_break_glass.py` |
+| Development SQL logging with parameters (Medium) | NOT VERIFIED in this audit (development settings only) | — |
+| DRF browsable API in development (Low) | Unchanged; production uses JSON renderers (not re-checked) | — |
+| R-06 SMS/WhatsApp/voice | Implemented with Twilio, never run with real credentials: **DEFERRED / ON HOLD** | `notifications/services/providers.py` |
+| R-08 UHID uniqueness, email OTP hash | **Fixed** (constraint `unique_uhid_per_hospital`; HMAC OTP) | DEFECT_REGISTER |
+| R-09 … R-14 | R-09, R-11, R-13, R-14 fixed; R-10 fixed except CI deploy steps; R-12 partly (ESLint 16 warnings) | DEFECT_REGISTER "Update 2026-12-02" |
+
+Later hardening: S-L1 to S-L8 and the mobile review are in [SECURITY_HARDENING_2026-11-19.md](SECURITY_HARDENING_2026-11-19.md) (committed in `51572f0`). Device sessions with revocation and refresh-reuse detection, platform staff without patient access, and per-hospital role restrictions were added on 2026-11-09 (see [API_DOCUMENTATION.md](API_DOCUMENTATION.md) "Authentication").
+
+Automated evidence on 2026-12-02: tenancy test "LEAKS: none" in the backend run; GitHub Actions "Security Scan" job (Bandit, pip-audit, npm audit, Trivy) green on `0f33039`.
+
+**Still open (organisational):** no independent penetration test, no DPDP privacy assessment, no ABDM certification. Twilio, AI providers, SMTP and Google sign-in have never run with real credentials. This file is an engineering record, **not** a statement of compliance.
+
+---
+
+## Audit of 2026-10-25 (historical)
+
 Date: 2026-10-25 (updated the same evening by a second audit; see "Fixed in the second audit"). Scope: Django API, React client, nginx, Docker Compose and dependencies.
 
 `SECURITY_AUDIT_CHECKLIST.md` is the deployment checklist; this file records what was found, what was fixed and what remains open.

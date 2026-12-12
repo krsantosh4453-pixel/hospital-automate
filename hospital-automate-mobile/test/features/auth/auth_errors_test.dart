@@ -181,4 +181,25 @@ void main() {
     expect(message, hi.authInvalidCredentials);
     expect(message, isNot(contains('Invalid credentials')));
   });
+
+  // 2026-12-02: sign-in locks now last 1, 2, 4, 8 or at most 15 minutes, and
+  // the server names the minutes left. The app still recognises the lock and
+  // must not promise a fixed 15 minutes.
+  test(
+    'a progressive lock is recognised and its message names no fixed wait',
+    () {
+      final hi = AppLocalizationsHi();
+      for (final reply in [
+        'Too many failed sign-in attempts. Try again in 1 minute or reset your password.',
+        'Too many failed sign-in attempts. Try again in 8 minutes or reset your password.',
+      ]) {
+        expect(
+          authErrorMessage(t, signIn(429, reply), AuthStep.credentials),
+          t.authLockedOut,
+        );
+      }
+      expect(t.authLockedOut, isNot(contains('15')));
+      expect(hi.authLockedOut, isNot(contains('15')));
+    },
+  );
 }

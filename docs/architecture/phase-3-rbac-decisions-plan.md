@@ -1,5 +1,7 @@
 # Phase 3 RBAC decisions: verification and plan (approved 2026-11-09, implemented)
 
+> **Historical plan — approved and implemented 2026-11-09** (last edited 2026-11-14). Kept as the design record.
+
 Date: 2026-11-09. Applies the owner's three RBAC decisions to the code at `28be9d2`.
 Approved with the recommended answers to Q1–Q6 and implemented in `cc07990` (A), `cf06720` (B) and the Step C commits; outcome in section 7. [V] = verified in the code.
 Related: [phase-3-plan.md](phase-3-plan.md) · [implementation-roadmap.md](implementation-roadmap.md)

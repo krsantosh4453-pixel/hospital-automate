@@ -1,5 +1,7 @@
 # Current system (as built, 2026-11-09)
 
+> **Historical snapshot — 2026-11-09.** Describes the system on that date. For the current architecture see [../ARCHITECTURE.md](../ARCHITECTURE.md) (verified 2026-12-02). Its companion `repository-audit.md` exists at `HEAD` but is deleted in the working tree.
+
 [V] = verified in code or config today. [A] = taken from an earlier report, not re-run.
 Related: [repository-audit.md](repository-audit.md) · [target-system.md](target-system.md)
 

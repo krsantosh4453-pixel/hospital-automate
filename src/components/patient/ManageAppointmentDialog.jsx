@@ -3,6 +3,7 @@ import api from "../../services/api.js"
 import { Alert, Button, Field, Input, Modal, Select, Textarea } from "../ui"
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
 import { hospitalToday } from "../../utils/hospitalDate.js"
+import DateCalendar from "./DateCalendar.jsx"
 
 // Prompt 5 (MF-003): a patient cancels or moves their own booking. Every rule
 // (window, working days, free slots, capacity) is the server's; this dialog
@@ -117,6 +118,7 @@ function RescheduleDialog({ appointment, onDone, onClose }) {
     >
       <div className="space-y-4">
         {error && <Alert tone="danger">{error}</Alert>}
+        <DateCalendar value={date} onChange={setDate} min={hospitalToday()} today={hospitalToday()} label="New date" />
         <Field label="New date" htmlFor="move-date" required>
           <Input id="move-date" type="date" value={date} min={hospitalToday()} onChange={(e) => setDate(e.target.value)} />
         </Field>

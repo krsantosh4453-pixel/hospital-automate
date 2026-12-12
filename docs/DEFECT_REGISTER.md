@@ -1,5 +1,7 @@
 # Defect Register
 
+> **Current status: see "Update 2026-12-02" at the end of this file.** The tables above it are dated records (2026-10-25 to 2026-11-03) and are kept as written.
+
 Audit date 2026-10-25 (evening). Branch `ui/redesign-2026-10-25`, base commit `e2900f2`, plus uncommitted changes. Nothing in this audit was committed.
 
 **Sources.** Findings G-01 to G-14 come from the read-only report `reports/HMS_TECHNICAL_AUDIT_REPORT.md` (same day). This audit re-checked every one of them in code or at runtime. "New" means first found in this audit.
@@ -164,4 +166,35 @@ Verification (clean copy, synthetic data): backend 650 tests OK, 7 skipped (the 
 Still open from the audit: CI deploy steps (need staging). FHIR mappers that the API does not serve (discharge, admission and emergency encounters, nurse practitioner, AI drafts) and the unused `interoperability/fhir/serializers.py` remain untested; keep or remove them as a separate decision.
 
 Verification: backend 663 tests OK, 7 skipped (PostgreSQL-only); coverage 81%; Vitest 65/65; Playwright 23/23; ESLint 0 errors, 22 warnings; build OK; Ruff gate, Bandit (Medium+), `makemigrations --check` clean.
+
+## Update 2026-12-02: status of every item still open above, and later defect series
+
+Checked against `0f33039` (branch `ui/redesign-2026-10-25`, in sync with `origin`). Evidence on 2026-12-02: backend 1,569 tests OK (38 skipped), Vitest 278, `flutter test` 783 (59 skipped), all on a clean copy of that commit; GitHub Actions CI and Mobile CI green on it. Individual fixes below were **not re-reproduced** in this audit; they are recorded from the cited commits and reports, and their regression tests are part of the suites that pass.
+
+### Items open after the 2026-11-03 updates
+
+| ID | Status on 2026-12-02 | Note |
+|---|---|---|
+| R-03 | Fixed (owner decision 2026-11-05) | Already recorded in the 2026-11-03 (evening) table; "entered in error" instead of deletion |
+| R-06 | **Partly fixed; remainder DEFERRED** | SMS and WhatsApp (Twilio Messaging) and voice (Twilio Voice) are implemented with Celery retries and a delivery log, but have never sent a real message. On hold until the owner provides credentials |
+| R-08 | Fixed | Database constraint `unique_uhid_per_hospital` (2026-11-03 evening table) |
+| R-10 | Fixed except deploy steps | CI deploy jobs still only `echo` (verified in `.github/workflows/ci.yml`) |
+| R-12 | Partly fixed | ESLint 0 errors, **16 warnings** (was 22); Ruff correctness gate passes in CI |
+| Unmounted FHIR mappers / `interoperability/fhir/serializers.py` | Open (decision) | Still present and unserved |
+
+### Later defect series (fixed; details in the cited reports and commits)
+
+| Series | Where recorded | Fix commits | State |
+|---|---|---|---|
+| BUG-01 … BUG-11 (Android live E2E, 2026-11-19/20) | `reports/android-live-e2e-final-2026-11-19.md` (at `HEAD`; **deleted in the working tree**, read with `git show HEAD:reports/android-live-e2e-final-2026-11-19.md`) | `48d685b`, `b7939c5`, `cd6aef7` | Fixed |
+| B-1 … B-4 billing, L-1 lab rejection, H-10 / H-14 controls | `PRODUCTION_READINESS_MASTER_PLAN.md` | `3632693`, `9ced12e`, `1756940` | Fixed (B-5 partial) |
+| BUG-001 allergy banner, BUG-002 paise payments, BUG-003 working days, BUG-005 temperature units, BUG-006/007 pharmacy errors | `reports/E2E_WEB_APPLICATION_AUDIT.md`, `reports/PROMPT_1…4_*.md` | `1343ce1`, `f9c3eff`, `ae1023f` | Fixed |
+| BUG-004 portal bill count, BUG-008 duplicate same-day booking | same | `7495be3` (portal); BUG-008: owner decided "no limit" (2026-11-25) | Fixed / closed by decision |
+| BUG-009 … BUG-013, P1-1 … P3-5, MF-006/007/010/012 | `reports/FINAL_END_TO_END_VALIDATION_AND_REMAINING_WORK.md`, `reports/REMAINING_WORK_COMPLETION_2026-11-25.md` | `f7309c6`, `a30fd84`, `21a0aa6` | Fixed, except P1-4 and P3-2 (SMS/OTP) **ON HOLD**; P3-5 (a bill read as "Unpaid" right after payment, read skew) left as monitor-only |
+| Mobile: Keychain refusal blanked the iOS app; hospital setup naming | commit messages | `c1def91`, `2d4d285` | Fixed |
+| Dependencies: react-router, cross-spawn advisories | `npm audit` | `0b7fa90` | Fixed; CI security scan green on `0f33039` |
+
+### Counting on 2026-12-02
+
+No Critical or High defect is recorded as open in this register or in the 2026-11-25 reports (this audit did not hunt for new defects). The 2026-11-25 verdict "NOT READY FOR CONTROLLED PILOT" listed four conditions; P1-1, P1-2 and P1-3 were closed the same day, and real OTP delivery (P1-4) stays ON HOLD. Open items are: R-06 remainder (deferred integrations), R-10 deploy steps, R-12 lint warnings, the FHIR mapper decision, and P3-5 (monitor only). Release blockers that are not software defects (staging, clinical sign-off, penetration test, DPDP assessment, keystore) are tracked in `KNOWN_LIMITATIONS.md`.
 

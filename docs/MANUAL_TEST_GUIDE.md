@@ -1,5 +1,11 @@
 # Manual test guide (har role se login karke check karna)
 
+> **Status 2026-12-02 (last verified):** ye guide 2026-10-27 ki hai. Code se match kiya gaya (`seed_demo`, routes) — guide ke steps khud browser mein dobara nahi chalaaye gaye. Badlaav:
+> - Naya login **`demo.radiology`** (Radiology Staff) bhi `seed_demo` banata hai — neeche table mein joda gaya.
+> - Backend chalaane ke liye `backend/venv` iCloud ki wajah se atak sakta hai. Behtar: project root se `npm run dev:all` (backend + frontend dono, `scripts/dev.sh`), phir `npm run dev:status`. Docker option: [DOCKER.md](DOCKER.md).
+> - Mobile app (Android/iOS) ke liye bhi yahi demo logins chalte hain; mobile chalaane ka tarika `hospital-automate-mobile/README.md` mein hai.
+> - SMS/OTP, WhatsApp aur AI (Whisper/LLM) abhi **ON HOLD** hain — inke steps test na karein.
+
 Ye guide aapke apne computer par, development server par, har role se login
 karke ye dekhne ke liye hai ki kaun sa kaam sahi chal raha hai. Saara data
 **synthetic** hai, ek alag "Demo City Hospital" mein. Aapka asli data nahi
@@ -55,6 +61,7 @@ Browser mein kholein: http://localhost:5173
 | `demo.bloodbank` | Staff sign in | Blood Bank Staff | Sirf Blood bank |
 | `demo.billing` | Staff sign in | Billing Staff | Sirf Billing |
 | `demo.inventory` | Staff sign in | Inventory Staff | Sirf Inventory |
+| `demo.radiology` | Staff sign in | Radiology Staff | Radiology (scan schedule/perform, images) — 2026-12-02 ko joda; checklist mein abhi koi line nahi |
 | `demo.patient@example.test` | Patient sign in → **Email** tab | Patient | Apni booking |
 
 Staff logins par mobile number set nahi hai, isliye OTP nahi maanga jaata —

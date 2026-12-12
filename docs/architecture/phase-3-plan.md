@@ -1,5 +1,7 @@
 # Phase 3 plan: authentication and tenant context (approved 2026-11-09, implemented)
 
+> **Historical plan — approved and implemented 2026-11-09.** Kept as the design record for Phase 3.
+
 Date: 2026-11-09. Builds on Phase 2 (`907df28`, `720a466`, pushed to `origin/ui/redesign-2026-10-25`).
 Status: approved with the code-defined permission catalogue (P3-A) and implemented in commits `f235ed0`, `156baf2`, `4fa5ba9`, `0bb8fe7`, `b4a099d`. Differences from the plan are listed in section 9. [V] = verified in the code; [A] = assumption.
 Related: [implementation-roadmap.md](implementation-roadmap.md) · [target-system.md](target-system.md) · [risks-and-dependencies.md](risks-and-dependencies.md)

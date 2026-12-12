@@ -1,5 +1,7 @@
 # Operations Runbook
 
+**Last verified:** 2026-12-02 against `0f33039` (procedures checked against the code; none was run on a live system — there is no production or real staging host yet).
+
 Day-to-day procedures. Deployment, backup and upgrade steps are in `DEPLOYMENT.md`; deeper recovery procedures are in `DISASTER_RECOVERY.md` and `ROLLBACK_STRATEGY.md`.
 
 ## Daily checks
@@ -15,27 +17,25 @@ Day-to-day procedures. Deployment, backup and upgrade steps are in `DEPLOYMENT.m
 
 ## Common tasks
 
-### Approve a new staff member
+### Add a new staff member
 
-They register with "Create Account". The hospital Admin opens **Admin → Users**, chooses a role and clicks **Approve**. Only an Admin can grant Admin.
-
-For doctors, also link their login to their Doctor record (`user` field, via Django admin or `PATCH /api/doctors/{id}/` by an Admin). Without that link they cannot approve AI drafts or finalize discharge summaries.
+Staff join only by invitation (the "Create Account → Approve" flow was removed on 2026-10-28). The hospital Admin, or a Hospital Manager for every role except Admin and Hospital Manager, opens **Admin → Users → Invite**, enters the person's details and role, and sends the invitation (`POST /api/users/invite/`; resend with `POST /api/users/{user_id}/invite/`). The person sets a password from the emailed link. Accepting a Doctor or Nurse invite creates or links their Doctor/Nurse record. Invitation email needs a working SMTP account (NOT VERIFIED with real credentials).
 
 ### Remove someone's access
 
-**Admin → Users → Remove Access** deactivates the membership for this hospital immediately. Their next API call is refused, and their access token expires within 15 minutes. To revoke all sessions at once, use Django admin → Outstanding tokens → blacklist.
+**Admin → Users → Remove Access** deactivates the membership for this hospital immediately and their next API call for that hospital is refused. Removing a person's *last* hospital membership also signs out all their device sessions. A signed-in user can end their own sessions (`GET /api/auth/sessions/`, `POST /api/auth/sessions/{id}/revoke/`, `POST /api/auth/logout-all/`); a signed-out device's access token is refused on its next request. Production access tokens live 10 minutes.
 
 ### Unlock an account
 
-Failures lock an account for 15 minutes. To unlock sooner, clear the cache key `staff-login-failures:<username>` (`docker compose exec backend python manage.py shell -c "from django.core.cache import cache; cache.delete('staff-login-failures:<username>')"`), or let the user reset their password.
+Failures lock an account for 15 minutes. Since 2026-11-19 (S-L2) failures count against the typed identifier (`staff-login-failures:<identifier, lower-case>`) **and** against each matching account (`login-failures-account:<user id>:<join time>`, see `users/security.py`), so clearing only the first key does not unlock the account. The simplest safe options are to wait 15 minutes or let the user reset their password. (Clearing keys by hand was not re-tested on 2026-12-02.)
 
 ### Patient wants to stop sharing records
 
-The patient uses **Notifications / Consent → Stop Sharing**. Staff at the source hospital can also call `POST /api/consent/shares/{id}/revoke/`. The recipient loses access immediately; the access log remains.
+The patient uses **Consent → Stop Sharing** in the patient portal (web `/patient/consent`, mobile Consent page). Staff at the source hospital can also call `POST /api/consent/shares/{id}/revoke/`. The recipient loses access immediately; the access log remains.
 
 ### Patient opts out of SMS or voice
 
-Record it with `POST /api/notifications/consents/revoke/ {patient, purpose: "notifications_sms"}`. The newest answer wins.
+Patients choose their contact channels themselves in the portal. Staff can record it with `POST /api/notifications/consents/revoke/ {patient, purpose: "notifications_sms"}`. The newest answer wins. (SMS, WhatsApp and voice sending are DEFERRED until credentials exist; attempts are logged as skipped.)
 
 ### Correcting clinical data
 
@@ -43,7 +43,7 @@ Edit through the normal screens; every change keeps old → new values in the au
 
 ### Reading the audit trail
 
-`GET /api/audit/audit-logs/?hospital=<id>` (Admin role). There is no viewer page yet.
+**Admin → Audit log** (`/admin/audit`, web and mobile) or `GET /api/audit/audit-logs/?hospital=<id>` (Admin role).
 
 ## Incidents
 
@@ -65,6 +65,7 @@ Edit through the normal screens; every change keeps old → new values in the au
   ```
 
   If `backend_env` keeps stalling, create a fresh virtualenv outside iCloud and install `requirements-lock.txt`.
-- **Tests:** `cd backend && python manage.py test --settings=config.settings.testing`. Both SQLite and PostgreSQL work: point a settings override at a scratch PostgreSQL database.
+- **Local start:** `npm run dev:all` (`scripts/dev.sh`) keeps the virtualenv and bytecode cache outside iCloud. Docker alternative: [DOCKER.md](DOCKER.md) (uncommitted on 2026-12-02).
+- **Tests:** `cd backend && python manage.py test --settings=config.settings.testing` (run serially; ~1,569 tests, about 80 s on 2026-12-02). Both SQLite and PostgreSQL work: point a settings override at a scratch PostgreSQL database.
 - **Regenerate API docs:** `python scripts/generate_api_docs.py`.
 - **Frontend:** `npm run dev` (proxy target via `VITE_PROXY_TARGET`), `npm run lint`, `npm run build`.

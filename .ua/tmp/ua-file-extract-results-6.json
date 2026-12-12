@@ -1,0 +1,3152 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/billing/serializers.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 242,
+      "nonEmptyLines": 209,
+      "classes": [
+        {
+          "name": "InvoiceItemSerializer",
+          "startLine": 13,
+          "endLine": 45,
+          "methods": [
+            "validate_quantity",
+            "validate_unit_price",
+            "validate_tax_rate",
+            "create",
+            "update"
+          ],
+          "properties": []
+        },
+        {
+          "name": "PaymentSerializer",
+          "startLine": 48,
+          "endLine": 70,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "InsuranceClaimSerializer",
+          "startLine": 73,
+          "endLine": 101,
+          "methods": [
+            "validate",
+            "validate_amount"
+          ],
+          "properties": []
+        },
+        {
+          "name": "InvoiceSerializer",
+          "startLine": 104,
+          "endLine": 242,
+          "methods": [
+            "validate_hospital",
+            "validate_patient",
+            "get_total_paid",
+            "get_balance_due",
+            "get_is_paid",
+            "get_subtotal",
+            "get_tax_amount",
+            "get_total_amount",
+            "validate_discount",
+            "create",
+            "update"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "InvoiceItemSerializer",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "PaymentSerializer",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "InsuranceClaimSerializer",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "InvoiceSerializer",
+          "line": 104,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validate_quantity",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 24
+        },
+        {
+          "caller": "validate_unit_price",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 29
+        },
+        {
+          "caller": "validate_tax_rate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 34
+        },
+        {
+          "caller": "create",
+          "callee": "line_subtotal",
+          "lineNumber": 38
+        },
+        {
+          "caller": "create",
+          "callee": "validated_data.get",
+          "lineNumber": 38
+        },
+        {
+          "caller": "create",
+          "callee": "super().create",
+          "lineNumber": 39
+        },
+        {
+          "caller": "create",
+          "callee": "super",
+          "lineNumber": 39
+        },
+        {
+          "caller": "update",
+          "callee": "super().update",
+          "lineNumber": 42
+        },
+        {
+          "caller": "update",
+          "callee": "super",
+          "lineNumber": 42
+        },
+        {
+          "caller": "update",
+          "callee": "line_subtotal",
+          "lineNumber": 43
+        },
+        {
+          "caller": "update",
+          "callee": "instance.save",
+          "lineNumber": 44
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 89
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 90
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 91
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 93
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 95
+        },
+        {
+          "caller": "validate_amount",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 100
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "self.context.get",
+          "lineNumber": 155
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 158
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 160
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "self.initial_data.get",
+          "lineNumber": 167
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "self.context.get",
+          "lineNumber": 167
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "isinstance",
+          "lineNumber": 172
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "Hospital.objects.get",
+          "lineNumber": 174
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 176
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "_patient_belongs_to_hospital",
+          "lineNumber": 179
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 180
+        },
+        {
+          "caller": "get_total_paid",
+          "callee": "str",
+          "lineNumber": 187
+        },
+        {
+          "caller": "get_total_paid",
+          "callee": "money",
+          "lineNumber": 187
+        },
+        {
+          "caller": "get_balance_due",
+          "callee": "str",
+          "lineNumber": 190
+        },
+        {
+          "caller": "get_balance_due",
+          "callee": "money",
+          "lineNumber": 190
+        },
+        {
+          "caller": "get_subtotal",
+          "callee": "str",
+          "lineNumber": 196
+        },
+        {
+          "caller": "get_subtotal",
+          "callee": "money",
+          "lineNumber": 196
+        },
+        {
+          "caller": "get_tax_amount",
+          "callee": "str",
+          "lineNumber": 199
+        },
+        {
+          "caller": "get_tax_amount",
+          "callee": "money",
+          "lineNumber": 199
+        },
+        {
+          "caller": "get_total_amount",
+          "callee": "str",
+          "lineNumber": 202
+        },
+        {
+          "caller": "get_total_amount",
+          "callee": "money",
+          "lineNumber": 202
+        },
+        {
+          "caller": "validate_discount",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 206
+        },
+        {
+          "caller": "create",
+          "callee": "self.context.get",
+          "lineNumber": 211
+        },
+        {
+          "caller": "create",
+          "callee": "new_reference",
+          "lineNumber": 214
+        },
+        {
+          "caller": "create",
+          "callee": "validated_data.pop",
+          "lineNumber": 215
+        },
+        {
+          "caller": "create",
+          "callee": "transaction.atomic",
+          "lineNumber": 216
+        },
+        {
+          "caller": "create",
+          "callee": "Invoice.objects.create",
+          "lineNumber": 217
+        },
+        {
+          "caller": "create",
+          "callee": "item_data.pop",
+          "lineNumber": 219
+        },
+        {
+          "caller": "create",
+          "callee": "line_subtotal",
+          "lineNumber": 220
+        },
+        {
+          "caller": "create",
+          "callee": "item_data.get",
+          "lineNumber": 220
+        },
+        {
+          "caller": "create",
+          "callee": "InvoiceItem.objects.create",
+          "lineNumber": 221
+        },
+        {
+          "caller": "create",
+          "callee": "recalculate",
+          "lineNumber": 222
+        },
+        {
+          "caller": "update",
+          "callee": "validated_data.pop",
+          "lineNumber": 226
+        },
+        {
+          "caller": "update",
+          "callee": "instance.payments.exists",
+          "lineNumber": 227
+        },
+        {
+          "caller": "update",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 228
+        },
+        {
+          "caller": "update",
+          "callee": "transaction.atomic",
+          "lineNumber": 231
+        },
+        {
+          "caller": "update",
+          "callee": "validated_data.items",
+          "lineNumber": 232
+        },
+        {
+          "caller": "update",
+          "callee": "setattr",
+          "lineNumber": 233
+        },
+        {
+          "caller": "update",
+          "callee": "instance.save",
+          "lineNumber": 234
+        },
+        {
+          "caller": "update",
+          "callee": "instance.items.all().delete",
+          "lineNumber": 236
+        },
+        {
+          "caller": "update",
+          "callee": "instance.items.all",
+          "lineNumber": 236
+        },
+        {
+          "caller": "update",
+          "callee": "item_data.pop",
+          "lineNumber": 238
+        },
+        {
+          "caller": "update",
+          "callee": "line_subtotal",
+          "lineNumber": 239
+        },
+        {
+          "caller": "update",
+          "callee": "item_data.get",
+          "lineNumber": 239
+        },
+        {
+          "caller": "update",
+          "callee": "InvoiceItem.objects.create",
+          "lineNumber": 240
+        },
+        {
+          "caller": "update",
+          "callee": "recalculate",
+          "lineNumber": 241
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 4,
+        "functionCount": 0,
+        "classCount": 4
+      }
+    },
+    {
+      "path": "backend/billing/services.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 147,
+      "nonEmptyLines": 120,
+      "functions": [
+        {
+          "name": "money",
+          "startLine": 17,
+          "endLine": 18,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "line_subtotal",
+          "startLine": 21,
+          "endLine": 22,
+          "params": [
+            "quantity",
+            "unit_price"
+          ]
+        },
+        {
+          "name": "net_paid",
+          "startLine": 25,
+          "endLine": 39,
+          "params": [
+            "invoice"
+          ]
+        },
+        {
+          "name": "_status_for",
+          "startLine": 42,
+          "endLine": 51,
+          "params": [
+            "invoice",
+            "paid"
+          ]
+        },
+        {
+          "name": "recalculate",
+          "startLine": 54,
+          "endLine": 75,
+          "params": [
+            "invoice",
+            "save"
+          ]
+        },
+        {
+          "name": "new_reference",
+          "startLine": 78,
+          "endLine": 79,
+          "params": [
+            "prefix"
+          ]
+        },
+        {
+          "name": "_locked",
+          "startLine": 82,
+          "endLine": 85,
+          "params": [
+            "invoice"
+          ]
+        },
+        {
+          "name": "record_payment",
+          "startLine": 89,
+          "endLine": 121,
+          "params": [
+            "invoice",
+            "amount",
+            "method",
+            "user",
+            "idempotency_key",
+            "reference"
+          ]
+        },
+        {
+          "name": "record_refund",
+          "startLine": 125,
+          "endLine": 147,
+          "params": [
+            "invoice",
+            "amount",
+            "reason",
+            "method",
+            "user"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "money",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "line_subtotal",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "net_paid",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "_status_for",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "recalculate",
+          "line": 54,
+          "isDefault": false
+        },
+        {
+          "name": "new_reference",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "_locked",
+          "line": 82,
+          "isDefault": false
+        },
+        {
+          "name": "record_payment",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "record_refund",
+          "line": 124,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "money",
+          "callee": "Decimal(value or 0).quantize",
+          "lineNumber": 18
+        },
+        {
+          "caller": "money",
+          "callee": "Decimal",
+          "lineNumber": 18
+        },
+        {
+          "caller": "line_subtotal",
+          "callee": "money",
+          "lineNumber": 22
+        },
+        {
+          "caller": "line_subtotal",
+          "callee": "Decimal",
+          "lineNumber": 22
+        },
+        {
+          "caller": "line_subtotal",
+          "callee": "Decimal",
+          "lineNumber": 22
+        },
+        {
+          "caller": "net_paid",
+          "callee": "getattr(invoice, \"_prefetched_objects_cache\", {}).get",
+          "lineNumber": 30
+        },
+        {
+          "caller": "net_paid",
+          "callee": "getattr",
+          "lineNumber": 30
+        },
+        {
+          "caller": "net_paid",
+          "callee": "money",
+          "lineNumber": 35
+        },
+        {
+          "caller": "net_paid",
+          "callee": "invoice.payments.values(\"kind\").annotate",
+          "lineNumber": 37
+        },
+        {
+          "caller": "net_paid",
+          "callee": "invoice.payments.values",
+          "lineNumber": 37
+        },
+        {
+          "caller": "net_paid",
+          "callee": "Sum",
+          "lineNumber": 37
+        },
+        {
+          "caller": "net_paid",
+          "callee": "money",
+          "lineNumber": 39
+        },
+        {
+          "caller": "net_paid",
+          "callee": "sums.get",
+          "lineNumber": 39
+        },
+        {
+          "caller": "net_paid",
+          "callee": "sums.get",
+          "lineNumber": 39
+        },
+        {
+          "caller": "recalculate",
+          "callee": "invoice.items.all",
+          "lineNumber": 58
+        },
+        {
+          "caller": "recalculate",
+          "callee": "line_subtotal",
+          "lineNumber": 59
+        },
+        {
+          "caller": "recalculate",
+          "callee": "item.save",
+          "lineNumber": 62
+        },
+        {
+          "caller": "recalculate",
+          "callee": "money",
+          "lineNumber": 64
+        },
+        {
+          "caller": "recalculate",
+          "callee": "Decimal",
+          "lineNumber": 64
+        },
+        {
+          "caller": "recalculate",
+          "callee": "money",
+          "lineNumber": 65
+        },
+        {
+          "caller": "recalculate",
+          "callee": "ValidationError",
+          "lineNumber": 67
+        },
+        {
+          "caller": "recalculate",
+          "callee": "ValidationError",
+          "lineNumber": 69
+        },
+        {
+          "caller": "recalculate",
+          "callee": "money",
+          "lineNumber": 70
+        },
+        {
+          "caller": "recalculate",
+          "callee": "money",
+          "lineNumber": 71
+        },
+        {
+          "caller": "recalculate",
+          "callee": "_status_for",
+          "lineNumber": 72
+        },
+        {
+          "caller": "recalculate",
+          "callee": "net_paid",
+          "lineNumber": 72
+        },
+        {
+          "caller": "recalculate",
+          "callee": "invoice.save",
+          "lineNumber": 74
+        },
+        {
+          "caller": "new_reference",
+          "callee": "uuid.uuid4().hex[:12].upper",
+          "lineNumber": 79
+        },
+        {
+          "caller": "new_reference",
+          "callee": "uuid.uuid4",
+          "lineNumber": 79
+        },
+        {
+          "caller": "_locked",
+          "callee": "Invoice.objects.select_for_update().get",
+          "lineNumber": 85
+        },
+        {
+          "caller": "_locked",
+          "callee": "Invoice.objects.select_for_update",
+          "lineNumber": 85
+        },
+        {
+          "caller": "record_payment",
+          "callee": "_locked",
+          "lineNumber": 97
+        },
+        {
+          "caller": "record_payment",
+          "callee": "invoice.payments.filter(idempotency_key=idempotency_key).first",
+          "lineNumber": 99
+        },
+        {
+          "caller": "record_payment",
+          "callee": "invoice.payments.filter",
+          "lineNumber": 99
+        },
+        {
+          "caller": "record_payment",
+          "callee": "money",
+          "lineNumber": 102
+        },
+        {
+          "caller": "record_payment",
+          "callee": "ValidationError",
+          "lineNumber": 104
+        },
+        {
+          "caller": "record_payment",
+          "callee": "ValidationError",
+          "lineNumber": 106
+        },
+        {
+          "caller": "record_payment",
+          "callee": "money",
+          "lineNumber": 107
+        },
+        {
+          "caller": "record_payment",
+          "callee": "net_paid",
+          "lineNumber": 107
+        },
+        {
+          "caller": "record_payment",
+          "callee": "ValidationError",
+          "lineNumber": 109
+        },
+        {
+          "caller": "record_payment",
+          "callee": "Payment.objects.create",
+          "lineNumber": 110
+        },
+        {
+          "caller": "record_payment",
+          "callee": "new_reference",
+          "lineNumber": 115
+        },
+        {
+          "caller": "record_payment",
+          "callee": "getattr",
+          "lineNumber": 118
+        },
+        {
+          "caller": "record_payment",
+          "callee": "recalculate",
+          "lineNumber": 120
+        },
+        {
+          "caller": "record_refund",
+          "callee": "_locked",
+          "lineNumber": 128
+        },
+        {
+          "caller": "record_refund",
+          "callee": "money",
+          "lineNumber": 129
+        },
+        {
+          "caller": "record_refund",
+          "callee": "ValidationError",
+          "lineNumber": 131
+        },
+        {
+          "caller": "record_refund",
+          "callee": "(reason or \"\").strip",
+          "lineNumber": 132
+        },
+        {
+          "caller": "record_refund",
+          "callee": "ValidationError",
+          "lineNumber": 133
+        },
+        {
+          "caller": "record_refund",
+          "callee": "net_paid",
+          "lineNumber": 134
+        },
+        {
+          "caller": "record_refund",
+          "callee": "ValidationError",
+          "lineNumber": 136
+        },
+        {
+          "caller": "record_refund",
+          "callee": "Payment.objects.create",
+          "lineNumber": 137
+        },
+        {
+          "caller": "record_refund",
+          "callee": "new_reference",
+          "lineNumber": 142
+        },
+        {
+          "caller": "record_refund",
+          "callee": "reason.strip",
+          "lineNumber": 143
+        },
+        {
+          "caller": "record_refund",
+          "callee": "getattr",
+          "lineNumber": 144
+        },
+        {
+          "caller": "record_refund",
+          "callee": "recalculate",
+          "lineNumber": 146
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 9,
+        "functionCount": 9,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/billing/tests.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 177,
+      "nonEmptyLines": 159,
+      "classes": [
+        {
+          "name": "BillingAPITests",
+          "startLine": 17,
+          "endLine": 177,
+          "methods": [
+            "setUp",
+            "_get_invoices_url",
+            "_get_payments_url",
+            "test_create_invoice",
+            "test_invoice_total_calculation",
+            "test_create_payment",
+            "test_insurance_claim",
+            "test_list_invoices"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BillingAPITests",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 21
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 23
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setUp",
+          "callee": "Department.objects.create",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setUp",
+          "callee": "User.objects.create_user",
+          "lineNumber": 29
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 34
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 40
+        },
+        {
+          "caller": "setUp",
+          "callee": "Patient.objects.create",
+          "lineNumber": 48
+        },
+        {
+          "caller": "setUp",
+          "callee": "PatientHospital.objects.create",
+          "lineNumber": 55
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 62
+        },
+        {
+          "caller": "test_create_invoice",
+          "callee": "self.client.post",
+          "lineNumber": 72
+        },
+        {
+          "caller": "test_create_invoice",
+          "callee": "self._get_invoices_url",
+          "lineNumber": 73
+        },
+        {
+          "caller": "test_create_invoice",
+          "callee": "print",
+          "lineNumber": 95
+        },
+        {
+          "caller": "test_create_invoice",
+          "callee": "print",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_create_invoice",
+          "callee": "self.assertEqual",
+          "lineNumber": 97
+        },
+        {
+          "caller": "test_create_invoice",
+          "callee": "self.assertEqual",
+          "lineNumber": 98
+        },
+        {
+          "caller": "test_create_invoice",
+          "callee": "self.assertEqual",
+          "lineNumber": 99
+        },
+        {
+          "caller": "test_create_invoice",
+          "callee": "len",
+          "lineNumber": 99
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "self.client.post",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "self._get_invoices_url",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "self.assertEqual",
+          "lineNumber": 120
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "self.assertEqual",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "Decimal",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "Decimal",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "self.assertEqual",
+          "lineNumber": 123
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "Decimal",
+          "lineNumber": 123
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "Decimal",
+          "lineNumber": 123
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "self.assertEqual",
+          "lineNumber": 124
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "Decimal",
+          "lineNumber": 124
+        },
+        {
+          "caller": "test_invoice_total_calculation",
+          "callee": "Decimal",
+          "lineNumber": 124
+        },
+        {
+          "caller": "test_create_payment",
+          "callee": "Invoice.objects.create",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_create_payment",
+          "callee": "Decimal",
+          "lineNumber": 132
+        },
+        {
+          "caller": "test_create_payment",
+          "callee": "self.client.post",
+          "lineNumber": 134
+        },
+        {
+          "caller": "test_create_payment",
+          "callee": "self._get_payments_url",
+          "lineNumber": 135
+        },
+        {
+          "caller": "test_create_payment",
+          "callee": "self.assertEqual",
+          "lineNumber": 143
+        },
+        {
+          "caller": "test_create_payment",
+          "callee": "self.assertEqual",
+          "lineNumber": 144
+        },
+        {
+          "caller": "test_create_payment",
+          "callee": "Decimal",
+          "lineNumber": 144
+        },
+        {
+          "caller": "test_create_payment",
+          "callee": "Decimal",
+          "lineNumber": 144
+        },
+        {
+          "caller": "test_create_payment",
+          "callee": "invoice.refresh_from_db",
+          "lineNumber": 145
+        },
+        {
+          "caller": "test_insurance_claim",
+          "callee": "Invoice.objects.create",
+          "lineNumber": 149
+        },
+        {
+          "caller": "test_insurance_claim",
+          "callee": "Decimal",
+          "lineNumber": 153
+        },
+        {
+          "caller": "test_insurance_claim",
+          "callee": "InsuranceClaim.objects.create",
+          "lineNumber": 155
+        },
+        {
+          "caller": "test_insurance_claim",
+          "callee": "Decimal",
+          "lineNumber": 160
+        },
+        {
+          "caller": "test_insurance_claim",
+          "callee": "self.assertEqual",
+          "lineNumber": 163
+        },
+        {
+          "caller": "test_insurance_claim",
+          "callee": "self.assertEqual",
+          "lineNumber": 164
+        },
+        {
+          "caller": "test_list_invoices",
+          "callee": "Invoice.objects.create",
+          "lineNumber": 168
+        },
+        {
+          "caller": "test_list_invoices",
+          "callee": "Decimal",
+          "lineNumber": 172
+        },
+        {
+          "caller": "test_list_invoices",
+          "callee": "self.client.get",
+          "lineNumber": 174
+        },
+        {
+          "caller": "test_list_invoices",
+          "callee": "self._get_invoices_url",
+          "lineNumber": 174
+        },
+        {
+          "caller": "test_list_invoices",
+          "callee": "self.assertEqual",
+          "lineNumber": 175
+        },
+        {
+          "caller": "test_list_invoices",
+          "callee": "response.data.get",
+          "lineNumber": 176
+        },
+        {
+          "caller": "test_list_invoices",
+          "callee": "self.assertEqual",
+          "lineNumber": 177
+        },
+        {
+          "caller": "test_list_invoices",
+          "callee": "len",
+          "lineNumber": 177
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/billing/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 16,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/billing/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 155,
+      "nonEmptyLines": 131,
+      "classes": [
+        {
+          "name": "InvoiceViewSet",
+          "startLine": 28,
+          "endLine": 70,
+          "methods": [
+            "get_queryset",
+            "perform_destroy",
+            "cancel",
+            "refund"
+          ],
+          "properties": []
+        },
+        {
+          "name": "InvoiceItemViewSet",
+          "startLine": 73,
+          "endLine": 107,
+          "methods": [
+            "get_queryset",
+            "_editable",
+            "perform_create",
+            "perform_update",
+            "perform_destroy"
+          ],
+          "properties": []
+        },
+        {
+          "name": "PaymentViewSet",
+          "startLine": 110,
+          "endLine": 143,
+          "methods": [
+            "get_queryset",
+            "create"
+          ],
+          "properties": []
+        },
+        {
+          "name": "InsuranceClaimViewSet",
+          "startLine": 146,
+          "endLine": 155,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "InvoiceViewSet",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "InvoiceItemViewSet",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "PaymentViewSet",
+          "line": 110,
+          "isDefault": false
+        },
+        {
+          "name": "InsuranceClaimViewSet",
+          "line": 146,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset().select_related(\"patient\", \"hospital\").prefetch_related",
+          "lineNumber": 33
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset().select_related",
+          "lineNumber": 33
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 33
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 33
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 36
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 38
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 39
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 41
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "instance.payments.exists",
+          "lineNumber": 45
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "ValidationError",
+          "lineNumber": 46
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "super().perform_destroy",
+          "lineNumber": 47
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "super",
+          "lineNumber": 47
+        },
+        {
+          "caller": "cancel",
+          "callee": "self.get_object",
+          "lineNumber": 51
+        },
+        {
+          "caller": "cancel",
+          "callee": "invoice.payments.exists",
+          "lineNumber": 52
+        },
+        {
+          "caller": "cancel",
+          "callee": "ValidationError",
+          "lineNumber": 53
+        },
+        {
+          "caller": "cancel",
+          "callee": "invoice.save",
+          "lineNumber": 55
+        },
+        {
+          "caller": "cancel",
+          "callee": "record_audit",
+          "lineNumber": 56
+        },
+        {
+          "caller": "cancel",
+          "callee": "request.data.get",
+          "lineNumber": 56
+        },
+        {
+          "caller": "cancel",
+          "callee": "Response",
+          "lineNumber": 57
+        },
+        {
+          "caller": "cancel",
+          "callee": "self.get_serializer",
+          "lineNumber": 57
+        },
+        {
+          "caller": "refund",
+          "callee": "self.get_object",
+          "lineNumber": 61
+        },
+        {
+          "caller": "refund",
+          "callee": "record_refund",
+          "lineNumber": 62
+        },
+        {
+          "caller": "refund",
+          "callee": "request.data.get",
+          "lineNumber": 64
+        },
+        {
+          "caller": "refund",
+          "callee": "request.data.get",
+          "lineNumber": 65
+        },
+        {
+          "caller": "refund",
+          "callee": "request.data.get",
+          "lineNumber": 66
+        },
+        {
+          "caller": "refund",
+          "callee": "record_audit",
+          "lineNumber": 69
+        },
+        {
+          "caller": "refund",
+          "callee": "str",
+          "lineNumber": 69
+        },
+        {
+          "caller": "refund",
+          "callee": "Response",
+          "lineNumber": 70
+        },
+        {
+          "caller": "refund",
+          "callee": "PaymentSerializer",
+          "lineNumber": 70
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset().select_related",
+          "lineNumber": 78
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 78
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 78
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 79
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_editable",
+          "callee": "ValidationError",
+          "lineNumber": 86
+        },
+        {
+          "caller": "_editable",
+          "callee": "invoice.payments.exists",
+          "lineNumber": 87
+        },
+        {
+          "caller": "_editable",
+          "callee": "ValidationError",
+          "lineNumber": 88
+        },
+        {
+          "caller": "perform_create",
+          "callee": "self._editable",
+          "lineNumber": 91
+        },
+        {
+          "caller": "perform_create",
+          "callee": "serializer.validated_data.get",
+          "lineNumber": 91
+        },
+        {
+          "caller": "perform_create",
+          "callee": "transaction.atomic",
+          "lineNumber": 92
+        },
+        {
+          "caller": "perform_create",
+          "callee": "super().perform_create",
+          "lineNumber": 93
+        },
+        {
+          "caller": "perform_create",
+          "callee": "super",
+          "lineNumber": 93
+        },
+        {
+          "caller": "perform_create",
+          "callee": "recalculate",
+          "lineNumber": 94
+        },
+        {
+          "caller": "perform_update",
+          "callee": "self._editable",
+          "lineNumber": 97
+        },
+        {
+          "caller": "perform_update",
+          "callee": "transaction.atomic",
+          "lineNumber": 98
+        },
+        {
+          "caller": "perform_update",
+          "callee": "super().perform_update",
+          "lineNumber": 99
+        },
+        {
+          "caller": "perform_update",
+          "callee": "super",
+          "lineNumber": 99
+        },
+        {
+          "caller": "perform_update",
+          "callee": "recalculate",
+          "lineNumber": 100
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "self._editable",
+          "lineNumber": 103
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "transaction.atomic",
+          "lineNumber": 105
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "super().perform_destroy",
+          "lineNumber": 106
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "super",
+          "lineNumber": 106
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "recalculate",
+          "lineNumber": 107
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset().select_related",
+          "lineNumber": 118
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 118
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 118
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 119
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 121
+        },
+        {
+          "caller": "create",
+          "callee": "self.get_serializer",
+          "lineNumber": 125
+        },
+        {
+          "caller": "create",
+          "callee": "serializer.is_valid",
+          "lineNumber": 126
+        },
+        {
+          "caller": "create",
+          "callee": "self._check_tenancy",
+          "lineNumber": 127
+        },
+        {
+          "caller": "create",
+          "callee": "data.get",
+          "lineNumber": 129
+        },
+        {
+          "caller": "create",
+          "callee": "request.headers.get",
+          "lineNumber": 129
+        },
+        {
+          "caller": "create",
+          "callee": "record_payment",
+          "lineNumber": 130
+        },
+        {
+          "caller": "create",
+          "callee": "data.get",
+          "lineNumber": 133
+        },
+        {
+          "caller": "create",
+          "callee": "data.get",
+          "lineNumber": 136
+        },
+        {
+          "caller": "create",
+          "callee": "record_audit",
+          "lineNumber": 139
+        },
+        {
+          "caller": "create",
+          "callee": "str",
+          "lineNumber": 139
+        },
+        {
+          "caller": "create",
+          "callee": "Response",
+          "lineNumber": 140
+        },
+        {
+          "caller": "create",
+          "callee": "self.get_serializer",
+          "lineNumber": 141
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset().select_related",
+          "lineNumber": 151
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 151
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 151
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 152
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 154
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 4,
+        "functionCount": 0,
+        "classCount": 4
+      }
+    },
+    {
+      "path": "backend/bloodbank/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/bloodbank/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/bloodbank/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "BloodbankConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BloodbankConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/bloodbank/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 49,
+      "nonEmptyLines": 43,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 49,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/bloodbank/migrations/0002_alter_bloodinventory_options_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 84,
+      "nonEmptyLines": 79,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 84,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/bloodbank/migrations/0003_alter_bloodinventory_unique_together_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 38,
+      "nonEmptyLines": 33,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 38,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/bloodbank/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/bloodbank/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 117,
+      "nonEmptyLines": 103,
+      "classes": [
+        {
+          "name": "BloodInventory",
+          "startLine": 4,
+          "endLine": 25,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BloodRequest",
+          "startLine": 28,
+          "endLine": 72,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BloodTransaction",
+          "startLine": 75,
+          "endLine": 117,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BloodInventory",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "BloodRequest",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "BloodTransaction",
+          "line": 75,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/bloodbank/serializers.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 148,
+      "nonEmptyLines": 134,
+      "classes": [
+        {
+          "name": "BloodInventorySerializer",
+          "startLine": 10,
+          "endLine": 24,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "BloodRequestSerializer",
+          "startLine": 27,
+          "endLine": 115,
+          "methods": [
+            "__init__",
+            "validate_hospital",
+            "validate_patient",
+            "create"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BloodTransactionSerializer",
+          "startLine": 118,
+          "endLine": 148,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BloodInventorySerializer",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "BloodRequestSerializer",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "BloodTransactionSerializer",
+          "line": 118,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 67
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 67
+        },
+        {
+          "caller": "__init__",
+          "callee": "self.context.get",
+          "lineNumber": 69
+        },
+        {
+          "caller": "__init__",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 72
+        },
+        {
+          "caller": "__init__",
+          "callee": "Hospital.objects.filter",
+          "lineNumber": 73
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "self.context.get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 80
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 82
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "self.initial_data.get",
+          "lineNumber": 89
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "_patient_belongs_to_hospital",
+          "lineNumber": 92
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 93
+        },
+        {
+          "caller": "create",
+          "callee": "self.context.get",
+          "lineNumber": 101
+        },
+        {
+          "caller": "create",
+          "callee": "self.context.get",
+          "lineNumber": 105
+        },
+        {
+          "caller": "create",
+          "callee": "Doctor.objects.filter(\n                email=request.user.email,\n                hospital=validated_data.get(\"hospital\")\n            ).first",
+          "lineNumber": 109
+        },
+        {
+          "caller": "create",
+          "callee": "Doctor.objects.filter",
+          "lineNumber": 109
+        },
+        {
+          "caller": "create",
+          "callee": "validated_data.get",
+          "lineNumber": 111
+        },
+        {
+          "caller": "create",
+          "callee": "super().create",
+          "lineNumber": 115
+        },
+        {
+          "caller": "create",
+          "callee": "super",
+          "lineNumber": 115
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/bloodbank/tests.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 143,
+      "nonEmptyLines": 124,
+      "classes": [
+        {
+          "name": "BloodBankAPITests",
+          "startLine": 19,
+          "endLine": 143,
+          "methods": [
+            "setUp",
+            "_get_inventory_url",
+            "_get_requests_url",
+            "test_list_inventory",
+            "test_create_blood_request",
+            "test_blood_transaction"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BloodBankAPITests",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 23
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setUp",
+          "callee": "Department.objects.create",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setUp",
+          "callee": "User.objects.create_user",
+          "lineNumber": 31
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 36
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 42
+        },
+        {
+          "caller": "setUp",
+          "callee": "Doctor.objects.create",
+          "lineNumber": 50
+        },
+        {
+          "caller": "setUp",
+          "callee": "Patient.objects.create",
+          "lineNumber": 60
+        },
+        {
+          "caller": "setUp",
+          "callee": "PatientHospital.objects.create",
+          "lineNumber": 67
+        },
+        {
+          "caller": "setUp",
+          "callee": "BloodInventory.objects.create",
+          "lineNumber": 74
+        },
+        {
+          "caller": "setUp",
+          "callee": "date.today",
+          "lineNumber": 79
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_list_inventory",
+          "callee": "self.client.get",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_list_inventory",
+          "callee": "self._get_inventory_url",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_list_inventory",
+          "callee": "self.assertEqual",
+          "lineNumber": 94
+        },
+        {
+          "caller": "test_list_inventory",
+          "callee": "response.data.get",
+          "lineNumber": 95
+        },
+        {
+          "caller": "test_list_inventory",
+          "callee": "self.assertEqual",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_list_inventory",
+          "callee": "len",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_list_inventory",
+          "callee": "self.assertEqual",
+          "lineNumber": 97
+        },
+        {
+          "caller": "test_create_blood_request",
+          "callee": "self.client.post",
+          "lineNumber": 101
+        },
+        {
+          "caller": "test_create_blood_request",
+          "callee": "self._get_requests_url",
+          "lineNumber": 102
+        },
+        {
+          "caller": "test_create_blood_request",
+          "callee": "self.assertEqual",
+          "lineNumber": 113
+        },
+        {
+          "caller": "test_create_blood_request",
+          "callee": "self.assertEqual",
+          "lineNumber": 114
+        },
+        {
+          "caller": "test_blood_transaction",
+          "callee": "BloodRequest.objects.create",
+          "lineNumber": 118
+        },
+        {
+          "caller": "test_blood_transaction",
+          "callee": "F",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_blood_transaction",
+          "callee": "self.inventory.save",
+          "lineNumber": 129
+        },
+        {
+          "caller": "test_blood_transaction",
+          "callee": "BloodTransaction.objects.create",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_blood_transaction",
+          "callee": "self.assertEqual",
+          "lineNumber": 139
+        },
+        {
+          "caller": "test_blood_transaction",
+          "callee": "self.assertEqual",
+          "lineNumber": 140
+        },
+        {
+          "caller": "test_blood_transaction",
+          "callee": "self.inventory.refresh_from_db",
+          "lineNumber": 142
+        },
+        {
+          "caller": "test_blood_transaction",
+          "callee": "self.assertEqual",
+          "lineNumber": 143
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/bloodbank/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 14,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/bloodbank/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 278,
+      "nonEmptyLines": 228,
+      "classes": [
+        {
+          "name": "BloodInventoryViewSet",
+          "startLine": 21,
+          "endLine": 31,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BloodRequestViewSet",
+          "startLine": 34,
+          "endLine": 146,
+          "methods": [
+            "get_queryset",
+            "approve",
+            "issue",
+            "reject",
+            "pending"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BloodTransactionViewSet",
+          "startLine": 149,
+          "endLine": 278,
+          "methods": [
+            "get_queryset",
+            "receive",
+            "adjust",
+            "stock_summary"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BloodInventoryViewSet",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "BloodRequestViewSet",
+          "line": 34,
+          "isDefault": false
+        },
+        {
+          "name": "BloodTransactionViewSet",
+          "line": 149,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 27
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 27
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 30
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.select_related",
+          "lineNumber": 31
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 40
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 40
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 41
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 43
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 44
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 46
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.select_related",
+          "lineNumber": 47
+        },
+        {
+          "caller": "approve",
+          "callee": "self.get_object",
+          "lineNumber": 51
+        },
+        {
+          "caller": "approve",
+          "callee": "Response",
+          "lineNumber": 54
+        },
+        {
+          "caller": "approve",
+          "callee": "BloodInventory.objects.filter(\n            hospital=blood_request.hospital,\n            blood_group=blood_request.blood_group,\n            component=blood_request.component,\n        ).first",
+          "lineNumber": 59
+        },
+        {
+          "caller": "approve",
+          "callee": "BloodInventory.objects.filter",
+          "lineNumber": 59
+        },
+        {
+          "caller": "approve",
+          "callee": "Response",
+          "lineNumber": 66
+        },
+        {
+          "caller": "approve",
+          "callee": "blood_request.save",
+          "lineNumber": 73
+        },
+        {
+          "caller": "approve",
+          "callee": "Response",
+          "lineNumber": 75
+        },
+        {
+          "caller": "approve",
+          "callee": "BloodRequestSerializer",
+          "lineNumber": 75
+        },
+        {
+          "caller": "issue",
+          "callee": "self.get_object",
+          "lineNumber": 79
+        },
+        {
+          "caller": "issue",
+          "callee": "Response",
+          "lineNumber": 82
+        },
+        {
+          "caller": "issue",
+          "callee": "transaction.atomic",
+          "lineNumber": 88
+        },
+        {
+          "caller": "issue",
+          "callee": "BloodInventory.objects.select_for_update().get",
+          "lineNumber": 89
+        },
+        {
+          "caller": "issue",
+          "callee": "BloodInventory.objects.select_for_update",
+          "lineNumber": 89
+        },
+        {
+          "caller": "issue",
+          "callee": "Response",
+          "lineNumber": 96
+        },
+        {
+          "caller": "issue",
+          "callee": "F",
+          "lineNumber": 101
+        },
+        {
+          "caller": "issue",
+          "callee": "inventory.save",
+          "lineNumber": 102
+        },
+        {
+          "caller": "issue",
+          "callee": "inventory.refresh_from_db",
+          "lineNumber": 104
+        },
+        {
+          "caller": "issue",
+          "callee": "BloodTransaction.objects.create",
+          "lineNumber": 106
+        },
+        {
+          "caller": "issue",
+          "callee": "blood_request.save",
+          "lineNumber": 117
+        },
+        {
+          "caller": "issue",
+          "callee": "Response",
+          "lineNumber": 120
+        },
+        {
+          "caller": "issue",
+          "callee": "Response",
+          "lineNumber": 125
+        },
+        {
+          "caller": "issue",
+          "callee": "BloodRequestSerializer",
+          "lineNumber": 125
+        },
+        {
+          "caller": "reject",
+          "callee": "self.get_object",
+          "lineNumber": 129
+        },
+        {
+          "caller": "reject",
+          "callee": "Response",
+          "lineNumber": 132
+        },
+        {
+          "caller": "reject",
+          "callee": "blood_request.save",
+          "lineNumber": 138
+        },
+        {
+          "caller": "reject",
+          "callee": "Response",
+          "lineNumber": 140
+        },
+        {
+          "caller": "reject",
+          "callee": "BloodRequestSerializer",
+          "lineNumber": 140
+        },
+        {
+          "caller": "pending",
+          "callee": "self.get_queryset().filter",
+          "lineNumber": 144
+        },
+        {
+          "caller": "pending",
+          "callee": "self.get_queryset",
+          "lineNumber": 144
+        },
+        {
+          "caller": "pending",
+          "callee": "self.get_serializer",
+          "lineNumber": 145
+        },
+        {
+          "caller": "pending",
+          "callee": "Response",
+          "lineNumber": 146
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 155
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 155
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 156
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 158
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 159
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 161
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.select_related",
+          "lineNumber": 162
+        },
+        {
+          "caller": "receive",
+          "callee": "request.data.get",
+          "lineNumber": 167
+        },
+        {
+          "caller": "receive",
+          "callee": "request.data.get",
+          "lineNumber": 168
+        },
+        {
+          "caller": "receive",
+          "callee": "request.data.get",
+          "lineNumber": 169
+        },
+        {
+          "caller": "receive",
+          "callee": "request.data.get",
+          "lineNumber": 170
+        },
+        {
+          "caller": "receive",
+          "callee": "request.data.get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "receive",
+          "callee": "request.data.get",
+          "lineNumber": 172
+        },
+        {
+          "caller": "receive",
+          "callee": "all",
+          "lineNumber": 174
+        },
+        {
+          "caller": "receive",
+          "callee": "Response",
+          "lineNumber": 175
+        },
+        {
+          "caller": "receive",
+          "callee": "transaction.atomic",
+          "lineNumber": 181
+        },
+        {
+          "caller": "receive",
+          "callee": "BloodInventory.objects.select_for_update().get_or_create",
+          "lineNumber": 182
+        },
+        {
+          "caller": "receive",
+          "callee": "BloodInventory.objects.select_for_update",
+          "lineNumber": 182
+        },
+        {
+          "caller": "receive",
+          "callee": "F",
+          "lineNumber": 192
+        },
+        {
+          "caller": "receive",
+          "callee": "int",
+          "lineNumber": 192
+        },
+        {
+          "caller": "receive",
+          "callee": "inventory.save",
+          "lineNumber": 193
+        },
+        {
+          "caller": "receive",
+          "callee": "inventory.refresh_from_db",
+          "lineNumber": 194
+        },
+        {
+          "caller": "receive",
+          "callee": "BloodTransaction.objects.create",
+          "lineNumber": 196
+        },
+        {
+          "caller": "receive",
+          "callee": "int",
+          "lineNumber": 200
+        },
+        {
+          "caller": "receive",
+          "callee": "Response",
+          "lineNumber": 206
+        },
+        {
+          "caller": "receive",
+          "callee": "str",
+          "lineNumber": 207
+        },
+        {
+          "caller": "receive",
+          "callee": "Response",
+          "lineNumber": 211
+        },
+        {
+          "caller": "receive",
+          "callee": "BloodInventorySerializer",
+          "lineNumber": 212
+        },
+        {
+          "caller": "adjust",
+          "callee": "request.data.get",
+          "lineNumber": 219
+        },
+        {
+          "caller": "adjust",
+          "callee": "request.data.get",
+          "lineNumber": 220
+        },
+        {
+          "caller": "adjust",
+          "callee": "request.data.get",
+          "lineNumber": 221
+        },
+        {
+          "caller": "adjust",
+          "callee": "all",
+          "lineNumber": 223
+        },
+        {
+          "caller": "adjust",
+          "callee": "Response",
+          "lineNumber": 224
+        },
+        {
+          "caller": "adjust",
+          "callee": "transaction.atomic",
+          "lineNumber": 230
+        },
+        {
+          "caller": "adjust",
+          "callee": "BloodInventory.objects.select_for_update().get",
+          "lineNumber": 231
+        },
+        {
+          "caller": "adjust",
+          "callee": "BloodInventory.objects.select_for_update",
+          "lineNumber": 231
+        },
+        {
+          "caller": "adjust",
+          "callee": "int",
+          "lineNumber": 233
+        },
+        {
+          "caller": "adjust",
+          "callee": "Response",
+          "lineNumber": 235
+        },
+        {
+          "caller": "adjust",
+          "callee": "inventory.save",
+          "lineNumber": 241
+        },
+        {
+          "caller": "adjust",
+          "callee": "BloodTransaction.objects.create",
+          "lineNumber": 243
+        },
+        {
+          "caller": "adjust",
+          "callee": "abs",
+          "lineNumber": 247
+        },
+        {
+          "caller": "adjust",
+          "callee": "int",
+          "lineNumber": 247
+        },
+        {
+          "caller": "adjust",
+          "callee": "Response",
+          "lineNumber": 253
+        },
+        {
+          "caller": "adjust",
+          "callee": "Response",
+          "lineNumber": 258
+        },
+        {
+          "caller": "adjust",
+          "callee": "BloodInventorySerializer",
+          "lineNumber": 259
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "request.query_params.get",
+          "lineNumber": 265
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "self.get_queryset().filter",
+          "lineNumber": 266
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "self.get_queryset",
+          "lineNumber": 266
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "self.get_queryset",
+          "lineNumber": 266
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "qs.filter(transaction_type__in=[\"Receive\", \"Issue\", \"Return\", \"Adjustment\", \"Expiry\"]).values(\n            \"inventory__blood_group\", \"inventory__component\"\n        ).annotate",
+          "lineNumber": 268
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "qs.filter(transaction_type__in=[\"Receive\", \"Issue\", \"Return\", \"Adjustment\", \"Expiry\"]).values",
+          "lineNumber": 268
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "qs.filter",
+          "lineNumber": 268
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Sum",
+          "lineNumber": 271
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Q",
+          "lineNumber": 271
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Sum",
+          "lineNumber": 272
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Q",
+          "lineNumber": 272
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Sum",
+          "lineNumber": 273
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Q",
+          "lineNumber": 273
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Sum",
+          "lineNumber": 274
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Q",
+          "lineNumber": 274
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Sum",
+          "lineNumber": 275
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Q",
+          "lineNumber": 275
+        },
+        {
+          "caller": "stock_summary",
+          "callee": "Response",
+          "lineNumber": 278
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/clinical/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/clinical/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/clinical/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "ClinicalConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ClinicalConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 102,
+      "nonEmptyLines": 96,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 102,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/migrations/0002_prescription_prescriptionitem.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 50,
+      "nonEmptyLines": 45,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 50,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/migrations/0003_alter_clinicalnote_created_at_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 132,
+      "nonEmptyLines": 128,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 132,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/migrations/0004_allergy_hospital_medicalrecord_hospital.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 32,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 36,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/migrations/0005_backfill_tenant_hospital.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 59,
+      "nonEmptyLines": 48,
+      "functions": [
+        {
+          "name": "backfill",
+          "startLine": 21,
+          "endLine": 46,
+          "params": [
+            "apps",
+            "schema_editor"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 49,
+          "endLine": 59,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "backfill",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "Migration",
+          "line": 49,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model",
+          "lineNumber": 22
+        },
+        {
+          "caller": "backfill",
+          "callee": "Subquery",
+          "lineNumber": 23
+        },
+        {
+          "caller": "backfill",
+          "callee": "Patient.objects.filter(pk=OuterRef(\"patient_id\")).values",
+          "lineNumber": 23
+        },
+        {
+          "caller": "backfill",
+          "callee": "Patient.objects.filter",
+          "lineNumber": 23
+        },
+        {
+          "caller": "backfill",
+          "callee": "OuterRef",
+          "lineNumber": 23
+        },
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model",
+          "lineNumber": 25
+        },
+        {
+          "caller": "backfill",
+          "callee": "MedicalRecord.objects.filter(hospital__isnull=True, visit__isnull=False).update",
+          "lineNumber": 26
+        },
+        {
+          "caller": "backfill",
+          "callee": "MedicalRecord.objects.filter",
+          "lineNumber": 26
+        },
+        {
+          "caller": "backfill",
+          "callee": "Subquery",
+          "lineNumber": 27
+        },
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model(\"encounters\", \"Visit\").objects.filter(\n            pk=OuterRef(\"visit_id\")).values",
+          "lineNumber": 27
+        },
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model(\"encounters\", \"Visit\").objects.filter",
+          "lineNumber": 27
+        },
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model",
+          "lineNumber": 27
+        },
+        {
+          "caller": "backfill",
+          "callee": "OuterRef",
+          "lineNumber": 28
+        },
+        {
+          "caller": "backfill",
+          "callee": "MedicalRecord.objects.filter(hospital__isnull=True).update",
+          "lineNumber": 30
+        },
+        {
+          "caller": "backfill",
+          "callee": "MedicalRecord.objects.filter",
+          "lineNumber": 30
+        },
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model",
+          "lineNumber": 32
+        },
+        {
+          "caller": "backfill",
+          "callee": "InsuranceClaim.objects.filter(hospital__isnull=True, invoice__isnull=False).update",
+          "lineNumber": 33
+        },
+        {
+          "caller": "backfill",
+          "callee": "InsuranceClaim.objects.filter",
+          "lineNumber": 33
+        },
+        {
+          "caller": "backfill",
+          "callee": "Subquery",
+          "lineNumber": 34
+        },
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model(\"billing\", \"Invoice\").objects.filter(\n            pk=OuterRef(\"invoice_id\")).values",
+          "lineNumber": 34
+        },
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model(\"billing\", \"Invoice\").objects.filter",
+          "lineNumber": 34
+        },
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model",
+          "lineNumber": 34
+        },
+        {
+          "caller": "backfill",
+          "callee": "OuterRef",
+          "lineNumber": 35
+        },
+        {
+          "caller": "backfill",
+          "callee": "InsuranceClaim.objects.filter(hospital__isnull=True).update",
+          "lineNumber": 37
+        },
+        {
+          "caller": "backfill",
+          "callee": "InsuranceClaim.objects.filter",
+          "lineNumber": 37
+        },
+        {
+          "caller": "backfill",
+          "callee": "apps.get_model",
+          "lineNumber": 45
+        },
+        {
+          "caller": "backfill",
+          "callee": "model.objects.filter(hospital__isnull=True, patient__isnull=False).update",
+          "lineNumber": 46
+        },
+        {
+          "caller": "backfill",
+          "callee": "model.objects.filter",
+          "lineNumber": 46
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    }
+  ]
+}

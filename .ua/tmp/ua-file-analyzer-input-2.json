@@ -1,0 +1,41 @@
+{
+  "projectRoot": "/Users/santoshkumar/Desktop/hospital automate",
+  "batchFiles": [
+    {
+      "path": ".dockerignore",
+      "language": "unknown",
+      "sizeLines": 117,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "Dockerfile.frontend",
+      "language": "dockerfile",
+      "sizeLines": 35,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "docker-compose.dev.yml",
+      "language": "yaml",
+      "sizeLines": 149,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "docker-compose.prod.yml",
+      "language": "yaml",
+      "sizeLines": 223,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "nginx-entrypoint.sh",
+      "language": "shell",
+      "sizeLines": 20,
+      "fileCategory": "script"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 40,
+      "fileCategory": "config"
+    }
+  ]
+}

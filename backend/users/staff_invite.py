@@ -22,6 +22,7 @@ from django.core.validators import validate_email
 from django.db import transaction
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.exceptions import NotFound, ValidationError
@@ -213,6 +214,8 @@ class StaffInviteView(APIView):
 
     permission_classes = [IsAuthenticated]
 
+    # Its own OpenAPI name: both invite routes would otherwise be "users_invite_create".
+    @extend_schema(operation_id="users_invite_staff")
     @transaction.atomic
     def post(self, request):
         hospital_id, granter_roles = _acting_hospital(request)
@@ -270,6 +273,7 @@ class StaffInviteResendView(APIView):
 
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(operation_id="users_resend_staff_invite")
     def post(self, request, user_id):
         hospital_id, _ = _acting_hospital(request)
         membership = (

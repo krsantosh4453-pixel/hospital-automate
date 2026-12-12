@@ -585,7 +585,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get authLockedOut =>
-      'बहुत अधिक असफल प्रयास। 15 मिनट बाद फिर कोशिश करें या पासवर्ड रीसेट करें।';
+      'बहुत अधिक असफल प्रयास। कुछ मिनट रुककर फिर कोशिश करें या पासवर्ड रीसेट करें।';
 
   @override
   String get authNameRequired => 'अपना पूरा नाम दर्ज करें।';
@@ -1942,6 +1942,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get forgotPassword => 'पासवर्ड भूल गए?';
+
+  @override
+  String get showPassword => 'पासवर्ड दिखाएँ';
+
+  @override
+  String get hidePassword => 'पासवर्ड छिपाएँ';
 
   @override
   String get frequency => 'कितनी बार';

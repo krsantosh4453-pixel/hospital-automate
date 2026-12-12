@@ -1,5 +1,7 @@
 # Security Audit Checklist - Hospital Management System
 
+> **Historical template — created 2026-10-05, last edited 2026-10-24.** The unchecked boxes below are a sign-off template, not the current state; most controls are implemented and tested (see [SECURITY_AUDIT.md](SECURITY_AUDIT.md) "Status on 2026-12-02"). Some items no longer match the design (for example SEC-003 `JWT_SECRET_KEY`: production signs tokens with RS256 keys `JWT_PRIVATE_KEY`/`JWT_PUBLIC_KEY`). Sign-off itself has not happened.
+
 **AUDIT NOTE (2026-10-10):** This checklist was created as a target for production readiness. As of 2026-10-10, many items are implemented in source code but **automated verification could not be completed** due to environment issues. Items marked with [x] below reflect source code implementation status only, not test verification.
 
 ---

@@ -1,0 +1,11 @@
+{
+  "projectRoot": "/Users/santoshkumar/Desktop/hospital automate",
+  "batchFiles": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "language": "yaml",
+      "sizeLines": 283,
+      "fileCategory": "infra"
+    }
+  ]
+}

@@ -1,288 +1,225 @@
-# Environment Variables Documentation
-
-**Source:** `.env.example` (created by Stage 7)
-**Last Updated:** 2026-10-06
-
-This document describes every environment variable used by the Hospital Management System. Variables are categorized by subsystem.
-
----
-
-## Quick Reference Table
-
-| Variable | Required | Secret | Dev Default | Prod Requirement |
-|----------|----------|--------|-------------|------------------|
-| `DJANGO_ENV` | Yes | No | `development` | `production` |
-| `DJANGO_SECRET_KEY` | Yes | **YES** | `django-insecure-...` | **Generate unique 50+ char key** |
-| `JWT_SECRET_KEY` | Yes | **YES** | (empty) | **Generate unique key** |
-| `DATABASE_URL` | Yes | **YES** | `postgres://...@localhost:5432/hms_dev` | **Production PostgreSQL URL** |
-| `REDIS_URL` | Yes | **YES** | `redis://localhost:6379/0` | **Production Redis URL** |
-| `ALLOWED_HOSTS` | Yes | No | `localhost,127.0.0.1,0.0.0.0` | **Your domain(s)** |
-| `CORS_ALLOWED_ORIGINS` | Yes | No | `http://localhost:5173,...` | **Your frontend domain(s)** |
-| `VITE_API_BASE_URL` | Yes | No | `http://localhost:8000/api` | **Your API domain** |
-
----
-
-## Django Core Settings
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `DJANGO_ENV` | Environment selector: `development`, `testing`, `production` | `development` | `production` | No | `config/settings/__init__.py` |
-| `DJANGO_SECRET_KEY` | Django cryptographic signing key (sessions, CSRF, passwords) | `django-insecure-dev-key` | **Generate: `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`** | **YES** | `config/settings/base.py`, `production.py` |
-| `JWT_SECRET_KEY` | Separate key for JWT token signing (SimpleJWT) | (empty = uses DJANGO_SECRET_KEY) | **Generate unique key** | **YES** | `config/settings/base.py` → `SIMPLE_JWT.SIGNING_KEY` |
-| `ALLOWED_HOSTS` | Comma-separated hostnames Django will serve | `localhost,127.0.0.1,0.0.0.0` | `api.yourdomain.com,yourdomain.com` | No | `config/settings/base.py` |
-| `ADMIN_URL` | Admin URL prefix (obfuscate in production) | `admin/` | `a1b2c3d4-admin/` | No | `config/settings/base.py`, `config/urls.py` |
-
----
-
-## Database (PostgreSQL)
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `DATABASE_URL` | Primary database connection (postgres://user:pass@host:port/db) | `postgres://hms_user:hms_password@localhost:5432/hms_dev` | **Production managed DB URL** | **YES** | `config/settings/base.py` → `dj_database_url.parse()` |
-| `POSTGRES_DB` | Alternative: database name | `hms_dev` | Required if not using DATABASE_URL | **YES** | `config/settings/base.py` (fallback) |
-| `POSTGRES_USER` | Alternative: database user | `hms_user` | Required if not using DATABASE_URL | **YES** | `config/settings/base.py` (fallback) |
-| `POSTGRES_PASSWORD` | Alternative: database password | `hms_password` | Required if not using DATABASE_URL | **YES** | `config/settings/base.py` (fallback) |
-| `POSTGRES_HOST` | Alternative: database host | `localhost` | Required if not using DATABASE_URL | No | `config/settings/base.py` (fallback) |
-| `POSTGRES_PORT` | Alternative: database port | `5432` | Required if not using DATABASE_URL | No | `config/settings/base.py` (fallback) |
-
----
-
-## Redis
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `REDIS_URL` | Redis connection (redis://[:password@]host:port/db) | `redis://localhost:6379/0` | **Production Redis (ElastiCache, Memorystore, etc.)** | **YES** | `config/settings/base.py` → `CACHES`, `CELERY_BROKER_URL`, `CELERY_RESULT_BACKEND` |
-| `REDIS_PASSWORD` | Redis password (if using authenticated Redis) | (empty) | **Required for managed Redis** | **YES** | `config/settings/production.py` |
-
----
-
-## Celery
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `CELERY_BROKER_URL` | Celery message broker | `redis://localhost:6379/0` | Same as REDIS_URL | **YES** | `config/settings/base.py` |
-| `CELERY_RESULT_BACKEND` | Celery result backend | `redis://localhost:6379/0` | Same as REDIS_URL | **YES** | `config/settings/base.py` |
-| `CELERY_WORKER_CONCURRENCY` | Worker processes per node | `4` | Match CPU cores | No | `config/settings/base.py` |
-
----
-
-## CORS & CSRF
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `CORS_ALLOWED_ORIGINS` | Comma-separated allowed frontend origins | `http://localhost:5173,http://localhost:5174,http://127.0.0.1:5173,http://127.0.0.1:5174` | **Your frontend domain(s): `https://yourdomain.com,https://app.yourdomain.com`** | No | `config/settings/base.py` → `CORS_ALLOWED_ORIGINS` |
-| `CSRF_TRUSTED_ORIGINS` | Comma-separated CSRF trusted origins | (empty) | **Same as CORS for production: `https://yourdomain.com,https://api.yourdomain.com`** | No | `config/settings/production.py` |
-
----
-
-## HTTPS/SSL (Production Only)
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `SECURE_SSL_REDIRECT` | Redirect HTTP → HTTPS | `False` | `True` | No | `config/settings/production.py` |
-| `SECURE_HSTS_SECONDS` | HSTS max-age in seconds | `0` | `31536000` (1 year) | No | `config/settings/production.py` |
-| `SECURE_HSTS_INCLUDE_SUBDOMAINS` | Apply HSTS to subdomains | `False` | `True` | No | `config/settings/production.py` |
-| `SECURE_HSTS_PRELOAD` | Enable HSTS preload list | `False` | `True` | No | `config/settings/production.py` |
-
----
-
-## Email (SMTP)
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `EMAIL_HOST` | SMTP server hostname | `smtp.gmail.com` | **Production SMTP (SendGrid, Mailgun, SES, etc.)** | No | `config/settings/base.py`, `production.py` |
-| `EMAIL_PORT` | SMTP port | `587` | `587` (TLS) or `465` (SSL) | No | `config/settings/base.py` |
-| `EMAIL_USE_TLS` | Use STARTTLS | `True` | `True` | No | `config/settings/base.py` |
-| `EMAIL_HOST_USER` | SMTP username | `your-email@gmail.com` | **Production SMTP credentials** | **YES** | `config/settings/base.py` |
-| `EMAIL_HOST_PASSWORD` | SMTP password / app password | `your-app-password` | **Production SMTP credentials** | **YES** | `config/settings/base.py` |
-| `DEFAULT_FROM_EMAIL` | Default sender address | `HMS <noreply@hospital.local>` | **Your domain: `HMS <noreply@yourdomain.com>`** | No | `config/settings/base.py` |
-
----
-
-## Google OAuth
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `GOOGLE_CLIENT_ID` | Google OAuth client ID (public) | `xxx.apps.googleusercontent.com` | **Production Google Cloud OAuth client ID** | No (public) | `config/settings/base.py` → `GOOGLE_CLIENT_ID`, frontend `vite.config.js` |
-| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret | (commented in .env.example) | **Required for OAuth flow** | **YES** | `config/settings/production.py` (not in base) |
-
----
-
-## AI Medical Scribe
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `AI_SCRIBE_ENABLED` | Enable AI Scribe module | `True` | `True` (if using) | No | `config/settings/base.py` |
-| `AI_SCRIBE_PROVIDER` | LLM provider: `openai`, `anthropic`, `local` | `openai` | Your chosen provider | No | `config/settings/base.py` |
-| `AI_SCRIBE_API_KEY` | API key for LLM provider | `your-openai-api-key` | **Production API key** | **YES** | **NOT YET CONSUMED** — Provider integration is mocked |
-| `AI_SCRIBE_MODEL` | Model name | `gpt-4` | Your chosen model | No | `config/settings/base.py` |
-| `AI_SCRIBE_MAX_TOKENS` | Max tokens per request | `4000` | Per model limits | No | `config/settings/base.py` |
-| `AI_SCRIBE_TEMPERATURE` | Sampling temperature | `0.1` | Low for clinical accuracy | No | `config/settings/base.py` |
-
-> **Note:** AI Scribe provider integration is currently a **mock/demo pipeline**. The `AI_SCRIBE_API_KEY` is defined but not consumed by working provider code.
-
----
-
-## FHIR Interoperability (Not Implemented)
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `FHIR_ENABLED` | Enable FHIR endpoints | `True` | `False` (not implemented) | No | `config/settings/base.py` |
-| `FHIR_BASE_URL` | Base URL for FHIR API | `https://yourdomain.com/api/fhir/` | Required if FHIR enabled | No | `config/settings/base.py` |
-| `FHIR_VERSION` | FHIR version | `R4` | `R4` | No | `config/settings/base.py` |
-
-> **Note:** FHIR endpoints are **commented out** in `config/urls.py` — not implemented.
-
----
-
-## HL7 Messaging (Not Implemented)
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `HL7_ENABLED` | Enable HL7 listener | `True` | `False` (not implemented) | No | `config/settings/base.py` |
-| `HL7_LISTEN_PORT` | HL7 MLLP listen port | `2575` | Required if HL7 enabled | No | `config/settings/base.py` |
-| `HL7_MSH_SENDING_APPLICATION` | MSH-3 Sending Application | `HMS` | Your application name | No | `config/settings/base.py` |
-| `HL7_MSH_SENDING_FACILITY` | MSH-4 Sending Facility | `HOSPITAL` | Your facility name | No | `config/settings/base.py` |
-
-> **Note:** HL7 endpoints are **commented out** in `config/urls.py` — not implemented.
-
----
-
-## ABDM/ABHA Integration (Not Implemented)
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `ABDM_ENABLED` | Enable ABDM integration | `True` | `False` (not implemented) | No | `config/settings/base.py` |
-| `ABDM_BASE_URL` | ABDM gateway URL | `https://dev.abdm.gov.in` | Production ABDM URL | No | `config/settings/base.py` |
-| `ABDM_CLIENT_ID` | ABDM client ID | `your-abdm-client-id` | **Production ABDM credentials** | **YES** | `config/settings/base.py` |
-| `ABDM_CLIENT_SECRET` | ABDM client secret | `your-abdm-client-secret` | **Production ABDM credentials** | **YES** | `config/settings/base.py` |
-
-> **Note:** ABDM endpoints are **commented out** in `config/urls.py` — not implemented.
-
----
-
-## Notifications (SMS/WhatsApp/Push)
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `SMS_PROVIDER` | SMS provider: `twilio` | `twilio` | `twilio` (or other) | No | `config/settings/base.py` |
-| `TWILIO_ACCOUNT_SID` | Twilio Account SID | `your-twilio-account-sid` | **Production Twilio credentials** | **YES** | `config/settings/production.py` |
-| `TWILIO_AUTH_TOKEN` | Twilio Auth Token | `your-twilio-auth-token` | **Production Twilio credentials** | **YES** | `config/settings/production.py` |
-| `TWILIO_PHONE_NUMBER` | Twilio sender phone | `+1234567890` | **Verified Twilio number** | **YES** | `config/settings/production.py` |
-| `WHATSAPP_PROVIDER` | WhatsApp provider: `twilio` | `twilio` | `twilio` | No | `config/settings/base.py` |
-| `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp Business number ID | `your-whatsapp-phone-number-id` | **Production WhatsApp credentials** | **YES** | `config/settings/production.py` |
-| `WHATSAPP_ACCESS_TOKEN` | WhatsApp access token | `your-whatsapp-access-token` | **Production WhatsApp credentials** | **YES** | `config/settings/production.py` |
-| `PUSH_NOTIFICATION_PROVIDER` | Push provider: `firebase` | `firebase` | `firebase` | No | `config/settings/base.py` |
-| `FIREBASE_CREDENTIALS_PATH` | Path to Firebase service account | `/path/to/firebase-credentials.json` | **Production Firebase credentials** | **YES** | `config/settings/production.py` |
-| `PATIENT_OTP_DELIVERY` | OTP delivery: `console`, `cache`, `sms` | `sms` | `sms` (or configured provider) | No | `config/settings/base.py` |
-
----
-
-## Cloud Storage (AWS S3 Example)
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `AWS_ACCESS_KEY_ID` | AWS access key | (commented) | **If using S3 for media** | **YES** | `config/settings/production.py` (storage backend) |
-| `AWS_SECRET_ACCESS_KEY` | AWS secret key | (commented) | **If using S3 for media** | **YES** | `config/settings/production.py` |
-| `AWS_STORAGE_BUCKET_NAME` | S3 bucket name | (commented) | **If using S3 for media** | No | `config/settings/production.py` |
-| `AWS_S3_REGION_NAME` | S3 region | `us-east-1` | Your bucket region | No | `config/settings/production.py` |
-| `AWS_S3_CUSTOM_DOMAIN` | CloudFront/CDN domain | (commented) | If using CDN | No | `config/settings/production.py` |
-
----
-
-## Monitoring & Error Tracking
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `SENTRY_DSN` | Sentry DSN for error tracking | `https://xxx@sentry.io/xxx` | **Production Sentry DSN** | **YES** | `config/settings/production.py` → `sentry_sdk.init()` |
-| `SENTRY_ENVIRONMENT` | Sentry environment name | `production` | `production` | No | `config/settings/production.py` |
-| `SENTRY_TRACES_SAMPLE_RATE` | Transaction sampling rate | `0.1` | `0.1` (10%) | No | `config/settings/production.py` |
-| `SENTRY_PROFILES_SAMPLE_RATE` | Profiling sampling rate | `0.1` | `0.1` | No | `config/settings/production.py` |
-
----
-
-## Backup
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `BACKUP_ENABLED` | Enable automated backups | `True` | `True` | No | `config/settings/base.py`, Celery beat tasks |
-| `BACKUP_STORAGE_PATH` | Local backup directory | `/backups` | **Mounted volume / cloud path** | No | `scripts/backup.py` |
-| `BACKUP_RETENTION_DAYS` | Backup retention | `30` | Per compliance policy | No | `scripts/backup.py` |
-| `BACKUP_ENCRYPTION_KEY` | Backup encryption key (AES-256) | `your-backup-encryption-key` | **Generate: `openssl rand -base64 32`** | **YES** | `scripts/backup.py` |
-
----
-
-## Frontend (Vite)
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `VITE_API_BASE_URL` | API base URL for frontend | `http://localhost:8000/api` | **`https://api.yourdomain.com/api`** | No | `src/services/api.js` → `API_BASE_URL` |
-
-> **Note:** Only variables prefixed with `VITE_` are exposed to the frontend build.
-
----
-
-## Domain Name
-
-| Variable | Purpose | Dev Example | Prod Requirement | Secret | Consumed In |
-|----------|---------|-------------|------------------|--------|-------------|
-| `DOMAIN_NAME` | Primary domain for nginx config | `yourdomain.com` | **Your production domain** | No | `nginx.prod.conf`, Docker Compose |
-
----
-
-## Security Notes
-
-### Never Commit Secrets
-- **Never** commit `.env` with real values to version control
-- Use `.env.example` as template only
-- In production, inject secrets via:
-  - Docker secrets
-  - Kubernetes secrets
-  - Cloud provider secret managers (AWS Secrets Manager, GCP Secret Manager, Azure Key Vault)
-  - CI/CD protected variables
-
-### Key Generation Commands
-
-```bash
-# Django secret key
-python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-
-# JWT secret key (32+ bytes base64)
-openssl rand -base64 32
-
-# Backup encryption key (32 bytes = 256 bits)
-openssl rand -base64 32
-
-# Database password
-openssl rand -base64 24
-
-# Redis password
-openssl rand -base64 24
-```
-
-### Variable Precedence
-
-1. **Docker/Kubernetes secrets** (highest)
-2. **System environment variables**
-3. **`.env` file** (loaded by `python-dotenv` in `config/settings/__init__.py`)
-4. **Defaults in `config/settings/base.py`** (lowest)
-
----
-
-## Validation Checklist
-
-Before deploying to production, verify:
-
-- [ ] `DJANGO_SECRET_KEY` is unique, 50+ characters, not the dev default
-- [ ] `JWT_SECRET_KEY` is set and different from Django secret
-- [ ] `DATABASE_URL` points to production PostgreSQL with SSL
-- [ ] `REDIS_URL` uses TLS (`rediss://`) in production
-- [ ] `ALLOWED_HOSTS` contains only your production domains
-- [ ] `CORS_ALLOWED_ORIGINS` contains only your frontend domains
-- [ ] `CSRF_TRUSTED_ORIGINS` matches CORS for production
-- [ ] `SECURE_SSL_REDIRECT=True` and HSTS settings enabled
-- [ ] `EMAIL_*` credentials work for transactional emails
-- [ ] `SENTRY_DSN` configured for error tracking
-- [ ] `BACKUP_ENCRYPTION_KEY` generated and stored securely
-- [ ] All `*_SECRET`, `*_PASSWORD`, `*_KEY`, `*_TOKEN` values are production credentials
-- [ ] No development values (localhost, insecure keys) remain
+# Environment Variables
+
+**Last verified:** 2026-12-02 against branch `ui/redesign-2026-10-25` at `0f33039`.
+
+This page was regenerated from the code. The variable list is every name read through `os.environ` in `backend/` (excluding tests) plus every name in `.env.example` and `.env.production.example`: 134 variables. "Read in" lists up to four files; "—" means the variable is used only by Docker Compose, nginx, the Vite build or the test runner. The 2026-10-06 version of this page (in git history) listed `JWT_SECRET_KEY`, `GOOGLE_CLIENT_SECRET`, `CSRF_TRUSTED_ORIGINS`, `API_BASE_URL` and `POSTGRES_HOST/PORT`, which no current code reads, and missed about 67 variables that the code does read.
+
+Templates:
+- `.env.example` — development (copy to `.env` in the repository root; `backend/config/settings` loads it).
+- `.env.production.example` — production (copy to `.env.production`; used by `docker-compose.prod.yml`).
+- `.env.docker.example` — Docker development stack (**uncommitted on 2026-12-02**; created by `scripts/docker/init-env.sh`, see [DOCKER.md](DOCKER.md)).
+
+**Never commit a filled-in `.env`.** The development `.env` on the owner's machine holds real provider credentials; this audit did not read or copy it.
+
+## What production refuses to start without
+
+Verified in `backend/config/settings/production.py` on 2026-12-02:
+
+1. `DJANGO_SECRET_KEY`, `ALLOWED_HOSTS` (not `*`), `DATABASE_URL`, `REDIS_URL`, `CORS_ALLOWED_ORIGINS`.
+2. `EMAIL_HOST_USER` and `EMAIL_HOST_PASSWORD`.
+3. `JWT_PRIVATE_KEY` and `JWT_PUBLIC_KEY` (matching unencrypted RSA PEM keys; tokens are RS256, access 10 minutes, refresh 1 day).
+4. `GOOGLE_CLIENT_ID`.
+5. Twilio Verify (`TWILIO_ACCOUNT_SID`, `TWILIO_API_KEY`, `TWILIO_API_SECRET`, `TWILIO_VERIFY_SERVICE_SID`) **only when SMS OTP is in use**: `STAFF_LOGIN_REQUIRE_OTP=True` (the default) or `PATIENT_OTP_DELIVERY=sms` (the default). To run without Twilio, set `STAFF_LOGIN_REQUIRE_OTP=False` and `PATIENT_OTP_DELIVERY=off`.
+6. With `HL7_ENABLED=True`: `HL7_IP_WHITELIST` and `HL7_API_KEY`. With `ABDM_ENABLED=True`: the four ABDM variables.
+
+Production forces `AI_SCRIBE_ALLOW_MOCK_PROVIDERS=False` and disables the development sign-in (`DEV_LOGIN_*`).
+
+## Integrations awaiting credentials
+
+Twilio (Verify, SMS, WhatsApp, voice), the speech-to-text provider (Whisper) and the LLM provider are **DEFERRED / ON HOLD** until the owner supplies them. No variable in those groups has been exercised against a real provider.
+
+## Django core and hosting
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `ADMIN_URL` | `config/settings/production.py` | dev prod |  |
+| `ALLOWED_HOSTS` | `config/settings/production.py` | dev prod | Required in production; `*` is refused. |
+| `DEBUG_TOOLBAR` | `config/settings/development.py` | — |  |
+| `DEV_EXTRA_ALLOWED_HOSTS` | `config/settings/development.py` | — |  |
+| `DJANGO_ENV` | `config/settings/__init__.py` | dev |  |
+| `DJANGO_EXTENSIONS` | `config/settings/development.py` | — |  |
+| `DJANGO_SECRET_KEY` | `config/settings/development.py` `config/settings/e2e.py` `config/settings/production.py` | dev prod | Required in production (startup fails without it). |
+| `DJANGO_SETTINGS_MODULE` | `config/asgi.py` `config/celery.py` `config/settings/__init__.py` `config/settings/development.py` | — |  |
+| `DOMAIN_NAME` | — (compose, nginx, frontend or tests only) | dev prod |  |
+| `FRONTEND_URL` | `config/settings/base.py` `users/staff_invite.py` | — |  |
+| `GUNICORN_WORKERS` | — (compose, nginx, frontend or tests only) | prod |  |
+| `MONITORING_ENABLED` | `config/settings/production.py` | — |  |
+| `SENTRY_DSN` | `config/settings/production.py` | dev prod |  |
+| `SENTRY_ENVIRONMENT` | `config/settings/production.py` | dev |  |
+| `SENTRY_PROFILES_SAMPLE_RATE` | `config/settings/production.py` | dev |  |
+| `SENTRY_TRACES_SAMPLE_RATE` | `config/settings/production.py` | dev |  |
+| `TRUSTED_PROXY_COUNT` | `config/client_ip.py` `config/settings/base.py` `config/settings/production.py` `users/security_settings.py` | prod | Production default 1 (nginx); used for client IP in rate limits and audit. |
+
+## Database
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `DATABASE_URL` | `config/settings/production.py` | dev | Required in production. In development, used when set (Docker stack); SQLite otherwise. |
+| `DB_STATEMENT_TIMEOUT_MS` | `config/settings/production.py` | — | Production PostgreSQL statement timeout, default 30000. |
+| `E2E_DB_PATH` | `config/settings/e2e.py` | — |  |
+| `E2E_OTP_LOG` | `config/settings/e2e.py` | — |  |
+| `POSTGRES_DB` | — (compose, nginx, frontend or tests only) | dev prod |  |
+| `POSTGRES_PASSWORD` | — (compose, nginx, frontend or tests only) | dev prod |  |
+| `POSTGRES_USER` | — (compose, nginx, frontend or tests only) | dev prod |  |
+| `REQUIRE_ROW_LOCK_TESTS` | — (compose, nginx, frontend or tests only) | — | Tests: `1` fails instead of skipping PostgreSQL row-lock tests. |
+| `TEST_DATABASE_URL` | — (compose, nginx, frontend or tests only) | — |  |
+
+## Redis and Celery
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `CELERY_BROKER_URL` | `config/settings/development.py` `config/settings/production.py` | dev |  |
+| `CELERY_RESULT_BACKEND` | `config/settings/development.py` `config/settings/production.py` | dev |  |
+| `CELERY_TASK_ALWAYS_EAGER` | `config/settings/development.py` | — |  |
+| `CELERY_WORKER_CONCURRENCY` | `config/settings/production.py` | dev prod |  |
+| `REDIS_PASSWORD` | — (compose, nginx, frontend or tests only) | dev prod |  |
+| `REDIS_URL` | `config/settings/development.py` `config/settings/production.py` | dev | Required in production. Redis is a hard dependency there: with Redis down every API request returned 500 in the 2026-11-19 load test (LOAD_TEST.md). |
+
+## Security headers, CORS, API docs
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `API_DOCS_PUBLIC` | `config/settings/base.py` `config/settings/production.py` | prod | Production default `False`: schema/Swagger/ReDoc for platform admins only. |
+| `CORS_ALLOWED_ORIGINS` | `config/settings/production.py` | dev prod | Required in production. |
+| `CSP_REPORT_ONLY` | `config/settings/production.py` | — |  |
+| `CSP_REPORT_URI` | `config/settings/production.py` | — |  |
+| `SECURE_HSTS_INCLUDE_SUBDOMAINS` | — (compose, nginx, frontend or tests only) | dev | Listed in `.env.example` but not read by any code. |
+| `SECURE_HSTS_PRELOAD` | — (compose, nginx, frontend or tests only) | dev | Listed in `.env.example` but not read by any code (HSTS is set in production settings). |
+| `SECURE_HSTS_SECONDS` | `config/settings/production.py` `users/security_settings.py` | dev prod |  |
+| `SECURE_SSL_REDIRECT` | `config/settings/production.py` `users/security_settings.py` | dev prod |  |
+
+## Tokens and sign-in
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `ADMIN_INVITE_CODE` | `config/settings/base.py` `config/settings/development.py` `config/settings/e2e.py` `config/settings/production.py` | — |  |
+| `DEV_LOGIN_EMAIL` | `config/settings/base.py` `users/dev_login.py` | dev |  |
+| `DEV_LOGIN_ENABLED` | `config/settings/base.py` `users/dev_login.py` `users/security_settings.py` | dev | Development shared sign-in; forced off in production. |
+| `DEV_LOGIN_MOBILE` | `config/settings/base.py` `users/dev_login.py` | dev |  |
+| `DEV_LOGIN_PASSWORD` | `config/settings/base.py` `users/dev_login.py` | dev |  |
+| `GOOGLE_API_KEY` | `ai_scribe/services/llm.py` | — |  |
+| `GOOGLE_APPLICATION_CREDENTIALS` | `ai_scribe/services/stt.py` | — |  |
+| `GOOGLE_CLIENT_ID` | `config/provider_checks.py` `config/settings/base.py` `config/settings/development.py` `config/settings/e2e.py` | dev prod | Required in production (startup check). Google sign-in NOT VERIFIED with a real client. |
+| `JWK_URL` | `config/settings/base.py` `config/settings/production.py` | — |  |
+| `JWT_AUDIENCE` | `config/settings/production.py` | prod |  |
+| `JWT_ISSUER` | `config/settings/production.py` | prod |  |
+| `JWT_KEY_ID` | `config/settings/production.py` | — |  |
+| `JWT_PRIVATE_KEY` | `config/settings/production.py` | prod | Required in production: unencrypted RSA PEM; tokens are RS256. |
+| `JWT_PUBLIC_KEY` | `config/settings/production.py` | prod | Required in production; must match the private key. |
+| `OTP_PROVIDER` | `config/settings/development.py` `config/settings/production.py` `users/views.py` | prod | Production: `twilio` or `disabled` (default `twilio` only when Verify credentials are complete). |
+| `PATIENT_OTP_DELIVERY` | `config/settings/base.py` `config/settings/development.py` `config/settings/production.py` `users/patient_auth.py` | prod | `sms` or `off` in production; development also accepts `console`/`cache`. |
+| `STAFF_LOGIN_REQUIRE_OTP` | `config/settings/base.py` `config/settings/production.py` `users/security_settings.py` `users/security.py` | dev prod | Production default `True`. With `True` (or `PATIENT_OTP_DELIVERY=sms`) production refuses to start without the four Twilio Verify variables. |
+
+## Email
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `DEFAULT_FROM_EMAIL` | `config/settings/development.py` `config/settings/production.py` `users/patient_auth.py` | dev prod |  |
+| `EMAIL_BACKEND` | `config/provider_checks.py` `config/settings/development.py` `notifications/services/providers.py` `users/patient_auth.py` | — |  |
+| `EMAIL_HOST` | `config/settings/development.py` `config/settings/production.py` `notifications/services/providers.py` | dev prod |  |
+| `EMAIL_HOST_PASSWORD` | `config/settings/development.py` `config/settings/production.py` | dev prod | Required in production. |
+| `EMAIL_HOST_USER` | `config/settings/development.py` `config/settings/production.py` | dev prod | Required in production (with `EMAIL_HOST_PASSWORD`). |
+| `EMAIL_PORT` | `config/settings/development.py` `config/settings/production.py` | dev prod |  |
+| `EMAIL_TIMEOUT` | `config/settings/base.py` | dev |  |
+| `EMAIL_USE_SSL` | `config/provider_checks.py` `config/settings/development.py` | — |  |
+| `EMAIL_USE_TLS` | `config/provider_checks.py` `config/settings/development.py` `config/settings/production.py` | dev prod |  |
+
+## Twilio, SMS, WhatsApp, voice, push (DEFERRED)
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `FIREBASE_CREDENTIALS_PATH` | `config/settings/production.py` | dev |  |
+| `PUSH_NOTIFICATION_PROVIDER` | `config/settings/production.py` | dev |  |
+| `SMS_PROVIDER` | `config/settings/development.py` `config/settings/production.py` | dev |  |
+| `TWILIO_ACCOUNT_SID` | `config/provider_checks.py` `config/settings/development.py` `config/settings/production.py` `notifications/services/providers.py` | dev prod | Twilio Verify needs ACCOUNT_SID, API_KEY, API_SECRET, VERIFY_SERVICE_SID. **Never exercised with real credentials** (ON HOLD). |
+| `TWILIO_API_KEY` | `config/settings/development.py` `config/settings/production.py` `notifications/services/providers.py` `users/twilio_verify.py` | dev prod |  |
+| `TWILIO_API_SECRET` | `config/settings/development.py` `config/settings/production.py` `notifications/services/providers.py` `users/twilio_verify.py` | dev prod |  |
+| `TWILIO_AUTH_TOKEN` | `config/settings/development.py` `config/settings/production.py` `notifications/services/providers.py` `notifications/services/voice.py` | dev prod |  |
+| `TWILIO_MESSAGING_SERVICE_SID` | `config/provider_checks.py` `config/settings/base.py` `notifications/services/providers.py` | prod |  |
+| `TWILIO_PHONE_NUMBER` | `config/provider_checks.py` `config/settings/development.py` `config/settings/production.py` `notifications/services/providers.py` | dev prod |  |
+| `TWILIO_STATUS_CALLBACK_URL` | `config/settings/base.py` `notifications/services/providers.py` `notifications/views.py` | prod |  |
+| `TWILIO_VERIFY_SERVICE_SID` | `config/settings/development.py` `config/settings/production.py` `users/twilio_verify.py` | dev prod |  |
+| `TWILIO_VOICE_FROM_NUMBER` | `notifications/services/voice.py` | dev |  |
+| `TWILIO_VOICE_LANGUAGE` | `notifications/services/voice.py` | dev |  |
+| `TWILIO_WHATSAPP_CONTENT_SID` | `config/settings/base.py` `notifications/services/providers.py` | prod |  |
+| `TWILIO_WHATSAPP_FROM` | `config/provider_checks.py` `config/settings/base.py` `notifications/services/providers.py` | prod |  |
+| `VOICE_CALL_DEFAULT_COUNTRY_CODE` | `notifications/services/voice.py` | dev |  |
+| `VOICE_CALL_PROVIDER` | `notifications/services/voice.py` | dev | `noop` (default, dials nothing) or `twilio`. |
+| `VOICE_PROVIDER_ACCOUNT_SID` | `notifications/services/providers.py` | — |  |
+| `VOICE_PROVIDER_AUTH_TOKEN` | `notifications/services/providers.py` | — |  |
+| `WHATSAPP_ACCESS_TOKEN` | `config/settings/development.py` `config/settings/production.py` | dev |  |
+| `WHATSAPP_PHONE_NUMBER_ID` | `config/settings/development.py` `config/settings/production.py` | dev |  |
+| `WHATSAPP_PROVIDER` | `config/settings/development.py` `config/settings/production.py` | dev |  |
+
+## AI scribe: STT and LLM (DEFERRED)
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `AI_SCRIBE_ALLOW_MOCK_PROVIDERS` | `ai_scribe/services/llm.py` `ai_scribe/services/stt.py` `ai_scribe/views.py` `config/settings/development.py` | dev | Development only; forced `False` in production. |
+| `AI_SCRIBE_API_KEY` | `ai_scribe/services/llm.py` `config/settings/base.py` `config/settings/development.py` `config/settings/production.py` | dev prod |  |
+| `AI_SCRIBE_ENABLED` | `config/settings/production.py` | dev prod |  |
+| `AI_SCRIBE_LLM_BASE_URL` | `ai_scribe/services/llm.py` `config/settings/base.py` | dev prod |  |
+| `AI_SCRIBE_LLM_TIMEOUT_SECONDS` | `ai_scribe/services/llm.py` `ai_scribe/services/pipeline.py` `config/settings/base.py` | dev prod |  |
+| `AI_SCRIBE_MAX_TOKENS` | `config/settings/production.py` | dev |  |
+| `AI_SCRIBE_MODEL` | `ai_scribe/services/llm.py` `config/settings/base.py` `config/settings/production.py` | dev prod |  |
+| `AI_SCRIBE_PROVIDER` | `ai_scribe/services/llm.py` `config/settings/base.py` `config/settings/development.py` `config/settings/production.py` | dev prod |  |
+| `AI_SCRIBE_STT_API_KEY` | `ai_scribe/services/stt.py` `config/settings/base.py` | dev prod |  |
+| `AI_SCRIBE_STT_BASE_URL` | `ai_scribe/services/stt.py` `config/settings/base.py` | dev prod |  |
+| `AI_SCRIBE_STT_MODEL` | `ai_scribe/services/stt.py` `config/settings/base.py` | dev prod |  |
+| `AI_SCRIBE_STT_PROVIDER` | `ai_scribe/services/stt.py` `config/settings/base.py` | dev prod |  |
+| `AI_SCRIBE_TEMPERATURE` | `config/settings/production.py` | dev |  |
+| `ANTHROPIC_API_KEY` | `ai_scribe/services/llm.py` | — |  |
+| `GEMINI_API_KEY` | `ai_scribe/services/llm.py` | — |  |
+| `OPENAI_API_KEY` | `config/settings/base.py` | — |  |
+
+## Interoperability (FHIR, HL7, ABDM)
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `ABDM_ABHA_BASE_URL` | `abdm/client.py` `config/settings/base.py` `config/settings/production.py` | dev prod |  |
+| `ABDM_BASE_URL` | `abdm/client.py` `abdm/views.py` `config/settings/development.py` `config/settings/production.py` | dev prod |  |
+| `ABDM_CLIENT_ID` | `abdm/client.py` `config/settings/development.py` `config/settings/production.py` | dev prod |  |
+| `ABDM_CLIENT_SECRET` | `abdm/client.py` `config/settings/development.py` `config/settings/production.py` | dev prod |  |
+| `ABDM_CM_ID` | `abdm/client.py` `config/settings/base.py` `config/settings/production.py` | dev |  |
+| `ABDM_ENABLED` | `abdm/client.py` `abdm/views.py` `config/settings/production.py` | dev prod | When `True`, `ABDM_BASE_URL`, `ABDM_ABHA_BASE_URL`, `ABDM_CLIENT_ID`, `ABDM_CLIENT_SECRET` are required. |
+| `FHIR_BASE_URL` | `config/settings/development.py` `config/settings/production.py` | dev |  |
+| `FHIR_ENABLED` | `config/settings/production.py` `fhir/views.py` | dev prod |  |
+| `FHIR_VERSION` | `config/settings/production.py` | dev |  |
+| `HL7_API_KEY` | `config/settings/production.py` `users/permissions.py` | prod | Required when `HL7_ENABLED=True`. |
+| `HL7_ENABLED` | `config/settings/production.py` | dev prod |  |
+| `HL7_IP_WHITELIST` | `config/settings/production.py` `users/permissions.py` | prod | Required when `HL7_ENABLED=True` (no HL7 route is mounted). |
+| `HL7_LISTEN_PORT` | `config/settings/development.py` `config/settings/production.py` | dev |  |
+| `HL7_MSH_SENDING_APPLICATION` | `config/settings/production.py` | dev |  |
+| `HL7_MSH_SENDING_FACILITY` | `config/settings/production.py` | dev |  |
+
+## Clinical and audit policy
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `AUDIT_LOG_RETENTION_DAYS` | `audit/tasks.py` `config/settings/base.py` | dev prod |  |
+| `BREAK_GLASS_DURATION_MINUTES` | `config/settings/base.py` | dev |  |
+| `MAR_OVERDUE_GRACE_MINUTES` | `config/settings/base.py` `nurses/scheduling.py` | — |  |
+
+## Backups and storage
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `AWS_ACCESS_KEY_ID` | `config/settings/production.py` | dev |  |
+| `AWS_S3_CUSTOM_DOMAIN` | `config/settings/production.py` | dev |  |
+| `AWS_S3_REGION_NAME` | `config/settings/production.py` | dev |  |
+| `AWS_SECRET_ACCESS_KEY` | `config/settings/production.py` | dev |  |
+| `AWS_STORAGE_BUCKET_NAME` | `config/settings/production.py` | dev |  |
+| `BACKUP_ENABLED` | `config/settings/production.py` | dev prod |  |
+| `BACKUP_ENCRYPTION_KEY` | `config/settings/production.py` `scripts/backup.py` `scripts/migrate_safe.py` | dev prod |  |
+| `BACKUP_RETENTION_DAYS` | `config/settings/production.py` | dev |  |
+| `BACKUP_STORAGE_PATH` | `config/settings/production.py` | dev |  |
+
+## Web build (Vite)
+
+| Variable | Read in (non-test code, paths under `backend/`) | In example file | Notes |
+|---|---|---|---|
+| `VITE_API_BASE_URL` | — (compose, nginx, frontend or tests only) | dev |  |
+| `VITE_AUTH_REQUIRED` | — (compose, nginx, frontend or tests only) | dev |  |
+| `VITE_DEV_AUTH_BYPASS` | — (compose, nginx, frontend or tests only) | dev | Development server only; production builds ignore it. |
+
+Related: [DEPLOYMENT.md](DEPLOYMENT.md), [STAGING_DEPLOYMENT.md](STAGING_DEPLOYMENT.md) (production variable checklist), [DOCKER.md](DOCKER.md), [SECURITY_AUDIT.md](SECURITY_AUDIT.md).

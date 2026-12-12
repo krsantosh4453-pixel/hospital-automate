@@ -1,5 +1,7 @@
 # Implementation roadmap (proposal, awaiting approval)
 
+> **Status on 2026-12-02:** roadmap written 2026-11-09 (last edited 2026-11-15). Phases 2 and 3 (API versioning, authentication and tenant context) and the mobile app were implemented; later phases were not tracked in this file. Current state: [../DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md](../DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md).
+
 Entry point for the SaaS + mobile programme. Read with [repository-audit.md](repository-audit.md), [current-system.md](current-system.md), [target-system.md](target-system.md) and [risks-and-dependencies.md](risks-and-dependencies.md).
 
 Every phase follows the same loop: state the objective → list the files → write regression tests first → make the smallest change → run backend, frontend and E2E tests → check the web app still works → update these docs → list known issues.

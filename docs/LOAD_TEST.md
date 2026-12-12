@@ -1,5 +1,7 @@
 # Load test and rate limits (P1-08)
 
+> **Status on 2026-12-02:** figures below are from 2026-11-19 and were not re-measured. `FINAL_PRODUCTION_ACCEPTANCE_REPORT.md` (raw figures) is present at `HEAD` but **deleted in the working tree on 2026-12-02** (read with `git show HEAD:docs/<file>`).
+
 ## Re-run (2026-11-19, final acceptance)
 
 Same machine, gunicorn 26.2.0 with 4 sync workers, throwaway PostgreSQL 17, a local Redis configured like production (`django_redis`, no fail-open), `seed_demo` plus 200 synthetic patients and 30 synthetic portal logins. Details and raw figures: `docs/FINAL_PRODUCTION_ACCEPTANCE_REPORT.md`, section 10.

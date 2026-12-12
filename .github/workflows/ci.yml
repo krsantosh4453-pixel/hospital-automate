@@ -1,5 +1,7 @@
-# CI/CD Pipeline for Hospital Management System
-# Runs on every push and pull request
+# CI pipeline for Hospital Management System.
+# Runs on pushes and pull requests to the main branches, and is called by
+# release.yml, which re-runs it on the exact commit it is about to publish and
+# deploy. Deployment lives in release.yml/deploy.yml, never here.
 
 name: CI Pipeline
 
@@ -8,6 +10,17 @@ on:
     branches: [master, main, develop]
   pull_request:
     branches: [master, main, develop]
+  workflow_call:
+
+# Least privilege; security-scan adds the one write scope it needs.
+permissions:
+  contents: read
+
+# A newer push to the same pull request supersedes the running checks.
+# Branch pushes and release calls always finish.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   DJANGO_SETTINGS_MODULE: config.settings.testing
@@ -22,6 +35,7 @@ jobs:
   backend-lint:
     name: Backend Lint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -49,6 +63,7 @@ jobs:
   frontend-lint:
     name: Frontend Lint & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -89,6 +104,7 @@ jobs:
   backend-tests:
     name: Backend Tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16-alpine
@@ -163,6 +179,7 @@ jobs:
   e2e:
     name: E2E (Playwright)
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -206,6 +223,7 @@ jobs:
   security-scan:
     name: Security Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # The repository's default token is read-only; uploading SARIF needs this.
     permissions:
       contents: read
@@ -228,6 +246,19 @@ jobs:
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: 'trivy-results.sarif'
+
+      # The report above lists everything; this gate fails the build on fixable
+      # HIGH/CRITICAL dependency vulnerabilities and on any detected secret.
+      - name: Trivy gate (fixable HIGH/CRITICAL, secrets)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          scanners: 'vuln,secret'
+          severity: 'HIGH,CRITICAL'
+          ignore-unfixed: true
+          exit-code: '1'
+          format: 'table'
 
       # Full report kept as JSON; the build fails on any Medium or High finding.
       # Triaged 2026-11-03: the existing Medium findings carry a "# nosec <id>: reason".
@@ -252,7 +283,10 @@ jobs:
   docker-build:
     name: Docker Build Test
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     needs: [backend-lint, frontend-lint, backend-tests, e2e, security-scan]
+    env:
+      BACKUP_DIR: /tmp/hms-backups
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -297,39 +331,81 @@ jobs:
             -e DJANGO_SETTINGS_MODULE=config.settings.testing \
             hms-backend:test python manage.py check
 
-  # ============================================================
-  # Deploy to Staging (on develop branch)
-  # ============================================================
-  deploy-staging:
-    name: Deploy to Staging
-    runs-on: ubuntu-latest
-    needs: [backend-lint, frontend-lint, backend-tests, e2e, security-scan, docker-build]
-    if: github.ref == 'refs/heads/develop'
-    environment: staging
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      # Fixable CRITICAL vulnerabilities in what would ship (OS packages and
+      # Python/Node libraries inside the images) fail the build.
+      - name: Scan backend image (Trivy)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: hms-backend:test
+          scanners: vuln
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
 
-      - name: Deploy to staging
+      - name: Scan frontend image (Trivy)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: hms-frontend:test
+          scanners: vuln
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+      # The production stack as documented (docker-compose.prod.yml, production
+      # settings), deployed by the same script a real host uses. Secrets are
+      # random and providers are placeholders: Twilio, e-mail and AI stay off.
+      - name: Deploy the production stack (synthetic secrets)
+        env:
+          HMS_IMAGE_SOURCE: local
         run: |
-          echo "Deploy to staging environment"
-          # Add deployment steps here (kubectl, docker-compose, etc.)
+          rm .env.production   # the empty placeholder from "Validate compose files"
+          scripts/ci/synthetic-prod-env.sh .env.production
+          mkdir -p ssl certbot backups
+          openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=ci.example.test" \
+            -addext "subjectAltName=DNS:ci.example.test" \
+            -keyout ssl/privkey.pem -out ssl/fullchain.pem 2>/dev/null
+          scripts/deploy/deploy.sh test   # first start: migrate, then verify_host.sh
 
-  # ============================================================
-  # Deploy to Production (on main branch with tag)
-  # ============================================================
-  deploy-production:
-    name: Deploy to Production
-    runs-on: ubuntu-latest
-    needs: [backend-lint, frontend-lint, backend-tests, e2e, security-scan, docker-build]
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    environment: production
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - name: Public checks (TLS, redirect, headers, health)
+        env:
+          HMS_CONNECT_IP: 127.0.0.1
+          HMS_CA_FILE: ssl/fullchain.pem
+        run: scripts/deploy/verify_public.sh ci.example.test
 
-      - name: Deploy to production
+      - name: Redeploy with backup, restore check, and automatic rollback
+        env:
+          HMS_IMAGE_SOURCE: local
         run: |
-          echo "Deploy to production environment"
-          # Add deployment steps here
-          # Requires manual approval in GitHub Environments
+          scripts/deploy/deploy.sh test   # a database is running now: backup first
+          # File names carry a UTC timestamp, so the last one sorted is the newest.
+          latest=$(find "$BACKUP_DIR" -name 'hms_backup_*.sql.gz.enc' | sort | tail -1)
+          HMS_RELEASE='test' scripts/deploy/backup.sh restore-check "$latest"
+
+          # A release whose web process cannot start must be switched back.
+          docker build -q -t hms-backend:broken - <<'EOF'
+          FROM hms-backend:test
+          USER root
+          RUN mv /entrypoint.sh /entrypoint.real \
+           && printf '#!/bin/sh\ncase "$1" in gunicorn) echo "simulated broken release" >&2; exit 1;; esac\nexec /entrypoint.real "$@"\n' > /entrypoint.sh \
+           && chmod 755 /entrypoint.sh
+          USER django
+          EOF
+          docker tag hms-frontend:test hms-frontend:broken
+          rc=0
+          DEPLOY_WAIT_TIMEOUT=180 scripts/deploy/deploy.sh broken || rc=$?
+          if [ "$rc" -ne 3 ]; then echo "expected exit 3 (rolled back), got $rc"; exit 1; fi
+          running=$(docker inspect -f '{{.Config.Image}}' hms-backend-prod)
+          if [ "$running" != hms-backend:test ]; then echo "backend runs $running, not the previous release"; exit 1; fi
+          echo "Broken release was rolled back to hms-backend:test."
+
+      - name: Production stack logs
+        if: failure()
+        run: |
+          docker compose --env-file .env.production -f docker-compose.prod.yml ps -a || true
+          docker compose --env-file .env.production -f docker-compose.prod.yml logs --no-color --tail 150 || true
+
+# Deployment is not part of this workflow: release.yml re-runs it on a tag,
+# publishes the images and deploys through deploy.yml (staging, then production
+# behind the environment's required reviewers).

@@ -1,0 +1,11 @@
+{
+  "projectRoot": "/Users/santoshkumar/Desktop/hospital automate",
+  "batchFiles": [
+    {
+      "path": "backend/Dockerfile",
+      "language": "dockerfile",
+      "sizeLines": 81,
+      "fileCategory": "infra"
+    }
+  ]
+}

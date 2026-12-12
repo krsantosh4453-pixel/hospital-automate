@@ -1,5 +1,7 @@
 # Staging Deployment Procedure
 
+> **Status on 2026-12-02:** unchanged — still no real-host staging. `STAGING_DEPLOYMENT_REPORT_2026-11-18.md` is present at `HEAD` but **deleted in the working tree on 2026-12-02** (read with `git show HEAD:docs/<file>`). Releases after 2026-11-18 add migrations; see [DEPLOYMENT.md](DEPLOYMENT.md) §10.
+
 How to stand up a production-like staging environment for Hospital Automate on one Linux host with `docker-compose.prod.yml`, verify it, back it up, and roll it back. Production uses the same procedure with its own host, domain and credentials.
 
 **Status, 2026-11-18:** every step that can run without a real server was rehearsed on local Docker (Colima) with synthetic secrets and a private test CA. Evidence is in [`STAGING_DEPLOYMENT_REPORT_2026-11-18.md`](STAGING_DEPLOYMENT_REPORT_2026-11-18.md). **No real-host staging rehearsal has been done.** Section 14 marks which boxes still need the real host.

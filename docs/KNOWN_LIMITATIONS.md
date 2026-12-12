@@ -1,6 +1,50 @@
 # Known Limitations
 
-State as of 2026-10-25, updated 2026-11-03, branch `ui/redesign-2026-10-25`. Row ids refer to `REQUIREMENTS_TRACEABILITY.md`. Nothing here is presented in the UI as working.
+**Last verified:** 2026-12-02, branch `ui/redesign-2026-10-25` at `0f33039`. Section "Status on 2026-12-02" is current. The sections after it were written between 2026-10-25 and 2026-11-23; lines that are no longer true carry a **Superseded 2026-12-02** note and their original text is kept. Row ids refer to `REQUIREMENTS_TRACEABILITY.md`. Nothing here is presented in the UI as working.
+
+## Status on 2026-12-02
+
+### Release blockers (unchanged: none can be closed by engineering alone)
+
+| # | Blocker | State on 2026-12-02 |
+|---|---|---|
+| L1 | No real-host staging (domain, CA certificate, real network edge) | Open. Only local Docker rehearsals (2026-10-26, 2026-11-03, 2026-11-18). CI deploy jobs are placeholders (`echo`) |
+| L2 | External providers never run with real credentials | Open — **DEFERRED / ON HOLD by the owner**: Twilio Verify OTP, SMS, WhatsApp, voice, Whisper/STT and LLM. Email (SMTP) and Google sign-in also NOT VERIFIED with real credentials |
+| L4 | No clinical safety sign-off | Open. The review table in `CLINICAL_HAZARD_REGISTER.md` is empty. H-08 (dose-range checking) is still rated Unacceptable |
+| L5 | No penetration test, no DPDP privacy assessment | Open |
+| M-1 | No Android upload keystore; no signed release build | Open (the hospital creates its own key) |
+| iOS | No signed device or App Store build | Open. A simulator build and an 8-role walk are reported in commit `c1def91` (2026-12-01), not re-run in this audit |
+
+### Deferred / on hold (owner's instruction, 2026-11-25)
+
+Twilio (Verify OTP for staff and patients, SMS, WhatsApp, voice calls), external Whisper / speech-to-text and external LLM integrations. The code paths exist (`users/` OTP views, `notifications/services/providers.py` and `voice.py`, `ai_scribe/services/stt.py` and `llm.py`) and are tested against mocks only. Without credentials, sends are logged as skipped and the AI scribe answers 503 in production. Do not treat any of them as working.
+
+### Web and mobile differences (2026-12-02)
+
+The mobile parity programme (`reports/mobile-web-parity-2026-11-25.md`, phases 1–8, last commits 2026-12-01) brought the Flutter app to the web's feature set for every staff role and the patient portal. Verified in the code on 2026-12-02:
+- Android/iOS now have per-parameter lab result entry with reference ranges, the critical-results worklist and acknowledgement, PRN dose recording and limits, billing advances, unbilled work, price list and priced-service picker, inventory (stock, suppliers, purchase orders, requisitions, issues and returns), blood bank, hospital services, reports, radiology with image upload, patient consent and data rights, and every Admin page.
+- Not built on either client: a screen to manage laboratory reference ranges (API only, Admin) — L-3.
+- Web only, by design: the Compounder page's patient, order, vitals and billing tabs are placeholders (local lists); mobile ported only its real compounder list. Its signed-in identity was fixed on 2026-12-02 (it showed a hard-coded "Rakesh Kumar").
+- Remaining small differences reported by the parity work and **not re-verified in this audit**: some IPD/ER "All actions" extras (consent, printed summary, certificates) and blood-bank deep links from the ER menu.
+
+### Measured on 2026-12-02 (clean `git archive` copy of `0f33039`)
+
+| Check | Result |
+|---|---|
+| Backend `manage.py test` (testing settings, SQLite) | 1,569 tests OK, 38 skipped (PostgreSQL-only row-lock tests); tenancy check "LEAKS: none" |
+| `makemigrations --check` | No changes detected |
+| OpenAPI schema (`manage.py spectacular`) | 0 errors, 52 warnings (26 unique) |
+| Vitest | 55 files, 278 tests passed |
+| ESLint | 0 errors, 16 warnings |
+| Web production build | OK; main chunk 469 kB (133 kB gzip) |
+| `flutter analyze` / `flutter test` | No issues / 783 passed, 59 skipped (opt-in live tests) |
+| GitHub Actions on `0f33039` | CI Pipeline (backend lint and tests incl. PostgreSQL 16, frontend lint and build, Playwright E2E, security scan, Docker build) and Mobile CI (analyze, test, debug APK): success |
+
+Not run in this audit: Playwright locally, PostgreSQL row-lock tests locally, any device or emulator, any production-settings stack.
+
+---
+
+## Original entries (2026-10-25 to 2026-11-23)
 
 ## Release blockers (must be resolved before real patient use)
 
@@ -19,7 +63,7 @@ The open task inventory and the order of the next phases are in [PRODUCTION_READ
 - No limits ship with the app; each hospital's lab director loads and approves them.
 - There is no screen for managing them yet (API, Admin only).
 - Ranges can be set per sex but not per age.
-- Android result entry is still free text, so results entered on Android are not flagged. Enter results with ranges from the web Laboratory page.
+- ~~Android result entry is still free text, so results entered on Android are not flagged.~~ **Superseded 2026-12-02:** the mobile lab screen asks for each configured parameter (`lab_order_screen.dart`, `lab_repository.dart` → `reference-ranges/`) and shows the critical-results worklist.
 - The doctor is not phoned or texted.
 
 **PRN dose limits (H-10):** a doctor may give an as-needed order a minimum time between doses and a 24-hour maximum. A dose over either limit is refused. Nurses record PRN doses on the web (IPD → Medicines → Give dose) and on Android (ward record → Give dose). Limits on this:
@@ -34,7 +78,7 @@ The open task inventory and the order of the next phases are in [PRODUCTION_READ
   - charges left on a cancelled bill, shown with the bill number and cancel reason
 
   Work completed before automatic charging existed is never listed, so earlier hand-made bills are not charged twice. "Bill priced work" bills only the first kind; a charge from a cancelled bill is billed only when picked one by one. The sweep looks back at most 90 days and uses today's price. Work skipped for want of a price and then billed by hand anyway would still be listed.
-- The Billing page has a Price list panel, an Unbilled work panel and a price-list picker in Create invoice (2026-11-21). The Android app has none of these.
+- The Billing page has a Price list panel, an Unbilled work panel and a price-list picker in Create invoice (2026-11-21). ~~The Android app has none of these.~~ **Superseded 2026-12-02:** the mobile app has all three (`billing/ui/price_list_card.dart`, `unbilled_card.dart`, `priced_services_picker.dart`).
 - The web form no longer takes typed consultation or lab amounts, and the server refuses those two line names on a new bill. Another client could still type its own wording for a consultation, because a free-text line can't be recognised reliably.
 
 **Rejecting a lab result (L-1, 2026-11-23):**
@@ -61,7 +105,7 @@ D6, K6 and K8 were ported on 2026-11-05 from the branch `claude/intelligent-kell
 - Role customisation (2026-11-05): an administrator can only narrow a role per module at their hospital (view only / no access). Modules outside the list (administration, reports, hospital services, clinical notes and vitals) follow the built-in roles only. Restrictions apply to the role, not to one person.
 - API documentation (2026-11-05): the schema builds with no errors; about 90 warnings remain, all missing type hints on older serializer fields. Hand-written endpoints without a serializer are documented as a generic JSON object.
 - Procurement (2026-11-05): Inventory has Suppliers, Purchase orders, Requisitions and Issues & returns tabs. Requisitions are approved by an admin or manager other than the requester and ordered directly or through a quotation; stock can be issued to departments, returned to suppliers and, for consignment orders, settled as used. Limits: stock issued to a department leaves the store's count and is not tracked as ward stock afterwards; consignment settlement records the amount payable but is not linked to accounts payable; nurses can raise requisitions through the API but do not have the Inventory page.
-- Admin → Permissions is a read-only view of the built-in roles (2026-11-03). Roles cannot be customised: changing what a role may do needs a code change to both `RoleContext.jsx` and the backend permission classes.
+- ~~Admin → Permissions is a read-only view of the built-in roles (2026-11-03). Roles cannot be customised.~~ **Superseded (2026-11-05):** an administrator can narrow a role per module at their hospital (see "Role customisation" above); adding permissions to a role still needs a code change.
 - Medicine orders (MAR) are written only by doctors, from the IPD page, and only from the patient's own prescription. There is no verbal or telephone order path for nurses, by the owner's decision (2026-11-05).
 - Records removed as entered in error are hidden everywhere, including from the Django admin; they are read through `all_objects` or the Audit log page. A removed patient's visits, bills and other records stay visible where they are listed on their own.
 - Dispensing (2026-11-05): by default every medicine still owed is issued in one step, or none if any line fails. A pharmacist can give part now and the rest later, and can give another brand only when it has the same salt as the prescribed brand's catalogue entry, with a reason. Substitution depends on the salt (generic name) being recorded for both brands in Inventory; it is not a clinical equivalence check, and a different salt still needs the doctor to change the prescription. Sales made outside the prescription screen are not counted against a prescription's remaining quantity.
@@ -78,11 +122,11 @@ D6, K6 and K8 were ported on 2026-11-05 from the branch `claude/intelligent-kell
 
 ## Technical limitations
 
-- SMS, WhatsApp and voice delivery are not implemented and need provider credentials. External channels already go through the Celery retry task (`notifications.tasks.send_notification_channel`: 5 retries, exponential backoff, every attempt logged), so adding a provider needs no queue changes.
+- ~~SMS, WhatsApp and voice delivery are not implemented~~ **Superseded 2026-12-02:** SMS and WhatsApp are implemented through Twilio Messaging and voice through Twilio Voice (`notifications/services/providers.py`, `voice.py`), but **none has sent a real message**; all are DEFERRED / ON HOLD until credentials are supplied. External channels already go through the Celery retry task (`notifications.tasks.send_notification_channel`: 5 retries, exponential backoff, every attempt logged), so adding a provider needs no queue changes.
 - Row-lock tests (`security_tests/test_concurrency.py`) run only on PostgreSQL (`TEST_DATABASE_URL`); on SQLite they are skipped. CI runs them on PostgreSQL 16 with `REQUIRE_ROW_LOCK_TESTS=1`, which fails the run instead of skipping. They found and fixed two IPD races: one admission getting several beds, and parallel transfers. A refused transfer no longer releases the patient's current bed.
-- Frontend tests: 65 Vitest unit tests plus 23 Playwright E2E tests in `e2e/`, run in CI. Since 2026-11-03 these include lab order to release, pharmacy dispensing, emergency registration and triage, a nurse giving a MAR dose, and break-glass access opened by a doctor and signed off by an administrator.
-- Route-level code-splitting brings the main JS bundle to 310 kB (89.9 kB gzip). Lint has 22 warnings and 0 errors (2026-11-03): 18 are the context-plus-hook file pattern, which only affects dev hot reload, and 4 are effect dependencies that need their own testing before changing.
-- API schema / Swagger / ReDoc work again (they returned 500 before 2026-11-03) and are platform-admin only in production (`API_DOCS_PUBLIC`). drf-spectacular reports 241 documentation warnings (mostly missing type hints).
+- Frontend tests (2026-11-03): 65 Vitest unit tests plus 23 Playwright E2E tests in `e2e/`, run in CI. **Superseded 2026-12-02:** 278 Vitest tests (55 files) and 21 Playwright specs (78 tests). Since 2026-11-03 these include lab order to release, pharmacy dispensing, emergency registration and triage, a nurse giving a MAR dose, and break-glass access opened by a doctor and signed off by an administrator.
+- (2026-11-03) Route-level code-splitting brings the main JS bundle to 310 kB (89.9 kB gzip). Lint has 22 warnings and 0 errors (2026-11-03). **Superseded 2026-12-02:** main chunk 469 kB (133 kB gzip); ESLint 0 errors, 16 warnings: 18 are the context-plus-hook file pattern, which only affects dev hot reload, and 4 are effect dependencies that need their own testing before changing.
+- API schema / Swagger / ReDoc work again (they returned 500 before 2026-11-03) and are platform-admin only in production (`API_DOCS_PUBLIC`). drf-spectacular reported 241 documentation warnings on 2026-11-03 (**2026-12-02: 52 warnings, 26 unique, 0 errors**).
 - Django errors are written to `django_errors.log` in the `app_logs` volume, not to container output; log shipping must collect that volume.
 - Sensitive reads are audited: every list or detail read of patient data by staff writes `<model>.list` / `<model>.read` with the patient ids. That is one row per request, so plan audit retention (`AUDIT_LOG_RETENTION_DAYS`). Break-glass access has a screen at `/emergency-access` (2026-11-03): a Doctor or Nurse opens time-limited access by patient number with a written reason and can end it; an Admin or Hospital Manager signs each grant off. Its rules still need clinical sign-off (L4).
 - `backend/db.sqlite3` was purged from the GitHub history on 2026-10-26 (R-02). Old local `agents/*` branches on the development machine still contain it; delete them locally when they are no longer needed. GitHub's read-only `refs/pull/1/*` may still reference the old commits until GitHub Support purges them.
@@ -90,4 +134,4 @@ D6, K6 and K8 were ported on 2026-11-05 from the branch `claude/intelligent-kell
 - UHIDs are unique within a hospital, ignoring case, in the API and in the database (R-08). Before migrating a real database, run `python manage.py report_duplicate_uhids` (read only) and settle any duplicates; the migration stops with that instruction if it finds some.
 - Email OTPs are stored as a keyed HMAC since 2026-11-03; codes issued before the deploy (5-minute lifetime) stop working and the patient asks for a new one.
 - Rows the tenancy backfill could not assign stay invisible until assigned. `python manage.py assign_tenant_hospital` reports them and assigns the unambiguous ones (see `DATABASE.md`).
-- The project folder is iCloud-synced, which stalls Python/Node; move it before further development.
+- The project folder is iCloud-synced, which stalls Python/Node; move it before further development. Still true on 2026-12-02 (`git status` and `git diff` stalled or failed with "mmap failed: Operation canceled" on evicted files during this audit).

@@ -1,0 +1,2731 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/config/admin_registry.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 46,
+      "functions": [
+        {
+          "name": "_list_columns",
+          "startLine": 21,
+          "endLine": 23,
+          "params": [
+            "model"
+          ]
+        },
+        {
+          "name": "_search_fields",
+          "startLine": 26,
+          "endLine": 28,
+          "params": [
+            "model"
+          ]
+        },
+        {
+          "name": "admin_class_for",
+          "startLine": 44,
+          "endLine": 56,
+          "params": [
+            "model",
+            "read_only"
+          ]
+        },
+        {
+          "name": "register_app_models",
+          "startLine": 59,
+          "endLine": 63,
+          "params": [
+            "app_label",
+            "read_only"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ReadOnlyAdminMixin",
+          "startLine": 31,
+          "endLine": 41,
+          "methods": [
+            "has_add_permission",
+            "has_change_permission",
+            "has_delete_permission"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "_list_columns",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "_search_fields",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "ReadOnlyAdminMixin",
+          "line": 31,
+          "isDefault": false
+        },
+        {
+          "name": "admin_class_for",
+          "line": 44,
+          "isDefault": false
+        },
+        {
+          "name": "register_app_models",
+          "line": 59,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_list_columns",
+          "callee": "isinstance",
+          "lineNumber": 22
+        },
+        {
+          "caller": "_list_columns",
+          "callee": "tuple",
+          "lineNumber": 23
+        },
+        {
+          "caller": "_search_fields",
+          "callee": "isinstance",
+          "lineNumber": 27
+        },
+        {
+          "caller": "_search_fields",
+          "callee": "tuple",
+          "lineNumber": 28
+        },
+        {
+          "caller": "admin_class_for",
+          "callee": "_list_columns",
+          "lineNumber": 46
+        },
+        {
+          "caller": "admin_class_for",
+          "callee": "_search_fields",
+          "lineNumber": 47
+        },
+        {
+          "caller": "admin_class_for",
+          "callee": "tuple",
+          "lineNumber": 51
+        },
+        {
+          "caller": "admin_class_for",
+          "callee": "isinstance",
+          "lineNumber": 52
+        },
+        {
+          "caller": "admin_class_for",
+          "callee": "type",
+          "lineNumber": 56
+        },
+        {
+          "caller": "register_app_models",
+          "callee": "apps.get_app_config(app_label).get_models",
+          "lineNumber": 61
+        },
+        {
+          "caller": "register_app_models",
+          "callee": "apps.get_app_config",
+          "lineNumber": 61
+        },
+        {
+          "caller": "register_app_models",
+          "callee": "admin.site.is_registered",
+          "lineNumber": 62
+        },
+        {
+          "caller": "register_app_models",
+          "callee": "admin.site.register",
+          "lineNumber": 63
+        },
+        {
+          "caller": "register_app_models",
+          "callee": "admin_class_for",
+          "lineNumber": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 4,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/config/asgi.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 10,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/auth_cookie_views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 45,
+      "nonEmptyLines": 37,
+      "functions": [
+        {
+          "name": "csrf_token",
+          "startLine": 43,
+          "endLine": 45,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CookieTokenRefreshView",
+          "startLine": 21,
+          "endLine": 36,
+          "methods": [
+            "post"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CookieTokenRefreshView",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "csrf_token",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "post",
+          "callee": "wants_cookies",
+          "lineNumber": 25
+        },
+        {
+          "caller": "post",
+          "callee": "super().post",
+          "lineNumber": 26
+        },
+        {
+          "caller": "post",
+          "callee": "super",
+          "lineNumber": 26
+        },
+        {
+          "caller": "post",
+          "callee": "request.COOKIES.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "post",
+          "callee": "Response",
+          "lineNumber": 29
+        },
+        {
+          "caller": "post",
+          "callee": "self.get_serializer",
+          "lineNumber": 30
+        },
+        {
+          "caller": "post",
+          "callee": "serializer.is_valid",
+          "lineNumber": 32
+        },
+        {
+          "caller": "post",
+          "callee": "InvalidToken",
+          "lineNumber": 34
+        },
+        {
+          "caller": "post",
+          "callee": "Response",
+          "lineNumber": 36
+        },
+        {
+          "caller": "csrf_token",
+          "callee": "Response",
+          "lineNumber": 45
+        },
+        {
+          "caller": "csrf_token",
+          "callee": "get_token",
+          "lineNumber": 45
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/config/auth_cookies.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 116,
+      "nonEmptyLines": 92,
+      "functions": [
+        {
+          "name": "wants_cookies",
+          "startLine": 26,
+          "endLine": 27,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "_cookie_options",
+          "startLine": 30,
+          "endLine": 35,
+          "params": []
+        },
+        {
+          "name": "set_auth_cookies",
+          "startLine": 38,
+          "endLine": 48,
+          "params": [
+            "response",
+            "access",
+            "refresh"
+          ]
+        },
+        {
+          "name": "clear_auth_cookies",
+          "startLine": 51,
+          "endLine": 54,
+          "params": [
+            "response"
+          ]
+        },
+        {
+          "name": "_enforce_csrf",
+          "startLine": 57,
+          "endLine": 64,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CookieJWTAuthentication",
+          "startLine": 67,
+          "endLine": 93,
+          "methods": [
+            "authenticate",
+            "_authenticate"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AuthCookieMiddleware",
+          "startLine": 96,
+          "endLine": 116,
+          "methods": [
+            "__init__",
+            "__call__"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "wants_cookies",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "_cookie_options",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "set_auth_cookies",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "clear_auth_cookies",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "_enforce_csrf",
+          "line": 57,
+          "isDefault": false
+        },
+        {
+          "name": "CookieJWTAuthentication",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "AuthCookieMiddleware",
+          "line": 96,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "wants_cookies",
+          "callee": "request.headers.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "_cookie_options",
+          "callee": "getattr",
+          "lineNumber": 33
+        },
+        {
+          "caller": "_cookie_options",
+          "callee": "getattr",
+          "lineNumber": 34
+        },
+        {
+          "caller": "set_auth_cookies",
+          "callee": "response.set_cookie",
+          "lineNumber": 40
+        },
+        {
+          "caller": "set_auth_cookies",
+          "callee": "int",
+          "lineNumber": 42
+        },
+        {
+          "caller": "set_auth_cookies",
+          "callee": "lifetimes[\"ACCESS_TOKEN_LIFETIME\"].total_seconds",
+          "lineNumber": 42
+        },
+        {
+          "caller": "set_auth_cookies",
+          "callee": "_cookie_options",
+          "lineNumber": 42
+        },
+        {
+          "caller": "set_auth_cookies",
+          "callee": "response.set_cookie",
+          "lineNumber": 45
+        },
+        {
+          "caller": "set_auth_cookies",
+          "callee": "int",
+          "lineNumber": 47
+        },
+        {
+          "caller": "set_auth_cookies",
+          "callee": "lifetimes[\"REFRESH_TOKEN_LIFETIME\"].total_seconds",
+          "lineNumber": 47
+        },
+        {
+          "caller": "set_auth_cookies",
+          "callee": "_cookie_options",
+          "lineNumber": 47
+        },
+        {
+          "caller": "clear_auth_cookies",
+          "callee": "getattr",
+          "lineNumber": 52
+        },
+        {
+          "caller": "clear_auth_cookies",
+          "callee": "response.delete_cookie",
+          "lineNumber": 53
+        },
+        {
+          "caller": "clear_auth_cookies",
+          "callee": "response.delete_cookie",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_enforce_csrf",
+          "callee": "CSRFCheck",
+          "lineNumber": 60
+        },
+        {
+          "caller": "_enforce_csrf",
+          "callee": "check.process_request",
+          "lineNumber": 61
+        },
+        {
+          "caller": "_enforce_csrf",
+          "callee": "check.process_view",
+          "lineNumber": 62
+        },
+        {
+          "caller": "_enforce_csrf",
+          "callee": "PermissionDenied",
+          "lineNumber": 64
+        },
+        {
+          "caller": "authenticate",
+          "callee": "self._authenticate",
+          "lineNumber": 71
+        },
+        {
+          "caller": "authenticate",
+          "callee": "apply_proxy_scope",
+          "lineNumber": 76
+        },
+        {
+          "caller": "_authenticate",
+          "callee": "self.get_header",
+          "lineNumber": 80
+        },
+        {
+          "caller": "_authenticate",
+          "callee": "super().authenticate",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_authenticate",
+          "callee": "super",
+          "lineNumber": 81
+        },
+        {
+          "caller": "_authenticate",
+          "callee": "request.COOKIES.get",
+          "lineNumber": 82
+        },
+        {
+          "caller": "_authenticate",
+          "callee": "self.get_validated_token",
+          "lineNumber": 86
+        },
+        {
+          "caller": "_authenticate",
+          "callee": "self.get_user",
+          "lineNumber": 91
+        },
+        {
+          "caller": "_authenticate",
+          "callee": "_enforce_csrf",
+          "lineNumber": 92
+        },
+        {
+          "caller": "__call__",
+          "callee": "self.get_response",
+          "lineNumber": 103
+        },
+        {
+          "caller": "__call__",
+          "callee": "wants_cookies",
+          "lineNumber": 104
+        },
+        {
+          "caller": "__call__",
+          "callee": "request.path.startswith",
+          "lineNumber": 104
+        },
+        {
+          "caller": "__call__",
+          "callee": "getattr",
+          "lineNumber": 106
+        },
+        {
+          "caller": "__call__",
+          "callee": "isinstance",
+          "lineNumber": 107
+        },
+        {
+          "caller": "__call__",
+          "callee": "isinstance",
+          "lineNumber": 107
+        },
+        {
+          "caller": "__call__",
+          "callee": "data.get",
+          "lineNumber": 107
+        },
+        {
+          "caller": "__call__",
+          "callee": "data.items",
+          "lineNumber": 111
+        },
+        {
+          "caller": "__call__",
+          "callee": "JSONRenderer().render",
+          "lineNumber": 114
+        },
+        {
+          "caller": "__call__",
+          "callee": "JSONRenderer",
+          "lineNumber": 114
+        },
+        {
+          "caller": "__call__",
+          "callee": "set_auth_cookies",
+          "lineNumber": 115
+        },
+        {
+          "caller": "__call__",
+          "callee": "data.get",
+          "lineNumber": 115
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 5,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/config/celery.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 11,
+      "nonEmptyLines": 7,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/client_ip.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "client_ip",
+          "startLine": 14,
+          "endLine": 24,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "client_ip",
+          "line": 14,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "client_ip",
+          "callee": "getattr",
+          "lineNumber": 15
+        },
+        {
+          "caller": "client_ip",
+          "callee": "meta.get",
+          "lineNumber": 16
+        },
+        {
+          "caller": "client_ip",
+          "callee": "int",
+          "lineNumber": 17
+        },
+        {
+          "caller": "client_ip",
+          "callee": "getattr",
+          "lineNumber": 17
+        },
+        {
+          "caller": "client_ip",
+          "callee": "meta.get",
+          "lineNumber": 18
+        },
+        {
+          "caller": "client_ip",
+          "callee": "part.strip",
+          "lineNumber": 21
+        },
+        {
+          "caller": "client_ip",
+          "callee": "forwarded.split",
+          "lineNumber": 21
+        },
+        {
+          "caller": "client_ip",
+          "callee": "part.strip",
+          "lineNumber": 21
+        },
+        {
+          "caller": "client_ip",
+          "callee": "min",
+          "lineNumber": 24
+        },
+        {
+          "caller": "client_ip",
+          "callee": "len",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/exceptions/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 58,
+      "nonEmptyLines": 50,
+      "functions": [
+        {
+          "name": "custom_exception_handler",
+          "startLine": 9,
+          "endLine": 36,
+          "params": [
+            "exc",
+            "context"
+          ]
+        },
+        {
+          "name": "_get_error_message",
+          "startLine": 39,
+          "endLine": 58,
+          "params": [
+            "data"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "custom_exception_handler",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "_get_error_message",
+          "line": 39,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "custom_exception_handler",
+          "callee": "exception_handler",
+          "lineNumber": 14
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "_get_error_message",
+          "lineNumber": 21
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "logger.warning",
+          "lineNumber": 27
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "context.get",
+          "lineNumber": 31
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "context.get",
+          "lineNumber": 31
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "context.get",
+          "lineNumber": 32
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "context.get",
+          "lineNumber": 32
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "isinstance",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "str",
+          "lineNumber": 43
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "str",
+          "lineNumber": 45
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "data.items",
+          "lineNumber": 48
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "isinstance",
+          "lineNumber": 49
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "messages.append",
+          "lineNumber": 51
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "messages.append",
+          "lineNumber": 53
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "\"; \".join",
+          "lineNumber": 55
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "isinstance",
+          "lineNumber": 56
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "\"; \".join",
+          "lineNumber": 57
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "str",
+          "lineNumber": 57
+        },
+        {
+          "caller": "_get_error_message",
+          "callee": "str",
+          "lineNumber": 58
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/exceptions/handler.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 132,
+      "nonEmptyLines": 112,
+      "functions": [
+        {
+          "name": "custom_exception_handler",
+          "startLine": 18,
+          "endLine": 94,
+          "params": [
+            "exc",
+            "context"
+          ]
+        },
+        {
+          "name": "get_error_code",
+          "startLine": 97,
+          "endLine": 110,
+          "params": [
+            "exc",
+            "status_code"
+          ]
+        },
+        {
+          "name": "get_error_message",
+          "startLine": 113,
+          "endLine": 132,
+          "params": [
+            "exc",
+            "response"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "custom_exception_handler",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "get_error_code",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "get_error_message",
+          "line": 113,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "custom_exception_handler",
+          "callee": "exception_handler",
+          "lineNumber": 32
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "context.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "getattr",
+          "lineNumber": 36
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "getattr",
+          "lineNumber": 37
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "hasattr",
+          "lineNumber": 37
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "logger.warning",
+          "lineNumber": 49
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "get_error_code",
+          "lineNumber": 57
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "get_error_message",
+          "lineNumber": 58
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "isinstance",
+          "lineNumber": 59
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "logger.exception",
+          "lineNumber": 66
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "isinstance",
+          "lineNumber": 72
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "Response",
+          "lineNumber": 73
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "isinstance",
+          "lineNumber": 78
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "Response",
+          "lineNumber": 79
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "isinstance",
+          "lineNumber": 84
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "Response",
+          "lineNumber": 85
+        },
+        {
+          "caller": "custom_exception_handler",
+          "callee": "Response",
+          "lineNumber": 91
+        },
+        {
+          "caller": "get_error_code",
+          "callee": "error_codes.get",
+          "lineNumber": 110
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "hasattr",
+          "lineNumber": 115
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "isinstance",
+          "lineNumber": 117
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "detail.items",
+          "lineNumber": 119
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "isinstance",
+          "lineNumber": 120
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "isinstance",
+          "lineNumber": 122
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "isinstance",
+          "lineNumber": 125
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "str",
+          "lineNumber": 126
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "str",
+          "lineNumber": 127
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "isinstance",
+          "lineNumber": 130
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "response.data.get",
+          "lineNumber": 131
+        },
+        {
+          "caller": "get_error_message",
+          "callee": "str",
+          "lineNumber": 132
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/health.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 184,
+      "nonEmptyLines": 155,
+      "classes": [
+        {
+          "name": "HealthCheckMiddleware",
+          "startLine": 17,
+          "endLine": 99,
+          "methods": [
+            "__init__",
+            "__call__",
+            "health_check",
+            "basic_health_check",
+            "liveness_check",
+            "readiness_check"
+          ],
+          "properties": []
+        },
+        {
+          "name": "HealthCheckView",
+          "startLine": 103,
+          "endLine": 184,
+          "methods": [
+            "get",
+            "basic",
+            "liveness",
+            "readiness"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "HealthCheckMiddleware",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "HealthCheckView",
+          "line": 102,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__call__",
+          "callee": "self.health_check",
+          "lineNumber": 30
+        },
+        {
+          "caller": "__call__",
+          "callee": "self.get_response",
+          "lineNumber": 31
+        },
+        {
+          "caller": "health_check",
+          "callee": "self.liveness_check",
+          "lineNumber": 36
+        },
+        {
+          "caller": "health_check",
+          "callee": "self.readiness_check",
+          "lineNumber": 38
+        },
+        {
+          "caller": "health_check",
+          "callee": "self.basic_health_check",
+          "lineNumber": 40
+        },
+        {
+          "caller": "basic_health_check",
+          "callee": "JsonResponse",
+          "lineNumber": 44
+        },
+        {
+          "caller": "liveness_check",
+          "callee": "JsonResponse",
+          "lineNumber": 56
+        },
+        {
+          "caller": "readiness_check",
+          "callee": "connection.cursor",
+          "lineNumber": 73
+        },
+        {
+          "caller": "readiness_check",
+          "callee": "cursor.execute",
+          "lineNumber": 74
+        },
+        {
+          "caller": "readiness_check",
+          "callee": "cursor.fetchone",
+          "lineNumber": 75
+        },
+        {
+          "caller": "readiness_check",
+          "callee": "str",
+          "lineNumber": 78
+        },
+        {
+          "caller": "readiness_check",
+          "callee": "cache.set",
+          "lineNumber": 83
+        },
+        {
+          "caller": "readiness_check",
+          "callee": "cache.get",
+          "lineNumber": 84
+        },
+        {
+          "caller": "readiness_check",
+          "callee": "str",
+          "lineNumber": 91
+        },
+        {
+          "caller": "readiness_check",
+          "callee": "JsonResponse",
+          "lineNumber": 95
+        },
+        {
+          "caller": "get",
+          "callee": "path.endswith",
+          "lineNumber": 113
+        },
+        {
+          "caller": "get",
+          "callee": "self.liveness",
+          "lineNumber": 114
+        },
+        {
+          "caller": "get",
+          "callee": "path.endswith",
+          "lineNumber": 115
+        },
+        {
+          "caller": "get",
+          "callee": "self.readiness",
+          "lineNumber": 116
+        },
+        {
+          "caller": "get",
+          "callee": "self.basic",
+          "lineNumber": 118
+        },
+        {
+          "caller": "basic",
+          "callee": "JsonResponse",
+          "lineNumber": 121
+        },
+        {
+          "caller": "liveness",
+          "callee": "JsonResponse",
+          "lineNumber": 128
+        },
+        {
+          "caller": "readiness",
+          "callee": "connection.cursor",
+          "lineNumber": 139
+        },
+        {
+          "caller": "readiness",
+          "callee": "cursor.execute",
+          "lineNumber": 140
+        },
+        {
+          "caller": "readiness",
+          "callee": "cache.set",
+          "lineNumber": 148
+        },
+        {
+          "caller": "readiness",
+          "callee": "cache.get",
+          "lineNumber": 149
+        },
+        {
+          "caller": "readiness",
+          "callee": "get_redis_connection",
+          "lineNumber": 161
+        },
+        {
+          "caller": "readiness",
+          "callee": "redis_conn.ping",
+          "lineNumber": 162
+        },
+        {
+          "caller": "readiness",
+          "callee": "current_app.control.inspect",
+          "lineNumber": 170
+        },
+        {
+          "caller": "readiness",
+          "callee": "inspect.stats",
+          "lineNumber": 171
+        },
+        {
+          "caller": "readiness",
+          "callee": "JsonResponse",
+          "lineNumber": 180
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/config/hospital_time.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 8,
+      "functions": [
+        {
+          "name": "hospital_now",
+          "startLine": 9,
+          "endLine": 10,
+          "params": []
+        },
+        {
+          "name": "hospital_today",
+          "startLine": 13,
+          "endLine": 14,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "hospital_now",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "hospital_today",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "hospital_now",
+          "callee": "timezone.now().astimezone",
+          "lineNumber": 10
+        },
+        {
+          "caller": "hospital_now",
+          "callee": "timezone.now",
+          "lineNumber": 10
+        },
+        {
+          "caller": "hospital_now",
+          "callee": "ZoneInfo",
+          "lineNumber": 10
+        },
+        {
+          "caller": "hospital_now",
+          "callee": "getattr",
+          "lineNumber": 10
+        },
+        {
+          "caller": "hospital_today",
+          "callee": "hospital_now().date",
+          "lineNumber": 14
+        },
+        {
+          "caller": "hospital_today",
+          "callee": "hospital_now",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/logging/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/logging/formatters.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 81,
+      "nonEmptyLines": 64,
+      "functions": [
+        {
+          "name": "get_logger",
+          "startLine": 79,
+          "endLine": 81,
+          "params": [
+            "name"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "JsonFormatter",
+          "startLine": 12,
+          "endLine": 66,
+          "methods": [
+            "__init__",
+            "format"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RequestIdFilter",
+          "startLine": 69,
+          "endLine": 76,
+          "methods": [
+            "filter"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "JsonFormatter",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "RequestIdFilter",
+          "line": 69,
+          "isDefault": false
+        },
+        {
+          "name": "get_logger",
+          "line": 79,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "__init__",
+          "callee": "super().__init__",
+          "lineNumber": 27
+        },
+        {
+          "caller": "__init__",
+          "callee": "super",
+          "lineNumber": 27
+        },
+        {
+          "caller": "format",
+          "callee": "datetime.utcnow().isoformat",
+          "lineNumber": 34
+        },
+        {
+          "caller": "format",
+          "callee": "datetime.utcnow",
+          "lineNumber": 34
+        },
+        {
+          "caller": "format",
+          "callee": "record.getMessage",
+          "lineNumber": 37
+        },
+        {
+          "caller": "format",
+          "callee": "getattr",
+          "lineNumber": 41
+        },
+        {
+          "caller": "format",
+          "callee": "self.formatException",
+          "lineNumber": 47
+        },
+        {
+          "caller": "format",
+          "callee": "record.__dict__.items",
+          "lineNumber": 50
+        },
+        {
+          "caller": "format",
+          "callee": "json.dumps",
+          "lineNumber": 61
+        },
+        {
+          "caller": "format",
+          "callee": "str",
+          "lineNumber": 64
+        },
+        {
+          "caller": "format",
+          "callee": "json.dumps",
+          "lineNumber": 66
+        },
+        {
+          "caller": "get_logger",
+          "callee": "logging.getLogger",
+          "lineNumber": 81
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/config/middleware/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/middleware/correlation.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 87,
+      "nonEmptyLines": 67,
+      "functions": [
+        {
+          "name": "get_request_context",
+          "startLine": 85,
+          "endLine": 87,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CorrelationIdMiddleware",
+          "startLine": 18,
+          "endLine": 48,
+          "methods": [
+            "process_request",
+            "process_response"
+          ],
+          "properties": []
+        },
+        {
+          "name": "LoggingContextMiddleware",
+          "startLine": 51,
+          "endLine": 82,
+          "methods": [
+            "process_request",
+            "process_response"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CorrelationIdMiddleware",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "LoggingContextMiddleware",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "get_request_context",
+          "line": 85,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "process_request",
+          "callee": "request.META.get",
+          "lineNumber": 31
+        },
+        {
+          "caller": "process_request",
+          "callee": "str",
+          "lineNumber": 33
+        },
+        {
+          "caller": "process_request",
+          "callee": "uuid.uuid4",
+          "lineNumber": 33
+        },
+        {
+          "caller": "process_response",
+          "callee": "getattr",
+          "lineNumber": 45
+        },
+        {
+          "caller": "process_request",
+          "callee": "time.time",
+          "lineNumber": 62
+        },
+        {
+          "caller": "process_response",
+          "callee": "hasattr",
+          "lineNumber": 69
+        },
+        {
+          "caller": "process_response",
+          "callee": "int",
+          "lineNumber": 70
+        },
+        {
+          "caller": "process_response",
+          "callee": "time.time",
+          "lineNumber": 70
+        },
+        {
+          "caller": "process_response",
+          "callee": "getattr",
+          "lineNumber": 74
+        },
+        {
+          "caller": "process_response",
+          "callee": "getattr",
+          "lineNumber": 75
+        },
+        {
+          "caller": "process_response",
+          "callee": "hasattr",
+          "lineNumber": 75
+        },
+        {
+          "caller": "process_response",
+          "callee": "getattr",
+          "lineNumber": 76
+        },
+        {
+          "caller": "get_request_context",
+          "callee": "getattr",
+          "lineNumber": 87
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/config/middleware/ratelimit.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 199,
+      "nonEmptyLines": 160,
+      "classes": [
+        {
+          "name": "RateLimitMiddleware",
+          "startLine": 19,
+          "endLine": 171,
+          "methods": [
+            "process_request",
+            "process_response",
+            "_get_client_ip",
+            "_extract_phone",
+            "_extract_email"
+          ],
+          "properties": []
+        },
+        {
+          "name": "IPWhitelistMiddleware",
+          "startLine": 174,
+          "endLine": 199,
+          "methods": [
+            "__init__",
+            "__call__",
+            "_get_client_ip"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "RateLimitMiddleware",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "IPWhitelistMiddleware",
+          "line": 174,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "process_request",
+          "callee": "getattr",
+          "lineNumber": 69
+        },
+        {
+          "caller": "process_request",
+          "callee": "request.path.startswith",
+          "lineNumber": 73
+        },
+        {
+          "caller": "process_request",
+          "callee": "request.path.startswith",
+          "lineNumber": 77
+        },
+        {
+          "caller": "process_request",
+          "callee": "request.path.startswith",
+          "lineNumber": 77
+        },
+        {
+          "caller": "process_request",
+          "callee": "self.RATE_LIMITS.items",
+          "lineNumber": 82
+        },
+        {
+          "caller": "process_request",
+          "callee": "request.path.startswith",
+          "lineNumber": 83
+        },
+        {
+          "caller": "process_request",
+          "callee": "matched_rule.get",
+          "lineNumber": 91
+        },
+        {
+          "caller": "process_request",
+          "callee": "self._get_client_ip",
+          "lineNumber": 96
+        },
+        {
+          "caller": "process_request",
+          "callee": "self._get_client_ip",
+          "lineNumber": 101
+        },
+        {
+          "caller": "process_request",
+          "callee": "self._extract_phone",
+          "lineNumber": 104
+        },
+        {
+          "caller": "process_request",
+          "callee": "self._get_client_ip",
+          "lineNumber": 104
+        },
+        {
+          "caller": "process_request",
+          "callee": "self._extract_email",
+          "lineNumber": 106
+        },
+        {
+          "caller": "process_request",
+          "callee": "self._get_client_ip",
+          "lineNumber": 106
+        },
+        {
+          "caller": "process_request",
+          "callee": "self._get_client_ip",
+          "lineNumber": 108
+        },
+        {
+          "caller": "process_request",
+          "callee": "cache.get",
+          "lineNumber": 113
+        },
+        {
+          "caller": "process_request",
+          "callee": "logger.warning",
+          "lineNumber": 116
+        },
+        {
+          "caller": "process_request",
+          "callee": "JsonResponse",
+          "lineNumber": 117
+        },
+        {
+          "caller": "process_request",
+          "callee": "cache.set",
+          "lineNumber": 126
+        },
+        {
+          "caller": "process_request",
+          "callee": "max",
+          "lineNumber": 131
+        },
+        {
+          "caller": "process_request",
+          "callee": "int",
+          "lineNumber": 132
+        },
+        {
+          "caller": "process_request",
+          "callee": "time.time",
+          "lineNumber": 132
+        },
+        {
+          "caller": "process_response",
+          "callee": "hasattr",
+          "lineNumber": 139
+        },
+        {
+          "caller": "process_response",
+          "callee": "str",
+          "lineNumber": 141
+        },
+        {
+          "caller": "process_response",
+          "callee": "str",
+          "lineNumber": 142
+        },
+        {
+          "caller": "process_response",
+          "callee": "str",
+          "lineNumber": 143
+        },
+        {
+          "caller": "_get_client_ip",
+          "callee": "client_ip",
+          "lineNumber": 149
+        },
+        {
+          "caller": "_extract_phone",
+          "callee": "json.loads",
+          "lineNumber": 156
+        },
+        {
+          "caller": "_extract_phone",
+          "callee": "body.get",
+          "lineNumber": 157
+        },
+        {
+          "caller": "_extract_phone",
+          "callee": "body.get",
+          "lineNumber": 157
+        },
+        {
+          "caller": "_extract_email",
+          "callee": "json.loads",
+          "lineNumber": 167
+        },
+        {
+          "caller": "_extract_email",
+          "callee": "body.get",
+          "lineNumber": 168
+        },
+        {
+          "caller": "__init__",
+          "callee": "getattr",
+          "lineNumber": 183
+        },
+        {
+          "caller": "__call__",
+          "callee": "any",
+          "lineNumber": 188
+        },
+        {
+          "caller": "__call__",
+          "callee": "request.path.startswith",
+          "lineNumber": 188
+        },
+        {
+          "caller": "__call__",
+          "callee": "self._get_client_ip",
+          "lineNumber": 189
+        },
+        {
+          "caller": "__call__",
+          "callee": "logger.warning",
+          "lineNumber": 191
+        },
+        {
+          "caller": "__call__",
+          "callee": "JsonResponse",
+          "lineNumber": 192
+        },
+        {
+          "caller": "__call__",
+          "callee": "self.get_response",
+          "lineNumber": 196
+        },
+        {
+          "caller": "_get_client_ip",
+          "callee": "client_ip",
+          "lineNumber": 199
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/config/monitoring.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 349,
+      "nonEmptyLines": 285,
+      "functions": [
+        {
+          "name": "metrics_view",
+          "startLine": 111,
+          "endLine": 116,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "init_sentry",
+          "startLine": 123,
+          "endLine": 173,
+          "params": []
+        },
+        {
+          "name": "capture_exception",
+          "startLine": 176,
+          "endLine": 187,
+          "params": [
+            "exc",
+            "**context"
+          ]
+        },
+        {
+          "name": "capture_message",
+          "startLine": 190,
+          "endLine": 201,
+          "params": [
+            "message",
+            "level",
+            "**context"
+          ]
+        },
+        {
+          "name": "monitor_task",
+          "startLine": 253,
+          "endLine": 271,
+          "params": [
+            "task_name"
+          ]
+        },
+        {
+          "name": "get_system_metrics",
+          "startLine": 278,
+          "endLine": 287,
+          "params": []
+        },
+        {
+          "name": "check_database_health",
+          "startLine": 290,
+          "endLine": 308,
+          "params": []
+        },
+        {
+          "name": "check_redis_health",
+          "startLine": 311,
+          "endLine": 328,
+          "params": []
+        },
+        {
+          "name": "check_celery_health",
+          "startLine": 331,
+          "endLine": 349,
+          "params": []
+        }
+      ],
+      "classes": [
+        {
+          "name": "PrometheusMiddleware",
+          "startLine": 69,
+          "endLine": 108,
+          "methods": [
+            "process_request",
+            "process_response",
+            "_normalize_endpoint"
+          ],
+          "properties": []
+        },
+        {
+          "name": "MetricsCollector",
+          "startLine": 208,
+          "endLine": 250,
+          "methods": [
+            "collect_daily_metrics",
+            "record_celery_task"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "PrometheusMiddleware",
+          "line": 69,
+          "isDefault": false
+        },
+        {
+          "name": "metrics_view",
+          "line": 111,
+          "isDefault": false
+        },
+        {
+          "name": "init_sentry",
+          "line": 123,
+          "isDefault": false
+        },
+        {
+          "name": "capture_exception",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "capture_message",
+          "line": 190,
+          "isDefault": false
+        },
+        {
+          "name": "MetricsCollector",
+          "line": 208,
+          "isDefault": false
+        },
+        {
+          "name": "monitor_task",
+          "line": 253,
+          "isDefault": false
+        },
+        {
+          "name": "get_system_metrics",
+          "line": 278,
+          "isDefault": false
+        },
+        {
+          "name": "check_database_health",
+          "line": 290,
+          "isDefault": false
+        },
+        {
+          "name": "check_redis_health",
+          "line": 311,
+          "isDefault": false
+        },
+        {
+          "name": "check_celery_health",
+          "line": 331,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "process_request",
+          "callee": "time.time",
+          "lineNumber": 73
+        },
+        {
+          "caller": "process_response",
+          "callee": "time.time",
+          "lineNumber": 84
+        },
+        {
+          "caller": "process_response",
+          "callee": "self._normalize_endpoint",
+          "lineNumber": 87
+        },
+        {
+          "caller": "process_response",
+          "callee": "http_requests_total.labels(\n            method=request.method,\n            endpoint=endpoint,\n            status=response.status_code\n        ).inc",
+          "lineNumber": 89
+        },
+        {
+          "caller": "process_response",
+          "callee": "http_requests_total.labels",
+          "lineNumber": 89
+        },
+        {
+          "caller": "process_response",
+          "callee": "http_request_duration_seconds.labels(\n            method=request.method,\n            endpoint=endpoint\n        ).observe",
+          "lineNumber": 95
+        },
+        {
+          "caller": "process_response",
+          "callee": "http_request_duration_seconds.labels",
+          "lineNumber": 95
+        },
+        {
+          "caller": "_normalize_endpoint",
+          "callee": "re.sub",
+          "lineNumber": 106
+        },
+        {
+          "caller": "_normalize_endpoint",
+          "callee": "re.sub",
+          "lineNumber": 107
+        },
+        {
+          "caller": "metrics_view",
+          "callee": "HttpResponse",
+          "lineNumber": 114
+        },
+        {
+          "caller": "metrics_view",
+          "callee": "HttpResponse",
+          "lineNumber": 116
+        },
+        {
+          "caller": "metrics_view",
+          "callee": "generate_latest",
+          "lineNumber": 116
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "getattr",
+          "lineNumber": 125
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "getattr",
+          "lineNumber": 128
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "logger.info",
+          "lineNumber": 130
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "LoggingIntegration",
+          "lineNumber": 140
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "sentry_sdk.init",
+          "lineNumber": 145
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "getattr",
+          "lineNumber": 147
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "DjangoIntegration",
+          "lineNumber": 149
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "CeleryIntegration",
+          "lineNumber": 154
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "RedisIntegration",
+          "lineNumber": 158
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "getattr",
+          "lineNumber": 161
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "getattr",
+          "lineNumber": 162
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "logger.info",
+          "lineNumber": 168
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "logger.warning",
+          "lineNumber": 171
+        },
+        {
+          "caller": "init_sentry",
+          "callee": "logger.error",
+          "lineNumber": 173
+        },
+        {
+          "caller": "capture_exception",
+          "callee": "sentry_sdk.push_scope",
+          "lineNumber": 180
+        },
+        {
+          "caller": "capture_exception",
+          "callee": "context.items",
+          "lineNumber": 181
+        },
+        {
+          "caller": "capture_exception",
+          "callee": "scope.set_extra",
+          "lineNumber": 182
+        },
+        {
+          "caller": "capture_exception",
+          "callee": "sentry_sdk.capture_exception",
+          "lineNumber": 183
+        },
+        {
+          "caller": "capture_message",
+          "callee": "sentry_sdk.push_scope",
+          "lineNumber": 194
+        },
+        {
+          "caller": "capture_message",
+          "callee": "context.items",
+          "lineNumber": 195
+        },
+        {
+          "caller": "capture_message",
+          "callee": "scope.set_extra",
+          "lineNumber": 196
+        },
+        {
+          "caller": "capture_message",
+          "callee": "sentry_sdk.capture_message",
+          "lineNumber": 197
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "django.setup",
+          "lineNumber": 216
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "timezone.now().date",
+          "lineNumber": 223
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "timezone.now",
+          "lineNumber": 223
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "active_users.count",
+          "lineNumber": 226
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "active_patients.set",
+          "lineNumber": 227
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "Patient.objects.filter(status='Active').count",
+          "lineNumber": 227
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "Patient.objects.filter",
+          "lineNumber": 227
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "appointments_today.set",
+          "lineNumber": 228
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "Appointment.objects.filter(appointment_date__date=today).count",
+          "lineNumber": 229
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "Appointment.objects.filter",
+          "lineNumber": 229
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "Bed.objects.count",
+          "lineNumber": 232
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "Bed.objects.filter(status='Occupied').count",
+          "lineNumber": 233
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "Bed.objects.filter",
+          "lineNumber": 233
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "bed_occupancy.set",
+          "lineNumber": 235
+        },
+        {
+          "caller": "collect_daily_metrics",
+          "callee": "logger.error",
+          "lineNumber": 238
+        },
+        {
+          "caller": "record_celery_task",
+          "callee": "celery_tasks_total.labels(\n                task_name=task_name,\n                status='success' if success else 'failure'\n            ).inc",
+          "lineNumber": 244
+        },
+        {
+          "caller": "record_celery_task",
+          "callee": "celery_tasks_total.labels",
+          "lineNumber": 244
+        },
+        {
+          "caller": "record_celery_task",
+          "callee": "celery_task_duration_seconds.labels(\n                task_name=task_name\n            ).observe",
+          "lineNumber": 248
+        },
+        {
+          "caller": "record_celery_task",
+          "callee": "celery_task_duration_seconds.labels",
+          "lineNumber": 248
+        },
+        {
+          "caller": "decorator",
+          "callee": "functools.wraps",
+          "lineNumber": 256
+        },
+        {
+          "caller": "wrapper",
+          "callee": "time.time",
+          "lineNumber": 258
+        },
+        {
+          "caller": "wrapper",
+          "callee": "func",
+          "lineNumber": 261
+        },
+        {
+          "caller": "wrapper",
+          "callee": "capture_exception",
+          "lineNumber": 265
+        },
+        {
+          "caller": "wrapper",
+          "callee": "time.time",
+          "lineNumber": 268
+        },
+        {
+          "caller": "wrapper",
+          "callee": "MetricsCollector.record_celery_task",
+          "lineNumber": 269
+        },
+        {
+          "caller": "get_system_metrics",
+          "callee": "psutil.cpu_percent",
+          "lineNumber": 283
+        },
+        {
+          "caller": "get_system_metrics",
+          "callee": "psutil.virtual_memory",
+          "lineNumber": 284
+        },
+        {
+          "caller": "get_system_metrics",
+          "callee": "psutil.disk_usage",
+          "lineNumber": 285
+        },
+        {
+          "caller": "get_system_metrics",
+          "callee": "psutil.getloadavg",
+          "lineNumber": 286
+        },
+        {
+          "caller": "get_system_metrics",
+          "callee": "hasattr",
+          "lineNumber": 286
+        },
+        {
+          "caller": "check_database_health",
+          "callee": "time.time",
+          "lineNumber": 295
+        },
+        {
+          "caller": "check_database_health",
+          "callee": "connection.cursor",
+          "lineNumber": 297
+        },
+        {
+          "caller": "check_database_health",
+          "callee": "cursor.execute",
+          "lineNumber": 298
+        },
+        {
+          "caller": "check_database_health",
+          "callee": "time.time",
+          "lineNumber": 299
+        },
+        {
+          "caller": "check_database_health",
+          "callee": "round",
+          "lineNumber": 302
+        },
+        {
+          "caller": "check_database_health",
+          "callee": "str",
+          "lineNumber": 307
+        },
+        {
+          "caller": "check_redis_health",
+          "callee": "time.time",
+          "lineNumber": 316
+        },
+        {
+          "caller": "check_redis_health",
+          "callee": "cache.set",
+          "lineNumber": 318
+        },
+        {
+          "caller": "check_redis_health",
+          "callee": "cache.get",
+          "lineNumber": 319
+        },
+        {
+          "caller": "check_redis_health",
+          "callee": "time.time",
+          "lineNumber": 320
+        },
+        {
+          "caller": "check_redis_health",
+          "callee": "round",
+          "lineNumber": 324
+        },
+        {
+          "caller": "check_redis_health",
+          "callee": "str",
+          "lineNumber": 328
+        },
+        {
+          "caller": "check_celery_health",
+          "callee": "current_app.control.inspect",
+          "lineNumber": 335
+        },
+        {
+          "caller": "check_celery_health",
+          "callee": "inspect.stats",
+          "lineNumber": 336
+        },
+        {
+          "caller": "check_celery_health",
+          "callee": "inspect.active",
+          "lineNumber": 337
+        },
+        {
+          "caller": "check_celery_health",
+          "callee": "inspect.registered",
+          "lineNumber": 338
+        },
+        {
+          "caller": "check_celery_health",
+          "callee": "len",
+          "lineNumber": 341
+        },
+        {
+          "caller": "check_celery_health",
+          "callee": "sum",
+          "lineNumber": 345
+        },
+        {
+          "caller": "check_celery_health",
+          "callee": "len",
+          "lineNumber": 345
+        },
+        {
+          "caller": "check_celery_health",
+          "callee": "active.values",
+          "lineNumber": 345
+        },
+        {
+          "caller": "check_celery_health",
+          "callee": "str",
+          "lineNumber": 349
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 11,
+        "functionCount": 9,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/config/monitoring_views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "MetricsView",
+          "startLine": 15,
+          "endLine": 19,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        },
+        {
+          "name": "SystemMetricsView",
+          "startLine": 23,
+          "endLine": 30,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "MetricsView",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "SystemMetricsView",
+          "line": 22,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get",
+          "callee": "metrics_view",
+          "lineNumber": 19
+        },
+        {
+          "caller": "get",
+          "callee": "HttpResponse",
+          "lineNumber": 27
+        },
+        {
+          "caller": "get",
+          "callee": "get_system_metrics().__str__",
+          "lineNumber": 28
+        },
+        {
+          "caller": "get",
+          "callee": "get_system_metrics",
+          "lineNumber": 28
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/config/schema.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 283,
+      "nonEmptyLines": 245,
+      "functions": [
+        {
+          "name": "custom_preprocessing_hook",
+          "startLine": 255,
+          "endLine": 267,
+          "params": [
+            "endpoints"
+          ]
+        },
+        {
+          "name": "custom_postprocessing_hook",
+          "startLine": 270,
+          "endLine": 283,
+          "params": [
+            "result",
+            "generator",
+            "request",
+            "public"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "SchemaAPIView",
+          "startLine": 18,
+          "endLine": 24,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        },
+        {
+          "name": "SwaggerUIView",
+          "startLine": 27,
+          "endLine": 39,
+          "methods": [
+            "get_context_data"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RedocView",
+          "startLine": 42,
+          "endLine": 46,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "SchemaAPIView",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "SwaggerUIView",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "RedocView",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "custom_preprocessing_hook",
+          "line": 255,
+          "isDefault": false
+        },
+        {
+          "name": "custom_postprocessing_hook",
+          "line": 270,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get",
+          "callee": "super().get",
+          "lineNumber": 24
+        },
+        {
+          "caller": "get",
+          "callee": "super",
+          "lineNumber": 24
+        },
+        {
+          "caller": "get_context_data",
+          "callee": "super().get_context_data",
+          "lineNumber": 34
+        },
+        {
+          "caller": "get_context_data",
+          "callee": "super",
+          "lineNumber": 34
+        },
+        {
+          "caller": "get_context_data",
+          "callee": "context.update",
+          "lineNumber": 35
+        },
+        {
+          "caller": "custom_preprocessing_hook",
+          "callee": "path.startswith",
+          "lineNumber": 261
+        },
+        {
+          "caller": "custom_preprocessing_hook",
+          "callee": "path.startswith",
+          "lineNumber": 264
+        },
+        {
+          "caller": "custom_preprocessing_hook",
+          "callee": "filtered.append",
+          "lineNumber": 266
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 2,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/config/settings/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 29,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/settings/base.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 635,
+      "nonEmptyLines": 520,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/settings/development.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 266,
+      "nonEmptyLines": 196,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/settings/e2e.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 47,
+      "nonEmptyLines": 38,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/settings/production.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 581,
+      "nonEmptyLines": 459,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/settings/testing.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 220,
+      "nonEmptyLines": 155,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/config/storage/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

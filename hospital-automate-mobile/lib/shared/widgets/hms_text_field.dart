@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../core/localization/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 
 /// Field.jsx + `.hms-input` on a teal surface: a label (with `*` when
 /// required), the input in raised teal with white text, and an optional
-/// hint or error below.
-class HmsTextField extends StatelessWidget {
+/// hint or error below. With [obscure] it is a password field with a
+/// show/hide button, like the web PasswordInput (idea from Keycloak's login
+/// theme, field.ftl; re-implemented here).
+class HmsTextField extends StatefulWidget {
   const HmsTextField({
     super.key,
     required this.label,
@@ -47,7 +51,37 @@ class HmsTextField extends StatelessWidget {
   final String? prefixText;
 
   @override
+  State<HmsTextField> createState() => _HmsTextFieldState();
+}
+
+class _HmsTextFieldState extends State<HmsTextField> {
+  bool _revealed = false;
+
+  @override
   Widget build(BuildContext context) {
+    final label = widget.label;
+    final controller = widget.controller;
+    final required = widget.required;
+    final hint = widget.hint;
+    final placeholder = widget.placeholder;
+    final error = widget.error;
+    final enabled = widget.enabled;
+    final autofocus = widget.autofocus;
+    final textInputAction = widget.textInputAction;
+    final autofillHints = widget.autofillHints;
+    final inputFormatters = widget.inputFormatters;
+    final onSubmitted = widget.onSubmitted;
+    final maxLength = widget.maxLength;
+    final prefixText = widget.prefixText;
+    // A password field hides its text until the user asks to see it.
+    final isPassword = widget.obscure;
+    final obscure = isPassword && !_revealed;
+    final keyboardType = isPassword
+        ? TextInputType.visiblePassword
+        : widget.keyboardType;
+    final toggleLabel = _revealed
+        ? context.l10n.hidePassword
+        : context.l10n.showPassword;
     OutlineInputBorder border(Color color) => OutlineInputBorder(
       borderRadius: AppRadii.input,
       borderSide: BorderSide(color: color),
@@ -87,6 +121,19 @@ class HmsTextField extends StatelessWidget {
               hintStyle: AppTypography.body(color: AppColors.onCardMuted),
               prefixText: prefixText,
               prefixStyle: AppTypography.body(),
+              suffixIcon: isPassword
+                  ? IconButton(
+                      tooltip: toggleLabel,
+                      onPressed: enabled
+                          ? () => setState(() => _revealed = !_revealed)
+                          : null,
+                      icon: Icon(
+                        _revealed ? LucideIcons.eyeOff : LucideIcons.eye,
+                        size: 18,
+                        color: AppColors.onCardMuted,
+                      ),
+                    )
+                  : null,
               counterText: '',
               filled: true,
               fillColor: AppColors.cardRaised,

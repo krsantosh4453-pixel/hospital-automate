@@ -1,0 +1,5833 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/ai_scribe/services/llm.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 900,
+      "nonEmptyLines": 762,
+      "classes": [
+        {
+          "name": "ClinicalExtractionResult",
+          "startLine": 25,
+          "endLine": 33,
+          "methods": [],
+          "properties": [
+            "structured_extraction",
+            "summary",
+            "provider",
+            "model",
+            "prompt_version",
+            "metadata",
+            "raw_response"
+          ]
+        },
+        {
+          "name": "LLMProvider",
+          "startLine": 36,
+          "endLine": 85,
+          "methods": [
+            "provider_name",
+            "supported_models",
+            "generate",
+            "is_available"
+          ],
+          "properties": []
+        },
+        {
+          "name": "LLMGenerationError",
+          "startLine": 88,
+          "endLine": 90,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "DevelopmentLLMProvider",
+          "startLine": 93,
+          "endLine": 198,
+          "methods": [
+            "provider_name",
+            "supported_models",
+            "is_available",
+            "generate"
+          ],
+          "properties": []
+        },
+        {
+          "name": "OpenAILLMProvider",
+          "startLine": 201,
+          "endLine": 313,
+          "methods": [
+            "__init__",
+            "provider_name",
+            "supported_models",
+            "is_available",
+            "_get_client",
+            "generate",
+            "_build_summary"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AnthropicLLMProvider",
+          "startLine": 316,
+          "endLine": 416,
+          "methods": [
+            "__init__",
+            "provider_name",
+            "supported_models",
+            "is_available",
+            "_get_client",
+            "generate",
+            "_build_summary"
+          ],
+          "properties": []
+        },
+        {
+          "name": "GoogleLLMProvider",
+          "startLine": 419,
+          "endLine": 515,
+          "methods": [
+            "__init__",
+            "provider_name",
+            "supported_models",
+            "is_available",
+            "_get_model",
+            "generate",
+            "_build_summary"
+          ],
+          "properties": []
+        },
+        {
+          "name": "LocalLLMProvider",
+          "startLine": 518,
+          "endLine": 616,
+          "methods": [
+            "__init__",
+            "provider_name",
+            "supported_models",
+            "is_available",
+            "generate",
+            "_build_summary"
+          ],
+          "properties": []
+        },
+        {
+          "name": "LLMClinicalService",
+          "startLine": 619,
+          "endLine": 900,
+          "methods": [
+            "__init__",
+            "_initialize_providers",
+            "_load_default_prompt",
+            "get_provider",
+            "list_providers",
+            "get_schema",
+            "get_prompt_template",
+            "generate_clinical_draft",
+            "_build_system_prompt",
+            "_build_user_prompt",
+            "_validate_extraction"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ClinicalExtractionResult",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "LLMProvider",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "LLMGenerationError",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "DevelopmentLLMProvider",
+          "line": 93,
+          "isDefault": false
+        },
+        {
+          "name": "OpenAILLMProvider",
+          "line": 201,
+          "isDefault": false
+        },
+        {
+          "name": "AnthropicLLMProvider",
+          "line": 316,
+          "isDefault": false
+        },
+        {
+          "name": "GoogleLLMProvider",
+          "line": 419,
+          "isDefault": false
+        },
+        {
+          "name": "LocalLLMProvider",
+          "line": 518,
+          "isDefault": false
+        },
+        {
+          "name": "LLMClinicalService",
+          "line": 619,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "generate",
+          "callee": "logger.warning",
+          "lineNumber": 125
+        },
+        {
+          "caller": "generate",
+          "callee": "ClinicalExtractionResult",
+          "lineNumber": 186
+        },
+        {
+          "caller": "generate",
+          "callee": "json.dumps",
+          "lineNumber": 197
+        },
+        {
+          "caller": "__init__",
+          "callee": "getattr",
+          "lineNumber": 206
+        },
+        {
+          "caller": "__init__",
+          "callee": "os.getenv",
+          "lineNumber": 206
+        },
+        {
+          "caller": "__init__",
+          "callee": "os.getenv",
+          "lineNumber": 206
+        },
+        {
+          "caller": "_get_client",
+          "callee": "OpenAI",
+          "lineNumber": 230
+        },
+        {
+          "caller": "generate",
+          "callee": "self.is_available",
+          "lineNumber": 243
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 244
+        },
+        {
+          "caller": "generate",
+          "callee": "self._get_client",
+          "lineNumber": 246
+        },
+        {
+          "caller": "generate",
+          "callee": "time.time",
+          "lineNumber": 272
+        },
+        {
+          "caller": "generate",
+          "callee": "client.chat.completions.create",
+          "lineNumber": 275
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 277
+        },
+        {
+          "caller": "generate",
+          "callee": "str",
+          "lineNumber": 277
+        },
+        {
+          "caller": "generate",
+          "callee": "int",
+          "lineNumber": 279
+        },
+        {
+          "caller": "generate",
+          "callee": "time.time",
+          "lineNumber": 279
+        },
+        {
+          "caller": "generate",
+          "callee": "json.loads",
+          "lineNumber": 285
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 287
+        },
+        {
+          "caller": "generate",
+          "callee": "ClinicalExtractionResult",
+          "lineNumber": 289
+        },
+        {
+          "caller": "generate",
+          "callee": "structured_data.get",
+          "lineNumber": 291
+        },
+        {
+          "caller": "generate",
+          "callee": "self._build_summary",
+          "lineNumber": 291
+        },
+        {
+          "caller": "generate",
+          "callee": "kwargs.get",
+          "lineNumber": 294
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 307
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 308
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 308
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 309
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 310
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 310
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 311
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 312
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 312
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "\". \".join",
+          "lineNumber": 313
+        },
+        {
+          "caller": "__init__",
+          "callee": "os.getenv",
+          "lineNumber": 320
+        },
+        {
+          "caller": "_get_client",
+          "callee": "anthropic.Anthropic",
+          "lineNumber": 349
+        },
+        {
+          "caller": "generate",
+          "callee": "self.is_available",
+          "lineNumber": 362
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 363
+        },
+        {
+          "caller": "generate",
+          "callee": "self._get_client",
+          "lineNumber": 365
+        },
+        {
+          "caller": "generate",
+          "callee": "time.time",
+          "lineNumber": 367
+        },
+        {
+          "caller": "generate",
+          "callee": "client.messages.create",
+          "lineNumber": 373
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 381
+        },
+        {
+          "caller": "generate",
+          "callee": "str",
+          "lineNumber": 381
+        },
+        {
+          "caller": "generate",
+          "callee": "int",
+          "lineNumber": 383
+        },
+        {
+          "caller": "generate",
+          "callee": "time.time",
+          "lineNumber": 383
+        },
+        {
+          "caller": "generate",
+          "callee": "json.loads",
+          "lineNumber": 389
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 391
+        },
+        {
+          "caller": "generate",
+          "callee": "ClinicalExtractionResult",
+          "lineNumber": 393
+        },
+        {
+          "caller": "generate",
+          "callee": "structured_data.get",
+          "lineNumber": 395
+        },
+        {
+          "caller": "generate",
+          "callee": "self._build_summary",
+          "lineNumber": 395
+        },
+        {
+          "caller": "generate",
+          "callee": "kwargs.get",
+          "lineNumber": 398
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 410
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 411
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 411
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 412
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 413
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 413
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 414
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 415
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 415
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "\". \".join",
+          "lineNumber": 416
+        },
+        {
+          "caller": "__init__",
+          "callee": "os.getenv",
+          "lineNumber": 423
+        },
+        {
+          "caller": "__init__",
+          "callee": "os.getenv",
+          "lineNumber": 423
+        },
+        {
+          "caller": "_get_model",
+          "callee": "genai.configure",
+          "lineNumber": 446
+        },
+        {
+          "caller": "_get_model",
+          "callee": "genai.GenerativeModel",
+          "lineNumber": 447
+        },
+        {
+          "caller": "generate",
+          "callee": "self.is_available",
+          "lineNumber": 459
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 460
+        },
+        {
+          "caller": "generate",
+          "callee": "self._get_model",
+          "lineNumber": 462
+        },
+        {
+          "caller": "generate",
+          "callee": "time.time",
+          "lineNumber": 475
+        },
+        {
+          "caller": "generate",
+          "callee": "model_instance.generate_content",
+          "lineNumber": 478
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 483
+        },
+        {
+          "caller": "generate",
+          "callee": "str",
+          "lineNumber": 483
+        },
+        {
+          "caller": "generate",
+          "callee": "int",
+          "lineNumber": 485
+        },
+        {
+          "caller": "generate",
+          "callee": "time.time",
+          "lineNumber": 485
+        },
+        {
+          "caller": "generate",
+          "callee": "json.loads",
+          "lineNumber": 491
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 493
+        },
+        {
+          "caller": "generate",
+          "callee": "ClinicalExtractionResult",
+          "lineNumber": 495
+        },
+        {
+          "caller": "generate",
+          "callee": "structured_data.get",
+          "lineNumber": 497
+        },
+        {
+          "caller": "generate",
+          "callee": "self._build_summary",
+          "lineNumber": 497
+        },
+        {
+          "caller": "generate",
+          "callee": "kwargs.get",
+          "lineNumber": 500
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 509
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 510
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 510
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 511
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 512
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 512
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 513
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 514
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 514
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "\". \".join",
+          "lineNumber": 515
+        },
+        {
+          "caller": "is_available",
+          "callee": "requests.get",
+          "lineNumber": 537
+        },
+        {
+          "caller": "generate",
+          "callee": "self.is_available",
+          "lineNumber": 552
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 553
+        },
+        {
+          "caller": "generate",
+          "callee": "time.time",
+          "lineNumber": 573
+        },
+        {
+          "caller": "generate",
+          "callee": "requests.post",
+          "lineNumber": 576
+        },
+        {
+          "caller": "generate",
+          "callee": "response.raise_for_status",
+          "lineNumber": 581
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 583
+        },
+        {
+          "caller": "generate",
+          "callee": "str",
+          "lineNumber": 583
+        },
+        {
+          "caller": "generate",
+          "callee": "int",
+          "lineNumber": 585
+        },
+        {
+          "caller": "generate",
+          "callee": "time.time",
+          "lineNumber": 585
+        },
+        {
+          "caller": "generate",
+          "callee": "response.json",
+          "lineNumber": 588
+        },
+        {
+          "caller": "generate",
+          "callee": "result.get",
+          "lineNumber": 589
+        },
+        {
+          "caller": "generate",
+          "callee": "json.loads",
+          "lineNumber": 592
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMGenerationError",
+          "lineNumber": 594
+        },
+        {
+          "caller": "generate",
+          "callee": "ClinicalExtractionResult",
+          "lineNumber": 596
+        },
+        {
+          "caller": "generate",
+          "callee": "structured_data.get",
+          "lineNumber": 598
+        },
+        {
+          "caller": "generate",
+          "callee": "self._build_summary",
+          "lineNumber": 598
+        },
+        {
+          "caller": "generate",
+          "callee": "kwargs.get",
+          "lineNumber": 601
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 610
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 611
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 611
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 612
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 613
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 613
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "data.get",
+          "lineNumber": 614
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "parts.append",
+          "lineNumber": 615
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "', '.join",
+          "lineNumber": 615
+        },
+        {
+          "caller": "_build_summary",
+          "callee": "\". \".join",
+          "lineNumber": 616
+        },
+        {
+          "caller": "__init__",
+          "callee": "self._initialize_providers",
+          "lineNumber": 658
+        },
+        {
+          "caller": "__init__",
+          "callee": "self._load_default_prompt",
+          "lineNumber": 659
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "getattr",
+          "lineNumber": 665
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "DevelopmentLLMProvider",
+          "lineNumber": 666
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "os.getenv",
+          "lineNumber": 669
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "OpenAILLMProvider",
+          "lineNumber": 670
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "openai_provider.is_available",
+          "lineNumber": 671
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "os.getenv",
+          "lineNumber": 677
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "AnthropicLLMProvider",
+          "lineNumber": 678
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "anthropic_provider.is_available",
+          "lineNumber": 679
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "os.getenv",
+          "lineNumber": 685
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "os.getenv",
+          "lineNumber": 685
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "GoogleLLMProvider",
+          "lineNumber": 686
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "google_provider.is_available",
+          "lineNumber": 687
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "LocalLLMProvider",
+          "lineNumber": 693
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "local_provider.is_available",
+          "lineNumber": 694
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "logger.warning",
+          "lineNumber": 703
+        },
+        {
+          "caller": "get_provider",
+          "callee": "LLMGenerationError",
+          "lineNumber": 734
+        },
+        {
+          "caller": "get_provider",
+          "callee": "list",
+          "lineNumber": 734
+        },
+        {
+          "caller": "get_provider",
+          "callee": "self._providers.keys",
+          "lineNumber": 734
+        },
+        {
+          "caller": "list_providers",
+          "callee": "provider.is_available",
+          "lineNumber": 743
+        },
+        {
+          "caller": "list_providers",
+          "callee": "self._providers.items",
+          "lineNumber": 745
+        },
+        {
+          "caller": "generate_clinical_draft",
+          "callee": "self.get_provider",
+          "lineNumber": 781
+        },
+        {
+          "caller": "generate_clinical_draft",
+          "callee": "hasattr",
+          "lineNumber": 785
+        },
+        {
+          "caller": "generate_clinical_draft",
+          "callee": "self._build_system_prompt",
+          "lineNumber": 789
+        },
+        {
+          "caller": "generate_clinical_draft",
+          "callee": "self._build_user_prompt",
+          "lineNumber": 790
+        },
+        {
+          "caller": "generate_clinical_draft",
+          "callee": "patient_ctx.get",
+          "lineNumber": 792
+        },
+        {
+          "caller": "generate_clinical_draft",
+          "callee": "patient_ctx.get",
+          "lineNumber": 793
+        },
+        {
+          "caller": "generate_clinical_draft",
+          "callee": "patient_ctx.get",
+          "lineNumber": 794
+        },
+        {
+          "caller": "generate_clinical_draft",
+          "callee": "llm_provider.generate",
+          "lineNumber": 798
+        },
+        {
+          "caller": "generate_clinical_draft",
+          "callee": "self._validate_extraction",
+          "lineNumber": 809
+        },
+        {
+          "caller": "_build_system_prompt",
+          "callee": "lang_instructions.get",
+          "lineNumber": 829
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "isinstance",
+          "lineNumber": 873
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "LLMGenerationError",
+          "lineNumber": 874
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "list",
+          "lineNumber": 876
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "extraction.pop",
+          "lineNumber": 878
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "properties.items",
+          "lineNumber": 879
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "extraction.get",
+          "lineNumber": 880
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "isinstance",
+          "lineNumber": 884
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "str(item).strip",
+          "lineNumber": 887
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "str",
+          "lineNumber": 887
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "isinstance",
+          "lineNumber": 889
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "prop.get",
+          "lineNumber": 892
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "isinstance",
+          "lineNumber": 893
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "str(v).strip",
+          "lineNumber": 895
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "str",
+          "lineNumber": 895
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "value.items",
+          "lineNumber": 896
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "isinstance",
+          "lineNumber": 897
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "str(value).strip",
+          "lineNumber": 900
+        },
+        {
+          "caller": "_validate_extraction",
+          "callee": "str",
+          "lineNumber": 900
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 9,
+        "functionCount": 0,
+        "classCount": 9
+      }
+    },
+    {
+      "path": "backend/ai_scribe/services/stt.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 575,
+      "nonEmptyLines": 491,
+      "classes": [
+        {
+          "name": "TranscriptionResult",
+          "startLine": 26,
+          "endLine": 34,
+          "methods": [],
+          "properties": [
+            "text",
+            "structured_data",
+            "provider",
+            "model",
+            "metadata",
+            "detected_language",
+            "language_confidence"
+          ]
+        },
+        {
+          "name": "SpeechToTextProvider",
+          "startLine": 37,
+          "endLine": 84,
+          "methods": [
+            "provider_name",
+            "supported_formats",
+            "max_file_size_mb",
+            "transcribe",
+            "is_available"
+          ],
+          "properties": []
+        },
+        {
+          "name": "TranscriptionError",
+          "startLine": 87,
+          "endLine": 89,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "DevelopmentSTTProvider",
+          "startLine": 92,
+          "endLine": 202,
+          "methods": [
+            "provider_name",
+            "supported_formats",
+            "max_file_size_mb",
+            "is_available",
+            "transcribe"
+          ],
+          "properties": []
+        },
+        {
+          "name": "WhisperSTTProvider",
+          "startLine": 205,
+          "endLine": 373,
+          "methods": [
+            "__init__",
+            "provider_name",
+            "supported_formats",
+            "max_file_size_mb",
+            "is_available",
+            "transcribe",
+            "whisper_request_options",
+            "_transcribe_api",
+            "_transcribe_local"
+          ],
+          "properties": []
+        },
+        {
+          "name": "GoogleSTTProvider",
+          "startLine": 376,
+          "endLine": 464,
+          "methods": [
+            "__init__",
+            "provider_name",
+            "supported_formats",
+            "max_file_size_mb",
+            "is_available",
+            "transcribe"
+          ],
+          "properties": []
+        },
+        {
+          "name": "SpeechToTextService",
+          "startLine": 467,
+          "endLine": 575,
+          "methods": [
+            "__init__",
+            "_initialize_providers",
+            "get_provider",
+            "list_providers",
+            "transcribe"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TranscriptionResult",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "SpeechToTextProvider",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "TranscriptionError",
+          "line": 87,
+          "isDefault": false
+        },
+        {
+          "name": "DevelopmentSTTProvider",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "WhisperSTTProvider",
+          "line": 205,
+          "isDefault": false
+        },
+        {
+          "name": "GoogleSTTProvider",
+          "line": 376,
+          "isDefault": false
+        },
+        {
+          "name": "SpeechToTextService",
+          "line": 467,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "transcribe",
+          "callee": "logger.warning",
+          "lineNumber": 131
+        },
+        {
+          "caller": "transcribe",
+          "callee": "mock_transcripts.get",
+          "lineNumber": 173
+        },
+        {
+          "caller": "transcribe",
+          "callee": "TranscriptionResult",
+          "lineNumber": 191
+        },
+        {
+          "caller": "__init__",
+          "callee": "getattr",
+          "lineNumber": 221
+        },
+        {
+          "caller": "__init__",
+          "callee": "getattr",
+          "lineNumber": 222
+        },
+        {
+          "caller": "__init__",
+          "callee": "(getattr(settings, \"AI_SCRIBE_STT_BASE_URL\", None) or self.DEFAULT_BASE_URL).rstrip",
+          "lineNumber": 223
+        },
+        {
+          "caller": "__init__",
+          "callee": "getattr",
+          "lineNumber": 223
+        },
+        {
+          "caller": "is_available",
+          "callee": "bool",
+          "lineNumber": 246
+        },
+        {
+          "caller": "transcribe",
+          "callee": "self._transcribe_api",
+          "lineNumber": 260
+        },
+        {
+          "caller": "transcribe",
+          "callee": "self._transcribe_local",
+          "lineNumber": 262
+        },
+        {
+          "caller": "whisper_request_options",
+          "callee": "languages.WHISPER_STYLE_PROMPTS.get",
+          "lineNumber": 275
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "TranscriptionError",
+          "lineNumber": 283
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "self.whisper_request_options",
+          "lineNumber": 289
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "open",
+          "lineNumber": 292
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "requests.post",
+          "lineNumber": 293
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "Path",
+          "lineNumber": 297
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "logger.error",
+          "lineNumber": 301
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "type",
+          "lineNumber": 301
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "TranscriptionError",
+          "lineNumber": 302
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "logger.error",
+          "lineNumber": 306
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "TranscriptionError",
+          "lineNumber": 307
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "response.json",
+          "lineNumber": 310
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "TranscriptionError",
+          "lineNumber": 312
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "languages.detected_language_code",
+          "lineNumber": 314
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "payload.get",
+          "lineNumber": 314
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "TranscriptionResult",
+          "lineNumber": 315
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "(payload.get(\"text\") or \"\").strip",
+          "lineNumber": 316
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "payload.get",
+          "lineNumber": 316
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "seg.get",
+          "lineNumber": 319
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "seg.get",
+          "lineNumber": 319
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "seg.get",
+          "lineNumber": 319
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "payload.get",
+          "lineNumber": 320
+        },
+        {
+          "caller": "_transcribe_api",
+          "callee": "payload.get",
+          "lineNumber": 328
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "TranscriptionError",
+          "lineNumber": 340
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "kwargs.pop",
+          "lineNumber": 342
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "logger.info",
+          "lineNumber": 345
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "whisper.load_model",
+          "lineNumber": 346
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "self.whisper_request_options",
+          "lineNumber": 348
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "self._local_model.transcribe",
+          "lineNumber": 349
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "options.get",
+          "lineNumber": 351
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "options.get",
+          "lineNumber": 352
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "languages.detected_language_code",
+          "lineNumber": 357
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "result.get",
+          "lineNumber": 357
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "TranscriptionResult",
+          "lineNumber": 358
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "result.get",
+          "lineNumber": 361
+        },
+        {
+          "caller": "_transcribe_local",
+          "callee": "result.get",
+          "lineNumber": 368
+        },
+        {
+          "caller": "__init__",
+          "callee": "os.getenv",
+          "lineNumber": 380
+        },
+        {
+          "caller": "transcribe",
+          "callee": "TranscriptionError",
+          "lineNumber": 419
+        },
+        {
+          "caller": "transcribe",
+          "callee": "speech.SpeechClient",
+          "lineNumber": 422
+        },
+        {
+          "caller": "transcribe",
+          "callee": "open",
+          "lineNumber": 424
+        },
+        {
+          "caller": "transcribe",
+          "callee": "f.read",
+          "lineNumber": 425
+        },
+        {
+          "caller": "transcribe",
+          "callee": "speech.RecognitionAudio",
+          "lineNumber": 427
+        },
+        {
+          "caller": "transcribe",
+          "callee": "speech.RecognitionConfig",
+          "lineNumber": 428
+        },
+        {
+          "caller": "transcribe",
+          "callee": "kwargs.get",
+          "lineNumber": 430
+        },
+        {
+          "caller": "transcribe",
+          "callee": "kwargs.get",
+          "lineNumber": 432
+        },
+        {
+          "caller": "transcribe",
+          "callee": "kwargs.get",
+          "lineNumber": 435
+        },
+        {
+          "caller": "transcribe",
+          "callee": "kwargs.get",
+          "lineNumber": 436
+        },
+        {
+          "caller": "transcribe",
+          "callee": "self._client.recognize",
+          "lineNumber": 439
+        },
+        {
+          "caller": "transcribe",
+          "callee": "hasattr",
+          "lineNumber": 447
+        },
+        {
+          "caller": "transcribe",
+          "callee": "segments.append",
+          "lineNumber": 449
+        },
+        {
+          "caller": "transcribe",
+          "callee": "getattr",
+          "lineNumber": 450
+        },
+        {
+          "caller": "transcribe",
+          "callee": "word.start_time.total_seconds",
+          "lineNumber": 452
+        },
+        {
+          "caller": "transcribe",
+          "callee": "word.end_time.total_seconds",
+          "lineNumber": 453
+        },
+        {
+          "caller": "transcribe",
+          "callee": "TranscriptionResult",
+          "lineNumber": 456
+        },
+        {
+          "caller": "transcribe",
+          "callee": "full_text.strip",
+          "lineNumber": 457
+        },
+        {
+          "caller": "__init__",
+          "callee": "self._initialize_providers",
+          "lineNumber": 476
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "getattr",
+          "lineNumber": 482
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "DevelopmentSTTProvider",
+          "lineNumber": 483
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "WhisperSTTProvider",
+          "lineNumber": 486
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "whisper_local.is_available",
+          "lineNumber": 487
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "WhisperSTTProvider",
+          "lineNumber": 493
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "whisper_api.is_available",
+          "lineNumber": 494
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "GoogleSTTProvider",
+          "lineNumber": 500
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "google.is_available",
+          "lineNumber": 501
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "getattr",
+          "lineNumber": 507
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "logger.warning",
+          "lineNumber": 511
+        },
+        {
+          "caller": "_initialize_providers",
+          "callee": "logger.warning",
+          "lineNumber": 517
+        },
+        {
+          "caller": "get_provider",
+          "callee": "TranscriptionError",
+          "lineNumber": 523
+        },
+        {
+          "caller": "get_provider",
+          "callee": "list",
+          "lineNumber": 523
+        },
+        {
+          "caller": "get_provider",
+          "callee": "self._providers.keys",
+          "lineNumber": 523
+        },
+        {
+          "caller": "list_providers",
+          "callee": "provider.is_available",
+          "lineNumber": 533
+        },
+        {
+          "caller": "list_providers",
+          "callee": "self._providers.items",
+          "lineNumber": 535
+        },
+        {
+          "caller": "transcribe",
+          "callee": "languages.normalize_language",
+          "lineNumber": 558
+        },
+        {
+          "caller": "transcribe",
+          "callee": "TranscriptionError",
+          "lineNumber": 560
+        },
+        {
+          "caller": "transcribe",
+          "callee": "str",
+          "lineNumber": 560
+        },
+        {
+          "caller": "transcribe",
+          "callee": "self.get_provider",
+          "lineNumber": 561
+        },
+        {
+          "caller": "transcribe",
+          "callee": "Path",
+          "lineNumber": 564
+        },
+        {
+          "caller": "transcribe",
+          "callee": "path.exists",
+          "lineNumber": 565
+        },
+        {
+          "caller": "transcribe",
+          "callee": "TranscriptionError",
+          "lineNumber": 566
+        },
+        {
+          "caller": "transcribe",
+          "callee": "path.stat",
+          "lineNumber": 568
+        },
+        {
+          "caller": "transcribe",
+          "callee": "TranscriptionError",
+          "lineNumber": 570
+        },
+        {
+          "caller": "transcribe",
+          "callee": "logger.info",
+          "lineNumber": 574
+        },
+        {
+          "caller": "transcribe",
+          "callee": "stt_provider.transcribe",
+          "lineNumber": 575
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 7,
+        "functionCount": 0,
+        "classCount": 7
+      }
+    },
+    {
+      "path": "backend/ai_scribe/test_stt_languages.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 246,
+      "nonEmptyLines": 202,
+      "functions": [
+        {
+          "name": "_audio_file",
+          "startLine": 32,
+          "endLine": 36,
+          "params": []
+        },
+        {
+          "name": "_whisper_response",
+          "startLine": 39,
+          "endLine": 42,
+          "params": [
+            "status_code",
+            "payload"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "LanguageCodeTests",
+          "startLine": 45,
+          "endLine": 62,
+          "methods": [
+            "test_accepts_canonical_codes_and_aliases",
+            "test_rejects_unsupported_language",
+            "test_maps_whisper_detected_names_to_codes"
+          ],
+          "properties": []
+        },
+        {
+          "name": "WhisperOptionTests",
+          "startLine": 65,
+          "endLine": 78,
+          "methods": [
+            "test_hindi_and_english_are_forced_with_a_style_prompt",
+            "test_hinglish_lets_whisper_detect_and_steers_to_roman_script",
+            "test_auto_sends_neither_language_nor_prompt"
+          ],
+          "properties": []
+        },
+        {
+          "name": "WhisperApiClientTests",
+          "startLine": 86,
+          "endLine": 141,
+          "methods": [
+            "tearDownClass",
+            "setUp",
+            "test_sends_openai_compatible_request_and_parses_hindi_reply",
+            "test_http_error_raises_without_leaking_key",
+            "test_network_failure_raises_transcription_error",
+            "test_unreadable_reply_raises_transcription_error"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ProviderSelectionTests",
+          "startLine": 144,
+          "endLine": 166,
+          "methods": [
+            "test_without_a_key_only_the_mock_is_registered",
+            "test_a_key_registers_whisper_api_as_default",
+            "test_explicit_provider_choice_wins",
+            "test_service_rejects_unsupported_language"
+          ],
+          "properties": []
+        },
+        {
+          "name": "DraftLanguageTests",
+          "startLine": 169,
+          "endLine": 182,
+          "methods": [
+            "_draft",
+            "test_doctor_choice_wins_over_detection",
+            "test_auto_uses_detected_language_when_supported"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConsultationLanguageApiTests",
+          "startLine": 186,
+          "endLine": 246,
+          "methods": [
+            "setUp",
+            "_create",
+            "_recorded_session",
+            "test_session_language_is_normalised",
+            "test_session_rejects_unsupported_language",
+            "test_transcribe_uses_language_chosen_by_doctor",
+            "test_changing_language_redoes_a_finished_transcript",
+            "test_transcribe_rejects_unsupported_language"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "_audio_file",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "_whisper_response",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "LanguageCodeTests",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "WhisperOptionTests",
+          "line": 65,
+          "isDefault": false
+        },
+        {
+          "name": "WhisperApiClientTests",
+          "line": 81,
+          "isDefault": false
+        },
+        {
+          "name": "ProviderSelectionTests",
+          "line": 144,
+          "isDefault": false
+        },
+        {
+          "name": "DraftLanguageTests",
+          "line": 169,
+          "isDefault": false
+        },
+        {
+          "name": "ConsultationLanguageApiTests",
+          "line": 185,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_audio_file",
+          "callee": "tempfile.NamedTemporaryFile",
+          "lineNumber": 33
+        },
+        {
+          "caller": "_audio_file",
+          "callee": "handle.write",
+          "lineNumber": 34
+        },
+        {
+          "caller": "_audio_file",
+          "callee": "handle.close",
+          "lineNumber": 35
+        },
+        {
+          "caller": "_whisper_response",
+          "callee": "mock.Mock",
+          "lineNumber": 40
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "self.assertEqual",
+          "lineNumber": 47
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "languages.normalize_language",
+          "lineNumber": 47
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "self.assertEqual",
+          "lineNumber": 48
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "languages.normalize_language",
+          "lineNumber": 48
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "self.assertEqual",
+          "lineNumber": 49
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "languages.normalize_language",
+          "lineNumber": 49
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "self.assertEqual",
+          "lineNumber": 50
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "languages.normalize_language",
+          "lineNumber": 50
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "self.assertEqual",
+          "lineNumber": 51
+        },
+        {
+          "caller": "test_accepts_canonical_codes_and_aliases",
+          "callee": "languages.normalize_language",
+          "lineNumber": 51
+        },
+        {
+          "caller": "test_rejects_unsupported_language",
+          "callee": "self.assertRaisesMessage",
+          "lineNumber": 54
+        },
+        {
+          "caller": "test_rejects_unsupported_language",
+          "callee": "languages.normalize_language",
+          "lineNumber": 55
+        },
+        {
+          "caller": "test_rejects_unsupported_language",
+          "callee": "self.assertRaises",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_rejects_unsupported_language",
+          "callee": "languages.normalize_language",
+          "lineNumber": 57
+        },
+        {
+          "caller": "test_maps_whisper_detected_names_to_codes",
+          "callee": "self.assertEqual",
+          "lineNumber": 60
+        },
+        {
+          "caller": "test_maps_whisper_detected_names_to_codes",
+          "callee": "languages.detected_language_code",
+          "lineNumber": 60
+        },
+        {
+          "caller": "test_maps_whisper_detected_names_to_codes",
+          "callee": "self.assertEqual",
+          "lineNumber": 61
+        },
+        {
+          "caller": "test_maps_whisper_detected_names_to_codes",
+          "callee": "languages.detected_language_code",
+          "lineNumber": 61
+        },
+        {
+          "caller": "test_maps_whisper_detected_names_to_codes",
+          "callee": "self.assertEqual",
+          "lineNumber": 62
+        },
+        {
+          "caller": "test_maps_whisper_detected_names_to_codes",
+          "callee": "languages.detected_language_code",
+          "lineNumber": 62
+        },
+        {
+          "caller": "test_hindi_and_english_are_forced_with_a_style_prompt",
+          "callee": "WhisperSTTProvider.whisper_request_options",
+          "lineNumber": 67
+        },
+        {
+          "caller": "test_hindi_and_english_are_forced_with_a_style_prompt",
+          "callee": "self.assertEqual",
+          "lineNumber": 68
+        },
+        {
+          "caller": "test_hindi_and_english_are_forced_with_a_style_prompt",
+          "callee": "self.assertIn",
+          "lineNumber": 69
+        },
+        {
+          "caller": "test_hindi_and_english_are_forced_with_a_style_prompt",
+          "callee": "self.assertEqual",
+          "lineNumber": 70
+        },
+        {
+          "caller": "test_hindi_and_english_are_forced_with_a_style_prompt",
+          "callee": "WhisperSTTProvider.whisper_request_options",
+          "lineNumber": 70
+        },
+        {
+          "caller": "test_hinglish_lets_whisper_detect_and_steers_to_roman_script",
+          "callee": "WhisperSTTProvider.whisper_request_options",
+          "lineNumber": 73
+        },
+        {
+          "caller": "test_hinglish_lets_whisper_detect_and_steers_to_roman_script",
+          "callee": "self.assertNotIn",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_hinglish_lets_whisper_detect_and_steers_to_roman_script",
+          "callee": "self.assertIn",
+          "lineNumber": 75
+        },
+        {
+          "caller": "test_auto_sends_neither_language_nor_prompt",
+          "callee": "self.assertEqual",
+          "lineNumber": 78
+        },
+        {
+          "caller": "test_auto_sends_neither_language_nor_prompt",
+          "callee": "WhisperSTTProvider.whisper_request_options",
+          "lineNumber": 78
+        },
+        {
+          "caller": "tearDownClass",
+          "callee": "super().tearDownClass",
+          "lineNumber": 89
+        },
+        {
+          "caller": "tearDownClass",
+          "callee": "super",
+          "lineNumber": 89
+        },
+        {
+          "caller": "tearDownClass",
+          "callee": "shutil.rmtree",
+          "lineNumber": 90
+        },
+        {
+          "caller": "setUp",
+          "callee": "_audio_file",
+          "lineNumber": 93
+        },
+        {
+          "caller": "setUp",
+          "callee": "WhisperSTTProvider",
+          "lineNumber": 94
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "_whisper_response",
+          "lineNumber": 97
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "mock.patch",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.provider.transcribe",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 108
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 109
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 110
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 111
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 112
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertIn",
+          "lineNumber": 113
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertGreater",
+          "lineNumber": 114
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 116
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 117
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 118
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 119
+        },
+        {
+          "caller": "test_sends_openai_compatible_request_and_parses_hindi_reply",
+          "callee": "self.assertEqual",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_http_error_raises_without_leaking_key",
+          "callee": "mock.patch",
+          "lineNumber": 125
+        },
+        {
+          "caller": "test_http_error_raises_without_leaking_key",
+          "callee": "_whisper_response",
+          "lineNumber": 125
+        },
+        {
+          "caller": "test_http_error_raises_without_leaking_key",
+          "callee": "self.assertRaises",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_http_error_raises_without_leaking_key",
+          "callee": "self.provider.transcribe",
+          "lineNumber": 127
+        },
+        {
+          "caller": "test_http_error_raises_without_leaking_key",
+          "callee": "self.assertIn",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_http_error_raises_without_leaking_key",
+          "callee": "str",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_http_error_raises_without_leaking_key",
+          "callee": "self.assertNotIn",
+          "lineNumber": 129
+        },
+        {
+          "caller": "test_http_error_raises_without_leaking_key",
+          "callee": "str",
+          "lineNumber": 129
+        },
+        {
+          "caller": "test_network_failure_raises_transcription_error",
+          "callee": "mock.patch",
+          "lineNumber": 132
+        },
+        {
+          "caller": "test_network_failure_raises_transcription_error",
+          "callee": "requests.ConnectionError",
+          "lineNumber": 132
+        },
+        {
+          "caller": "test_network_failure_raises_transcription_error",
+          "callee": "self.assertRaisesMessage",
+          "lineNumber": 133
+        },
+        {
+          "caller": "test_network_failure_raises_transcription_error",
+          "callee": "self.provider.transcribe",
+          "lineNumber": 134
+        },
+        {
+          "caller": "test_unreadable_reply_raises_transcription_error",
+          "callee": "_whisper_response",
+          "lineNumber": 137
+        },
+        {
+          "caller": "test_unreadable_reply_raises_transcription_error",
+          "callee": "ValueError",
+          "lineNumber": 138
+        },
+        {
+          "caller": "test_unreadable_reply_raises_transcription_error",
+          "callee": "mock.patch",
+          "lineNumber": 139
+        },
+        {
+          "caller": "test_unreadable_reply_raises_transcription_error",
+          "callee": "self.assertRaisesMessage",
+          "lineNumber": 140
+        },
+        {
+          "caller": "test_unreadable_reply_raises_transcription_error",
+          "callee": "self.provider.transcribe",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_without_a_key_only_the_mock_is_registered",
+          "callee": "SpeechToTextService",
+          "lineNumber": 147
+        },
+        {
+          "caller": "test_without_a_key_only_the_mock_is_registered",
+          "callee": "self.assertNotIn",
+          "lineNumber": 148
+        },
+        {
+          "caller": "test_without_a_key_only_the_mock_is_registered",
+          "callee": "service.list_providers",
+          "lineNumber": 148
+        },
+        {
+          "caller": "test_without_a_key_only_the_mock_is_registered",
+          "callee": "self.assertEqual",
+          "lineNumber": 149
+        },
+        {
+          "caller": "test_without_a_key_only_the_mock_is_registered",
+          "callee": "service.get_provider",
+          "lineNumber": 149
+        },
+        {
+          "caller": "test_a_key_registers_whisper_api_as_default",
+          "callee": "SpeechToTextService",
+          "lineNumber": 154
+        },
+        {
+          "caller": "test_a_key_registers_whisper_api_as_default",
+          "callee": "self.assertIn",
+          "lineNumber": 155
+        },
+        {
+          "caller": "test_a_key_registers_whisper_api_as_default",
+          "callee": "service.list_providers",
+          "lineNumber": 155
+        },
+        {
+          "caller": "test_a_key_registers_whisper_api_as_default",
+          "callee": "self.assertEqual",
+          "lineNumber": 156
+        },
+        {
+          "caller": "test_a_key_registers_whisper_api_as_default",
+          "callee": "service.get_provider",
+          "lineNumber": 156
+        },
+        {
+          "caller": "test_explicit_provider_choice_wins",
+          "callee": "self.assertEqual",
+          "lineNumber": 161
+        },
+        {
+          "caller": "test_explicit_provider_choice_wins",
+          "callee": "SpeechToTextService().get_provider",
+          "lineNumber": 161
+        },
+        {
+          "caller": "test_explicit_provider_choice_wins",
+          "callee": "SpeechToTextService",
+          "lineNumber": 161
+        },
+        {
+          "caller": "test_service_rejects_unsupported_language",
+          "callee": "self.assertRaisesMessage",
+          "lineNumber": 165
+        },
+        {
+          "caller": "test_service_rejects_unsupported_language",
+          "callee": "SpeechToTextService().transcribe",
+          "lineNumber": 166
+        },
+        {
+          "caller": "test_service_rejects_unsupported_language",
+          "callee": "SpeechToTextService",
+          "lineNumber": 166
+        },
+        {
+          "caller": "test_service_rejects_unsupported_language",
+          "callee": "_audio_file",
+          "lineNumber": 166
+        },
+        {
+          "caller": "_draft",
+          "callee": "SimpleNamespace",
+          "lineNumber": 171
+        },
+        {
+          "caller": "_draft",
+          "callee": "SimpleNamespace",
+          "lineNumber": 172
+        },
+        {
+          "caller": "_draft",
+          "callee": "SimpleNamespace",
+          "lineNumber": 173
+        },
+        {
+          "caller": "test_doctor_choice_wins_over_detection",
+          "callee": "self.assertEqual",
+          "lineNumber": 178
+        },
+        {
+          "caller": "test_doctor_choice_wins_over_detection",
+          "callee": "_draft_language",
+          "lineNumber": 178
+        },
+        {
+          "caller": "test_doctor_choice_wins_over_detection",
+          "callee": "self._draft",
+          "lineNumber": 178
+        },
+        {
+          "caller": "test_auto_uses_detected_language_when_supported",
+          "callee": "self.assertEqual",
+          "lineNumber": 181
+        },
+        {
+          "caller": "test_auto_uses_detected_language_when_supported",
+          "callee": "_draft_language",
+          "lineNumber": 181
+        },
+        {
+          "caller": "test_auto_uses_detected_language_when_supported",
+          "callee": "self._draft",
+          "lineNumber": 181
+        },
+        {
+          "caller": "test_auto_uses_detected_language_when_supported",
+          "callee": "self.assertEqual",
+          "lineNumber": 182
+        },
+        {
+          "caller": "test_auto_uses_detected_language_when_supported",
+          "callee": "_draft_language",
+          "lineNumber": 182
+        },
+        {
+          "caller": "test_auto_uses_detected_language_when_supported",
+          "callee": "self._draft",
+          "lineNumber": 182
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 188
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_staff",
+          "lineNumber": 189
+        },
+        {
+          "caller": "setUp",
+          "callee": "Doctor.objects.create",
+          "lineNumber": 190
+        },
+        {
+          "caller": "setUp",
+          "callee": "Patient.objects.create",
+          "lineNumber": 193
+        },
+        {
+          "caller": "setUp",
+          "callee": "PatientHospital.objects.create",
+          "lineNumber": 196
+        },
+        {
+          "caller": "setUp",
+          "callee": "Visit.objects.create",
+          "lineNumber": 197
+        },
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 198
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 199
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.credentials",
+          "lineNumber": 200
+        },
+        {
+          "caller": "setUp",
+          "callee": "str",
+          "lineNumber": 200
+        },
+        {
+          "caller": "_create",
+          "callee": "self.client.post",
+          "lineNumber": 203
+        },
+        {
+          "caller": "_recorded_session",
+          "callee": "self._create(\"en\").json",
+          "lineNumber": 209
+        },
+        {
+          "caller": "_recorded_session",
+          "callee": "self._create",
+          "lineNumber": 209
+        },
+        {
+          "caller": "_recorded_session",
+          "callee": "self.client.post",
+          "lineNumber": 211
+        },
+        {
+          "caller": "_recorded_session",
+          "callee": "SimpleUploadedFile",
+          "lineNumber": 212
+        },
+        {
+          "caller": "_recorded_session",
+          "callee": "self.client.post",
+          "lineNumber": 213
+        },
+        {
+          "caller": "_recorded_session",
+          "callee": "self.assertEqual",
+          "lineNumber": 215
+        },
+        {
+          "caller": "test_session_language_is_normalised",
+          "callee": "self._create",
+          "lineNumber": 219
+        },
+        {
+          "caller": "test_session_language_is_normalised",
+          "callee": "self.assertEqual",
+          "lineNumber": 220
+        },
+        {
+          "caller": "test_session_language_is_normalised",
+          "callee": "self.assertEqual",
+          "lineNumber": 221
+        },
+        {
+          "caller": "test_session_language_is_normalised",
+          "callee": "resp.json",
+          "lineNumber": 221
+        },
+        {
+          "caller": "test_session_rejects_unsupported_language",
+          "callee": "self._create",
+          "lineNumber": 224
+        },
+        {
+          "caller": "test_session_rejects_unsupported_language",
+          "callee": "self.assertEqual",
+          "lineNumber": 225
+        },
+        {
+          "caller": "test_session_rejects_unsupported_language",
+          "callee": "self.assertIn",
+          "lineNumber": 226
+        },
+        {
+          "caller": "test_session_rejects_unsupported_language",
+          "callee": "str",
+          "lineNumber": 226
+        },
+        {
+          "caller": "test_session_rejects_unsupported_language",
+          "callee": "resp.json",
+          "lineNumber": 226
+        },
+        {
+          "caller": "test_transcribe_uses_language_chosen_by_doctor",
+          "callee": "self._recorded_session",
+          "lineNumber": 229
+        },
+        {
+          "caller": "test_transcribe_uses_language_chosen_by_doctor",
+          "callee": "self.client.post",
+          "lineNumber": 230
+        },
+        {
+          "caller": "test_transcribe_uses_language_chosen_by_doctor",
+          "callee": "self.assertEqual",
+          "lineNumber": 231
+        },
+        {
+          "caller": "test_transcribe_uses_language_chosen_by_doctor",
+          "callee": "self.assertIn",
+          "lineNumber": 232
+        },
+        {
+          "caller": "test_transcribe_uses_language_chosen_by_doctor",
+          "callee": "resp.json",
+          "lineNumber": 232
+        },
+        {
+          "caller": "test_transcribe_uses_language_chosen_by_doctor",
+          "callee": "self.assertEqual",
+          "lineNumber": 233
+        },
+        {
+          "caller": "test_transcribe_uses_language_chosen_by_doctor",
+          "callee": "ConsultationSession.objects.get",
+          "lineNumber": 233
+        },
+        {
+          "caller": "test_changing_language_redoes_a_finished_transcript",
+          "callee": "self._recorded_session",
+          "lineNumber": 236
+        },
+        {
+          "caller": "test_changing_language_redoes_a_finished_transcript",
+          "callee": "self.assertEqual",
+          "lineNumber": 237
+        },
+        {
+          "caller": "test_changing_language_redoes_a_finished_transcript",
+          "callee": "self.client.post",
+          "lineNumber": 237
+        },
+        {
+          "caller": "test_changing_language_redoes_a_finished_transcript",
+          "callee": "self.client.post",
+          "lineNumber": 238
+        },
+        {
+          "caller": "test_changing_language_redoes_a_finished_transcript",
+          "callee": "self.assertEqual",
+          "lineNumber": 239
+        },
+        {
+          "caller": "test_changing_language_redoes_a_finished_transcript",
+          "callee": "self.assertIn",
+          "lineNumber": 240
+        },
+        {
+          "caller": "test_changing_language_redoes_a_finished_transcript",
+          "callee": "resp.json",
+          "lineNumber": 240
+        },
+        {
+          "caller": "test_transcribe_rejects_unsupported_language",
+          "callee": "self._recorded_session",
+          "lineNumber": 243
+        },
+        {
+          "caller": "test_transcribe_rejects_unsupported_language",
+          "callee": "self.client.post",
+          "lineNumber": 244
+        },
+        {
+          "caller": "test_transcribe_rejects_unsupported_language",
+          "callee": "self.assertEqual",
+          "lineNumber": 245
+        },
+        {
+          "caller": "test_transcribe_rejects_unsupported_language",
+          "callee": "self.assertIn",
+          "lineNumber": 246
+        },
+        {
+          "caller": "test_transcribe_rejects_unsupported_language",
+          "callee": "resp.json",
+          "lineNumber": 246
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 8,
+        "functionCount": 2,
+        "classCount": 6
+      }
+    },
+    {
+      "path": "backend/ai_scribe/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 48,
+      "nonEmptyLines": 44,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/ai_scribe/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 662,
+      "nonEmptyLines": 559,
+      "functions": [
+        {
+          "name": "_audio_error",
+          "startLine": 60,
+          "endLine": 67,
+          "params": [
+            "audio_file"
+          ]
+        },
+        {
+          "name": "_draft_language",
+          "startLine": 70,
+          "endLine": 80,
+          "params": [
+            "draft"
+          ]
+        },
+        {
+          "name": "_doctor_for",
+          "startLine": 83,
+          "endLine": 87,
+          "params": [
+            "request",
+            "hospital_id"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConsultationSessionViewSet",
+          "startLine": 90,
+          "endLine": 287,
+          "methods": [
+            "get_queryset",
+            "start_recording",
+            "stop_recording",
+            "upload_audio",
+            "transcribe"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConversationTranscriptViewSet",
+          "startLine": 290,
+          "endLine": 303,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AIConsultationDraftViewSet",
+          "startLine": 306,
+          "endLine": 632,
+          "methods": [
+            "get_serializer_class",
+            "get_queryset",
+            "generate",
+            "regenerate",
+            "review",
+            "approve",
+            "reject",
+            "_build_clinical_note_text"
+          ],
+          "properties": []
+        },
+        {
+          "name": "DoctorReviewViewSet",
+          "startLine": 635,
+          "endLine": 648,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ClinicalExtractionSchemaViewSet",
+          "startLine": 651,
+          "endLine": 655,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AIPromptTemplateViewSet",
+          "startLine": 658,
+          "endLine": 662,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "_audio_error",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "_draft_language",
+          "line": 70,
+          "isDefault": false
+        },
+        {
+          "name": "_doctor_for",
+          "line": 83,
+          "isDefault": false
+        },
+        {
+          "name": "ConsultationSessionViewSet",
+          "line": 90,
+          "isDefault": false
+        },
+        {
+          "name": "ConversationTranscriptViewSet",
+          "line": 290,
+          "isDefault": false
+        },
+        {
+          "name": "AIConsultationDraftViewSet",
+          "line": 306,
+          "isDefault": false
+        },
+        {
+          "name": "DoctorReviewViewSet",
+          "line": 635,
+          "isDefault": false
+        },
+        {
+          "name": "ClinicalExtractionSchemaViewSet",
+          "line": 651,
+          "isDefault": false
+        },
+        {
+          "name": "AIPromptTemplateViewSet",
+          "line": 658,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_audio_error",
+          "callee": "(audio_file.content_type or \"\").split(\";\")[0].strip",
+          "lineNumber": 64
+        },
+        {
+          "caller": "_audio_error",
+          "callee": "(audio_file.content_type or \"\").split",
+          "lineNumber": 64
+        },
+        {
+          "caller": "_audio_error",
+          "callee": "', '.join",
+          "lineNumber": 66
+        },
+        {
+          "caller": "_doctor_for",
+          "callee": "Doctor.objects.filter(user=request.user, hospital_id=hospital_id).first",
+          "lineNumber": 87
+        },
+        {
+          "caller": "_doctor_for",
+          "callee": "Doctor.objects.filter",
+          "lineNumber": 87
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 103
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 103
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 104
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 106
+        },
+        {
+          "caller": "start_recording",
+          "callee": "self.get_object",
+          "lineNumber": 112
+        },
+        {
+          "caller": "start_recording",
+          "callee": "session.can_start_recording",
+          "lineNumber": 114
+        },
+        {
+          "caller": "start_recording",
+          "callee": "Response",
+          "lineNumber": 115
+        },
+        {
+          "caller": "start_recording",
+          "callee": "str(request.data.get(\"patient_consent\", \"\")).lower",
+          "lineNumber": 120
+        },
+        {
+          "caller": "start_recording",
+          "callee": "str",
+          "lineNumber": 120
+        },
+        {
+          "caller": "start_recording",
+          "callee": "request.data.get",
+          "lineNumber": 120
+        },
+        {
+          "caller": "start_recording",
+          "callee": "Response",
+          "lineNumber": 122
+        },
+        {
+          "caller": "start_recording",
+          "callee": "timezone.now",
+          "lineNumber": 127
+        },
+        {
+          "caller": "start_recording",
+          "callee": "record_audit",
+          "lineNumber": 129
+        },
+        {
+          "caller": "start_recording",
+          "callee": "timezone.now",
+          "lineNumber": 132
+        },
+        {
+          "caller": "start_recording",
+          "callee": "session.save",
+          "lineNumber": 133
+        },
+        {
+          "caller": "start_recording",
+          "callee": "Response",
+          "lineNumber": 135
+        },
+        {
+          "caller": "start_recording",
+          "callee": "self.get_serializer",
+          "lineNumber": 135
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "self.get_object",
+          "lineNumber": 140
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "session.can_stop_recording",
+          "lineNumber": 142
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "Response",
+          "lineNumber": 143
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "request.FILES.get",
+          "lineNumber": 149
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "request.data.get",
+          "lineNumber": 150
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "request.data.get",
+          "lineNumber": 151
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "_audio_error",
+          "lineNumber": 154
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "Response",
+          "lineNumber": 156
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "int",
+          "lineNumber": 160
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "timezone.now",
+          "lineNumber": 167
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "timezone.now",
+          "lineNumber": 168
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "session.save",
+          "lineNumber": 169
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "Response",
+          "lineNumber": 180
+        },
+        {
+          "caller": "stop_recording",
+          "callee": "self.get_serializer",
+          "lineNumber": 180
+        },
+        {
+          "caller": "upload_audio",
+          "callee": "self.get_object",
+          "lineNumber": 185
+        },
+        {
+          "caller": "upload_audio",
+          "callee": "request.FILES.get",
+          "lineNumber": 187
+        },
+        {
+          "caller": "upload_audio",
+          "callee": "Response",
+          "lineNumber": 189
+        },
+        {
+          "caller": "upload_audio",
+          "callee": "_audio_error",
+          "lineNumber": 194
+        },
+        {
+          "caller": "upload_audio",
+          "callee": "Response",
+          "lineNumber": 196
+        },
+        {
+          "caller": "upload_audio",
+          "callee": "audio_file.content_type.split",
+          "lineNumber": 199
+        },
+        {
+          "caller": "upload_audio",
+          "callee": "session.save",
+          "lineNumber": 200
+        },
+        {
+          "caller": "upload_audio",
+          "callee": "Response",
+          "lineNumber": 202
+        },
+        {
+          "caller": "upload_audio",
+          "callee": "self.get_serializer",
+          "lineNumber": 202
+        },
+        {
+          "caller": "transcribe",
+          "callee": "self.get_object",
+          "lineNumber": 209
+        },
+        {
+          "caller": "transcribe",
+          "callee": "Response",
+          "lineNumber": 212
+        },
+        {
+          "caller": "transcribe",
+          "callee": "languages.normalize_language",
+          "lineNumber": 221
+        },
+        {
+          "caller": "transcribe",
+          "callee": "request.data.get",
+          "lineNumber": 221
+        },
+        {
+          "caller": "transcribe",
+          "callee": "Response",
+          "lineNumber": 223
+        },
+        {
+          "caller": "transcribe",
+          "callee": "str",
+          "lineNumber": 223
+        },
+        {
+          "caller": "transcribe",
+          "callee": "session.save",
+          "lineNumber": 226
+        },
+        {
+          "caller": "transcribe",
+          "callee": "ConversationTranscript.objects.get_or_create",
+          "lineNumber": 230
+        },
+        {
+          "caller": "transcribe",
+          "callee": "Response",
+          "lineNumber": 237
+        },
+        {
+          "caller": "transcribe",
+          "callee": "ConversationTranscriptSerializer",
+          "lineNumber": 238
+        },
+        {
+          "caller": "transcribe",
+          "callee": "timezone.now",
+          "lineNumber": 244
+        },
+        {
+          "caller": "transcribe",
+          "callee": "transcript.save",
+          "lineNumber": 246
+        },
+        {
+          "caller": "transcribe",
+          "callee": "SpeechToTextService",
+          "lineNumber": 250
+        },
+        {
+          "caller": "transcribe",
+          "callee": "stt_service.transcribe",
+          "lineNumber": 251
+        },
+        {
+          "caller": "transcribe",
+          "callee": "timezone.now",
+          "lineNumber": 264
+        },
+        {
+          "caller": "transcribe",
+          "callee": "logger.exception",
+          "lineNumber": 267
+        },
+        {
+          "caller": "transcribe",
+          "callee": "str",
+          "lineNumber": 269
+        },
+        {
+          "caller": "transcribe",
+          "callee": "timezone.now",
+          "lineNumber": 270
+        },
+        {
+          "caller": "transcribe",
+          "callee": "transcript.save",
+          "lineNumber": 271
+        },
+        {
+          "caller": "transcribe",
+          "callee": "Response",
+          "lineNumber": 272
+        },
+        {
+          "caller": "transcribe",
+          "callee": "str",
+          "lineNumber": 273
+        },
+        {
+          "caller": "transcribe",
+          "callee": "ConversationTranscriptSerializer",
+          "lineNumber": 274
+        },
+        {
+          "caller": "transcribe",
+          "callee": "transcript.save",
+          "lineNumber": 278
+        },
+        {
+          "caller": "transcribe",
+          "callee": "session.ai_drafts.exists",
+          "lineNumber": 280
+        },
+        {
+          "caller": "transcribe",
+          "callee": "AIConsultationDraft.objects.create",
+          "lineNumber": 281
+        },
+        {
+          "caller": "transcribe",
+          "callee": "Response",
+          "lineNumber": 287
+        },
+        {
+          "caller": "transcribe",
+          "callee": "ConversationTranscriptSerializer",
+          "lineNumber": 287
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 299
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 299
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 300
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 302
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 325
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 325
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 326
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 328
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 329
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 331
+        },
+        {
+          "caller": "generate",
+          "callee": "self.get_object",
+          "lineNumber": 339
+        },
+        {
+          "caller": "generate",
+          "callee": "Response",
+          "lineNumber": 342
+        },
+        {
+          "caller": "generate",
+          "callee": "Response",
+          "lineNumber": 348
+        },
+        {
+          "caller": "generate",
+          "callee": "timezone.now",
+          "lineNumber": 354
+        },
+        {
+          "caller": "generate",
+          "callee": "draft.save",
+          "lineNumber": 356
+        },
+        {
+          "caller": "generate",
+          "callee": "LLMClinicalService",
+          "lineNumber": 359
+        },
+        {
+          "caller": "generate",
+          "callee": "llm_service.generate_clinical_draft",
+          "lineNumber": 360
+        },
+        {
+          "caller": "generate",
+          "callee": "_draft_language",
+          "lineNumber": 362
+        },
+        {
+          "caller": "generate",
+          "callee": "result.get",
+          "lineNumber": 370
+        },
+        {
+          "caller": "generate",
+          "callee": "result.get",
+          "lineNumber": 371
+        },
+        {
+          "caller": "generate",
+          "callee": "result.get",
+          "lineNumber": 372
+        },
+        {
+          "caller": "generate",
+          "callee": "result.get",
+          "lineNumber": 373
+        },
+        {
+          "caller": "generate",
+          "callee": "result.get",
+          "lineNumber": 374
+        },
+        {
+          "caller": "generate",
+          "callee": "result.get",
+          "lineNumber": 375
+        },
+        {
+          "caller": "generate",
+          "callee": "timezone.now",
+          "lineNumber": 376
+        },
+        {
+          "caller": "generate",
+          "callee": "int",
+          "lineNumber": 377
+        },
+        {
+          "caller": "generate",
+          "callee": "(draft.generation_completed_at - draft.generation_started_at).total_seconds",
+          "lineNumber": 378
+        },
+        {
+          "caller": "generate",
+          "callee": "logger.exception",
+          "lineNumber": 384
+        },
+        {
+          "caller": "generate",
+          "callee": "timezone.now",
+          "lineNumber": 386
+        },
+        {
+          "caller": "generate",
+          "callee": "str",
+          "lineNumber": 387
+        },
+        {
+          "caller": "generate",
+          "callee": "draft.save",
+          "lineNumber": 388
+        },
+        {
+          "caller": "generate",
+          "callee": "Response",
+          "lineNumber": 389
+        },
+        {
+          "caller": "generate",
+          "callee": "str",
+          "lineNumber": 390
+        },
+        {
+          "caller": "generate",
+          "callee": "self.get_serializer",
+          "lineNumber": 391
+        },
+        {
+          "caller": "generate",
+          "callee": "draft.save",
+          "lineNumber": 395
+        },
+        {
+          "caller": "generate",
+          "callee": "Response",
+          "lineNumber": 396
+        },
+        {
+          "caller": "generate",
+          "callee": "self.get_serializer",
+          "lineNumber": 396
+        },
+        {
+          "caller": "regenerate",
+          "callee": "self.get_object",
+          "lineNumber": 401
+        },
+        {
+          "caller": "regenerate",
+          "callee": "AIConsultationDraft.objects.filter(consultation=old_draft.consultation)\n            .aggregate",
+          "lineNumber": 405
+        },
+        {
+          "caller": "regenerate",
+          "callee": "AIConsultationDraft.objects.filter",
+          "lineNumber": 405
+        },
+        {
+          "caller": "regenerate",
+          "callee": "Max",
+          "lineNumber": 406
+        },
+        {
+          "caller": "regenerate",
+          "callee": "AIConsultationDraft.objects.create",
+          "lineNumber": 410
+        },
+        {
+          "caller": "regenerate",
+          "callee": "DoctorReview.objects.create",
+          "lineNumber": 418
+        },
+        {
+          "caller": "regenerate",
+          "callee": "_doctor_for",
+          "lineNumber": 420
+        },
+        {
+          "caller": "regenerate",
+          "callee": "Response",
+          "lineNumber": 428
+        },
+        {
+          "caller": "regenerate",
+          "callee": "AIConsultationDraftSerializer",
+          "lineNumber": 429
+        },
+        {
+          "caller": "review",
+          "callee": "self.get_object",
+          "lineNumber": 436
+        },
+        {
+          "caller": "review",
+          "callee": "draft.is_editable",
+          "lineNumber": 438
+        },
+        {
+          "caller": "review",
+          "callee": "Response",
+          "lineNumber": 439
+        },
+        {
+          "caller": "review",
+          "callee": "request.data.get",
+          "lineNumber": 444
+        },
+        {
+          "caller": "review",
+          "callee": "request.data.get",
+          "lineNumber": 445
+        },
+        {
+          "caller": "review",
+          "callee": "request.data.get",
+          "lineNumber": 446
+        },
+        {
+          "caller": "review",
+          "callee": "request.data.get",
+          "lineNumber": 447
+        },
+        {
+          "caller": "review",
+          "callee": "request.data.get",
+          "lineNumber": 448
+        },
+        {
+          "caller": "review",
+          "callee": "DoctorReview.Action",
+          "lineNumber": 451
+        },
+        {
+          "caller": "review",
+          "callee": "Response",
+          "lineNumber": 453
+        },
+        {
+          "caller": "review",
+          "callee": "_doctor_for",
+          "lineNumber": 458
+        },
+        {
+          "caller": "review",
+          "callee": "DoctorReview.objects.create",
+          "lineNumber": 460
+        },
+        {
+          "caller": "review",
+          "callee": "draft.save",
+          "lineNumber": 477
+        },
+        {
+          "caller": "review",
+          "callee": "Response",
+          "lineNumber": 479
+        },
+        {
+          "caller": "review",
+          "callee": "DoctorReviewSerializer",
+          "lineNumber": 479
+        },
+        {
+          "caller": "approve",
+          "callee": "self.get_object",
+          "lineNumber": 484
+        },
+        {
+          "caller": "approve",
+          "callee": "draft.can_approve",
+          "lineNumber": 486
+        },
+        {
+          "caller": "approve",
+          "callee": "Response",
+          "lineNumber": 487
+        },
+        {
+          "caller": "approve",
+          "callee": "_doctor_for",
+          "lineNumber": 492
+        },
+        {
+          "caller": "approve",
+          "callee": "Response",
+          "lineNumber": 495
+        },
+        {
+          "caller": "approve",
+          "callee": "getattr",
+          "lineNumber": 499
+        },
+        {
+          "caller": "approve",
+          "callee": "Response",
+          "lineNumber": 500
+        },
+        {
+          "caller": "approve",
+          "callee": "Response",
+          "lineNumber": 505
+        },
+        {
+          "caller": "approve",
+          "callee": "transaction.atomic",
+          "lineNumber": 508
+        },
+        {
+          "caller": "approve",
+          "callee": "ClinicalNote.objects.create",
+          "lineNumber": 512
+        },
+        {
+          "caller": "approve",
+          "callee": "self._build_clinical_note_text",
+          "lineNumber": 515
+        },
+        {
+          "caller": "approve",
+          "callee": "timezone.now",
+          "lineNumber": 521
+        },
+        {
+          "caller": "approve",
+          "callee": "timezone.now",
+          "lineNumber": 524
+        },
+        {
+          "caller": "approve",
+          "callee": "draft.save",
+          "lineNumber": 525
+        },
+        {
+          "caller": "approve",
+          "callee": "DoctorReview.objects.create",
+          "lineNumber": 538
+        },
+        {
+          "caller": "approve",
+          "callee": "record_audit",
+          "lineNumber": 549
+        },
+        {
+          "caller": "approve",
+          "callee": "Response",
+          "lineNumber": 551
+        },
+        {
+          "caller": "approve",
+          "callee": "self.get_serializer",
+          "lineNumber": 554
+        },
+        {
+          "caller": "reject",
+          "callee": "self.get_object",
+          "lineNumber": 562
+        },
+        {
+          "caller": "reject",
+          "callee": "Response",
+          "lineNumber": 565
+        },
+        {
+          "caller": "reject",
+          "callee": "_doctor_for",
+          "lineNumber": 570
+        },
+        {
+          "caller": "reject",
+          "callee": "timezone.now",
+          "lineNumber": 574
+        },
+        {
+          "caller": "reject",
+          "callee": "request.data.get",
+          "lineNumber": 575
+        },
+        {
+          "caller": "reject",
+          "callee": "draft.save",
+          "lineNumber": 576
+        },
+        {
+          "caller": "reject",
+          "callee": "DoctorReview.objects.create",
+          "lineNumber": 578
+        },
+        {
+          "caller": "reject",
+          "callee": "Response",
+          "lineNumber": 588
+        },
+        {
+          "caller": "reject",
+          "callee": "self.get_serializer",
+          "lineNumber": 588
+        },
+        {
+          "caller": "_build_clinical_note_text",
+          "callee": "parts.append",
+          "lineNumber": 595
+        },
+        {
+          "caller": "_build_clinical_note_text",
+          "callee": "section_labels.items",
+          "lineNumber": 613
+        },
+        {
+          "caller": "_build_clinical_note_text",
+          "callee": "extraction.get",
+          "lineNumber": 614
+        },
+        {
+          "caller": "_build_clinical_note_text",
+          "callee": "isinstance",
+          "lineNumber": 616
+        },
+        {
+          "caller": "_build_clinical_note_text",
+          "callee": "\"\\n\".join",
+          "lineNumber": 617
+        },
+        {
+          "caller": "_build_clinical_note_text",
+          "callee": "str",
+          "lineNumber": 619
+        },
+        {
+          "caller": "_build_clinical_note_text",
+          "callee": "parts.append",
+          "lineNumber": 620
+        },
+        {
+          "caller": "_build_clinical_note_text",
+          "callee": "parts.append",
+          "lineNumber": 622
+        },
+        {
+          "caller": "_build_clinical_note_text",
+          "callee": "\"\\n\".join",
+          "lineNumber": 632
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 644
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 644
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 645
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 647
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 9,
+        "functionCount": 3,
+        "classCount": 6
+      }
+    },
+    {
+      "path": "backend/appointments/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/appointments/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/appointments/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "AppointmentsConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AppointmentsConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 27,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 33,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/migrations/0002_appointment_hospital.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 20,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/migrations/0003_appointment_contact_appointment_village.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 18,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 23,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/migrations/0004_alter_appointment_appointment_date_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 64,
+      "nonEmptyLines": 60,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 64,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/migrations/0005_fixed_status_list.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 50,
+      "functions": [
+        {
+          "name": "normalise_statuses",
+          "startLine": 25,
+          "endLine": 30,
+          "params": [
+            "apps",
+            "schema_editor"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 33,
+          "endLine": 57,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "normalise_statuses",
+          "line": 25,
+          "isDefault": false
+        },
+        {
+          "name": "Migration",
+          "line": 33,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalise_statuses",
+          "callee": "apps.get_model",
+          "lineNumber": 26
+        },
+        {
+          "caller": "normalise_statuses",
+          "callee": "Appointment.objects.values_list(\"status\", flat=True).distinct",
+          "lineNumber": 27
+        },
+        {
+          "caller": "normalise_statuses",
+          "callee": "Appointment.objects.values_list",
+          "lineNumber": 27
+        },
+        {
+          "caller": "normalise_statuses",
+          "callee": "LEGACY_STATUSES.get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "normalise_statuses",
+          "callee": "str(value or \"\").strip().lower",
+          "lineNumber": 28
+        },
+        {
+          "caller": "normalise_statuses",
+          "callee": "str(value or \"\").strip",
+          "lineNumber": 28
+        },
+        {
+          "caller": "normalise_statuses",
+          "callee": "str",
+          "lineNumber": 28
+        },
+        {
+          "caller": "normalise_statuses",
+          "callee": "Appointment.objects.filter(status=value).update",
+          "lineNumber": 30
+        },
+        {
+          "caller": "normalise_statuses",
+          "callee": "Appointment.objects.filter",
+          "lineNumber": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/migrations/0006_sync_with_queue_tokens.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 34,
+      "nonEmptyLines": 28,
+      "functions": [
+        {
+          "name": "sync_from_tokens",
+          "startLine": 17,
+          "endLine": 25,
+          "params": [
+            "apps",
+            "schema_editor"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 28,
+          "endLine": 34,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "sync_from_tokens",
+          "line": 17,
+          "isDefault": false
+        },
+        {
+          "name": "Migration",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "sync_from_tokens",
+          "callee": "apps.get_model",
+          "lineNumber": 19
+        },
+        {
+          "caller": "sync_from_tokens",
+          "callee": "apps.get_model",
+          "lineNumber": 20
+        },
+        {
+          "caller": "sync_from_tokens",
+          "callee": "QueueToken.objects.exclude(appointment=None).order_by",
+          "lineNumber": 21
+        },
+        {
+          "caller": "sync_from_tokens",
+          "callee": "QueueToken.objects.exclude",
+          "lineNumber": 21
+        },
+        {
+          "caller": "sync_from_tokens",
+          "callee": "tokens.iterator",
+          "lineNumber": 22
+        },
+        {
+          "caller": "sync_from_tokens",
+          "callee": "TOKEN_TO_APPOINTMENT.get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "sync_from_tokens",
+          "callee": "Appointment.objects.filter(pk=token.appointment_id).exclude(status=\"Cancelled\").update",
+          "lineNumber": 25
+        },
+        {
+          "caller": "sync_from_tokens",
+          "callee": "Appointment.objects.filter(pk=token.appointment_id).exclude",
+          "lineNumber": 25
+        },
+        {
+          "caller": "sync_from_tokens",
+          "callee": "Appointment.objects.filter",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/appointments/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 57,
+      "classes": [
+        {
+          "name": "Appointment",
+          "startLine": 4,
+          "endLine": 69,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Appointment",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/serializers.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 113,
+      "nonEmptyLines": 100,
+      "classes": [
+        {
+          "name": "AppointmentSerializer",
+          "startLine": 5,
+          "endLine": 113,
+          "methods": [
+            "validate_hospital",
+            "validate_patient",
+            "validate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AppointmentSerializer",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validate_hospital",
+          "callee": "self.context.get",
+          "lineNumber": 49
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 52
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 54
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "self.initial_data.get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "Hospital.objects.get",
+          "lineNumber": 65
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 67
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "value.hospital_memberships.filter(\n                hospital=hospital,\n                is_active=True\n            ).exists",
+          "lineNumber": 70
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "value.hospital_memberships.filter",
+          "lineNumber": 70
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "getattr",
+          "lineNumber": 76
+        },
+        {
+          "caller": "validate_patient",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 81
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 87
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 88
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 89
+        },
+        {
+          "caller": "validate",
+          "callee": "patient.hospital_memberships.filter(\n                hospital=hospital,\n                is_active=True\n            ).exists",
+          "lineNumber": 92
+        },
+        {
+          "caller": "validate",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 92
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 98
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 103
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 109
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/test_status.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 63,
+      "classes": [
+        {
+          "name": "AppointmentStatusTests",
+          "startLine": 18,
+          "endLine": 76,
+          "methods": [
+            "setUp",
+            "_status",
+            "_token_action",
+            "_issue",
+            "test_new_appointment_is_scheduled",
+            "test_unknown_status_is_refused",
+            "test_token_flow_moves_the_appointment_along",
+            "test_no_show_token_marks_the_appointment",
+            "test_call_next_completes_the_appointment_being_served"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AppointmentStatusTests",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 20
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 21
+        },
+        {
+          "caller": "setUp",
+          "callee": "get_user_model().objects.create_user",
+          "lineNumber": 22
+        },
+        {
+          "caller": "setUp",
+          "callee": "get_user_model",
+          "lineNumber": 22
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 23
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setUp",
+          "callee": "Doctor.objects.create",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setUp",
+          "callee": "Patient.objects.create",
+          "lineNumber": 27
+        },
+        {
+          "caller": "setUp",
+          "callee": "Appointment.objects.create",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setUp",
+          "callee": "date.today",
+          "lineNumber": 30
+        },
+        {
+          "caller": "setUp",
+          "callee": "time",
+          "lineNumber": 30
+        },
+        {
+          "caller": "_status",
+          "callee": "self.appointment.refresh_from_db",
+          "lineNumber": 35
+        },
+        {
+          "caller": "_token_action",
+          "callee": "self.client.post",
+          "lineNumber": 39
+        },
+        {
+          "caller": "_token_action",
+          "callee": "self.assertEqual",
+          "lineNumber": 40
+        },
+        {
+          "caller": "_issue",
+          "callee": "self.client.post",
+          "lineNumber": 43
+        },
+        {
+          "caller": "_issue",
+          "callee": "self.assertIn",
+          "lineNumber": 44
+        },
+        {
+          "caller": "_issue",
+          "callee": "QueueToken.objects.get",
+          "lineNumber": 45
+        },
+        {
+          "caller": "test_new_appointment_is_scheduled",
+          "callee": "self.assertEqual",
+          "lineNumber": 48
+        },
+        {
+          "caller": "test_unknown_status_is_refused",
+          "callee": "self.client.patch",
+          "lineNumber": 51
+        },
+        {
+          "caller": "test_unknown_status_is_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 52
+        },
+        {
+          "caller": "test_unknown_status_is_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 53
+        },
+        {
+          "caller": "test_unknown_status_is_refused",
+          "callee": "self._status",
+          "lineNumber": 53
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self._issue",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self.assertEqual",
+          "lineNumber": 57
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self._status",
+          "lineNumber": 57
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self._token_action",
+          "lineNumber": 58
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self.assertEqual",
+          "lineNumber": 59
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self._status",
+          "lineNumber": 59
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self._token_action",
+          "lineNumber": 60
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self.assertEqual",
+          "lineNumber": 61
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self._status",
+          "lineNumber": 61
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self._token_action",
+          "lineNumber": 62
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self.assertEqual",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_token_flow_moves_the_appointment_along",
+          "callee": "self._status",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_no_show_token_marks_the_appointment",
+          "callee": "self._issue",
+          "lineNumber": 66
+        },
+        {
+          "caller": "test_no_show_token_marks_the_appointment",
+          "callee": "self._token_action",
+          "lineNumber": 67
+        },
+        {
+          "caller": "test_no_show_token_marks_the_appointment",
+          "callee": "self.assertEqual",
+          "lineNumber": 68
+        },
+        {
+          "caller": "test_no_show_token_marks_the_appointment",
+          "callee": "self._status",
+          "lineNumber": 68
+        },
+        {
+          "caller": "test_call_next_completes_the_appointment_being_served",
+          "callee": "self._issue",
+          "lineNumber": 71
+        },
+        {
+          "caller": "test_call_next_completes_the_appointment_being_served",
+          "callee": "self._token_action",
+          "lineNumber": 72
+        },
+        {
+          "caller": "test_call_next_completes_the_appointment_being_served",
+          "callee": "self._token_action",
+          "lineNumber": 73
+        },
+        {
+          "caller": "test_call_next_completes_the_appointment_being_served",
+          "callee": "self.client.post",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_call_next_completes_the_appointment_being_served",
+          "callee": "self.assertIn",
+          "lineNumber": 75
+        },
+        {
+          "caller": "test_call_next_completes_the_appointment_being_served",
+          "callee": "self.assertEqual",
+          "lineNumber": 76
+        },
+        {
+          "caller": "test_call_next_completes_the_appointment_being_served",
+          "callee": "self._status",
+          "lineNumber": 76
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/appointments/tests.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 176,
+      "nonEmptyLines": 152,
+      "classes": [
+        {
+          "name": "AppointmentAPITests",
+          "startLine": 18,
+          "endLine": 142,
+          "methods": [
+            "setUp",
+            "_get_list_url",
+            "_get_detail_url",
+            "_get_action_url",
+            "test_list_appointments_scoped_to_hospital",
+            "test_create_appointment",
+            "test_cancel_appointment",
+            "test_reschedule_appointment"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AppointmentModelTests",
+          "startLine": 145,
+          "endLine": 176,
+          "methods": [
+            "setUp",
+            "test_appointment_str"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AppointmentAPITests",
+          "line": 18,
+          "isDefault": false
+        },
+        {
+          "name": "AppointmentModelTests",
+          "line": 145,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 22
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setUp",
+          "callee": "Department.objects.create",
+          "lineNumber": 27
+        },
+        {
+          "caller": "setUp",
+          "callee": "User.objects.create_user",
+          "lineNumber": 30
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 35
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 41
+        },
+        {
+          "caller": "setUp",
+          "callee": "Doctor.objects.create",
+          "lineNumber": 49
+        },
+        {
+          "caller": "setUp",
+          "callee": "Patient.objects.create",
+          "lineNumber": 59
+        },
+        {
+          "caller": "setUp",
+          "callee": "PatientHospital.objects.create",
+          "lineNumber": 66
+        },
+        {
+          "caller": "setUp",
+          "callee": "Appointment.objects.create",
+          "lineNumber": 73
+        },
+        {
+          "caller": "setUp",
+          "callee": "date.today",
+          "lineNumber": 76
+        },
+        {
+          "caller": "setUp",
+          "callee": "timedelta",
+          "lineNumber": 76
+        },
+        {
+          "caller": "setUp",
+          "callee": "time",
+          "lineNumber": 77
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_list_appointments_scoped_to_hospital",
+          "callee": "self.client.get",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_list_appointments_scoped_to_hospital",
+          "callee": "self._get_list_url",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_list_appointments_scoped_to_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 97
+        },
+        {
+          "caller": "test_list_appointments_scoped_to_hospital",
+          "callee": "response.data.get",
+          "lineNumber": 98
+        },
+        {
+          "caller": "test_list_appointments_scoped_to_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 99
+        },
+        {
+          "caller": "test_list_appointments_scoped_to_hospital",
+          "callee": "len",
+          "lineNumber": 99
+        },
+        {
+          "caller": "test_list_appointments_scoped_to_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_create_appointment",
+          "callee": "self.client.post",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_create_appointment",
+          "callee": "self._get_list_url",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_create_appointment",
+          "callee": "str",
+          "lineNumber": 109
+        },
+        {
+          "caller": "test_create_appointment",
+          "callee": "date.today",
+          "lineNumber": 109
+        },
+        {
+          "caller": "test_create_appointment",
+          "callee": "timedelta",
+          "lineNumber": 109
+        },
+        {
+          "caller": "test_create_appointment",
+          "callee": "self.assertEqual",
+          "lineNumber": 116
+        },
+        {
+          "caller": "test_create_appointment",
+          "callee": "self.assertEqual",
+          "lineNumber": 117
+        },
+        {
+          "caller": "test_cancel_appointment",
+          "callee": "self.client.post",
+          "lineNumber": 121
+        },
+        {
+          "caller": "test_cancel_appointment",
+          "callee": "self._get_action_url",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_cancel_appointment",
+          "callee": "self.assertEqual",
+          "lineNumber": 125
+        },
+        {
+          "caller": "test_cancel_appointment",
+          "callee": "self.appointment.refresh_from_db",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_cancel_appointment",
+          "callee": "self.assertEqual",
+          "lineNumber": 127
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "self.client.post",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "self._get_action_url",
+          "lineNumber": 132
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "str",
+          "lineNumber": 134
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "date.today",
+          "lineNumber": 134
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "timedelta",
+          "lineNumber": 134
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "self.assertEqual",
+          "lineNumber": 139
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "self.appointment.refresh_from_db",
+          "lineNumber": 140
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "self.assertEqual",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "str",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "str",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "date.today",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "timedelta",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "self.assertEqual",
+          "lineNumber": 142
+        },
+        {
+          "caller": "test_reschedule_appointment",
+          "callee": "str",
+          "lineNumber": 142
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 149
+        },
+        {
+          "caller": "setUp",
+          "callee": "Department.objects.create",
+          "lineNumber": 150
+        },
+        {
+          "caller": "setUp",
+          "callee": "Doctor.objects.create",
+          "lineNumber": 151
+        },
+        {
+          "caller": "setUp",
+          "callee": "Patient.objects.create",
+          "lineNumber": 159
+        },
+        {
+          "caller": "test_appointment_str",
+          "callee": "Appointment.objects.create",
+          "lineNumber": 168
+        },
+        {
+          "caller": "test_appointment_str",
+          "callee": "date.today",
+          "lineNumber": 171
+        },
+        {
+          "caller": "test_appointment_str",
+          "callee": "time",
+          "lineNumber": 172
+        },
+        {
+          "caller": "test_appointment_str",
+          "callee": "self.assertIn",
+          "lineNumber": 175
+        },
+        {
+          "caller": "test_appointment_str",
+          "callee": "str",
+          "lineNumber": 175
+        },
+        {
+          "caller": "test_appointment_str",
+          "callee": "self.assertIn",
+          "lineNumber": 176
+        },
+        {
+          "caller": "test_appointment_str",
+          "callee": "str",
+          "lineNumber": 176
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/appointments/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/appointments/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 227,
+      "nonEmptyLines": 193,
+      "functions": [
+        {
+          "name": "_hospital_now",
+          "startLine": 38,
+          "endLine": 40,
+          "params": []
+        },
+        {
+          "name": "_day_slots",
+          "startLine": 43,
+          "endLine": 49,
+          "params": []
+        },
+        {
+          "name": "_patient_hospital_ids",
+          "startLine": 52,
+          "endLine": 57,
+          "params": [
+            "patient"
+          ]
+        },
+        {
+          "name": "_parse_date",
+          "startLine": 60,
+          "endLine": 64,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "_parse_slot",
+          "startLine": 67,
+          "endLine": 74,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "_taken_slots",
+          "startLine": 77,
+          "endLine": 82,
+          "params": [
+            "doctor",
+            "day"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AppointmentViewSet",
+          "startLine": 85,
+          "endLine": 227,
+          "methods": [
+            "get_queryset",
+            "booking_options",
+            "book",
+            "cancel",
+            "reschedule"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "_hospital_now",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "_day_slots",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "_patient_hospital_ids",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "_parse_date",
+          "line": 60,
+          "isDefault": false
+        },
+        {
+          "name": "_parse_slot",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "_taken_slots",
+          "line": 77,
+          "isDefault": false
+        },
+        {
+          "name": "AppointmentViewSet",
+          "line": 85,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_hospital_now",
+          "callee": "hospital_now",
+          "lineNumber": 40
+        },
+        {
+          "caller": "_day_slots",
+          "callee": "datetime.combine",
+          "lineNumber": 44
+        },
+        {
+          "caller": "_day_slots",
+          "callee": "date.today",
+          "lineNumber": 44
+        },
+        {
+          "caller": "_day_slots",
+          "callee": "datetime.combine",
+          "lineNumber": 45
+        },
+        {
+          "caller": "_day_slots",
+          "callee": "date.today",
+          "lineNumber": 45
+        },
+        {
+          "caller": "_day_slots",
+          "callee": "slots.append",
+          "lineNumber": 47
+        },
+        {
+          "caller": "_day_slots",
+          "callee": "current.time",
+          "lineNumber": 47
+        },
+        {
+          "caller": "_day_slots",
+          "callee": "timedelta",
+          "lineNumber": 48
+        },
+        {
+          "caller": "_patient_hospital_ids",
+          "callee": "set",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_patient_hospital_ids",
+          "callee": "patient.hospital_memberships.filter(is_active=True).values_list",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_patient_hospital_ids",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_patient_hospital_ids",
+          "callee": "ids.add",
+          "lineNumber": 56
+        },
+        {
+          "caller": "_parse_date",
+          "callee": "date.fromisoformat",
+          "lineNumber": 62
+        },
+        {
+          "caller": "_parse_date",
+          "callee": "str",
+          "lineNumber": 62
+        },
+        {
+          "caller": "_parse_date",
+          "callee": "ValidationError",
+          "lineNumber": 64
+        },
+        {
+          "caller": "_parse_slot",
+          "callee": "time.fromisoformat",
+          "lineNumber": 69
+        },
+        {
+          "caller": "_parse_slot",
+          "callee": "str",
+          "lineNumber": 69
+        },
+        {
+          "caller": "_parse_slot",
+          "callee": "ValidationError",
+          "lineNumber": 71
+        },
+        {
+          "caller": "_parse_slot",
+          "callee": "_day_slots",
+          "lineNumber": 72
+        },
+        {
+          "caller": "_parse_slot",
+          "callee": "ValidationError",
+          "lineNumber": 73
+        },
+        {
+          "caller": "_taken_slots",
+          "callee": "set",
+          "lineNumber": 78
+        },
+        {
+          "caller": "_taken_slots",
+          "callee": "Appointment.objects.filter(doctor=doctor, appointment_date=day)\n        .exclude(status=\"Cancelled\")\n        .values_list",
+          "lineNumber": 79
+        },
+        {
+          "caller": "_taken_slots",
+          "callee": "Appointment.objects.filter(doctor=doctor, appointment_date=day)\n        .exclude",
+          "lineNumber": 79
+        },
+        {
+          "caller": "_taken_slots",
+          "callee": "Appointment.objects.filter",
+          "lineNumber": 79
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 91
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 91
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 93
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 95
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 98
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 100
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 102
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 104
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 106
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 108
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 110
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 112
+        },
+        {
+          "caller": "booking_options",
+          "callee": "get_linked_patient",
+          "lineNumber": 127
+        },
+        {
+          "caller": "booking_options",
+          "callee": "_patient_hospital_ids",
+          "lineNumber": 128
+        },
+        {
+          "caller": "booking_options",
+          "callee": "list",
+          "lineNumber": 130
+        },
+        {
+          "caller": "booking_options",
+          "callee": "Hospital.objects.filter(id__in=allowed, is_active=True).order_by(\"name\").values",
+          "lineNumber": 131
+        },
+        {
+          "caller": "booking_options",
+          "callee": "Hospital.objects.filter(id__in=allowed, is_active=True).order_by",
+          "lineNumber": 131
+        },
+        {
+          "caller": "booking_options",
+          "callee": "Hospital.objects.filter",
+          "lineNumber": 131
+        },
+        {
+          "caller": "booking_options",
+          "callee": "parse_hospital_id",
+          "lineNumber": 135
+        },
+        {
+          "caller": "booking_options",
+          "callee": "request.query_params.get",
+          "lineNumber": 135
+        },
+        {
+          "caller": "booking_options",
+          "callee": "Response",
+          "lineNumber": 137
+        },
+        {
+          "caller": "booking_options",
+          "callee": "PermissionDenied",
+          "lineNumber": 139
+        },
+        {
+          "caller": "booking_options",
+          "callee": "Doctor.objects.filter(hospital_id=hospital_id).exclude",
+          "lineNumber": 140
+        },
+        {
+          "caller": "booking_options",
+          "callee": "Doctor.objects.filter",
+          "lineNumber": 140
+        },
+        {
+          "caller": "booking_options",
+          "callee": "list",
+          "lineNumber": 141
+        },
+        {
+          "caller": "booking_options",
+          "callee": "doctors.order_by(\"name\").values",
+          "lineNumber": 141
+        },
+        {
+          "caller": "booking_options",
+          "callee": "doctors.order_by",
+          "lineNumber": 141
+        },
+        {
+          "caller": "booking_options",
+          "callee": "request.query_params.get",
+          "lineNumber": 143
+        },
+        {
+          "caller": "booking_options",
+          "callee": "request.query_params.get",
+          "lineNumber": 143
+        },
+        {
+          "caller": "booking_options",
+          "callee": "doctors.filter(pk=doctor_id).first",
+          "lineNumber": 145
+        },
+        {
+          "caller": "booking_options",
+          "callee": "doctors.filter",
+          "lineNumber": 145
+        },
+        {
+          "caller": "booking_options",
+          "callee": "ValidationError",
+          "lineNumber": 147
+        },
+        {
+          "caller": "booking_options",
+          "callee": "_parse_date",
+          "lineNumber": 148
+        },
+        {
+          "caller": "booking_options",
+          "callee": "_hospital_now",
+          "lineNumber": 149
+        },
+        {
+          "caller": "booking_options",
+          "callee": "_taken_slots",
+          "lineNumber": 150
+        },
+        {
+          "caller": "booking_options",
+          "callee": "slot.strftime",
+          "lineNumber": 153
+        },
+        {
+          "caller": "booking_options",
+          "callee": "now.date",
+          "lineNumber": 154
+        },
+        {
+          "caller": "booking_options",
+          "callee": "now.date",
+          "lineNumber": 154
+        },
+        {
+          "caller": "booking_options",
+          "callee": "now.time",
+          "lineNumber": 154
+        },
+        {
+          "caller": "booking_options",
+          "callee": "_day_slots",
+          "lineNumber": 156
+        },
+        {
+          "caller": "booking_options",
+          "callee": "Response",
+          "lineNumber": 158
+        },
+        {
+          "caller": "book",
+          "callee": "get_linked_patient",
+          "lineNumber": 163
+        },
+        {
+          "caller": "book",
+          "callee": "Doctor.objects.filter(pk=request.data.get(\"doctor\"), hospital_id__in=_patient_hospital_ids(patient))\n            .exclude(status__in=UNBOOKABLE_DOCTOR_STATUSES)\n            .first",
+          "lineNumber": 165
+        },
+        {
+          "caller": "book",
+          "callee": "Doctor.objects.filter(pk=request.data.get(\"doctor\"), hospital_id__in=_patient_hospital_ids(patient))\n            .exclude",
+          "lineNumber": 165
+        },
+        {
+          "caller": "book",
+          "callee": "Doctor.objects.filter",
+          "lineNumber": 165
+        },
+        {
+          "caller": "book",
+          "callee": "request.data.get",
+          "lineNumber": 165
+        },
+        {
+          "caller": "book",
+          "callee": "_patient_hospital_ids",
+          "lineNumber": 165
+        },
+        {
+          "caller": "book",
+          "callee": "ValidationError",
+          "lineNumber": 170
+        },
+        {
+          "caller": "book",
+          "callee": "_parse_date",
+          "lineNumber": 172
+        },
+        {
+          "caller": "book",
+          "callee": "request.data.get",
+          "lineNumber": 172
+        },
+        {
+          "caller": "book",
+          "callee": "_parse_slot",
+          "lineNumber": 173
+        },
+        {
+          "caller": "book",
+          "callee": "request.data.get",
+          "lineNumber": 173
+        },
+        {
+          "caller": "book",
+          "callee": "_hospital_now",
+          "lineNumber": 174
+        },
+        {
+          "caller": "book",
+          "callee": "now.date",
+          "lineNumber": 175
+        },
+        {
+          "caller": "book",
+          "callee": "now.date",
+          "lineNumber": 175
+        },
+        {
+          "caller": "book",
+          "callee": "now.time",
+          "lineNumber": 175
+        },
+        {
+          "caller": "book",
+          "callee": "ValidationError",
+          "lineNumber": 176
+        },
+        {
+          "caller": "book",
+          "callee": "now.date",
+          "lineNumber": 177
+        },
+        {
+          "caller": "book",
+          "callee": "timedelta",
+          "lineNumber": 177
+        },
+        {
+          "caller": "book",
+          "callee": "ValidationError",
+          "lineNumber": 178
+        },
+        {
+          "caller": "book",
+          "callee": "Appointment.objects.filter(patient=patient, appointment_date__gte=now.date()).exclude",
+          "lineNumber": 180
+        },
+        {
+          "caller": "book",
+          "callee": "Appointment.objects.filter",
+          "lineNumber": 180
+        },
+        {
+          "caller": "book",
+          "callee": "now.date",
+          "lineNumber": 180
+        },
+        {
+          "caller": "book",
+          "callee": "upcoming.count",
+          "lineNumber": 183
+        },
+        {
+          "caller": "book",
+          "callee": "ValidationError",
+          "lineNumber": 184
+        },
+        {
+          "caller": "book",
+          "callee": "transaction.atomic",
+          "lineNumber": 186
+        },
+        {
+          "caller": "book",
+          "callee": "list",
+          "lineNumber": 188
+        },
+        {
+          "caller": "book",
+          "callee": "Appointment.objects.select_for_update().filter",
+          "lineNumber": 188
+        },
+        {
+          "caller": "book",
+          "callee": "Appointment.objects.select_for_update",
+          "lineNumber": 188
+        },
+        {
+          "caller": "book",
+          "callee": "_taken_slots",
+          "lineNumber": 189
+        },
+        {
+          "caller": "book",
+          "callee": "Response",
+          "lineNumber": 190
+        },
+        {
+          "caller": "book",
+          "callee": "Appointment.objects.create",
+          "lineNumber": 194
+        },
+        {
+          "caller": "book",
+          "callee": "str",
+          "lineNumber": 201
+        },
+        {
+          "caller": "book",
+          "callee": "request.data.get",
+          "lineNumber": 201
+        },
+        {
+          "caller": "book",
+          "callee": "record_audit",
+          "lineNumber": 204
+        },
+        {
+          "caller": "book",
+          "callee": "Response",
+          "lineNumber": 205
+        },
+        {
+          "caller": "book",
+          "callee": "self.get_serializer",
+          "lineNumber": 205
+        },
+        {
+          "caller": "cancel",
+          "callee": "self.get_object",
+          "lineNumber": 210
+        },
+        {
+          "caller": "cancel",
+          "callee": "appointment.save",
+          "lineNumber": 212
+        },
+        {
+          "caller": "cancel",
+          "callee": "Response",
+          "lineNumber": 213
+        },
+        {
+          "caller": "cancel",
+          "callee": "self.get_serializer",
+          "lineNumber": 213
+        },
+        {
+          "caller": "reschedule",
+          "callee": "self.get_object",
+          "lineNumber": 218
+        },
+        {
+          "caller": "reschedule",
+          "callee": "request.data.get",
+          "lineNumber": 219
+        },
+        {
+          "caller": "reschedule",
+          "callee": "request.data.get",
+          "lineNumber": 220
+        },
+        {
+          "caller": "reschedule",
+          "callee": "appointment.save",
+          "lineNumber": 226
+        },
+        {
+          "caller": "reschedule",
+          "callee": "Response",
+          "lineNumber": 227
+        },
+        {
+          "caller": "reschedule",
+          "callee": "self.get_serializer",
+          "lineNumber": 227
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 7,
+        "functionCount": 6,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/audit/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/audit/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 4,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/audit/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "AuditConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuditConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/audit/break_glass.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 151,
+      "nonEmptyLines": 129,
+      "functions": [
+        {
+          "name": "_hospitals_with_role",
+          "startLine": 52,
+          "endLine": 55,
+          "params": [
+            "user",
+            "roles"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "BreakGlassAccessSerializer",
+          "startLine": 33,
+          "endLine": 49,
+          "methods": [
+            "get_is_active"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BreakGlassAccessViewSet",
+          "startLine": 58,
+          "endLine": 151,
+          "methods": [
+            "get_queryset",
+            "create",
+            "end",
+            "review",
+            "_patient_of_hospital"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BreakGlassAccessSerializer",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "_hospitals_with_role",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "BreakGlassAccessViewSet",
+          "line": 58,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_is_active",
+          "callee": "timezone.now",
+          "lineNumber": 49
+        },
+        {
+          "caller": "_hospitals_with_role",
+          "callee": "set",
+          "lineNumber": 53
+        },
+        {
+          "caller": "_hospitals_with_role",
+          "callee": "get_user_active_hospital_memberships(user).filter(role__in=roles).values_list",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_hospitals_with_role",
+          "callee": "get_user_active_hospital_memberships(user).filter",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_hospitals_with_role",
+          "callee": "get_user_active_hospital_memberships",
+          "lineNumber": 54
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "_hospitals_with_role",
+          "lineNumber": 72
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "BreakGlassAccess.objects.select_related(\"user\", \"patient\", \"reviewed_by\").filter",
+          "lineNumber": 73
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "BreakGlassAccess.objects.select_related",
+          "lineNumber": 73
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "Q",
+          "lineNumber": 74
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "Q",
+          "lineNumber": 74
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "get_request_hospital_id",
+          "lineNumber": 76
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 78
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 79
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 80
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.order_by",
+          "lineNumber": 81
+        },
+        {
+          "caller": "create",
+          "callee": "get_request_hospital_id",
+          "lineNumber": 84
+        },
+        {
+          "caller": "create",
+          "callee": "ValidationError",
+          "lineNumber": 86
+        },
+        {
+          "caller": "create",
+          "callee": "_hospitals_with_role",
+          "lineNumber": 87
+        },
+        {
+          "caller": "create",
+          "callee": "PermissionDenied",
+          "lineNumber": 88
+        },
+        {
+          "caller": "create",
+          "callee": "str(request.data.get(\"reason\") or \"\").strip",
+          "lineNumber": 90
+        },
+        {
+          "caller": "create",
+          "callee": "str",
+          "lineNumber": 90
+        },
+        {
+          "caller": "create",
+          "callee": "request.data.get",
+          "lineNumber": 90
+        },
+        {
+          "caller": "create",
+          "callee": "len",
+          "lineNumber": 91
+        },
+        {
+          "caller": "create",
+          "callee": "ValidationError",
+          "lineNumber": 92
+        },
+        {
+          "caller": "create",
+          "callee": "self._patient_of_hospital",
+          "lineNumber": 93
+        },
+        {
+          "caller": "create",
+          "callee": "request.data.get",
+          "lineNumber": 93
+        },
+        {
+          "caller": "create",
+          "callee": "BreakGlassAccess.objects.active().filter(\n            user=request.user, hospital_id=hospital_id, patient=patient,\n        ).first",
+          "lineNumber": 95
+        },
+        {
+          "caller": "create",
+          "callee": "BreakGlassAccess.objects.active().filter",
+          "lineNumber": 95
+        },
+        {
+          "caller": "create",
+          "callee": "BreakGlassAccess.objects.active",
+          "lineNumber": 95
+        },
+        {
+          "caller": "create",
+          "callee": "Response",
+          "lineNumber": 99
+        },
+        {
+          "caller": "create",
+          "callee": "self.get_serializer",
+          "lineNumber": 99
+        },
+        {
+          "caller": "create",
+          "callee": "BreakGlassAccess.objects.create",
+          "lineNumber": 101
+        },
+        {
+          "caller": "create",
+          "callee": "timezone.now",
+          "lineNumber": 103
+        },
+        {
+          "caller": "create",
+          "callee": "timedelta",
+          "lineNumber": 103
+        },
+        {
+          "caller": "create",
+          "callee": "record_audit",
+          "lineNumber": 105
+        },
+        {
+          "caller": "create",
+          "callee": "grant.expires_at.isoformat",
+          "lineNumber": 107
+        },
+        {
+          "caller": "create",
+          "callee": "Response",
+          "lineNumber": 108
+        },
+        {
+          "caller": "create",
+          "callee": "self.get_serializer",
+          "lineNumber": 108
+        },
+        {
+          "caller": "end",
+          "callee": "self.get_object",
+          "lineNumber": 112
+        },
+        {
+          "caller": "end",
+          "callee": "PermissionDenied",
+          "lineNumber": 114
+        },
+        {
+          "caller": "end",
+          "callee": "timezone.now",
+          "lineNumber": 116
+        },
+        {
+          "caller": "end",
+          "callee": "grant.save",
+          "lineNumber": 117
+        },
+        {
+          "caller": "end",
+          "callee": "record_audit",
+          "lineNumber": 118
+        },
+        {
+          "caller": "end",
+          "callee": "Response",
+          "lineNumber": 119
+        },
+        {
+          "caller": "end",
+          "callee": "self.get_serializer",
+          "lineNumber": 119
+        },
+        {
+          "caller": "review",
+          "callee": "self.get_object",
+          "lineNumber": 123
+        },
+        {
+          "caller": "review",
+          "callee": "_hospitals_with_role",
+          "lineNumber": 124
+        },
+        {
+          "caller": "review",
+          "callee": "PermissionDenied",
+          "lineNumber": 125
+        },
+        {
+          "caller": "review",
+          "callee": "PermissionDenied",
+          "lineNumber": 127
+        },
+        {
+          "caller": "review",
+          "callee": "ValidationError",
+          "lineNumber": 129
+        },
+        {
+          "caller": "review",
+          "callee": "timezone.now",
+          "lineNumber": 131
+        },
+        {
+          "caller": "review",
+          "callee": "str(request.data.get(\"note\") or \"\").strip",
+          "lineNumber": 132
+        },
+        {
+          "caller": "review",
+          "callee": "str",
+          "lineNumber": 132
+        },
+        {
+          "caller": "review",
+          "callee": "request.data.get",
+          "lineNumber": 132
+        },
+        {
+          "caller": "review",
+          "callee": "grant.save",
+          "lineNumber": 133
+        },
+        {
+          "caller": "review",
+          "callee": "record_audit",
+          "lineNumber": 134
+        },
+        {
+          "caller": "review",
+          "callee": "Response",
+          "lineNumber": 136
+        },
+        {
+          "caller": "review",
+          "callee": "self.get_serializer",
+          "lineNumber": 136
+        },
+        {
+          "caller": "_patient_of_hospital",
+          "callee": "int",
+          "lineNumber": 141
+        },
+        {
+          "caller": "_patient_of_hospital",
+          "callee": "ValidationError",
+          "lineNumber": 143
+        },
+        {
+          "caller": "_patient_of_hospital",
+          "callee": "Patient.objects.filter(\n            Q(hospital_id=hospital_id)\n            | Q(hospital_memberships__hospital_id=hospital_id, hospital_memberships__is_active=True),\n            pk=patient_id,\n        ).distinct().first",
+          "lineNumber": 144
+        },
+        {
+          "caller": "_patient_of_hospital",
+          "callee": "Patient.objects.filter(\n            Q(hospital_id=hospital_id)\n            | Q(hospital_memberships__hospital_id=hospital_id, hospital_memberships__is_active=True),\n            pk=patient_id,\n        ).distinct",
+          "lineNumber": 144
+        },
+        {
+          "caller": "_patient_of_hospital",
+          "callee": "Patient.objects.filter",
+          "lineNumber": 144
+        },
+        {
+          "caller": "_patient_of_hospital",
+          "callee": "Q",
+          "lineNumber": 145
+        },
+        {
+          "caller": "_patient_of_hospital",
+          "callee": "Q",
+          "lineNumber": 146
+        },
+        {
+          "caller": "_patient_of_hospital",
+          "callee": "ValidationError",
+          "lineNumber": 150
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    }
+  ]
+}

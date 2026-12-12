@@ -1,5 +1,7 @@
 # Deployment Rollback Strategy - Hospital Management System
 
+> **Status on 2026-12-02:** procedures unchanged and never exercised on a real host. `python scripts/backup.py` below means `backend/scripts/backup.py` (run from `backend/`). `TEST_REPORT.md` is present at `HEAD` but **deleted in the working tree on 2026-12-02** (read with `git show HEAD:docs/<file>`). The thresholds under "Rollback Triggers" assume monitoring that is not set up (`MONITORING_ENABLED`/Sentry are optional and unconfigured).
+
 > **Read with STAGING_DEPLOYMENT.md §9 and §13 (2026-11-18), which hold the rehearsed Docker Compose rollback
 > and restore steps.** The supported deployment is Docker Compose; `kubectl` commands here apply only if you
 > move to Kubernetes. Backups: `scripts/deploy/backup.sh` (needs only Docker). `backend/scripts/backup.py` reads

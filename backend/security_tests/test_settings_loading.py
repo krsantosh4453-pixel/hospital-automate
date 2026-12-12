@@ -225,3 +225,41 @@ class ProductionSecretValidationTests(SimpleTestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr[-2000:])
         self.assertEqual(result.stdout.strip().splitlines()[-1], "False False")
+
+
+class DevelopmentDatabaseTests(SimpleTestCase):
+    """The Docker dev stack (docker-compose.dev.yml) points development at
+    PostgreSQL through DATABASE_URL; without it development keeps its SQLite
+    file, so a plain runserver is unchanged."""
+
+    DEV_ENV = {"DJANGO_SECRET_KEY": "synthetic-dev-key", "GOOGLE_CLIENT_ID": "x", "DJANGO_ENV": ""}
+
+    def load(self, expression, **env):
+        child_env = {**os.environ, **self.DEV_ENV, "DATABASE_URL": "", **env,
+                     "DJANGO_SETTINGS_MODULE": "config.settings.development"}
+        return subprocess.run(
+            [sys.executable, "-c", f"import django; django.setup(); from django.conf import settings; print({expression})"],
+            cwd=BACKEND_DIR, env=child_env, capture_output=True, text=True, timeout=120,
+        )
+
+    def test_without_database_url_development_keeps_sqlite(self):
+        result = self.load("settings.DATABASES['default']['ENGINE']")
+        self.assertEqual(result.returncode, 0, result.stderr[-2000:])
+        self.assertEqual(result.stdout.strip().splitlines()[-1], "django.db.backends.sqlite3")
+
+    def test_database_url_switches_development_to_postgresql(self):
+        db = "settings.DATABASES['default']"
+        result = self.load(
+            f"{db}['ENGINE'], {db}['NAME'], {db}['USER'], {db}['PASSWORD'], {db}['HOST'], {db}['PORT']",
+            DATABASE_URL="postgres://hms_dev:p%40ss@postgres:5433/hms_dev",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr[-2000:])
+        self.assertEqual(
+            result.stdout.strip().splitlines()[-1],
+            "django.db.backends.postgresql hms_dev hms_dev p@ss postgres 5433",
+        )
+
+    def test_unsupported_database_url_is_refused(self):
+        result = self.load("settings.DATABASES", DATABASE_URL="mysql://u:p@db:3306/hms")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("DATABASE_URL must start with postgres://", result.stderr)

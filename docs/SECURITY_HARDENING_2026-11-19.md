@@ -1,5 +1,7 @@
 # Security hardening and findings register — 2026-11-19
 
+> **Historical snapshot — assessed 2026-11-19.** Kept as written. Its "Status: all changes are uncommitted" refers to that day; the changes were committed in `51572f0` (2026-11-19). Not re-assessed on 2026-12-02; the S-L1…S-L8 regression tests are part of the backend suite that passed on 2026-12-02 (1,569 tests). Current status: [DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md](DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), [SECURITY_AUDIT.md](SECURITY_AUDIT.md).
+
 Follows up the open findings of [PRODUCTION_READINESS_AUDIT_2026-11-18.md](PRODUCTION_READINESS_AUDIT_2026-11-18.md) (S-L1 to S-L8 and the mobile review).
 
 **This is an internal engineering review.** It does not replace an independent penetration test or a legal privacy assessment. Nothing here is a statement of compliance.

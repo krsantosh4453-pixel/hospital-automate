@@ -4,6 +4,12 @@ Version 1, 2026-11-19, branch `ui/redesign-2026-10-25`. Prepared by engineering 
 
 **Status: DRAFT FOR CLINICAL REVIEW.** The severity, likelihood and risk ratings below are engineering's proposals. They are not a clinical safety approval. A qualified clinical safety officer must review, re-rate and accept each hazard. Their sign-off goes in `CLINICAL_SAFETY_REVIEW_PACK.md`.
 
+**Status on 2026-12-02:** still DRAFT. The review table at the end is empty — **no hazard has been clinically accepted**. Changes since version 1 that a reviewer should know (engineering controls, not clinical acceptance):
+- **H-14:** the web *and* mobile apps now enter results per parameter, flag them on the server and show the critical-results worklist (mobile since `809c99c`). No range values ship; each hospital's lab director must load and approve them. There is still no screen to manage ranges (API, Admin only). The doctor is not phoned or texted (SMS is ON HOLD). Rating remains engineering's proposal.
+- **H-10:** PRN limits exist on web and mobile; optional per order; not clinically accepted.
+- **H-08** (dose-range checking) remains **Unacceptable (15)** and open: no licensed drug database.
+- **H-16:** the AI scribe has never run with a real STT or LLM provider (DEFERRED / ON HOLD), so accuracy is unmeasured.
+
 Related: `CLINICAL_WORKFLOW_VALIDATION_2026-11-19.md` (test report and evidence), `CLINICAL_SAFETY_REVIEW_PACK.md` (rules as implemented, questions and sign-off), `KNOWN_LIMITATIONS.md`.
 
 ## Risk matrix

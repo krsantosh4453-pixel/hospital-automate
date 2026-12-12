@@ -1,0 +1,9 @@
+# Default Compose file: `docker compose <command>` in this folder runs the
+# development stack defined in docker-compose.dev.yml (docs/DOCKER.md).
+#
+# Production is never started from here. It always names its file and env:
+#   docker compose --env-file .env.production -f docker-compose.prod.yml up -d
+name: hms-dev
+
+include:
+  - docker-compose.dev.yml

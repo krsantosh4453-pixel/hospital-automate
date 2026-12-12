@@ -1,5 +1,7 @@
 # Production Readiness, Security, Testing and Release Audit — 2026-11-18 (Prompt 10)
 
+> **Historical snapshot — audited 2026-11-18** (HEAD `b0846a5` plus uncommitted fixes, later committed in `a108928` and `51572f0`). Kept as written. It was superseded on 2026-11-19 by `FINAL_PRODUCTION_ACCEPTANCE_REPORT.md` (present at `HEAD`, **deleted in the working tree on 2026-12-02**; read it with `git show HEAD:docs/FINAL_PRODUCTION_ACCEPTANCE_REPORT.md`). Current status: [DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md](DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
+
 Supersedes `RELEASE_CANDIDATE_AUDIT_2026-11-03.md` as the current status.
 
 Revision: branch `ui/redesign-2026-10-25`, HEAD `b0846a5`, plus the uncommitted fixes listed in section C. Nothing was staged, committed, pushed, merged or deployed. Every run used synthetic data only (`seed_demo`, test fixtures, `example.test` hosts).

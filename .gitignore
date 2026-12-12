@@ -130,6 +130,7 @@ kubeconfig
 backend/db.sqlite3
 !.env.example
 !.env.production.example
+!.env.docker.example
 
 # Playwright end-to-end tests
 test-results/

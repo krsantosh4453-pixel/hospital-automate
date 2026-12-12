@@ -209,7 +209,30 @@ def _get_staff_data(user):
     }
 
 
-LOCKED_OUT_MESSAGE = "Too many failed sign-in attempts. Try again in 15 minutes or reset your password."
+# The reply to the first lock (1 minute). Later locks name their own wait:
+# security.locked_out_message(seconds_left).
+LOCKED_OUT_MESSAGE = security.locked_out_message(security.LOCKOUT_WAITS[0])
+
+
+def _locked_reply(request, lockout_keys, audit_action, details):
+    """A 429 while any of the keys is locked (with Retry-After), else None."""
+    seconds_left = security.lock_seconds_left(lockout_keys)
+    if not seconds_left:
+        return None
+    record_audit(request, audit_action, details=details)
+    response = Response(
+        {"error": security.locked_out_message(seconds_left)},
+        status=status.HTTP_429_TOO_MANY_REQUESTS,
+    )
+    response["Retry-After"] = str(seconds_left)
+    return response
+
+
+def _count_failed_password(request, lockout_keys, audit_prefix, details):
+    """Count a wrong password; audit the start of a lock once (not each refused try)."""
+    wait = security.record_failures(lockout_keys)
+    if wait:
+        record_audit(request, f"{audit_prefix}.lockout_started", details={**details, "wait_seconds": wait})
 
 
 @api_view(["POST"])
@@ -231,19 +254,16 @@ def staff_login(request):
     # S-L2: count failures per account, not per typed identifier, so the
     # username and the email of one account share a single budget.
     lockout_keys = security.staff_login_keys(username)
-    if security.any_locked_out(lockout_keys):
-        record_audit(request, "auth.staff_login.locked", details={"username": str(username)[:150]})
-        return Response(
-            {"error": LOCKED_OUT_MESSAGE},
-            status=status.HTTP_429_TOO_MANY_REQUESTS,
-        )
+    locked = _locked_reply(request, lockout_keys, "auth.staff_login.locked", {"username": str(username)[:150]})
+    if locked:
+        return locked
 
     # Authenticate using Django's authenticate (supports username or email)
     user = authenticate(request, username=username, password=password)
 
     if user is None:
-        security.record_failures(lockout_keys)
         record_audit(request, "auth.staff_login.failed", details={"username": str(username)[:150]})
+        _count_failed_password(request, lockout_keys, "auth.staff_login", {"username": str(username)[:150]})
         return Response(
             {"error": "Invalid credentials."},
             status=status.HTTP_401_UNAUTHORIZED
@@ -325,18 +345,15 @@ def staff_login_start_otp(request):
     # S-L2: count failures per account, not per typed identifier, so the
     # username and the email of one account share a single budget.
     lockout_keys = security.staff_login_keys(username)
-    if security.any_locked_out(lockout_keys):
-        record_audit(request, "auth.staff_login.locked", details={"username": str(username)[:150]})
-        return Response(
-            {"error": LOCKED_OUT_MESSAGE},
-            status=status.HTTP_429_TOO_MANY_REQUESTS,
-        )
+    locked = _locked_reply(request, lockout_keys, "auth.staff_login.locked", {"username": str(username)[:150]})
+    if locked:
+        return locked
 
     user = authenticate(request, username=username, password=password)
 
     if user is None:
-        security.record_failures(lockout_keys)
         record_audit(request, "auth.staff_login.failed", details={"username": str(username)[:150]})
+        _count_failed_password(request, lockout_keys, "auth.staff_login", {"username": str(username)[:150]})
         return Response(
             {"error": "Invalid credentials."},
             status=status.HTTP_401_UNAUTHORIZED
@@ -389,8 +406,10 @@ def staff_login_start_otp(request):
 
     result = verify_service.start_verification(normalized_phone, channel="sms")
     if not result.ok:
+        # otp_unavailable tells the front-end to fall back to password-only login
+        # (the server enforces OTP when STAFF_LOGIN_REQUIRE_OTP is True).
         return Response(
-            {"error": result.message},
+            {"error": result.message, "otp_unavailable": True},
             status=status.HTTP_503_SERVICE_UNAVAILABLE
         )
 
@@ -1059,16 +1078,16 @@ def patient_email_login(request):
         f"patient-email:{email}",
         User.objects.filter(email__iexact=email).only("pk", "date_joined") if email else (),
     )
-    if security.any_locked_out(lockout_keys):
-        record_audit(request, "auth.patient_login.locked", details={"method": "email"})
-        return Response({"error": LOCKED_OUT_MESSAGE}, status=status.HTTP_429_TOO_MANY_REQUESTS)
+    locked = _locked_reply(request, lockout_keys, "auth.patient_login.locked", {"method": "email"})
+    if locked:
+        return locked
     patient, error, http_status = authenticate_patient_email(
         email,
         request.data.get("password") or "",
     )
     if patient is None:
         if http_status == status.HTTP_401_UNAUTHORIZED:
-            security.record_failures(lockout_keys)
+            _count_failed_password(request, lockout_keys, "auth.patient_login", {"method": "email"})
         return Response({"error": error}, status=http_status)
     security.clear_login_failures(f"patient-email:{email}", patient.user)
     refused = _refuse_staff_on_patient_login(patient.user)
@@ -1094,12 +1113,12 @@ def patient_token_login(request):
         f"patient-id:{identifier}",
         [p.user for p in patients_for_identifier(identifier) if p.user_id],
     )
-    if security.any_locked_out(lockout_keys):
-        record_audit(request, "auth.patient_login.locked", details={"method": "identifier"})
-        return Response({"error": LOCKED_OUT_MESSAGE}, status=status.HTTP_429_TOO_MANY_REQUESTS)
+    locked = _locked_reply(request, lockout_keys, "auth.patient_login.locked", {"method": "identifier"})
+    if locked:
+        return locked
     patient = authenticate_patient_identifier(identifier, request.data.get("password") or "")
     if patient is None or patient.user is None:
-        security.record_failures(lockout_keys)
+        _count_failed_password(request, lockout_keys, "auth.patient_login", {"method": "identifier"})
         return Response(
             {"error": "Invalid patient credentials."},
             status=status.HTTP_401_UNAUTHORIZED,

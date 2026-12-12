@@ -2,7 +2,9 @@
 
 Single-server Docker Compose deployment (`docker-compose.prod.yml`). The step-by-step staging procedure, the environment variable checklist, backups and rollback are in [`STAGING_DEPLOYMENT.md`](STAGING_DEPLOYMENT.md); this page summarises them.
 
-Status (2026-11-18): the full stack was rehearsed on local Docker (Colima) with synthetic secrets and a private test CA, and it passed (`STAGING_DEPLOYMENT_REPORT_2026-11-18.md`). That is **not** a real-host staging rehearsal: there is still no staging server, domain or CA-signed certificate.
+**Last verified:** 2026-12-02 (`0f33039`): commands and file paths below were checked against the repository; nothing was deployed. The Docker *development* stack is a separate, uncommitted setup — see [DOCKER.md](DOCKER.md).
+
+Status (2026-11-18, unchanged on 2026-12-02): the full stack was rehearsed on local Docker (Colima) with synthetic secrets and a private test CA, and it passed (`STAGING_DEPLOYMENT_REPORT_2026-11-18.md`, present at `HEAD` but deleted in the working tree on 2026-12-02; `git show HEAD:docs/STAGING_DEPLOYMENT_REPORT_2026-11-18.md`). That is **not** a real-host staging rehearsal: there is still no staging server, domain or CA-signed certificate.
 
 ## 1. Prerequisites
 
@@ -77,8 +79,10 @@ Sign in to Django admin at `/<ADMIN_URL>/` as that superuser, then:
 
 1. Create the hospital: `POST /api/hospital/hospitals/` as superuser, or use admin.
 2. Create a `StaffProfile` for the first hospital Admin, with a `StaffHospitalMembership` (role Admin) at that hospital.
-3. From then on, the hospital Admin approves staff in **Admin → Users** (staff register via "Create Account").
-4. Link each doctor's login on their Doctor record (`user`). This is required for approving AI drafts and finalizing discharge summaries.
+3. From then on, the hospital Admin (or Hospital Manager, for every role except Admin and Hospital Manager) **invites** staff from **Admin → Users → Invite**; the person sets a password from the emailed link (`/staff-invite/:uid/:token`). The open "Create Account → Approve" flow was removed on 2026-10-28 (defect R-04).
+4. Accepting a Doctor or Nurse invite creates or links that person's Doctor or Nurse record (`users/staff_invite.py`). Check the Doctor record is linked before relying on AI-draft approval or discharge-summary finalization.
+
+*Invitation emails need a working SMTP account; email delivery has NOT been verified with real credentials.*
 
 ## 6. Post-deploy verification
 
@@ -130,6 +134,10 @@ Read this before the first staging deploy of this release.
    - Permissions shows the "At this hospital" column for the hospital Admin.
    - A test removal ("entered in error") asks for a reason.
 7. **Rollback:** every migration in this release reverses (`manage.py migrate <app> <previous>`). Reversing the entered-in-error migrations drops the reason columns, so take the backup first. Records hidden as entered in error become visible again after a rollback.
+
+## 10. Upgrading past the 2026-11-05 release
+
+No dedicated upgrade notes were written for later releases. Migrations added since include `laboratory` 0008 onwards (reference ranges, critical acknowledgement, result rejection, imaging), `nurses` up to 0014 (PRN limits) and further `billing`, `patients` and `appointments` migrations (156 app migrations in total on 2026-12-02). Before upgrading a real database: back up, preview with `migrate --plan` (section 8), and run the read-only reports first (`report_duplicate_uhids`, `report_duplicate_bookings`, `assign_tenant_hospital` without `--apply`). `attribute_nursing_records` (2026-11-25) is a dry run unless `--apply` is given. None of these has been run against a real database.
 
 Not done here, and needed before patients use the system: a real staging host with its own domain and certificate, provider credentials (Twilio Verify, SMS/WhatsApp, email, AI), the clinical and P&T sign-offs, a penetration test and the DPDP assessment.
 

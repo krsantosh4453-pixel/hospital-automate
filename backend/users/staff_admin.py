@@ -17,6 +17,7 @@ from rest_framework.views import APIView
 from audit.services import record_audit
 from hospital.models import Department
 
+from . import security
 from .tokens import revoke_all_sessions
 from .models import StaffHospitalMembership, StaffRole
 from .permissions import (
@@ -98,8 +99,47 @@ class StaffListView(APIView):
                 Q(staff__user__username__icontains=search) | Q(staff__user__first_name__icontains=search)
                 | Q(staff__user__last_name__icontains=search) | Q(staff__employee_id__icontains=search)
             )
-        staff = [_row(m.staff, m) for m in memberships.order_by("staff__user__username")[:500]]
+        page = list(memberships.order_by("staff__user__username")[:500])
+        locked = security.locked_user_ids(m.staff.user for m in page)
+        staff = [{**_row(m.staff, m), "sign_in_locked": m.staff.user_id in locked} for m in page]
         return Response({"staff": staff})
+
+
+class StaffSignInLockView(APIView):
+    """
+    GET /api/users/<id>/sign-in-lock/ — whether this staff member's password
+    sign-in is locked after failed attempts. DELETE ends the lock now.
+    Only an Admin of the acting hospital, for staff of that hospital; every
+    unlock is audited.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def _staff_user(self, request, user_id):
+        hospital_id, roles = _acting_hospital(request)
+        if StaffRole.ADMIN not in roles:
+            raise PermissionDenied("Only this hospital's Admin can unlock sign-in.")
+        membership = (
+            StaffHospitalMembership.objects.select_related("staff__user")
+            .filter(staff__user_id=user_id, hospital_id=hospital_id).first()
+        )
+        if membership is None:
+            raise NotFound("This person is not staff at this hospital.")
+        return hospital_id, membership.staff.user
+
+    def get(self, request, user_id):
+        _, user = self._staff_user(request, user_id)
+        seconds_left = security.account_lock_seconds_left(user)
+        return Response({"locked": seconds_left > 0, "seconds_left": seconds_left})
+
+    def delete(self, request, user_id):
+        hospital_id, user = self._staff_user(request, user_id)
+        was_locked = security.unlock_account(user)
+        record_audit(
+            request, "auth.staff_login.unlocked", hospital=hospital_id,
+            details={"staff_user_id": user.id, "username": user.username, "was_locked": was_locked},
+        )
+        return Response({"was_locked": was_locked})
 
 
 class StaffMembershipView(APIView):

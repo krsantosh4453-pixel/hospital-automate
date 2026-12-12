@@ -34,7 +34,7 @@ lib/
 │   │                          #   consultation, orders, prescriptions, lab
 │   ├── navigation/            # App shell, header, sidebar, nav config (same paths as the web app)
 │   ├── backend_status/        # Backend health screen
-│   └── system/                # Settings; ModuleScreen for modules not built on mobile yet
+│   └── system/                # Settings; ModuleScreen fallback for a nav item without a screen
 ├── shared/                    # Widgets (buttons, cards, fields, states, headers), polling
 └── l10n/                      # app_en.arb, app_hi.arb; generated/ is committed
 test/                          # Unit and widget tests; test/live/ runs against a real backend (opt-in)
@@ -48,7 +48,7 @@ Why there is no top-level `services/`, `models/`, `repositories/` or `providers/
 
 - Flutter 3.47.9 stable (Dart 3.13.7). CI pins the same version in `.github/workflows/mobile.yml`.
 - Android: Android Studio or the command-line tools, SDK platform 36, JDK 17 or newer (Android Studio's bundled JBR works).
-- iOS: Xcode with an iOS simulator runtime, and CocoaPods (macOS only).
+- iOS: Xcode with an iOS simulator runtime (macOS only). The iOS project uses Swift Package Manager; CocoaPods is not needed. A simulator build needs Xcode's local signing (an unsigned build hits Keychain error -34018). No signed device or App Store build exists yet.
 - A running backend (section 5).
 
 ```bash
@@ -109,7 +109,13 @@ HMS_LIVE_ORIGIN=http://127.0.0.1:8137 HMS_LIVE_PASSWORD=<seed password> flutter 
 
 The doctor live test also needs `HMS_LIVE_DOCTOR_SEED` (a JSON file describing a fresh visit and queue token); see the comments at the top of `test/live/doctor_live_test.dart`.
 
-There is no `integration_test/` package yet. The live tests above are the end-to-end checks against a real server.
+`integration_test/role_walk_test.dart` (added 2026-12-01) signs in as all 8 demo roles on a device or simulator and opens every page each may, failing on any placeholder, error or redirect. It needs a throwaway `seed_demo` backend:
+
+```bash
+flutter test integration_test/role_walk_test.dart -d <device> --dart-define=API_ORIGIN=http://<host>:<port> --dart-define=E2E_PASSWORD=<seed password>
+```
+
+(Status 2026-12-02: reported passing on the Android emulator and the iOS 26.5 simulator in commit `c1def91`; not re-run for the documentation audit. `flutter test` — 783 passed, 59 skipped — was re-run on 2026-12-02.)
 
 CI (`.github/workflows/mobile.yml`) runs `flutter gen-l10n` (the generated files must be committed), a `dart format` check, `flutter analyze`, `flutter test` and an Android debug build.
 

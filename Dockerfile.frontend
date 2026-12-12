@@ -20,6 +20,10 @@ RUN npm run build
 # Runtime stage - Nginx
 FROM nginx:alpine AS runtime
 
+# Alpine security fixes newer than the base image (Trivy found fixable
+# OpenSSL, busybox and libxml2 CVEs in nginx:alpine on 2026-12-06).
+RUN apk upgrade --no-cache
+
 # Copy built assets
 COPY --from=builder /app/dist /usr/share/nginx/html
 

@@ -1,0 +1,1621 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/audit/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 37,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 43,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/audit/migrations/0002_alter_aiinteraction_created_at_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 72,
+      "nonEmptyLines": 68,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 72,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/audit/migrations/0003_alter_aiinteraction_options_alter_auditlog_options_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 53,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 57,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/audit/migrations/0004_break_glass_access.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 87,
+      "nonEmptyLines": 83,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 87,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/audit/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/audit/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 113,
+      "nonEmptyLines": 98,
+      "classes": [
+        {
+          "name": "AuditLog",
+          "startLine": 5,
+          "endLine": 38,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AIInteraction",
+          "startLine": 41,
+          "endLine": 74,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "BreakGlassQuerySet",
+          "startLine": 76,
+          "endLine": 80,
+          "methods": [
+            "active"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BreakGlassAccess",
+          "startLine": 83,
+          "endLine": 113,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuditLog",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "AIInteraction",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "BreakGlassQuerySet",
+          "line": 76,
+          "isDefault": false
+        },
+        {
+          "name": "BreakGlassAccess",
+          "line": 83,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "active",
+          "callee": "self.filter",
+          "lineNumber": 80
+        },
+        {
+          "caller": "active",
+          "callee": "timezone.now",
+          "lineNumber": 80
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 0,
+        "classCount": 4
+      }
+    },
+    {
+      "path": "backend/audit/read_audit.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 97,
+      "nonEmptyLines": 79,
+      "functions": [
+        {
+          "name": "audit_patient_read",
+          "startLine": 24,
+          "endLine": 29,
+          "params": [
+            "view",
+            "verb",
+            "pks",
+            "obj"
+          ]
+        },
+        {
+          "name": "_record",
+          "startLine": 32,
+          "endLine": 54,
+          "params": [
+            "view",
+            "verb",
+            "pks",
+            "obj"
+          ]
+        },
+        {
+          "name": "_break_glass_patients",
+          "startLine": 57,
+          "endLine": 63,
+          "params": [
+            "user",
+            "patient_ids"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "SensitiveReadAuditMixin",
+          "startLine": 66,
+          "endLine": 97,
+          "methods": [
+            "paginate_queryset",
+            "list",
+            "retrieve",
+            "get_object"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "audit_patient_read",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "_record",
+          "line": 32,
+          "isDefault": false
+        },
+        {
+          "name": "_break_glass_patients",
+          "line": 57,
+          "isDefault": false
+        },
+        {
+          "name": "SensitiveReadAuditMixin",
+          "line": 66,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "audit_patient_read",
+          "callee": "_record",
+          "lineNumber": 27
+        },
+        {
+          "caller": "audit_patient_read",
+          "callee": "logger.exception",
+          "lineNumber": 29
+        },
+        {
+          "caller": "audit_patient_read",
+          "callee": "type",
+          "lineNumber": 29
+        },
+        {
+          "caller": "_record",
+          "callee": "is_active_staff",
+          "lineNumber": 34
+        },
+        {
+          "caller": "_record",
+          "callee": "view._base_queryset",
+          "lineNumber": 36
+        },
+        {
+          "caller": "_record",
+          "callee": "resolve_patient_lookup",
+          "lineNumber": 37
+        },
+        {
+          "caller": "_record",
+          "callee": "sorted",
+          "lineNumber": 40
+        },
+        {
+          "caller": "_record",
+          "callee": "set",
+          "lineNumber": 40
+        },
+        {
+          "caller": "_record",
+          "callee": "model._default_manager.filter(pk__in=pks).exclude(**{f\"{lookup}__isnull\": True})\n        .values_list",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_record",
+          "callee": "model._default_manager.filter(pk__in=pks).exclude",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_record",
+          "callee": "model._default_manager.filter",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_record",
+          "callee": "len",
+          "lineNumber": 46
+        },
+        {
+          "caller": "_record",
+          "callee": "_break_glass_patients",
+          "lineNumber": 47
+        },
+        {
+          "caller": "_record",
+          "callee": "view.get_object_hospital_id",
+          "lineNumber": 51
+        },
+        {
+          "caller": "_record",
+          "callee": "get_request_hospital_id",
+          "lineNumber": 53
+        },
+        {
+          "caller": "_record",
+          "callee": "record_audit",
+          "lineNumber": 54
+        },
+        {
+          "caller": "_break_glass_patients",
+          "callee": "sorted",
+          "lineNumber": 60
+        },
+        {
+          "caller": "_break_glass_patients",
+          "callee": "set",
+          "lineNumber": 60
+        },
+        {
+          "caller": "_break_glass_patients",
+          "callee": "BreakGlassAccess.objects.active().filter(user=user, patient_id__in=patient_ids)\n        .values_list",
+          "lineNumber": 61
+        },
+        {
+          "caller": "_break_glass_patients",
+          "callee": "BreakGlassAccess.objects.active().filter",
+          "lineNumber": 61
+        },
+        {
+          "caller": "_break_glass_patients",
+          "callee": "BreakGlassAccess.objects.active",
+          "lineNumber": 61
+        },
+        {
+          "caller": "paginate_queryset",
+          "callee": "super().paginate_queryset",
+          "lineNumber": 70
+        },
+        {
+          "caller": "paginate_queryset",
+          "callee": "super",
+          "lineNumber": 70
+        },
+        {
+          "caller": "list",
+          "callee": "super().list",
+          "lineNumber": 76
+        },
+        {
+          "caller": "list",
+          "callee": "super",
+          "lineNumber": 76
+        },
+        {
+          "caller": "list",
+          "callee": "isinstance",
+          "lineNumber": 79
+        },
+        {
+          "caller": "list",
+          "callee": "rows.values_list",
+          "lineNumber": 82
+        },
+        {
+          "caller": "list",
+          "callee": "audit_patient_read",
+          "lineNumber": 83
+        },
+        {
+          "caller": "retrieve",
+          "callee": "super().retrieve",
+          "lineNumber": 88
+        },
+        {
+          "caller": "retrieve",
+          "callee": "super",
+          "lineNumber": 88
+        },
+        {
+          "caller": "retrieve",
+          "callee": "audit_patient_read",
+          "lineNumber": 91
+        },
+        {
+          "caller": "get_object",
+          "callee": "super().get_object",
+          "lineNumber": 95
+        },
+        {
+          "caller": "get_object",
+          "callee": "super",
+          "lineNumber": 95
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 3,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/audit/serializers.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 31,
+      "classes": [
+        {
+          "name": "AuditLogSerializer",
+          "startLine": 5,
+          "endLine": 21,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AIInteractionSerializer",
+          "startLine": 24,
+          "endLine": 36,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuditLogSerializer",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "AIInteractionSerializer",
+          "line": 24,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/audit/services.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 56,
+      "nonEmptyLines": 44,
+      "functions": [
+        {
+          "name": "_client_ip",
+          "startLine": 12,
+          "endLine": 17,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "_resolve_hospital",
+          "startLine": 20,
+          "endLine": 25,
+          "params": [
+            "obj",
+            "hospital"
+          ]
+        },
+        {
+          "name": "record_audit",
+          "startLine": 28,
+          "endLine": 56,
+          "params": [
+            "request",
+            "action",
+            "obj",
+            "hospital",
+            "details",
+            "user"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_client_ip",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "_resolve_hospital",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "record_audit",
+          "line": 28,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_client_ip",
+          "callee": "client_ip",
+          "lineNumber": 17
+        },
+        {
+          "caller": "_resolve_hospital",
+          "callee": "hospital_id_of",
+          "lineNumber": 25
+        },
+        {
+          "caller": "_resolve_hospital",
+          "callee": "resolve_hospital_lookup",
+          "lineNumber": 25
+        },
+        {
+          "caller": "_resolve_hospital",
+          "callee": "type",
+          "lineNumber": 25
+        },
+        {
+          "caller": "record_audit",
+          "callee": "getattr",
+          "lineNumber": 36
+        },
+        {
+          "caller": "record_audit",
+          "callee": "getattr",
+          "lineNumber": 37
+        },
+        {
+          "caller": "record_audit",
+          "callee": "_resolve_hospital",
+          "lineNumber": 39
+        },
+        {
+          "caller": "record_audit",
+          "callee": "getattr",
+          "lineNumber": 40
+        },
+        {
+          "caller": "record_audit",
+          "callee": "isinstance",
+          "lineNumber": 41
+        },
+        {
+          "caller": "record_audit",
+          "callee": "json.dumps",
+          "lineNumber": 42
+        },
+        {
+          "caller": "record_audit",
+          "callee": "k.lower",
+          "lineNumber": 43
+        },
+        {
+          "caller": "record_audit",
+          "callee": "details.items",
+          "lineNumber": 43
+        },
+        {
+          "caller": "record_audit",
+          "callee": "AuditLog.objects.create",
+          "lineNumber": 46
+        },
+        {
+          "caller": "record_audit",
+          "callee": "str",
+          "lineNumber": 51
+        },
+        {
+          "caller": "record_audit",
+          "callee": "getattr",
+          "lineNumber": 51
+        },
+        {
+          "caller": "record_audit",
+          "callee": "_client_ip",
+          "lineNumber": 53
+        },
+        {
+          "caller": "record_audit",
+          "callee": "logger.exception",
+          "lineNumber": 56
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/audit/tasks.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 19,
+      "functions": [
+        {
+          "name": "cleanup_old_audit_logs",
+          "startLine": 11,
+          "endLine": 24,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "cleanup_old_audit_logs",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "cleanup_old_audit_logs",
+          "callee": "int",
+          "lineNumber": 19
+        },
+        {
+          "caller": "cleanup_old_audit_logs",
+          "callee": "getattr",
+          "lineNumber": 19
+        },
+        {
+          "caller": "cleanup_old_audit_logs",
+          "callee": "timezone.now",
+          "lineNumber": 22
+        },
+        {
+          "caller": "cleanup_old_audit_logs",
+          "callee": "timedelta",
+          "lineNumber": 22
+        },
+        {
+          "caller": "cleanup_old_audit_logs",
+          "callee": "AuditLog.objects.filter(created_at__lt=cutoff).delete",
+          "lineNumber": 23
+        },
+        {
+          "caller": "cleanup_old_audit_logs",
+          "callee": "AuditLog.objects.filter",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/audit/tests.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 162,
+      "nonEmptyLines": 134,
+      "classes": [
+        {
+          "name": "AuditAPITests",
+          "startLine": 15,
+          "endLine": 116,
+          "methods": [
+            "setUp",
+            "_get_audit_logs_url",
+            "_get_ai_logs_url",
+            "test_audit_log_creation",
+            "test_ai_interaction_log",
+            "test_list_audit_logs",
+            "test_audit_logs_read_only"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AuditLogFilterTests",
+          "startLine": 119,
+          "endLine": 162,
+          "methods": [
+            "setUp",
+            "ids",
+            "test_newest_first_and_only_this_hospital",
+            "test_filters_by_action_record_type_and_user",
+            "test_filters_by_date_range",
+            "test_rejects_a_malformed_date",
+            "test_shows_who_acted"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuditAPITests",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "AuditLogFilterTests",
+          "line": 119,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 19
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 21
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 22
+        },
+        {
+          "caller": "setUp",
+          "callee": "Department.objects.create",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setUp",
+          "callee": "User.objects.create_user",
+          "lineNumber": 27
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 32
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 38
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 46
+        },
+        {
+          "caller": "test_audit_log_creation",
+          "callee": "AuditLog.objects.create",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_audit_log_creation",
+          "callee": "self.assertEqual",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_audit_log_creation",
+          "callee": "self.assertEqual",
+          "lineNumber": 64
+        },
+        {
+          "caller": "test_audit_log_creation",
+          "callee": "self.assertEqual",
+          "lineNumber": 65
+        },
+        {
+          "caller": "test_ai_interaction_log",
+          "callee": "Patient.objects.create",
+          "lineNumber": 70
+        },
+        {
+          "caller": "test_ai_interaction_log",
+          "callee": "PatientHospital.objects.create",
+          "lineNumber": 77
+        },
+        {
+          "caller": "test_ai_interaction_log",
+          "callee": "AIInteraction.objects.create",
+          "lineNumber": 82
+        },
+        {
+          "caller": "test_ai_interaction_log",
+          "callee": "self.assertEqual",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_ai_interaction_log",
+          "callee": "self.assertEqual",
+          "lineNumber": 89
+        },
+        {
+          "caller": "test_list_audit_logs",
+          "callee": "AuditLog.objects.create",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_list_audit_logs",
+          "callee": "AuditLog.objects.create",
+          "lineNumber": 102
+        },
+        {
+          "caller": "test_list_audit_logs",
+          "callee": "self.client.get",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_list_audit_logs",
+          "callee": "self._get_audit_logs_url",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_list_audit_logs",
+          "callee": "self.assertEqual",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_list_audit_logs",
+          "callee": "response.data.get",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_list_audit_logs",
+          "callee": "self.assertEqual",
+          "lineNumber": 106
+        },
+        {
+          "caller": "test_list_audit_logs",
+          "callee": "len",
+          "lineNumber": 106
+        },
+        {
+          "caller": "test_list_audit_logs",
+          "callee": "self.assertEqual",
+          "lineNumber": 107
+        },
+        {
+          "caller": "test_audit_logs_read_only",
+          "callee": "self.client.post",
+          "lineNumber": 111
+        },
+        {
+          "caller": "test_audit_logs_read_only",
+          "callee": "self._get_audit_logs_url",
+          "lineNumber": 112
+        },
+        {
+          "caller": "test_audit_logs_read_only",
+          "callee": "self.assertEqual",
+          "lineNumber": 116
+        },
+        {
+          "caller": "setUp",
+          "callee": "AuditAPITests.setUp",
+          "lineNumber": 125
+        },
+        {
+          "caller": "setUp",
+          "callee": "User.objects.create_user",
+          "lineNumber": 126
+        },
+        {
+          "caller": "setUp",
+          "callee": "AuditLog.objects.create",
+          "lineNumber": 127
+        },
+        {
+          "caller": "setUp",
+          "callee": "AuditLog.objects.filter(pk=self.old.pk).update",
+          "lineNumber": 130
+        },
+        {
+          "caller": "setUp",
+          "callee": "AuditLog.objects.filter",
+          "lineNumber": 130
+        },
+        {
+          "caller": "setUp",
+          "callee": "AuditLog.objects.create",
+          "lineNumber": 131
+        },
+        {
+          "caller": "setUp",
+          "callee": "AuditLog.objects.create",
+          "lineNumber": 134
+        },
+        {
+          "caller": "ids",
+          "callee": "self.client.get",
+          "lineNumber": 139
+        },
+        {
+          "caller": "ids",
+          "callee": "self._get_audit_logs_url",
+          "lineNumber": 139
+        },
+        {
+          "caller": "ids",
+          "callee": "self.assertEqual",
+          "lineNumber": 140
+        },
+        {
+          "caller": "ids",
+          "callee": "response.data.get",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_newest_first_and_only_this_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 144
+        },
+        {
+          "caller": "test_newest_first_and_only_this_hospital",
+          "callee": "self.ids",
+          "lineNumber": 144
+        },
+        {
+          "caller": "test_filters_by_action_record_type_and_user",
+          "callee": "self.assertEqual",
+          "lineNumber": 147
+        },
+        {
+          "caller": "test_filters_by_action_record_type_and_user",
+          "callee": "self.ids",
+          "lineNumber": 147
+        },
+        {
+          "caller": "test_filters_by_action_record_type_and_user",
+          "callee": "self.assertEqual",
+          "lineNumber": 148
+        },
+        {
+          "caller": "test_filters_by_action_record_type_and_user",
+          "callee": "self.ids",
+          "lineNumber": 148
+        },
+        {
+          "caller": "test_filters_by_action_record_type_and_user",
+          "callee": "self.assertEqual",
+          "lineNumber": 149
+        },
+        {
+          "caller": "test_filters_by_action_record_type_and_user",
+          "callee": "self.ids",
+          "lineNumber": 149
+        },
+        {
+          "caller": "test_filters_by_date_range",
+          "callee": "self.assertEqual",
+          "lineNumber": 152
+        },
+        {
+          "caller": "test_filters_by_date_range",
+          "callee": "self.ids",
+          "lineNumber": 152
+        },
+        {
+          "caller": "test_rejects_a_malformed_date",
+          "callee": "self.client.get",
+          "lineNumber": 155
+        },
+        {
+          "caller": "test_rejects_a_malformed_date",
+          "callee": "self._get_audit_logs_url",
+          "lineNumber": 155
+        },
+        {
+          "caller": "test_rejects_a_malformed_date",
+          "callee": "self.assertEqual",
+          "lineNumber": 157
+        },
+        {
+          "caller": "test_shows_who_acted",
+          "callee": "self.client.get",
+          "lineNumber": 160
+        },
+        {
+          "caller": "test_shows_who_acted",
+          "callee": "self._get_audit_logs_url",
+          "lineNumber": 160
+        },
+        {
+          "caller": "test_shows_who_acted",
+          "callee": "self.assertEqual",
+          "lineNumber": 162
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 0,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/audit/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 14,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/audit/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 55,
+      "nonEmptyLines": 45,
+      "functions": [
+        {
+          "name": "_parse_date",
+          "startLine": 39,
+          "endLine": 43,
+          "params": [
+            "value",
+            "name"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AuditLogViewSet",
+          "startLine": 14,
+          "endLine": 36,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AIInteractionViewSet",
+          "startLine": 46,
+          "endLine": 55,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AuditLogViewSet",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "_parse_date",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "AIInteractionViewSet",
+          "line": 46,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 24
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 24
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "params.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 27
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "params[\"action\"].strip",
+          "lineNumber": 27
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "params.get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 29
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "params[\"model\"].strip",
+          "lineNumber": 29
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "params.get",
+          "lineNumber": 30
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 31
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "params[\"user\"].strip",
+          "lineNumber": 31
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "params.get",
+          "lineNumber": 32
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 33
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "_parse_date",
+          "lineNumber": 33
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "params.get",
+          "lineNumber": 34
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 35
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "_parse_date",
+          "lineNumber": 35
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.order_by",
+          "lineNumber": 36
+        },
+        {
+          "caller": "_parse_date",
+          "callee": "datetime.strptime(value.strip(), \"%Y-%m-%d\").date",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_parse_date",
+          "callee": "datetime.strptime",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_parse_date",
+          "callee": "value.strip",
+          "lineNumber": 41
+        },
+        {
+          "caller": "_parse_date",
+          "callee": "ValidationError",
+          "lineNumber": 43
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/billing/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/billing/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/billing/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "BillingConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "BillingConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/billing/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 64,
+      "nonEmptyLines": 58,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 64,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/billing/migrations/0002_alter_insuranceclaim_options_alter_invoice_options_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 29,
+      "nonEmptyLines": 24,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 29,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/billing/migrations/0003_invoiceitem_tax_rate.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 13,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 18,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/billing/migrations/0004_alter_insuranceclaim_status_alter_invoice_created_at_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 66,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 70,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/billing/migrations/0005_insuranceclaim_hospital.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 24,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 28,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/billing/migrations/0006_payment_idempotency_key_payment_kind_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 102,
+      "nonEmptyLines": 98,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 102,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/billing/migrations/0007_invoice_admission.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 21,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 25,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/billing/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/billing/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 180,
+      "nonEmptyLines": 157,
+      "classes": [
+        {
+          "name": "Invoice",
+          "startLine": 5,
+          "endLine": 78,
+          "methods": [
+            "__str__",
+            "subtotal",
+            "tax_amount",
+            "total_amount",
+            "total_paid",
+            "balance_due",
+            "is_paid"
+          ],
+          "properties": []
+        },
+        {
+          "name": "InvoiceItem",
+          "startLine": 81,
+          "endLine": 102,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "Payment",
+          "startLine": 105,
+          "endLine": 145,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "InsuranceClaim",
+          "startLine": 148,
+          "endLine": 180,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Invoice",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "InvoiceItem",
+          "line": 81,
+          "isDefault": false
+        },
+        {
+          "name": "Payment",
+          "line": 105,
+          "isDefault": false
+        },
+        {
+          "name": "InsuranceClaim",
+          "line": 148,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "subtotal",
+          "callee": "sum",
+          "lineNumber": 44
+        },
+        {
+          "caller": "subtotal",
+          "callee": "self.items.all",
+          "lineNumber": 44
+        },
+        {
+          "caller": "total_paid",
+          "callee": "net_paid",
+          "lineNumber": 58
+        },
+        {
+          "caller": "is_paid",
+          "callee": "Decimal",
+          "lineNumber": 66
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 0,
+        "classCount": 4
+      }
+    }
+  ]
+}

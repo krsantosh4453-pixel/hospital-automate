@@ -1,5 +1,7 @@
 # Risks and dependencies (2026-11-09)
 
+> **Status on 2026-12-02:** written 2026-11-09 (last edited 2026-11-15). Decisions A (API versioning), B (platform super-admin) and E (mobile app location) have since been implemented; check the code before relying on any other row.
+
 Related: [implementation-roadmap.md](implementation-roadmap.md) · [target-system.md](target-system.md)
 
 ## 1. Decisions the owner must make

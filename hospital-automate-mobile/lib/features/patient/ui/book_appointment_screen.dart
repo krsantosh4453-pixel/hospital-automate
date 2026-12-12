@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
-
 import '../../../core/app_scope.dart';
 import '../../../core/localization/l10n.dart';
 import '../../../core/network/api_client.dart';
@@ -15,6 +13,7 @@ import '../../../shared/widgets/states.dart';
 import '../../../shared/widgets/tone.dart';
 import '../data/appointment_models.dart';
 import '../data/patient_repository.dart';
+import 'date_calendar.dart';
 import 'join_hospital_panel.dart';
 import 'patient_routes.dart';
 import 'patient_ui.dart';
@@ -171,15 +170,8 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
     }
   }
 
-  Future<void> _pickDate() async {
-    final today = _today();
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _date,
-      firstDate: today,
-      lastDate: today.add(Duration(days: _options.windowDays)),
-    );
-    if (picked == null || picked == _date) return;
+  Future<void> _onDatePicked(DateTime picked) async {
+    if (picked == _date) return;
     setState(() {
       _date = picked;
       _bookingError = null;
@@ -321,12 +313,12 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
           ),
           const SizedBox(height: AppSpacing.x4),
           _Label(t.date),
-          HmsButton(
-            label: formatDay(t, _date),
-            icon: LucideIcons.calendarDays,
-            variant: HmsButtonVariant.secondary,
-            surface: HmsSurface.card,
-            onPressed: _submitting ? null : _pickDate,
+          DateCalendar(
+            value: _date,
+            onChange: _submitting ? (_) {} : _onDatePicked,
+            min: _today(),
+            max: _today().add(Duration(days: _options.windowDays)),
+            today: _today(),
           ),
           const SizedBox(height: AppSpacing.x4),
           _Label(t.timeLabel),

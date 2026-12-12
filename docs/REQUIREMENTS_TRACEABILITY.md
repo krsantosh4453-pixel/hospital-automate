@@ -2,6 +2,15 @@
 
 Status as of 2026-10-25 (A12, B13, D15 updated 2026-11-03), branch `audit/production-readiness-2026-10-24` (commit after `fd3ff71`).
 
+## Status on 2026-12-02
+
+**Last verified:** 2026-12-02 against `0f33039`. The rows below were last edited on 2026-11-05 and were **not** re-assessed one by one in this audit. What was checked:
+
+- **Totals corrected.** The Totals table (recounted 2026-11-03) no longer matched the rows. Counted from the rows on 2026-12-02: 116 rows — VERIFIED 64, IMPLEMENTED 28, PARTIAL 11, DONE 9, BLOCKED 3, N/A 1, MISSING 0. "DONE (2026-11-05)" was never defined: it marks rows built on 2026-11-05 (D2, D6, F5, F8, H4, I2, I4, I6, J5) and should be read as **IMPLEMENTED** (built and tested by automated tests, not yet exercised end to end) until someone re-verifies them.
+- **Deferred integrations.** K5 (Hindi/Hinglish speech), the provider side of K1, K2 and K6 (AI scribe transcription, extraction and discharge assist; K3/K4 are provider-independent safeguards), K7 (SMS/WhatsApp delivery) and K8 (voice calls) depend on Twilio, Whisper/STT or an LLM. The owner has put these **ON HOLD** (2026-11-25). Treat any "VERIFIED (software only)" label on them as: tested with mocks, never with a real provider.
+- **Mobile.** This matrix records the web app and backend only. On 2026-12-02 the Flutter app covers the same staff modules and patient portal (see `KNOWN_LIMITATIONS.md` "Web and mobile differences"); mobile is verified by 783 widget/unit tests and a reported 8-role device walk, not row by row against this matrix.
+- **Work after 2026-11-05 not reflected in rows:** lab reference ranges and critical values (G-rows, H-14), PRN limits (E-rows, H-10), billing price-list screens and unbilled sweep, lab result rejection, radiology role and image upload, patient self-registration with hospital choice and UHID, OPD nurse triage (C4 now has nurse vitals for queued patients, still no separate "nurse-seen" state — NOT VERIFIED), catalogue lookups when ordering. Evidence: `PRODUCTION_READINESS_MASTER_PLAN.md`, `reports/REMAINING_WORK_COMPLETION_2026-11-25.md`.
+
 **Sources**
 
 - **UI** = `HMS_UI_Structure.md` (section number).
@@ -204,18 +213,21 @@ Both documents were read in full. The PDF is 43 pages and contains no images (ve
 
 ## Totals
 
-Counted by script from the rows above; each row is counted once. Recounted 2026-11-03 (the table had not followed the row updates).
+**Recounted 2026-12-02** from the rows above (each row once):
 
 | Status | Count | Share |
 |---|---|---|
-| VERIFIED (2 of these are "software only": real provider not tested) | 64 | 55.2% |
-| IMPLEMENTED | 26 | 22.4% |
-| PARTIAL | 8 | 6.9% |
+| VERIFIED (some are "software only": real provider not tested) | 64 | 55.2% |
+| IMPLEMENTED | 28 | 24.1% |
+| DONE (2026-11-05; read as IMPLEMENTED, see "Status on 2026-12-02") | 9 | 7.8% |
+| PARTIAL | 11 | 9.5% |
 | PLACEHOLDER | 0 | 0% |
-| MISSING | 14 | 12.1% |
+| MISSING | 0 | 0% |
 | BROKEN | 0 known | 0% |
 | BLOCKED | 3 | 2.6% |
 | N/A | 1 | 0.9% |
 | **Total** | **116** | |
+
+The 2026-11-03 count (VERIFIED 64, IMPLEMENTED 26, PARTIAL 8, MISSING 14, BLOCKED 3, N/A 1) is superseded; rows changed on 2026-11-05 without the table being recounted.
 
 The production-readiness report derives its completion percentages from these counts.

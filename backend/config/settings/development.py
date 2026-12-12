@@ -51,6 +51,28 @@ DATABASES = {
     }
 }
 
+# The Docker dev stack (docker-compose.dev.yml) sets DATABASE_URL to its own
+# PostgreSQL container; without it the SQLite file above is used unchanged.
+_dev_database_url = os.environ.get('DATABASE_URL', '').strip()
+if _dev_database_url:
+    from urllib.parse import unquote, urlparse
+
+    _dev_db = urlparse(_dev_database_url)
+    if _dev_db.scheme not in ('postgres', 'postgresql'):
+        raise ImproperlyConfigured('DATABASE_URL must start with postgres:// in development')
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': _dev_db.path.lstrip('/'),
+            'USER': unquote(_dev_db.username or ''),
+            'PASSWORD': unquote(_dev_db.password or ''),
+            'HOST': _dev_db.hostname,
+            'PORT': _dev_db.port or 5432,
+            'CONN_HEALTH_CHECKS': True,
+            'OPTIONS': {'connect_timeout': 10},
+        }
+    }
+
 
 # ============================================================
 # CORS - Development

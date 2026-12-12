@@ -1,5 +1,7 @@
 # Clinical Workflow Validation Report
 
+> **Historical snapshot — assessed 2026-11-19** (committed in `7466cf7`). Kept as written. Later changes it does not cover: PRN limits and lab reference ranges (2026-11-21), lab result rejection (2026-11-23), discharge and nursing fixes (2026-11-25), and the mobile parity work (to 2026-12-01). No clinician has reviewed or signed this report as of 2026-12-02. Current status: [DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md](DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md), [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), [CLINICAL_HAZARD_REGISTER.md](CLINICAL_HAZARD_REGISTER.md).
+
 2026-11-19, branch `ui/redesign-2026-10-25` (base commit `51572f0` plus the uncommitted changes listed in section 4). Prepared by engineering for the hospital's clinical safety review.
 
 **This report is engineering evidence, not a clinical approval.** It shows what the software does and how that was tested. Whether that behaviour is clinically safe for this hospital is decided by qualified healthcare professionals, using `CLINICAL_SAFETY_REVIEW_PACK.md`. Nothing here has been reviewed or signed by a clinician yet.

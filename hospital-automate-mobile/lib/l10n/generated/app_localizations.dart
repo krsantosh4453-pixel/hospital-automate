@@ -1085,7 +1085,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLockedOut.
   ///
   /// In en, this message translates to:
-  /// **'Too many failed sign-in attempts. Try again in 15 minutes or reset your password.'**
+  /// **'Too many failed sign-in attempts. Wait a few minutes and try again, or reset your password.'**
   String get authLockedOut;
 
   /// No description provided for @authNameRequired.
@@ -3498,6 +3498,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forgot password?'**
   String get forgotPassword;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
 
   /// No description provided for @frequency.
   ///

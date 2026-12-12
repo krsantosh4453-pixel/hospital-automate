@@ -586,7 +586,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLockedOut =>
-      'Too many failed sign-in attempts. Try again in 15 minutes or reset your password.';
+      'Too many failed sign-in attempts. Wait a few minutes and try again, or reset your password.';
 
   @override
   String get authNameRequired => 'Enter your full name.';
@@ -1949,6 +1949,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
 
   @override
   String get frequency => 'Frequency';

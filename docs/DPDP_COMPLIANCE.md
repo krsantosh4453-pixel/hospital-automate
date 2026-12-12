@@ -1,5 +1,7 @@
 # DPDP Act operations: rights requests, breaches, retention, processors
 
+> **Status on 2026-12-02:** engineering note, last edited 2026-11-19; no legal review or DPDP assessment has happened (KNOWN_LIMITATIONS L5). Correction: `DPDP_RESPONSE_DAYS` below is a Django setting read with a default of 30 (`consent/rights.py`); it is **not** read from the environment, so changing it needs a settings change. The rights-request screens exist on the web portal and the mobile app's Consent page.
+
 Applies the Digital Personal Data Protection Act 2023 and DPDP Rules 2025 to this HMS. **This is engineering's working note, not legal advice.** Confirm the duties, dates and wording with counsel before go-live. The Rules come into force in phases, so check which apply to you today.
 
 ## 1. Rights requests (built, P1-03)

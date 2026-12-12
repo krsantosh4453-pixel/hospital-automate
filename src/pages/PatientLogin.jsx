@@ -12,7 +12,7 @@ import {
 import { MailIcon, SmartphoneIcon, TicketIcon, UsersIcon } from "lucide-react"
 import { useToast } from "../components/Toast.jsx"
 import { BrandMark } from "../components/Sidebar.jsx"
-import { Alert } from "../components/ui"
+import { Alert, PasswordInput } from "../components/ui"
 import DevLoginPanel from "../components/DevLoginPanel.jsx"
 import ProxyLoginPanel from "../components/auth/ProxyLoginPanel.jsx"
 import { AuthLink, useInSignInDialog } from "../components/auth/SignInDialog.jsx"
@@ -578,12 +578,10 @@ function PatientLogin() {
                   </div>
                   <div>
                     <label htmlFor="pl-field-4" className="hms-label">{t("Password")}</label>
-                    <input
+                    <PasswordInput
                       id="pl-field-4"
-                      type="password"
                       value={emailPassword}
                       onChange={(e) => setEmailPassword(e.target.value)}
-                      className="hms-input w-full"
                       autoComplete="current-password"
                       required
                     />
@@ -692,13 +690,11 @@ function PatientLogin() {
 
                 <div>
                   <label htmlFor="pl-field-8" className="hms-label">{t("Password")}</label>
-                  <input
+                  <PasswordInput
                     id="pl-field-8"
-                    type="password"
                     value={tokenPassword}
                     onChange={(e) => setTokenPassword(e.target.value)}
                     placeholder={t("Account password")}
-                    className="hms-input w-full"
                     autoComplete="current-password"
                     required
                   />
@@ -761,13 +757,11 @@ function PatientLogin() {
                   autoComplete="username"
                   required
                 />
-                <input
-                  type="password"
+                <PasswordInput
                   value={staffPassword}
                   onChange={(e) => setStaffPassword(e.target.value)}
                   placeholder={t("Password")}
                   aria-label={t("Staff password")}
-                  className="hms-input w-full"
                   autoComplete="current-password"
                   required
                 />

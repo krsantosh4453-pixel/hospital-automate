@@ -1,6 +1,39 @@
 # Production Readiness Master Plan
 
-Started 2026-11-21. Branch `ui/redesign-2026-10-25`, HEAD `cd6aef7`. Nothing in this plan has been committed, pushed or deployed.
+## Status update 2026-12-02 (current)
+
+Checked against branch `ui/redesign-2026-10-25` at `0f33039` (in sync with `origin`). Sections 1–6 below are the plan as written on 2026-11-21 to 2026-11-23 and are kept unchanged as history; "this session" in them means that session. The work recorded there was committed (`3632693`, `9ced12e`, `1756940`).
+
+| ID | Status on 2026-11-23 | Status on 2026-12-02 | Evidence |
+|---|---|---|---|
+| L-1 Reject a lab result | COMPLETE | COMPLETE | `1756940`; web and mobile |
+| L-2 Android structured lab entry | PARTIAL | **COMPLETE (code)**: per-parameter entry from reference ranges, critical-results card | `809c99c`; `hospital-automate-mobile/lib/features/laboratory/` |
+| L-3 Reference-range admin screen | PARTIAL | **Still open** on web and mobile (API only, Admin) | `src/services/api.js` exposes only `referenceRanges.list` |
+| A-1 Android PRN | COMPLETE, not on emulator | COMPLETE (code); emulator run NOT VERIFIED here | `nursing/ui/ward_medication_section.dart` |
+| B-4 Billing screens | Web COMPLETE, Android API only | **Web and mobile COMPLETE (code)** | mobile `billing/ui/price_list_card.dart`, `unbilled_card.dart`, `priced_services_picker.dart` (`ad65181`, `fb01241`) |
+| B-5 Pharmacy refunds / lab revenue | PARTIAL | PARTIAL (not re-checked) | — |
+| H-08, H-09, H-11…H-13, H-15…H-22 | BLOCKED (clinical) | BLOCKED — no clinical sign-off exists | `CLINICAL_HAZARD_REGISTER.md` review table empty |
+| H-10, H-14 engineering controls | COMPLETE | COMPLETE; still need clinical acceptance and each hospital's range values | — |
+| Integrations (L2) | BLOCKED | **DEFERRED / ON HOLD** by the owner (Twilio, SMS/WhatsApp/voice, Whisper, LLM) | `reports/REMAINING_WORK_COMPLETION_2026-11-25.md` §4 |
+| L1 real-host staging | BLOCKED | BLOCKED | — |
+| CI deploy steps | NOT IMPLEMENTED | NOT IMPLEMENTED (`echo` placeholders) | `.github/workflows/ci.yml` |
+| M-1 keystore | BLOCKED | BLOCKED | — |
+| iOS build | BLOCKED (no iOS platform) | **Simulator build and 8-role walk reported** (iOS 26.5 simulator, 123 pages, 0 problems); no signed build | commit `c1def91` message; not re-run here |
+| `dart format` CI gate | UNVERIFIED | **Verified**: Mobile CI runs `dart format --set-exit-if-changed lib test` and passed on `0f33039` | `.github/workflows/mobile.yml`, run 46673359117 |
+| Re-run Playwright and PostgreSQL row-lock suite (§5 item 3) | open | CI E2E (Playwright) and backend tests with a PostgreSQL 16 service passed on `0f33039`; locally not re-run | run 46673359047 |
+| Docs `SECURITY.md`, `BACKUP_AND_RESTORE.md` (§5 item 4) | to do | **Not created.** Security status lives in `SECURITY_AUDIT.md` / `SECURITY_HARDENING_2026-11-19.md`; backups in `DISASTER_RECOVERY.md`, `STAGING_DEPLOYMENT.md` | — |
+
+Work completed after this plan, not listed in it (see `reports/REMAINING_WORK_COMPLETION_2026-11-25.md` and git history): discharge from the browser, nurse profiles on invite, IST/UTC hospital-day fixes, Lab Staff visit lookup, refund dialog, BUG-009 to BUG-013, MF-007 catalogue lookups, MF-010 portal refresh, MF-012 OPD triage, radiology role and images, patient self-service sign-up with UHID, and the mobile web-parity phases 1–8.
+
+Test baselines then and now: backend 1,449 → **1,569** tests (38 skipped); Vitest 149 → **278**; mobile 507 → **783** (59 skipped). Figures for 2026-12-02 come from runs on a clean copy of `0f33039` (`DOCUMENTATION_SYNCHRONIZATION_REPORT_2026-12-02.md` §13).
+
+**Decision on 2026-12-02: NOT PRODUCTION READY** for real patients. Open: L1, L2 (deferred), L4 (incl. H-08 Unacceptable), L5, M-1, L-3.
+
+---
+
+## Plan as written 2026-11-21 to 2026-11-23 (historical)
+
+Started 2026-11-21. Branch `ui/redesign-2026-10-25`, HEAD `cd6aef7`. Nothing in this plan had been committed, pushed or deployed at the time; it was committed later (see the table above).
 
 ## 1. Starting state
 

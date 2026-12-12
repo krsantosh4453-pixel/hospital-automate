@@ -261,13 +261,26 @@ class _NavTile extends StatelessWidget {
                       ? MainAxisAlignment.center
                       : MainAxisAlignment.start,
                   children: [
-                    Icon(
-                      item.icon,
-                      size: 18,
-                      color: active
-                          ? AppColors.sidebarActiveIcon
-                          : AppColors.sidebarIcon,
-                    ),
+                    // On the collapsed icon rail always use the Lucide icon.
+                    // On the expanded sidebar, prefer the web's emoji when
+                    // defined (matches NAV_EMOJI from Sidebar.jsx).
+                    if (collapsed || item.emoji == null)
+                      Icon(
+                        item.icon,
+                        size: 18,
+                        color: active
+                            ? AppColors.sidebarActiveIcon
+                            : AppColors.sidebarIcon,
+                      )
+                    else
+                      SizedBox(
+                        width: 20,
+                        child: Text(
+                          item.emoji!,
+                          style: const TextStyle(fontSize: 16, height: 1),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                     if (!collapsed) ...[
                       const SizedBox(width: AppSpacing.x3),
                       Expanded(

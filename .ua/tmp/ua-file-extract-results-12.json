@@ -1,0 +1,3740 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/home/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/home/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "HomeConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "HomeConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/home/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/home/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/home/tests.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/home/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 7,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/home/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 243,
+      "nonEmptyLines": 210,
+      "functions": [
+        {
+          "name": "_get_authorized_hospital",
+          "startLine": 22,
+          "endLine": 38,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "home_dashboard",
+          "startLine": 43,
+          "endLine": 202,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "home_stats_summary",
+          "startLine": 207,
+          "endLine": 243,
+          "params": [
+            "request"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "_get_authorized_hospital",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "home_dashboard",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "home_stats_summary",
+          "line": 205,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_get_authorized_hospital",
+          "callee": "request.query_params.get",
+          "lineNumber": 24
+        },
+        {
+          "caller": "_get_authorized_hospital",
+          "callee": "int",
+          "lineNumber": 29
+        },
+        {
+          "caller": "_get_authorized_hospital",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 34
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "_get_authorized_hospital",
+          "lineNumber": 45
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Response",
+          "lineNumber": 48
+        },
+        {
+          "caller": "own",
+          "callee": "care_view_of",
+          "lineNumber": 55
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "own",
+          "lineNumber": 57
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Patient.objects.filter",
+          "lineNumber": 57
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Doctor.objects.filter",
+          "lineNumber": 58
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "own",
+          "lineNumber": 59
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Appointment.objects.filter",
+          "lineNumber": 59
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Bed.objects.filter",
+          "lineNumber": 60
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "own",
+          "lineNumber": 61
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "QueueToken.objects.filter",
+          "lineNumber": 61
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "own",
+          "lineNumber": 62
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Visit.objects.filter",
+          "lineNumber": 62
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "own",
+          "lineNumber": 63
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "EmergencyVisit.objects.filter",
+          "lineNumber": 63
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "own",
+          "lineNumber": 64
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Admission.objects.filter",
+          "lineNumber": 64
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "own",
+          "lineNumber": 65
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Invoice.objects.filter",
+          "lineNumber": 65
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "own",
+          "lineNumber": 66
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Payment.objects.filter",
+          "lineNumber": 66
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "own",
+          "lineNumber": 67
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "LabTest.objects.filter",
+          "lineNumber": 67
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "hospital_today",
+          "lineNumber": 69
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "patient_qs.count",
+          "lineNumber": 72
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "patient_qs.filter(created_at__date=today).count",
+          "lineNumber": 73
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "patient_qs.filter",
+          "lineNumber": 73
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "doctor_qs.count",
+          "lineNumber": 76
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "doctor_qs.filter(status=\"Active\").count",
+          "lineNumber": 77
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "doctor_qs.filter",
+          "lineNumber": 77
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "appointment_qs.count",
+          "lineNumber": 80
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "appointment_qs.filter(appointment_date=today).count",
+          "lineNumber": 81
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "appointment_qs.filter",
+          "lineNumber": 81
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "appointment_qs.filter(status=\"Scheduled\").count",
+          "lineNumber": 82
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "appointment_qs.filter",
+          "lineNumber": 82
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "appointment_qs.filter(status=\"Completed\").count",
+          "lineNumber": 83
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "appointment_qs.filter",
+          "lineNumber": 83
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.count",
+          "lineNumber": 86
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter(status=\"Waiting\").count",
+          "lineNumber": 87
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter",
+          "lineNumber": 87
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter(status=\"In Consultation\").count",
+          "lineNumber": 88
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter",
+          "lineNumber": 88
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter(status=\"Completed\").count",
+          "lineNumber": 89
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter",
+          "lineNumber": 89
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "bed_qs.count",
+          "lineNumber": 92
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "bed_qs.filter(status=\"Available\").count",
+          "lineNumber": 93
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "bed_qs.filter",
+          "lineNumber": 93
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "emergency_qs.count",
+          "lineNumber": 97
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "emergency_qs.filter(arrival_time__date=today).count",
+          "lineNumber": 98
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "emergency_qs.filter",
+          "lineNumber": 98
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "emergency_qs.filter(status__in=[\"Waiting\", \"In Treatment\"]).count",
+          "lineNumber": 99
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "emergency_qs.filter",
+          "lineNumber": 99
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "admission_qs.count",
+          "lineNumber": 102
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "admission_qs.filter(status=\"Admitted\").count",
+          "lineNumber": 103
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "admission_qs.filter",
+          "lineNumber": 103
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "lab_qs.count",
+          "lineNumber": 106
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "lab_qs.filter(status=\"Pending\").count",
+          "lineNumber": 107
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "lab_qs.filter",
+          "lineNumber": 107
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "lab_qs.filter(status=\"Completed\").count",
+          "lineNumber": 108
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "lab_qs.filter",
+          "lineNumber": 108
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "lab_qs.filter(priority=\"Urgent\", status__in=[\"Pending\", \"Processing\"]).count",
+          "lineNumber": 109
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "lab_qs.filter",
+          "lineNumber": 109
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "invoice_qs.count",
+          "lineNumber": 112
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "invoice_qs.filter(status=\"Paid\").count",
+          "lineNumber": 113
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "invoice_qs.filter",
+          "lineNumber": 113
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "invoice_qs.filter(status=\"Unpaid\").count",
+          "lineNumber": 114
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "invoice_qs.filter",
+          "lineNumber": 114
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "invoice_qs.filter(status=\"Partial\").count",
+          "lineNumber": 115
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "invoice_qs.filter",
+          "lineNumber": 115
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "payment_qs.aggregate",
+          "lineNumber": 118
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Sum",
+          "lineNumber": 118
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "payment_qs.filter(paid_at__date=today).aggregate",
+          "lineNumber": 119
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "payment_qs.filter",
+          "lineNumber": 119
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Sum",
+          "lineNumber": 119
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter(token_date=today).order_by(\"-token_number\").first",
+          "lineNumber": 122
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter(token_date=today).order_by",
+          "lineNumber": 122
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter",
+          "lineNumber": 122
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter(status=\"Waiting\").aggregate",
+          "lineNumber": 126
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "queue_qs.filter",
+          "lineNumber": 126
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Sum",
+          "lineNumber": 127
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "patient_qs.order_by",
+          "lineNumber": 132
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "Response",
+          "lineNumber": 134
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "round",
+          "lineNumber": 157
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "float",
+          "lineNumber": 184
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "float",
+          "lineNumber": 185
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "str(patient.id).zfill",
+          "lineNumber": 192
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "str",
+          "lineNumber": 192
+        },
+        {
+          "caller": "home_dashboard",
+          "callee": "timezone.now",
+          "lineNumber": 200
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "_get_authorized_hospital",
+          "lineNumber": 209
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "Response",
+          "lineNumber": 212
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "hospital_today",
+          "lineNumber": 214
+        },
+        {
+          "caller": "own",
+          "callee": "care_view_of",
+          "lineNumber": 218
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "own(Patient.objects.filter(hospital_id=hospital_id)).count",
+          "lineNumber": 220
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "own",
+          "lineNumber": 220
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "Patient.objects.filter",
+          "lineNumber": 220
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "own(Appointment.objects.filter(\n        hospital_id=hospital_id,\n        appointment_date=hospital_today()\n    )).count",
+          "lineNumber": 221
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "own",
+          "lineNumber": 221
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "Appointment.objects.filter",
+          "lineNumber": 221
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "hospital_today",
+          "lineNumber": 223
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "own(QueueToken.objects.filter(\n        hospital_id=hospital_id,\n        status=\"Waiting\"\n    )).count",
+          "lineNumber": 225
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "own",
+          "lineNumber": 225
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "QueueToken.objects.filter",
+          "lineNumber": 225
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "Bed.objects.filter(\n        room__ward__hospital_id=hospital_id,\n        status=\"Available\"\n    ).count",
+          "lineNumber": 229
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "Bed.objects.filter",
+          "lineNumber": 229
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "own(Payment.objects.filter(\n        invoice__hospital_id=hospital_id\n    )).aggregate",
+          "lineNumber": 233
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "own",
+          "lineNumber": 233
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "Payment.objects.filter",
+          "lineNumber": 233
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "Sum",
+          "lineNumber": 235
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "Response",
+          "lineNumber": 237
+        },
+        {
+          "caller": "home_stats_summary",
+          "callee": "float",
+          "lineNumber": 242
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/hospital/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/hospital/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/hospital/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "HospitalConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "HospitalConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/hospital/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 70,
+      "nonEmptyLines": 64,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 70,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/hospital/migrations/0002_alter_bed_options_alter_department_options_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 28,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 33,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/hospital/migrations/0003_alter_bed_status_alter_department_is_active_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 57,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 61,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/hospital/migrations/0004_bed_bed_type_room_name.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 18,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 22,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/hospital/migrations/0005_hospital_code_hospital_hospital_type.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 30,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/hospital/migrations/0006_department_code_department_head.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 26,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 30,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/hospital/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/hospital/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 118,
+      "nonEmptyLines": 97,
+      "classes": [
+        {
+          "name": "Hospital",
+          "startLine": 4,
+          "endLine": 26,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "Department",
+          "startLine": 29,
+          "endLine": 52,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "Ward",
+          "startLine": 55,
+          "endLine": 72,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "Room",
+          "startLine": 75,
+          "endLine": 93,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "Bed",
+          "startLine": 96,
+          "endLine": 118,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Hospital",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "Department",
+          "line": 29,
+          "isDefault": false
+        },
+        {
+          "name": "Ward",
+          "line": 55,
+          "isDefault": false
+        },
+        {
+          "name": "Room",
+          "line": 75,
+          "isDefault": false
+        },
+        {
+          "name": "Bed",
+          "line": 96,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 0,
+        "classCount": 5
+      }
+    },
+    {
+      "path": "backend/hospital/permissions.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 346,
+      "nonEmptyLines": 283,
+      "functions": [
+        {
+          "name": "get_user_hospitals",
+          "startLine": 7,
+          "endLine": 21,
+          "params": [
+            "user"
+          ]
+        },
+        {
+          "name": "get_user_roles_for_hospital",
+          "startLine": 24,
+          "endLine": 38,
+          "params": [
+            "user",
+            "hospital_id"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "IsStaffUser",
+          "startLine": 41,
+          "endLine": 53,
+          "methods": [
+            "has_permission"
+          ],
+          "properties": []
+        },
+        {
+          "name": "HospitalIsolationPermission",
+          "startLine": 56,
+          "endLine": 87,
+          "methods": [
+            "has_permission",
+            "has_object_permission",
+            "_get_object_hospital_id"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RoleBasedPermission",
+          "startLine": 90,
+          "endLine": 229,
+          "methods": [
+            "has_permission",
+            "has_object_permission",
+            "_get_object_hospital_id",
+            "user_has_perm"
+          ],
+          "properties": []
+        },
+        {
+          "name": "IsHospitalMember",
+          "startLine": 232,
+          "endLine": 269,
+          "methods": [
+            "has_permission",
+            "_get_hospital_id_from_request"
+          ],
+          "properties": []
+        },
+        {
+          "name": "IsOwnerOrHospitalAdmin",
+          "startLine": 272,
+          "endLine": 323,
+          "methods": [
+            "has_object_permission",
+            "_get_object_hospital_id",
+            "_is_owner",
+            "_is_hospital_admin"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ReadOnlyOrHospitalAdmin",
+          "startLine": 326,
+          "endLine": 346,
+          "methods": [
+            "has_permission"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "get_user_hospitals",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "get_user_roles_for_hospital",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "IsStaffUser",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "HospitalIsolationPermission",
+          "line": 56,
+          "isDefault": false
+        },
+        {
+          "name": "RoleBasedPermission",
+          "line": 90,
+          "isDefault": false
+        },
+        {
+          "name": "IsHospitalMember",
+          "line": 232,
+          "isDefault": false
+        },
+        {
+          "name": "IsOwnerOrHospitalAdmin",
+          "line": 272,
+          "isDefault": false
+        },
+        {
+          "name": "ReadOnlyOrHospitalAdmin",
+          "line": 326,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_user_hospitals",
+          "callee": "list",
+          "lineNumber": 15
+        },
+        {
+          "caller": "get_user_hospitals",
+          "callee": "staff_profile.hospital_memberships.filter(is_active=True).values_list",
+          "lineNumber": 16
+        },
+        {
+          "caller": "get_user_hospitals",
+          "callee": "staff_profile.hospital_memberships.filter",
+          "lineNumber": 16
+        },
+        {
+          "caller": "get_user_roles_for_hospital",
+          "callee": "list",
+          "lineNumber": 32
+        },
+        {
+          "caller": "get_user_roles_for_hospital",
+          "callee": "staff_profile.hospital_memberships.filter(\n                hospital_id=hospital_id, is_active=True\n            ).values_list",
+          "lineNumber": 33
+        },
+        {
+          "caller": "get_user_roles_for_hospital",
+          "callee": "staff_profile.hospital_memberships.filter",
+          "lineNumber": 33
+        },
+        {
+          "caller": "has_object_permission",
+          "callee": "get_user_hospitals",
+          "lineNumber": 72
+        },
+        {
+          "caller": "has_object_permission",
+          "callee": "self._get_object_hospital_id",
+          "lineNumber": 76
+        },
+        {
+          "caller": "_get_object_hospital_id",
+          "callee": "hasattr",
+          "lineNumber": 83
+        },
+        {
+          "caller": "_get_object_hospital_id",
+          "callee": "hasattr",
+          "lineNumber": 85
+        },
+        {
+          "caller": "has_permission",
+          "callee": "hasattr",
+          "lineNumber": 189
+        },
+        {
+          "caller": "has_object_permission",
+          "callee": "get_user_hospitals",
+          "lineNumber": 195
+        },
+        {
+          "caller": "has_object_permission",
+          "callee": "self._get_object_hospital_id",
+          "lineNumber": 199
+        },
+        {
+          "caller": "_get_object_hospital_id",
+          "callee": "hasattr",
+          "lineNumber": 209
+        },
+        {
+          "caller": "_get_object_hospital_id",
+          "callee": "hasattr",
+          "lineNumber": 211
+        },
+        {
+          "caller": "user_has_perm",
+          "callee": "get_user_roles_for_hospital",
+          "lineNumber": 220
+        },
+        {
+          "caller": "user_has_perm",
+          "callee": "self.ROLE_PERMISSIONS.get",
+          "lineNumber": 225
+        },
+        {
+          "caller": "has_permission",
+          "callee": "self._get_hospital_id_from_request",
+          "lineNumber": 244
+        },
+        {
+          "caller": "has_permission",
+          "callee": "get_user_hospitals",
+          "lineNumber": 248
+        },
+        {
+          "caller": "_get_hospital_id_from_request",
+          "callee": "request.query_params.get",
+          "lineNumber": 252
+        },
+        {
+          "caller": "_get_hospital_id_from_request",
+          "callee": "int",
+          "lineNumber": 255
+        },
+        {
+          "caller": "_get_hospital_id_from_request",
+          "callee": "hasattr",
+          "lineNumber": 259
+        },
+        {
+          "caller": "_get_hospital_id_from_request",
+          "callee": "view.get_object",
+          "lineNumber": 261
+        },
+        {
+          "caller": "_get_hospital_id_from_request",
+          "callee": "hasattr",
+          "lineNumber": 262
+        },
+        {
+          "caller": "_get_hospital_id_from_request",
+          "callee": "hasattr",
+          "lineNumber": 264
+        },
+        {
+          "caller": "has_object_permission",
+          "callee": "get_user_hospitals",
+          "lineNumber": 286
+        },
+        {
+          "caller": "has_object_permission",
+          "callee": "self._get_object_hospital_id",
+          "lineNumber": 287
+        },
+        {
+          "caller": "has_object_permission",
+          "callee": "self._is_owner",
+          "lineNumber": 295
+        },
+        {
+          "caller": "has_object_permission",
+          "callee": "self._is_hospital_admin",
+          "lineNumber": 298
+        },
+        {
+          "caller": "_get_object_hospital_id",
+          "callee": "hasattr",
+          "lineNumber": 304
+        },
+        {
+          "caller": "_get_object_hospital_id",
+          "callee": "hasattr",
+          "lineNumber": 306
+        },
+        {
+          "caller": "_is_owner",
+          "callee": "hasattr",
+          "lineNumber": 311
+        },
+        {
+          "caller": "_is_owner",
+          "callee": "hasattr",
+          "lineNumber": 313
+        },
+        {
+          "caller": "_is_owner",
+          "callee": "hasattr",
+          "lineNumber": 313
+        },
+        {
+          "caller": "_is_owner",
+          "callee": "hasattr",
+          "lineNumber": 315
+        },
+        {
+          "caller": "_is_owner",
+          "callee": "hasattr",
+          "lineNumber": 315
+        },
+        {
+          "caller": "_is_hospital_admin",
+          "callee": "get_user_roles_for_hospital",
+          "lineNumber": 322
+        },
+        {
+          "caller": "has_permission",
+          "callee": "request.query_params.get",
+          "lineNumber": 336
+        },
+        {
+          "caller": "has_permission",
+          "callee": "int",
+          "lineNumber": 339
+        },
+        {
+          "caller": "has_permission",
+          "callee": "get_user_roles_for_hospital",
+          "lineNumber": 343
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 8,
+        "functionCount": 2,
+        "classCount": 6
+      }
+    },
+    {
+      "path": "backend/hospital/serializers.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 258,
+      "nonEmptyLines": 208,
+      "functions": [
+        {
+          "name": "_refuse_duplicate",
+          "startLine": 85,
+          "endLine": 91,
+          "params": [
+            "model",
+            "field",
+            "value",
+            "instance",
+            "label",
+            "**scope"
+          ]
+        },
+        {
+          "name": "_clean_name",
+          "startLine": 94,
+          "endLine": 98,
+          "params": [
+            "value",
+            "label"
+          ]
+        },
+        {
+          "name": "bed_in_use",
+          "startLine": 143,
+          "endLine": 145,
+          "params": [
+            "bed"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "HospitalSerializer",
+          "startLine": 6,
+          "endLine": 47,
+          "methods": [
+            "get_status",
+            "get_departments",
+            "get_doctors",
+            "get_nurses",
+            "validate_code"
+          ],
+          "properties": []
+        },
+        {
+          "name": "DepartmentSerializer",
+          "startLine": 50,
+          "endLine": 78,
+          "methods": [
+            "get_doctors",
+            "validate"
+          ],
+          "properties": []
+        },
+        {
+          "name": "WardSerializer",
+          "startLine": 101,
+          "endLine": 119,
+          "methods": [
+            "validate_name",
+            "validate"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RoomSerializer",
+          "startLine": 122,
+          "endLine": 140,
+          "methods": [
+            "validate_room_number",
+            "validate"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BedSerializer",
+          "startLine": 148,
+          "endLine": 194,
+          "methods": [
+            "get_current_patient",
+            "validate_bed_number",
+            "validate_status",
+            "validate"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RoomWithBedsSerializer",
+          "startLine": 200,
+          "endLine": 207,
+          "methods": [
+            "validate_room_number"
+          ],
+          "properties": []
+        },
+        {
+          "name": "WardWithBedsSerializer",
+          "startLine": 210,
+          "endLine": 258,
+          "methods": [
+            "get_room_count",
+            "get_bed_count",
+            "validate_name",
+            "validate_rooms",
+            "validate",
+            "create"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "HospitalSerializer",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "DepartmentSerializer",
+          "line": 50,
+          "isDefault": false
+        },
+        {
+          "name": "_refuse_duplicate",
+          "line": 85,
+          "isDefault": false
+        },
+        {
+          "name": "_clean_name",
+          "line": 94,
+          "isDefault": false
+        },
+        {
+          "name": "WardSerializer",
+          "line": 101,
+          "isDefault": false
+        },
+        {
+          "name": "RoomSerializer",
+          "line": 122,
+          "isDefault": false
+        },
+        {
+          "name": "bed_in_use",
+          "line": 143,
+          "isDefault": false
+        },
+        {
+          "name": "BedSerializer",
+          "line": 148,
+          "isDefault": false
+        },
+        {
+          "name": "RoomWithBedsSerializer",
+          "line": 200,
+          "isDefault": false
+        },
+        {
+          "name": "WardWithBedsSerializer",
+          "line": 210,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_departments",
+          "callee": "obj.departments.count",
+          "lineNumber": 17
+        },
+        {
+          "caller": "get_doctors",
+          "callee": "obj.doctors.count",
+          "lineNumber": 20
+        },
+        {
+          "caller": "get_nurses",
+          "callee": "obj.nurses.count",
+          "lineNumber": 23
+        },
+        {
+          "caller": "validate_code",
+          "callee": "(value or \"\").strip().upper",
+          "lineNumber": 26
+        },
+        {
+          "caller": "validate_code",
+          "callee": "(value or \"\").strip",
+          "lineNumber": 26
+        },
+        {
+          "caller": "get_doctors",
+          "callee": "obj.doctors.count",
+          "lineNumber": 55
+        },
+        {
+          "caller": "validate",
+          "callee": "super().validate",
+          "lineNumber": 58
+        },
+        {
+          "caller": "validate",
+          "callee": "super",
+          "lineNumber": 58
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 59
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 59
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 60
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 61
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 62
+        },
+        {
+          "caller": "_refuse_duplicate",
+          "callee": "model.objects.filter",
+          "lineNumber": 87
+        },
+        {
+          "caller": "_refuse_duplicate",
+          "callee": "clashes.exclude",
+          "lineNumber": 89
+        },
+        {
+          "caller": "_refuse_duplicate",
+          "callee": "clashes.exists",
+          "lineNumber": 90
+        },
+        {
+          "caller": "_refuse_duplicate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 91
+        },
+        {
+          "caller": "_clean_name",
+          "callee": "(value or \"\").strip",
+          "lineNumber": 95
+        },
+        {
+          "caller": "_clean_name",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 97
+        },
+        {
+          "caller": "validate_name",
+          "callee": "_clean_name",
+          "lineNumber": 103
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 106
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 106
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 107
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 107
+        },
+        {
+          "caller": "validate",
+          "callee": "_refuse_duplicate",
+          "lineNumber": 108
+        },
+        {
+          "caller": "validate_room_number",
+          "callee": "_clean_name",
+          "lineNumber": 124
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 127
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 127
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 128
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 128
+        },
+        {
+          "caller": "validate",
+          "callee": "_refuse_duplicate",
+          "lineNumber": 129
+        },
+        {
+          "caller": "bed_in_use",
+          "callee": "bed.allocations.filter(is_active=True).exists",
+          "lineNumber": 145
+        },
+        {
+          "caller": "bed_in_use",
+          "callee": "bed.allocations.filter",
+          "lineNumber": 145
+        },
+        {
+          "caller": "get_current_patient",
+          "callee": "hasattr",
+          "lineNumber": 156
+        },
+        {
+          "caller": "get_current_patient",
+          "callee": "bed.allocations.filter(is_active=True).select_related(\"admission__patient\").first",
+          "lineNumber": 158
+        },
+        {
+          "caller": "get_current_patient",
+          "callee": "bed.allocations.filter(is_active=True).select_related",
+          "lineNumber": 158
+        },
+        {
+          "caller": "get_current_patient",
+          "callee": "bed.allocations.filter",
+          "lineNumber": 158
+        },
+        {
+          "caller": "validate_bed_number",
+          "callee": "_clean_name",
+          "lineNumber": 162
+        },
+        {
+          "caller": "validate_status",
+          "callee": "bed_in_use",
+          "lineNumber": 166
+        },
+        {
+          "caller": "validate_status",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 168
+        },
+        {
+          "caller": "validate_status",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 170
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 174
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 174
+        },
+        {
+          "caller": "validate",
+          "callee": "bed_in_use",
+          "lineNumber": 175
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 176
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 177
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 177
+        },
+        {
+          "caller": "validate",
+          "callee": "_refuse_duplicate",
+          "lineNumber": 178
+        },
+        {
+          "caller": "validate_room_number",
+          "callee": "_clean_name",
+          "lineNumber": 207
+        },
+        {
+          "caller": "get_room_count",
+          "callee": "ward.rooms.count",
+          "lineNumber": 221
+        },
+        {
+          "caller": "get_bed_count",
+          "callee": "Bed.objects.filter(room__ward=ward).count",
+          "lineNumber": 224
+        },
+        {
+          "caller": "get_bed_count",
+          "callee": "Bed.objects.filter",
+          "lineNumber": 224
+        },
+        {
+          "caller": "validate_name",
+          "callee": "_clean_name",
+          "lineNumber": 227
+        },
+        {
+          "caller": "validate_rooms",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 231
+        },
+        {
+          "caller": "validate_rooms",
+          "callee": "len",
+          "lineNumber": 232
+        },
+        {
+          "caller": "validate_rooms",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 233
+        },
+        {
+          "caller": "validate_rooms",
+          "callee": "room[\"room_number\"].lower",
+          "lineNumber": 234
+        },
+        {
+          "caller": "validate_rooms",
+          "callee": "len",
+          "lineNumber": 235
+        },
+        {
+          "caller": "validate_rooms",
+          "callee": "set",
+          "lineNumber": 235
+        },
+        {
+          "caller": "validate_rooms",
+          "callee": "len",
+          "lineNumber": 235
+        },
+        {
+          "caller": "validate_rooms",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 236
+        },
+        {
+          "caller": "validate",
+          "callee": "_refuse_duplicate",
+          "lineNumber": 240
+        },
+        {
+          "caller": "create",
+          "callee": "validated_data.pop",
+          "lineNumber": 245
+        },
+        {
+          "caller": "create",
+          "callee": "Ward.objects.create",
+          "lineNumber": 246
+        },
+        {
+          "caller": "create",
+          "callee": "Room.objects.create",
+          "lineNumber": 248
+        },
+        {
+          "caller": "create",
+          "callee": "Bed.objects.bulk_create",
+          "lineNumber": 249
+        },
+        {
+          "caller": "create",
+          "callee": "Bed",
+          "lineNumber": 250
+        },
+        {
+          "caller": "create",
+          "callee": "range",
+          "lineNumber": 251
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 10,
+        "functionCount": 3,
+        "classCount": 7
+      }
+    },
+    {
+      "path": "backend/hospital/test_setup_flow.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 110,
+      "nonEmptyLines": 89,
+      "functions": [
+        {
+          "name": "make_staff",
+          "startLine": 14,
+          "endLine": 19,
+          "params": [
+            "username",
+            "role",
+            "memberships"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AddHospitalTests",
+          "startLine": 22,
+          "endLine": 60,
+          "methods": [
+            "setUp",
+            "_add",
+            "test_new_admin_account_adds_hospital_and_becomes_its_admin",
+            "test_admin_of_a_hospital_adds_another",
+            "test_manager_or_doctor_cannot_add_a_hospital",
+            "test_demoted_admin_with_old_profile_role_cannot_add",
+            "test_pending_admin_registration_cannot_add"
+          ],
+          "properties": []
+        },
+        {
+          "name": "WardWithBedsTests",
+          "startLine": 63,
+          "endLine": 110,
+          "methods": [
+            "setUp",
+            "_post",
+            "test_creates_ward_rooms_and_numbered_beds",
+            "test_duplicate_ward_or_room_creates_nothing",
+            "test_bed_count_limits",
+            "test_nurse_cannot_set_up_wards",
+            "test_cannot_target_another_hospital_through_the_body"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "make_staff",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "AddHospitalTests",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "WardWithBedsTests",
+          "line": 63,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "make_staff",
+          "callee": "User.objects.create_user",
+          "lineNumber": 15
+        },
+        {
+          "caller": "make_staff",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 16
+        },
+        {
+          "caller": "make_staff",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 18
+        },
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 25
+        },
+        {
+          "caller": "_add",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 28
+        },
+        {
+          "caller": "_add",
+          "callee": "self.client.post",
+          "lineNumber": 29
+        },
+        {
+          "caller": "test_new_admin_account_adds_hospital_and_becomes_its_admin",
+          "callee": "make_staff",
+          "lineNumber": 32
+        },
+        {
+          "caller": "test_new_admin_account_adds_hospital_and_becomes_its_admin",
+          "callee": "self._add",
+          "lineNumber": 33
+        },
+        {
+          "caller": "test_new_admin_account_adds_hospital_and_becomes_its_admin",
+          "callee": "self.assertEqual",
+          "lineNumber": 34
+        },
+        {
+          "caller": "test_new_admin_account_adds_hospital_and_becomes_its_admin",
+          "callee": "StaffHospitalMembership.objects.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "test_new_admin_account_adds_hospital_and_becomes_its_admin",
+          "callee": "self.assertEqual",
+          "lineNumber": 36
+        },
+        {
+          "caller": "test_new_admin_account_adds_hospital_and_becomes_its_admin",
+          "callee": "self.assertEqual",
+          "lineNumber": 37
+        },
+        {
+          "caller": "test_admin_of_a_hospital_adds_another",
+          "callee": "make_staff",
+          "lineNumber": 40
+        },
+        {
+          "caller": "test_admin_of_a_hospital_adds_another",
+          "callee": "self.assertEqual",
+          "lineNumber": 41
+        },
+        {
+          "caller": "test_admin_of_a_hospital_adds_another",
+          "callee": "self._add",
+          "lineNumber": 41
+        },
+        {
+          "caller": "test_admin_of_a_hospital_adds_another",
+          "callee": "self.assertEqual",
+          "lineNumber": 42
+        },
+        {
+          "caller": "test_admin_of_a_hospital_adds_another",
+          "callee": "StaffHospitalMembership.objects.filter(staff__user=admin).count",
+          "lineNumber": 42
+        },
+        {
+          "caller": "test_admin_of_a_hospital_adds_another",
+          "callee": "StaffHospitalMembership.objects.filter",
+          "lineNumber": 42
+        },
+        {
+          "caller": "test_manager_or_doctor_cannot_add_a_hospital",
+          "callee": "make_staff",
+          "lineNumber": 45
+        },
+        {
+          "caller": "test_manager_or_doctor_cannot_add_a_hospital",
+          "callee": "make_staff",
+          "lineNumber": 46
+        },
+        {
+          "caller": "test_manager_or_doctor_cannot_add_a_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 48
+        },
+        {
+          "caller": "test_manager_or_doctor_cannot_add_a_hospital",
+          "callee": "self._add",
+          "lineNumber": 48
+        },
+        {
+          "caller": "test_manager_or_doctor_cannot_add_a_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 49
+        },
+        {
+          "caller": "test_manager_or_doctor_cannot_add_a_hospital",
+          "callee": "Hospital.objects.count",
+          "lineNumber": 49
+        },
+        {
+          "caller": "test_demoted_admin_with_old_profile_role_cannot_add",
+          "callee": "make_staff",
+          "lineNumber": 53
+        },
+        {
+          "caller": "test_demoted_admin_with_old_profile_role_cannot_add",
+          "callee": "self.assertEqual",
+          "lineNumber": 54
+        },
+        {
+          "caller": "test_demoted_admin_with_old_profile_role_cannot_add",
+          "callee": "self._add",
+          "lineNumber": 54
+        },
+        {
+          "caller": "test_pending_admin_registration_cannot_add",
+          "callee": "make_staff",
+          "lineNumber": 57
+        },
+        {
+          "caller": "test_pending_admin_registration_cannot_add",
+          "callee": "pending.staff_profile.save",
+          "lineNumber": 59
+        },
+        {
+          "caller": "test_pending_admin_registration_cannot_add",
+          "callee": "self.assertEqual",
+          "lineNumber": 60
+        },
+        {
+          "caller": "test_pending_admin_registration_cannot_add",
+          "callee": "self._add",
+          "lineNumber": 60
+        },
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 65
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 66
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 67
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_staff",
+          "lineNumber": 68
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 69
+        },
+        {
+          "caller": "_post",
+          "callee": "self.client.post",
+          "lineNumber": 72
+        },
+        {
+          "caller": "test_creates_ward_rooms_and_numbered_beds",
+          "callee": "self._post",
+          "lineNumber": 77
+        },
+        {
+          "caller": "test_creates_ward_rooms_and_numbered_beds",
+          "callee": "self.assertEqual",
+          "lineNumber": 81
+        },
+        {
+          "caller": "test_creates_ward_rooms_and_numbered_beds",
+          "callee": "self.assertEqual",
+          "lineNumber": 82
+        },
+        {
+          "caller": "test_creates_ward_rooms_and_numbered_beds",
+          "callee": "Bed.objects.filter(room__ward_id=resp.data[\"id\"]).order_by",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_creates_ward_rooms_and_numbered_beds",
+          "callee": "Bed.objects.filter",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_creates_ward_rooms_and_numbered_beds",
+          "callee": "self.assertEqual",
+          "lineNumber": 84
+        },
+        {
+          "caller": "test_creates_ward_rooms_and_numbered_beds",
+          "callee": "self.assertTrue",
+          "lineNumber": 85
+        },
+        {
+          "caller": "test_creates_ward_rooms_and_numbered_beds",
+          "callee": "all",
+          "lineNumber": 85
+        },
+        {
+          "caller": "test_duplicate_ward_or_room_creates_nothing",
+          "callee": "Ward.objects.create",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_duplicate_ward_or_room_creates_nothing",
+          "callee": "self.assertEqual",
+          "lineNumber": 89
+        },
+        {
+          "caller": "test_duplicate_ward_or_room_creates_nothing",
+          "callee": "self._post",
+          "lineNumber": 89
+        },
+        {
+          "caller": "test_duplicate_ward_or_room_creates_nothing",
+          "callee": "self.assertEqual",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_duplicate_ward_or_room_creates_nothing",
+          "callee": "self._post",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_duplicate_ward_or_room_creates_nothing",
+          "callee": "self.assertEqual",
+          "lineNumber": 91
+        },
+        {
+          "caller": "test_duplicate_ward_or_room_creates_nothing",
+          "callee": "Room.objects.count",
+          "lineNumber": 91
+        },
+        {
+          "caller": "test_bed_count_limits",
+          "callee": "self._post",
+          "lineNumber": 95
+        },
+        {
+          "caller": "test_bed_count_limits",
+          "callee": "self.assertEqual",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_bed_count_limits",
+          "callee": "self.assertFalse",
+          "lineNumber": 97
+        },
+        {
+          "caller": "test_bed_count_limits",
+          "callee": "Ward.objects.exists",
+          "lineNumber": 97
+        },
+        {
+          "caller": "test_nurse_cannot_set_up_wards",
+          "callee": "self._post",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_nurse_cannot_set_up_wards",
+          "callee": "self.assertEqual",
+          "lineNumber": 101
+        },
+        {
+          "caller": "test_nurse_cannot_set_up_wards",
+          "callee": "self.assertFalse",
+          "lineNumber": 102
+        },
+        {
+          "caller": "test_nurse_cannot_set_up_wards",
+          "callee": "Ward.objects.exists",
+          "lineNumber": 102
+        },
+        {
+          "caller": "test_cannot_target_another_hospital_through_the_body",
+          "callee": "self.client.post",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_cannot_target_another_hospital_through_the_body",
+          "callee": "self.assertEqual",
+          "lineNumber": 109
+        },
+        {
+          "caller": "test_cannot_target_another_hospital_through_the_body",
+          "callee": "self.assertFalse",
+          "lineNumber": 110
+        },
+        {
+          "caller": "test_cannot_target_another_hospital_through_the_body",
+          "callee": "Ward.objects.exists",
+          "lineNumber": 110
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/hospital/tests.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 283,
+      "nonEmptyLines": 237,
+      "classes": [
+        {
+          "name": "HospitalAPITests",
+          "startLine": 14,
+          "endLine": 137,
+          "methods": [
+            "setUp",
+            "_get_hospitals_url",
+            "_get_departments_url",
+            "_get_wards_url",
+            "test_list_hospitals",
+            "test_create_hospital",
+            "test_create_department",
+            "test_create_ward",
+            "test_bed_management"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BedSetupAPITests",
+          "startLine": 140,
+          "endLine": 219,
+          "methods": [
+            "setUp",
+            "_staff",
+            "_add_bed",
+            "test_manager_adds_an_available_bed",
+            "test_nurse_cannot_add_a_bed",
+            "test_manager_role_elsewhere_does_not_allow_adding_beds_where_only_a_nurse",
+            "test_same_bed_number_twice_in_a_room_is_refused",
+            "test_new_bed_cannot_start_occupied",
+            "test_unknown_bed_status_is_refused",
+            "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+            "test_rooms_can_be_listed_for_one_ward"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BedManagementAPITests",
+          "startLine": 222,
+          "endLine": 283,
+          "methods": [
+            "setUp",
+            "_patch",
+            "test_list_shows_ward_room_and_current_patient",
+            "test_free_bed_can_go_to_maintenance_and_back",
+            "test_free_bed_cannot_be_marked_occupied_by_hand",
+            "test_bed_in_use_keeps_its_status_and_room",
+            "test_bed_in_use_can_be_renamed",
+            "test_bed_with_allocation_history_cannot_be_deleted",
+            "test_unused_bed_can_be_deleted_by_manager_only"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "HospitalAPITests",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "BedSetupAPITests",
+          "line": 140,
+          "isDefault": false
+        },
+        {
+          "name": "BedManagementAPITests",
+          "line": 222,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 18
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 20
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setUp",
+          "callee": "User.objects.create_superuser",
+          "lineNumber": 38
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 43
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 49
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 56
+        },
+        {
+          "caller": "test_list_hospitals",
+          "callee": "self.client.get",
+          "lineNumber": 69
+        },
+        {
+          "caller": "test_list_hospitals",
+          "callee": "self._get_hospitals_url",
+          "lineNumber": 69
+        },
+        {
+          "caller": "test_list_hospitals",
+          "callee": "self.assertEqual",
+          "lineNumber": 70
+        },
+        {
+          "caller": "test_list_hospitals",
+          "callee": "response.data.get",
+          "lineNumber": 71
+        },
+        {
+          "caller": "test_list_hospitals",
+          "callee": "self.assertIn",
+          "lineNumber": 73
+        },
+        {
+          "caller": "test_list_hospitals",
+          "callee": "self.assertIn",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_create_hospital",
+          "callee": "self.client.post",
+          "lineNumber": 78
+        },
+        {
+          "caller": "test_create_hospital",
+          "callee": "self._get_hospitals_url",
+          "lineNumber": 79
+        },
+        {
+          "caller": "test_create_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 90
+        },
+        {
+          "caller": "test_create_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 91
+        },
+        {
+          "caller": "test_create_department",
+          "callee": "self.client.post",
+          "lineNumber": 95
+        },
+        {
+          "caller": "test_create_department",
+          "callee": "self._get_departments_url",
+          "lineNumber": 96
+        },
+        {
+          "caller": "test_create_department",
+          "callee": "self.assertEqual",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_create_department",
+          "callee": "self.assertEqual",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_create_department",
+          "callee": "self.assertEqual",
+          "lineNumber": 106
+        },
+        {
+          "caller": "test_create_ward",
+          "callee": "self.client.post",
+          "lineNumber": 110
+        },
+        {
+          "caller": "test_create_ward",
+          "callee": "self._get_wards_url",
+          "lineNumber": 111
+        },
+        {
+          "caller": "test_create_ward",
+          "callee": "self.assertEqual",
+          "lineNumber": 119
+        },
+        {
+          "caller": "test_create_ward",
+          "callee": "self.assertEqual",
+          "lineNumber": 120
+        },
+        {
+          "caller": "test_create_ward",
+          "callee": "self.assertEqual",
+          "lineNumber": 121
+        },
+        {
+          "caller": "test_bed_management",
+          "callee": "Department.objects.create",
+          "lineNumber": 125
+        },
+        {
+          "caller": "test_bed_management",
+          "callee": "Ward.objects.create",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_bed_management",
+          "callee": "Room.objects.create",
+          "lineNumber": 127
+        },
+        {
+          "caller": "test_bed_management",
+          "callee": "Bed.objects.create",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_bed_management",
+          "callee": "self.assertEqual",
+          "lineNumber": 130
+        },
+        {
+          "caller": "test_bed_management",
+          "callee": "self.assertEqual",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_bed_management",
+          "callee": "bed.save",
+          "lineNumber": 135
+        },
+        {
+          "caller": "test_bed_management",
+          "callee": "bed.refresh_from_db",
+          "lineNumber": 136
+        },
+        {
+          "caller": "test_bed_management",
+          "callee": "self.assertEqual",
+          "lineNumber": 137
+        },
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 144
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 145
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 146
+        },
+        {
+          "caller": "setUp",
+          "callee": "Ward.objects.create",
+          "lineNumber": 147
+        },
+        {
+          "caller": "setUp",
+          "callee": "Room.objects.create",
+          "lineNumber": 148
+        },
+        {
+          "caller": "setUp",
+          "callee": "Ward.objects.create",
+          "lineNumber": 149
+        },
+        {
+          "caller": "setUp",
+          "callee": "Room.objects.create",
+          "lineNumber": 150
+        },
+        {
+          "caller": "setUp",
+          "callee": "self._staff",
+          "lineNumber": 153
+        },
+        {
+          "caller": "setUp",
+          "callee": "self._staff",
+          "lineNumber": 154
+        },
+        {
+          "caller": "_staff",
+          "callee": "User.objects.create_user",
+          "lineNumber": 157
+        },
+        {
+          "caller": "_staff",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 158
+        },
+        {
+          "caller": "_staff",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 160
+        },
+        {
+          "caller": "_add_bed",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 164
+        },
+        {
+          "caller": "_add_bed",
+          "callee": "self.client.post",
+          "lineNumber": 166
+        },
+        {
+          "caller": "test_manager_adds_an_available_bed",
+          "callee": "self._add_bed",
+          "lineNumber": 169
+        },
+        {
+          "caller": "test_manager_adds_an_available_bed",
+          "callee": "self.assertEqual",
+          "lineNumber": 170
+        },
+        {
+          "caller": "test_manager_adds_an_available_bed",
+          "callee": "Bed.objects.get",
+          "lineNumber": 171
+        },
+        {
+          "caller": "test_manager_adds_an_available_bed",
+          "callee": "self.assertEqual",
+          "lineNumber": 172
+        },
+        {
+          "caller": "test_nurse_cannot_add_a_bed",
+          "callee": "self._add_bed",
+          "lineNumber": 175
+        },
+        {
+          "caller": "test_nurse_cannot_add_a_bed",
+          "callee": "self.assertEqual",
+          "lineNumber": 176
+        },
+        {
+          "caller": "test_nurse_cannot_add_a_bed",
+          "callee": "self.assertFalse",
+          "lineNumber": 177
+        },
+        {
+          "caller": "test_nurse_cannot_add_a_bed",
+          "callee": "Bed.objects.exists",
+          "lineNumber": 177
+        },
+        {
+          "caller": "test_manager_role_elsewhere_does_not_allow_adding_beds_where_only_a_nurse",
+          "callee": "self._add_bed",
+          "lineNumber": 180
+        },
+        {
+          "caller": "test_manager_role_elsewhere_does_not_allow_adding_beds_where_only_a_nurse",
+          "callee": "self.assertEqual",
+          "lineNumber": 181
+        },
+        {
+          "caller": "test_manager_role_elsewhere_does_not_allow_adding_beds_where_only_a_nurse",
+          "callee": "self.assertFalse",
+          "lineNumber": 182
+        },
+        {
+          "caller": "test_manager_role_elsewhere_does_not_allow_adding_beds_where_only_a_nurse",
+          "callee": "Bed.objects.exists",
+          "lineNumber": 182
+        },
+        {
+          "caller": "test_same_bed_number_twice_in_a_room_is_refused",
+          "callee": "Bed.objects.create",
+          "lineNumber": 185
+        },
+        {
+          "caller": "test_same_bed_number_twice_in_a_room_is_refused",
+          "callee": "self._add_bed",
+          "lineNumber": 186
+        },
+        {
+          "caller": "test_same_bed_number_twice_in_a_room_is_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 187
+        },
+        {
+          "caller": "test_same_bed_number_twice_in_a_room_is_refused",
+          "callee": "self.assertIn",
+          "lineNumber": 188
+        },
+        {
+          "caller": "test_same_bed_number_twice_in_a_room_is_refused",
+          "callee": "resp.data.get",
+          "lineNumber": 188
+        },
+        {
+          "caller": "test_same_bed_number_twice_in_a_room_is_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 189
+        },
+        {
+          "caller": "test_same_bed_number_twice_in_a_room_is_refused",
+          "callee": "Bed.objects.count",
+          "lineNumber": 189
+        },
+        {
+          "caller": "test_new_bed_cannot_start_occupied",
+          "callee": "self._add_bed",
+          "lineNumber": 192
+        },
+        {
+          "caller": "test_new_bed_cannot_start_occupied",
+          "callee": "self.assertEqual",
+          "lineNumber": 193
+        },
+        {
+          "caller": "test_new_bed_cannot_start_occupied",
+          "callee": "self.assertFalse",
+          "lineNumber": 194
+        },
+        {
+          "caller": "test_new_bed_cannot_start_occupied",
+          "callee": "Bed.objects.exists",
+          "lineNumber": 194
+        },
+        {
+          "caller": "test_unknown_bed_status_is_refused",
+          "callee": "self._add_bed",
+          "lineNumber": 197
+        },
+        {
+          "caller": "test_unknown_bed_status_is_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 198
+        },
+        {
+          "caller": "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 201
+        },
+        {
+          "caller": "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+          "callee": "self.client.post",
+          "lineNumber": 203
+        },
+        {
+          "caller": "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 204
+        },
+        {
+          "caller": "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+          "callee": "self.client.post",
+          "lineNumber": 205
+        },
+        {
+          "caller": "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 206
+        },
+        {
+          "caller": "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+          "callee": "self.client.post",
+          "lineNumber": 207
+        },
+        {
+          "caller": "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 208
+        },
+        {
+          "caller": "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+          "callee": "self.client.post",
+          "lineNumber": 209
+        },
+        {
+          "caller": "test_manager_adds_ward_and_room_and_duplicates_are_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 210
+        },
+        {
+          "caller": "test_rooms_can_be_listed_for_one_ward",
+          "callee": "Ward.objects.create",
+          "lineNumber": 213
+        },
+        {
+          "caller": "test_rooms_can_be_listed_for_one_ward",
+          "callee": "Room.objects.create",
+          "lineNumber": 214
+        },
+        {
+          "caller": "test_rooms_can_be_listed_for_one_ward",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 215
+        },
+        {
+          "caller": "test_rooms_can_be_listed_for_one_ward",
+          "callee": "self.client.get",
+          "lineNumber": 216
+        },
+        {
+          "caller": "test_rooms_can_be_listed_for_one_ward",
+          "callee": "self.assertEqual",
+          "lineNumber": 217
+        },
+        {
+          "caller": "test_rooms_can_be_listed_for_one_ward",
+          "callee": "resp.data.get",
+          "lineNumber": 218
+        },
+        {
+          "caller": "test_rooms_can_be_listed_for_one_ward",
+          "callee": "self.assertEqual",
+          "lineNumber": 219
+        },
+        {
+          "caller": "setUp",
+          "callee": "BedSetupAPITests.setUp",
+          "lineNumber": 228
+        },
+        {
+          "caller": "setUp",
+          "callee": "Bed.objects.create",
+          "lineNumber": 232
+        },
+        {
+          "caller": "setUp",
+          "callee": "Bed.objects.create",
+          "lineNumber": 233
+        },
+        {
+          "caller": "setUp",
+          "callee": "Patient.objects.create",
+          "lineNumber": 234
+        },
+        {
+          "caller": "setUp",
+          "callee": "Admission.objects.create",
+          "lineNumber": 235
+        },
+        {
+          "caller": "setUp",
+          "callee": "BedAllocation.objects.create",
+          "lineNumber": 236
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 237
+        },
+        {
+          "caller": "_patch",
+          "callee": "self.client.patch",
+          "lineNumber": 241
+        },
+        {
+          "caller": "test_list_shows_ward_room_and_current_patient",
+          "callee": "self.client.get",
+          "lineNumber": 244
+        },
+        {
+          "caller": "test_list_shows_ward_room_and_current_patient",
+          "callee": "self.assertEqual",
+          "lineNumber": 245
+        },
+        {
+          "caller": "test_list_shows_ward_room_and_current_patient",
+          "callee": "resp.data.get",
+          "lineNumber": 246
+        },
+        {
+          "caller": "test_list_shows_ward_room_and_current_patient",
+          "callee": "self.assertEqual",
+          "lineNumber": 247
+        },
+        {
+          "caller": "test_list_shows_ward_room_and_current_patient",
+          "callee": "self.assertEqual",
+          "lineNumber": 248
+        },
+        {
+          "caller": "test_list_shows_ward_room_and_current_patient",
+          "callee": "self.assertEqual",
+          "lineNumber": 249
+        },
+        {
+          "caller": "test_list_shows_ward_room_and_current_patient",
+          "callee": "self.assertIsNone",
+          "lineNumber": 250
+        },
+        {
+          "caller": "test_free_bed_can_go_to_maintenance_and_back",
+          "callee": "self.assertEqual",
+          "lineNumber": 253
+        },
+        {
+          "caller": "test_free_bed_can_go_to_maintenance_and_back",
+          "callee": "self._patch",
+          "lineNumber": 253
+        },
+        {
+          "caller": "test_free_bed_can_go_to_maintenance_and_back",
+          "callee": "self.assertEqual",
+          "lineNumber": 254
+        },
+        {
+          "caller": "test_free_bed_can_go_to_maintenance_and_back",
+          "callee": "self._patch",
+          "lineNumber": 254
+        },
+        {
+          "caller": "test_free_bed_can_go_to_maintenance_and_back",
+          "callee": "self.free_bed.refresh_from_db",
+          "lineNumber": 255
+        },
+        {
+          "caller": "test_free_bed_can_go_to_maintenance_and_back",
+          "callee": "self.assertEqual",
+          "lineNumber": 256
+        },
+        {
+          "caller": "test_free_bed_cannot_be_marked_occupied_by_hand",
+          "callee": "self._patch",
+          "lineNumber": 259
+        },
+        {
+          "caller": "test_free_bed_cannot_be_marked_occupied_by_hand",
+          "callee": "self.assertEqual",
+          "lineNumber": 260
+        },
+        {
+          "caller": "test_bed_in_use_keeps_its_status_and_room",
+          "callee": "Room.objects.create",
+          "lineNumber": 263
+        },
+        {
+          "caller": "test_bed_in_use_keeps_its_status_and_room",
+          "callee": "self.assertEqual",
+          "lineNumber": 264
+        },
+        {
+          "caller": "test_bed_in_use_keeps_its_status_and_room",
+          "callee": "self._patch",
+          "lineNumber": 264
+        },
+        {
+          "caller": "test_bed_in_use_keeps_its_status_and_room",
+          "callee": "self.assertEqual",
+          "lineNumber": 265
+        },
+        {
+          "caller": "test_bed_in_use_keeps_its_status_and_room",
+          "callee": "self._patch",
+          "lineNumber": 265
+        },
+        {
+          "caller": "test_bed_in_use_keeps_its_status_and_room",
+          "callee": "self.busy_bed.refresh_from_db",
+          "lineNumber": 266
+        },
+        {
+          "caller": "test_bed_in_use_keeps_its_status_and_room",
+          "callee": "self.assertEqual",
+          "lineNumber": 267
+        },
+        {
+          "caller": "test_bed_in_use_can_be_renamed",
+          "callee": "self._patch",
+          "lineNumber": 270
+        },
+        {
+          "caller": "test_bed_in_use_can_be_renamed",
+          "callee": "self.assertEqual",
+          "lineNumber": 271
+        },
+        {
+          "caller": "test_bed_with_allocation_history_cannot_be_deleted",
+          "callee": "self.client.delete",
+          "lineNumber": 274
+        },
+        {
+          "caller": "test_bed_with_allocation_history_cannot_be_deleted",
+          "callee": "self.assertEqual",
+          "lineNumber": 275
+        },
+        {
+          "caller": "test_bed_with_allocation_history_cannot_be_deleted",
+          "callee": "self.assertTrue",
+          "lineNumber": 276
+        },
+        {
+          "caller": "test_bed_with_allocation_history_cannot_be_deleted",
+          "callee": "Bed.objects.filter(pk=self.busy_bed.pk).exists",
+          "lineNumber": 276
+        },
+        {
+          "caller": "test_bed_with_allocation_history_cannot_be_deleted",
+          "callee": "Bed.objects.filter",
+          "lineNumber": 276
+        },
+        {
+          "caller": "test_unused_bed_can_be_deleted_by_manager_only",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 279
+        },
+        {
+          "caller": "test_unused_bed_can_be_deleted_by_manager_only",
+          "callee": "self.assertEqual",
+          "lineNumber": 280
+        },
+        {
+          "caller": "test_unused_bed_can_be_deleted_by_manager_only",
+          "callee": "self.client.delete",
+          "lineNumber": 280
+        },
+        {
+          "caller": "test_unused_bed_can_be_deleted_by_manager_only",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 281
+        },
+        {
+          "caller": "test_unused_bed_can_be_deleted_by_manager_only",
+          "callee": "self.assertEqual",
+          "lineNumber": 282
+        },
+        {
+          "caller": "test_unused_bed_can_be_deleted_by_manager_only",
+          "callee": "self.client.delete",
+          "lineNumber": 282
+        },
+        {
+          "caller": "test_unused_bed_can_be_deleted_by_manager_only",
+          "callee": "self.assertFalse",
+          "lineNumber": 283
+        },
+        {
+          "caller": "test_unused_bed_can_be_deleted_by_manager_only",
+          "callee": "Bed.objects.filter(pk=self.free_bed.pk).exists",
+          "lineNumber": 283
+        },
+        {
+          "caller": "test_unused_bed_can_be_deleted_by_manager_only",
+          "callee": "Bed.objects.filter",
+          "lineNumber": 283
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 0,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/hospital/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 20,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/hospital/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 226,
+      "nonEmptyLines": 187,
+      "functions": [
+        {
+          "name": "can_add_hospital",
+          "startLine": 36,
+          "endLine": 48,
+          "params": [
+            "user"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "HospitalViewSet",
+          "startLine": 51,
+          "endLine": 96,
+          "methods": [
+            "get_queryset",
+            "_require_platform_admin",
+            "perform_create",
+            "perform_update",
+            "perform_destroy"
+          ],
+          "properties": []
+        },
+        {
+          "name": "_OrgStructureViewSet",
+          "startLine": 99,
+          "endLine": 142,
+          "methods": [
+            "get_permissions",
+            "_hospital_of_data",
+            "_require_manager_of",
+            "perform_create",
+            "perform_update",
+            "perform_destroy",
+            "_filter_by_param"
+          ],
+          "properties": []
+        },
+        {
+          "name": "DepartmentViewSet",
+          "startLine": 145,
+          "endLine": 147,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "WardViewSet",
+          "startLine": 150,
+          "endLine": 163,
+          "methods": [
+            "with_beds"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RoomViewSet",
+          "startLine": 166,
+          "endLine": 171,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        },
+        {
+          "name": "BedViewSet",
+          "startLine": 174,
+          "endLine": 194,
+          "methods": [
+            "get_queryset",
+            "perform_destroy"
+          ],
+          "properties": []
+        },
+        {
+          "name": "HospitalDirectoryView",
+          "startLine": 197,
+          "endLine": 226,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "can_add_hospital",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "HospitalViewSet",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "_OrgStructureViewSet",
+          "line": 99,
+          "isDefault": false
+        },
+        {
+          "name": "DepartmentViewSet",
+          "line": 145,
+          "isDefault": false
+        },
+        {
+          "name": "WardViewSet",
+          "line": 150,
+          "isDefault": false
+        },
+        {
+          "name": "RoomViewSet",
+          "line": 166,
+          "isDefault": false
+        },
+        {
+          "name": "BedViewSet",
+          "line": 174,
+          "isDefault": false
+        },
+        {
+          "name": "HospitalDirectoryView",
+          "line": 197,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "can_add_hospital",
+          "callee": "get_user_staff_profile",
+          "lineNumber": 43
+        },
+        {
+          "caller": "can_add_hospital",
+          "callee": "get_user_roles",
+          "lineNumber": 46
+        },
+        {
+          "caller": "can_add_hospital",
+          "callee": "profile.hospital_memberships.exists",
+          "lineNumber": 48
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "Hospital.objects.all().order_by",
+          "lineNumber": 63
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "Hospital.objects.all",
+          "lineNumber": 63
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "Hospital.objects.filter(id__in=get_user_hospital_ids(self.request.user)).order_by",
+          "lineNumber": 64
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "Hospital.objects.filter",
+          "lineNumber": 64
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 64
+        },
+        {
+          "caller": "_require_platform_admin",
+          "callee": "PermissionDenied",
+          "lineNumber": 68
+        },
+        {
+          "caller": "perform_create",
+          "callee": "can_add_hospital",
+          "lineNumber": 72
+        },
+        {
+          "caller": "perform_create",
+          "callee": "PermissionDenied",
+          "lineNumber": 73
+        },
+        {
+          "caller": "perform_create",
+          "callee": "serializer.save",
+          "lineNumber": 74
+        },
+        {
+          "caller": "perform_create",
+          "callee": "get_user_staff_profile",
+          "lineNumber": 76
+        },
+        {
+          "caller": "perform_create",
+          "callee": "StaffHospitalMembership.objects.update_or_create",
+          "lineNumber": 78
+        },
+        {
+          "caller": "perform_create",
+          "callee": "record_audit",
+          "lineNumber": 81
+        },
+        {
+          "caller": "perform_update",
+          "callee": "get_user_roles",
+          "lineNumber": 85
+        },
+        {
+          "caller": "perform_update",
+          "callee": "PermissionDenied",
+          "lineNumber": 89
+        },
+        {
+          "caller": "perform_update",
+          "callee": "serializer.save",
+          "lineNumber": 90
+        },
+        {
+          "caller": "perform_update",
+          "callee": "record_audit",
+          "lineNumber": 91
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "self._require_platform_admin",
+          "lineNumber": 94
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "record_audit",
+          "lineNumber": 95
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "instance.delete",
+          "lineNumber": 96
+        },
+        {
+          "caller": "get_permissions",
+          "callee": "getattr",
+          "lineNumber": 103
+        },
+        {
+          "caller": "get_permissions",
+          "callee": "IsAuthenticated",
+          "lineNumber": 104
+        },
+        {
+          "caller": "get_permissions",
+          "callee": "IsStaffUser",
+          "lineNumber": 104
+        },
+        {
+          "caller": "get_permissions",
+          "callee": "IsHospitalMember",
+          "lineNumber": 104
+        },
+        {
+          "caller": "get_permissions",
+          "callee": "IsAuthenticated",
+          "lineNumber": 105
+        },
+        {
+          "caller": "get_permissions",
+          "callee": "IsStaffUser",
+          "lineNumber": 105
+        },
+        {
+          "caller": "get_permissions",
+          "callee": "IsHospitalMember",
+          "lineNumber": 105
+        },
+        {
+          "caller": "_hospital_of_data",
+          "callee": "data.values",
+          "lineNumber": 109
+        },
+        {
+          "caller": "_hospital_of_data",
+          "callee": "isinstance",
+          "lineNumber": 110
+        },
+        {
+          "caller": "_hospital_of_data",
+          "callee": "isinstance",
+          "lineNumber": 112
+        },
+        {
+          "caller": "_hospital_of_data",
+          "callee": "hospital_id_of",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_hospital_of_data",
+          "callee": "resolve_hospital_lookup",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_hospital_of_data",
+          "callee": "type",
+          "lineNumber": 113
+        },
+        {
+          "caller": "_hospital_of_data",
+          "callee": "get_request_hospital_id",
+          "lineNumber": 116
+        },
+        {
+          "caller": "_require_manager_of",
+          "callee": "get_user_roles",
+          "lineNumber": 123
+        },
+        {
+          "caller": "_require_manager_of",
+          "callee": "PermissionDenied",
+          "lineNumber": 125
+        },
+        {
+          "caller": "perform_create",
+          "callee": "self._require_manager_of",
+          "lineNumber": 128
+        },
+        {
+          "caller": "perform_create",
+          "callee": "self._hospital_of_data",
+          "lineNumber": 128
+        },
+        {
+          "caller": "perform_create",
+          "callee": "super().perform_create",
+          "lineNumber": 129
+        },
+        {
+          "caller": "perform_create",
+          "callee": "super",
+          "lineNumber": 129
+        },
+        {
+          "caller": "perform_update",
+          "callee": "self._require_manager_of",
+          "lineNumber": 132
+        },
+        {
+          "caller": "perform_update",
+          "callee": "self.get_object_hospital_id",
+          "lineNumber": 132
+        },
+        {
+          "caller": "perform_update",
+          "callee": "self._require_manager_of",
+          "lineNumber": 133
+        },
+        {
+          "caller": "perform_update",
+          "callee": "self._hospital_of_data",
+          "lineNumber": 133
+        },
+        {
+          "caller": "perform_update",
+          "callee": "super().perform_update",
+          "lineNumber": 134
+        },
+        {
+          "caller": "perform_update",
+          "callee": "super",
+          "lineNumber": 134
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "self._require_manager_of",
+          "lineNumber": 137
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "self.get_object_hospital_id",
+          "lineNumber": 137
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "super().perform_destroy",
+          "lineNumber": 138
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "super",
+          "lineNumber": 138
+        },
+        {
+          "caller": "_filter_by_param",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 141
+        },
+        {
+          "caller": "_filter_by_param",
+          "callee": "queryset.filter",
+          "lineNumber": 142
+        },
+        {
+          "caller": "_filter_by_param",
+          "callee": "value.isdigit",
+          "lineNumber": 142
+        },
+        {
+          "caller": "with_beds",
+          "callee": "WardWithBedsSerializer",
+          "lineNumber": 157
+        },
+        {
+          "caller": "with_beds",
+          "callee": "serializer.is_valid",
+          "lineNumber": 158
+        },
+        {
+          "caller": "with_beds",
+          "callee": "self._require_manager_of",
+          "lineNumber": 159
+        },
+        {
+          "caller": "with_beds",
+          "callee": "serializer.save",
+          "lineNumber": 160
+        },
+        {
+          "caller": "with_beds",
+          "callee": "record_audit",
+          "lineNumber": 161
+        },
+        {
+          "caller": "with_beds",
+          "callee": "ward.rooms.count",
+          "lineNumber": 162
+        },
+        {
+          "caller": "with_beds",
+          "callee": "Bed.objects.filter(room__ward=ward).count",
+          "lineNumber": 162
+        },
+        {
+          "caller": "with_beds",
+          "callee": "Bed.objects.filter",
+          "lineNumber": 162
+        },
+        {
+          "caller": "with_beds",
+          "callee": "Response",
+          "lineNumber": 163
+        },
+        {
+          "caller": "with_beds",
+          "callee": "WardWithBedsSerializer",
+          "lineNumber": 163
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self._filter_by_param",
+          "lineNumber": 171
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 171
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 171
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "BedAllocation.objects.filter(bed=OuterRef(\"pk\"), is_active=True).order_by",
+          "lineNumber": 181
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "BedAllocation.objects.filter",
+          "lineNumber": 181
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "OuterRef",
+          "lineNumber": 181
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset().annotate",
+          "lineNumber": 182
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 182
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 182
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "Subquery",
+          "lineNumber": 183
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "current.values",
+          "lineNumber": 183
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self._filter_by_param",
+          "lineNumber": 185
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "self._require_manager_of",
+          "lineNumber": 188
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "self.get_object_hospital_id",
+          "lineNumber": 188
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "instance.allocations.exists",
+          "lineNumber": 190
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "ValidationError",
+          "lineNumber": 191
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "super().perform_destroy",
+          "lineNumber": 194
+        },
+        {
+          "caller": "perform_destroy",
+          "callee": "super",
+          "lineNumber": 194
+        },
+        {
+          "caller": "get",
+          "callee": "get_linked_patient",
+          "lineNumber": 209
+        },
+        {
+          "caller": "get",
+          "callee": "set",
+          "lineNumber": 210
+        },
+        {
+          "caller": "get",
+          "callee": "set",
+          "lineNumber": 212
+        },
+        {
+          "caller": "get",
+          "callee": "patient.hospital_memberships.filter(is_active=True).values_list",
+          "lineNumber": 212
+        },
+        {
+          "caller": "get",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 212
+        },
+        {
+          "caller": "get",
+          "callee": "registered.add",
+          "lineNumber": 214
+        },
+        {
+          "caller": "get",
+          "callee": "Hospital.objects.filter(is_active=True).order_by",
+          "lineNumber": 215
+        },
+        {
+          "caller": "get",
+          "callee": "Hospital.objects.filter",
+          "lineNumber": 215
+        },
+        {
+          "caller": "get",
+          "callee": "(request.query_params.get(\"search\") or \"\").strip",
+          "lineNumber": 216
+        },
+        {
+          "caller": "get",
+          "callee": "request.query_params.get",
+          "lineNumber": 216
+        },
+        {
+          "caller": "get",
+          "callee": "rows.filter",
+          "lineNumber": 218
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 219
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 8,
+        "functionCount": 1,
+        "classCount": 7
+      }
+    },
+    {
+      "path": "backend/interoperability/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 4,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

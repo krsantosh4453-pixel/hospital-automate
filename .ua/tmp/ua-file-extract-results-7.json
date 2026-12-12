@@ -1,0 +1,3485 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 25,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend/clinical/migrations/0006_diagnosis_recorded_by.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 22,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 26,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/migrations/0007_medicalcertificate_referral.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 199,
+      "nonEmptyLines": 195,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 199,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/migrations/0008_extra_vitals_immunization.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 172,
+      "nonEmptyLines": 168,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 9,
+          "endLine": 172,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/migrations/0009_clinicalnote_assessment_clinicalnote_chief_complaint_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 52,
+      "nonEmptyLines": 48,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 52,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/clinical/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 460,
+      "nonEmptyLines": 409,
+      "classes": [
+        {
+          "name": "VitalSign",
+          "startLine": 6,
+          "endLine": 46,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "Allergy",
+          "startLine": 49,
+          "endLine": 70,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ClinicalNote",
+          "startLine": 73,
+          "endLine": 121,
+          "methods": [
+            "as_text"
+          ],
+          "properties": []
+        },
+        {
+          "name": "Diagnosis",
+          "startLine": 124,
+          "endLine": 151,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ServiceOrder",
+          "startLine": 154,
+          "endLine": 170,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "Procedure",
+          "startLine": 173,
+          "endLine": 188,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "MedicalRecord",
+          "startLine": 191,
+          "endLine": 221,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "Prescription",
+          "startLine": 224,
+          "endLine": 267,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "PrescriptionItem",
+          "startLine": 270,
+          "endLine": 291,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "MedicalCertificate",
+          "startLine": 293,
+          "endLine": 339,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "Referral",
+          "startLine": 342,
+          "endLine": 403,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "Immunization",
+          "startLine": 406,
+          "endLine": 460,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "VitalSign",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "Allergy",
+          "line": 49,
+          "isDefault": false
+        },
+        {
+          "name": "ClinicalNote",
+          "line": 73,
+          "isDefault": false
+        },
+        {
+          "name": "Diagnosis",
+          "line": 124,
+          "isDefault": false
+        },
+        {
+          "name": "ServiceOrder",
+          "line": 154,
+          "isDefault": false
+        },
+        {
+          "name": "Procedure",
+          "line": 173,
+          "isDefault": false
+        },
+        {
+          "name": "MedicalRecord",
+          "line": 191,
+          "isDefault": false
+        },
+        {
+          "name": "Prescription",
+          "line": 224,
+          "isDefault": false
+        },
+        {
+          "name": "PrescriptionItem",
+          "line": 270,
+          "isDefault": false
+        },
+        {
+          "name": "MedicalCertificate",
+          "line": 293,
+          "isDefault": false
+        },
+        {
+          "name": "Referral",
+          "line": 342,
+          "isDefault": false
+        },
+        {
+          "name": "Immunization",
+          "line": 406,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "as_text",
+          "callee": "\"\\n\".join",
+          "lineNumber": 119
+        },
+        {
+          "caller": "as_text",
+          "callee": "getattr(self, field).strip",
+          "lineNumber": 120
+        },
+        {
+          "caller": "as_text",
+          "callee": "getattr",
+          "lineNumber": 120
+        },
+        {
+          "caller": "as_text",
+          "callee": "getattr(self, field).strip",
+          "lineNumber": 120
+        },
+        {
+          "caller": "as_text",
+          "callee": "getattr",
+          "lineNumber": 120
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 12,
+        "functionCount": 0,
+        "classCount": 12
+      }
+    },
+    {
+      "path": "backend/clinical/serializers.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 445,
+      "nonEmptyLines": 387,
+      "functions": [
+        {
+          "name": "_patient_belongs_to_hospital",
+          "startLine": 21,
+          "endLine": 44,
+          "params": [
+            "patient",
+            "hospital"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "VitalSignSerializer",
+          "startLine": 47,
+          "endLine": 71,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AllergySerializer",
+          "startLine": 74,
+          "endLine": 85,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ClinicalNoteSerializer",
+          "startLine": 88,
+          "endLine": 109,
+          "methods": [
+            "validate"
+          ],
+          "properties": []
+        },
+        {
+          "name": "DiagnosisSerializer",
+          "startLine": 112,
+          "endLine": 125,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ServiceOrderSerializer",
+          "startLine": 128,
+          "endLine": 140,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ProcedureSerializer",
+          "startLine": 143,
+          "endLine": 154,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "MedicalRecordSerializer",
+          "startLine": 157,
+          "endLine": 167,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "PrescriptionItemSerializer",
+          "startLine": 170,
+          "endLine": 183,
+          "methods": [
+            "validate_name",
+            "validate_quantity"
+          ],
+          "properties": []
+        },
+        {
+          "name": "PrescriptionSerializer",
+          "startLine": 186,
+          "endLine": 298,
+          "methods": [
+            "get_visit_label",
+            "validate_items",
+            "validate",
+            "validate_hospital",
+            "create",
+            "update"
+          ],
+          "properties": []
+        },
+        {
+          "name": "MedicalCertificateSerializer",
+          "startLine": 300,
+          "endLine": 341,
+          "methods": [
+            "validate"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ReferralSerializer",
+          "startLine": 344,
+          "endLine": 398,
+          "methods": [
+            "validate"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ImmunizationSerializer",
+          "startLine": 401,
+          "endLine": 445,
+          "methods": [
+            "get_recorded_by_name",
+            "validate"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "_patient_belongs_to_hospital",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "VitalSignSerializer",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "AllergySerializer",
+          "line": 74,
+          "isDefault": false
+        },
+        {
+          "name": "ClinicalNoteSerializer",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "DiagnosisSerializer",
+          "line": 112,
+          "isDefault": false
+        },
+        {
+          "name": "ServiceOrderSerializer",
+          "line": 128,
+          "isDefault": false
+        },
+        {
+          "name": "ProcedureSerializer",
+          "line": 143,
+          "isDefault": false
+        },
+        {
+          "name": "MedicalRecordSerializer",
+          "line": 157,
+          "isDefault": false
+        },
+        {
+          "name": "PrescriptionItemSerializer",
+          "line": 170,
+          "isDefault": false
+        },
+        {
+          "name": "PrescriptionSerializer",
+          "line": 186,
+          "isDefault": false
+        },
+        {
+          "name": "MedicalCertificateSerializer",
+          "line": 300,
+          "isDefault": false
+        },
+        {
+          "name": "ReferralSerializer",
+          "line": 344,
+          "isDefault": false
+        },
+        {
+          "name": "ImmunizationSerializer",
+          "line": 401,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "_patient_belongs_to_hospital",
+          "callee": "int",
+          "lineNumber": 33
+        },
+        {
+          "caller": "_patient_belongs_to_hospital",
+          "callee": "getattr",
+          "lineNumber": 33
+        },
+        {
+          "caller": "_patient_belongs_to_hospital",
+          "callee": "patient.hospital_memberships.filter(\n        hospital_id=hospital_id,\n        is_active=True\n    ).exists",
+          "lineNumber": 37
+        },
+        {
+          "caller": "_patient_belongs_to_hospital",
+          "callee": "patient.hospital_memberships.filter",
+          "lineNumber": 37
+        },
+        {
+          "caller": "_patient_belongs_to_hospital",
+          "callee": "getattr",
+          "lineNumber": 42
+        },
+        {
+          "caller": "current",
+          "callee": "getattr",
+          "lineNumber": 105
+        },
+        {
+          "caller": "validate",
+          "callee": "any",
+          "lineNumber": 107
+        },
+        {
+          "caller": "validate",
+          "callee": "current(field).strip",
+          "lineNumber": 107
+        },
+        {
+          "caller": "validate",
+          "callee": "current",
+          "lineNumber": 107
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 108
+        },
+        {
+          "caller": "validate_name",
+          "callee": "value.strip",
+          "lineNumber": 176
+        },
+        {
+          "caller": "validate_name",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 177
+        },
+        {
+          "caller": "validate_name",
+          "callee": "value.strip",
+          "lineNumber": 178
+        },
+        {
+          "caller": "validate_quantity",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 182
+        },
+        {
+          "caller": "validate_items",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 222
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 228
+        },
+        {
+          "caller": "current",
+          "callee": "attrs.get",
+          "lineNumber": 231
+        },
+        {
+          "caller": "current",
+          "callee": "getattr",
+          "lineNumber": 231
+        },
+        {
+          "caller": "validate",
+          "callee": "current",
+          "lineNumber": 233
+        },
+        {
+          "caller": "validate",
+          "callee": "current",
+          "lineNumber": 234
+        },
+        {
+          "caller": "validate",
+          "callee": "current",
+          "lineNumber": 235
+        },
+        {
+          "caller": "validate",
+          "callee": "current",
+          "lineNumber": 236
+        },
+        {
+          "caller": "validate",
+          "callee": "_patient_belongs_to_hospital",
+          "lineNumber": 239
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 240
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 245
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 251
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 255
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "self.context.get",
+          "lineNumber": 263
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 266
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 268
+        },
+        {
+          "caller": "create",
+          "callee": "validated_data.pop",
+          "lineNumber": 275
+        },
+        {
+          "caller": "create",
+          "callee": "Prescription.objects.create",
+          "lineNumber": 276
+        },
+        {
+          "caller": "create",
+          "callee": "PrescriptionItem.objects.bulk_create",
+          "lineNumber": 277
+        },
+        {
+          "caller": "create",
+          "callee": "PrescriptionItem",
+          "lineNumber": 278
+        },
+        {
+          "caller": "update",
+          "callee": "validated_data.pop",
+          "lineNumber": 285
+        },
+        {
+          "caller": "update",
+          "callee": "validated_data.items",
+          "lineNumber": 287
+        },
+        {
+          "caller": "update",
+          "callee": "setattr",
+          "lineNumber": 288
+        },
+        {
+          "caller": "update",
+          "callee": "instance.save",
+          "lineNumber": 289
+        },
+        {
+          "caller": "update",
+          "callee": "instance.items.all().delete",
+          "lineNumber": 292
+        },
+        {
+          "caller": "update",
+          "callee": "instance.items.all",
+          "lineNumber": 292
+        },
+        {
+          "caller": "update",
+          "callee": "PrescriptionItem.objects.bulk_create",
+          "lineNumber": 293
+        },
+        {
+          "caller": "update",
+          "callee": "PrescriptionItem",
+          "lineNumber": 294
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 336
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 336
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 337
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 338
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 340
+        },
+        {
+          "caller": "validate",
+          "callee": "set",
+          "lineNumber": 383
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 385
+        },
+        {
+          "caller": "validate",
+          "callee": "sorted",
+          "lineNumber": 386
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 389
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get(\"referred_to_external\", \"\").strip",
+          "lineNumber": 390
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 390
+        },
+        {
+          "caller": "validate",
+          "callee": "bool",
+          "lineNumber": 391
+        },
+        {
+          "caller": "validate",
+          "callee": "bool",
+          "lineNumber": 391
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 392
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get(\"reason\", \"\").strip",
+          "lineNumber": 395
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 395
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 396
+        },
+        {
+          "caller": "get_recorded_by_name",
+          "callee": "user.get_full_name",
+          "lineNumber": 431
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 434
+        },
+        {
+          "caller": "validate",
+          "callee": "vaccine.strip",
+          "lineNumber": 436
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 437
+        },
+        {
+          "caller": "validate",
+          "callee": "vaccine.strip",
+          "lineNumber": 438
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 439
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 439
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 440
+        },
+        {
+          "caller": "validate",
+          "callee": "getattr",
+          "lineNumber": 440
+        },
+        {
+          "caller": "validate",
+          "callee": "hospital_today",
+          "lineNumber": 441
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 442
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 444
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 13,
+        "functionCount": 1,
+        "classCount": 12
+      }
+    },
+    {
+      "path": "backend/clinical/test_certificates_referrals.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 217,
+      "nonEmptyLines": 159,
+      "functions": [
+        {
+          "name": "make_staff",
+          "startLine": 21,
+          "endLine": 30,
+          "params": [
+            "username",
+            "hospital",
+            "role",
+            "with_doctor_profile"
+          ]
+        },
+        {
+          "name": "make_patient",
+          "startLine": 33,
+          "endLine": 36,
+          "params": [
+            "name",
+            "phone",
+            "hospital",
+            "uhid"
+          ]
+        },
+        {
+          "name": "rows",
+          "startLine": 39,
+          "endLine": 40,
+          "params": [
+            "response"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "DocumentTestBase",
+          "startLine": 43,
+          "endLine": 58,
+          "methods": [
+            "setUp",
+            "as_user",
+            "post"
+          ],
+          "properties": []
+        },
+        {
+          "name": "MedicalCertificateTests",
+          "startLine": 61,
+          "endLine": 159,
+          "methods": [
+            "certificate",
+            "test_doctor_issues_certificate_signed_by_themselves",
+            "test_sick_leave_needs_an_end_date",
+            "test_end_date_cannot_precede_start",
+            "test_fitness_certificate_without_end_date",
+            "test_admin_without_doctor_profile_cannot_sign",
+            "test_nurse_and_receptionist_cannot_issue",
+            "test_patient_of_another_hospital_is_refused",
+            "test_certificate_cannot_be_edited_or_deleted",
+            "test_other_hospital_doctor_cannot_read",
+            "test_patient_reads_only_their_own_certificates"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ReferralTests",
+          "startLine": 162,
+          "endLine": 217,
+          "methods": [
+            "referral",
+            "test_refer_to_colleague",
+            "test_refer_outside",
+            "test_needs_exactly_one_target",
+            "test_needs_a_reason",
+            "test_cannot_refer_to_another_hospitals_doctor",
+            "test_only_status_changes_after_creation"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "make_staff",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "make_patient",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "rows",
+          "line": 39,
+          "isDefault": false
+        },
+        {
+          "name": "DocumentTestBase",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "MedicalCertificateTests",
+          "line": 61,
+          "isDefault": false
+        },
+        {
+          "name": "ReferralTests",
+          "line": 162,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "make_staff",
+          "callee": "User.objects.create_user",
+          "lineNumber": 22
+        },
+        {
+          "caller": "make_staff",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 23
+        },
+        {
+          "caller": "make_staff",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 24
+        },
+        {
+          "caller": "make_staff",
+          "callee": "Doctor.objects.create",
+          "lineNumber": 27
+        },
+        {
+          "caller": "make_patient",
+          "callee": "Patient.objects.create",
+          "lineNumber": 34
+        },
+        {
+          "caller": "make_patient",
+          "callee": "PatientHospital.objects.create",
+          "lineNumber": 35
+        },
+        {
+          "caller": "rows",
+          "callee": "response.data.get",
+          "lineNumber": 40
+        },
+        {
+          "caller": "rows",
+          "callee": "isinstance",
+          "lineNumber": 40
+        },
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 45
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 46
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 47
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_patient",
+          "lineNumber": 48
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_staff",
+          "lineNumber": 49
+        },
+        {
+          "caller": "setUp",
+          "callee": "put_in_care",
+          "lineNumber": 50
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_staff",
+          "lineNumber": 51
+        },
+        {
+          "caller": "as_user",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 54
+        },
+        {
+          "caller": "as_user",
+          "callee": "str",
+          "lineNumber": 55
+        },
+        {
+          "caller": "post",
+          "callee": "self.client.post",
+          "lineNumber": 58
+        },
+        {
+          "caller": "post",
+          "callee": "self.as_user",
+          "lineNumber": 58
+        },
+        {
+          "caller": "certificate",
+          "callee": "data.update",
+          "lineNumber": 70
+        },
+        {
+          "caller": "test_doctor_issues_certificate_signed_by_themselves",
+          "callee": "self.post",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_doctor_issues_certificate_signed_by_themselves",
+          "callee": "self.certificate",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_doctor_issues_certificate_signed_by_themselves",
+          "callee": "self.assertEqual",
+          "lineNumber": 76
+        },
+        {
+          "caller": "test_doctor_issues_certificate_signed_by_themselves",
+          "callee": "MedicalCertificate.objects.get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "test_doctor_issues_certificate_signed_by_themselves",
+          "callee": "self.assertEqual",
+          "lineNumber": 78
+        },
+        {
+          "caller": "test_doctor_issues_certificate_signed_by_themselves",
+          "callee": "self.assertEqual",
+          "lineNumber": 79
+        },
+        {
+          "caller": "test_doctor_issues_certificate_signed_by_themselves",
+          "callee": "self.assertEqual",
+          "lineNumber": 80
+        },
+        {
+          "caller": "test_sick_leave_needs_an_end_date",
+          "callee": "self.post",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_sick_leave_needs_an_end_date",
+          "callee": "self.certificate",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_sick_leave_needs_an_end_date",
+          "callee": "self.assertEqual",
+          "lineNumber": 85
+        },
+        {
+          "caller": "test_sick_leave_needs_an_end_date",
+          "callee": "self.assertIn",
+          "lineNumber": 86
+        },
+        {
+          "caller": "test_end_date_cannot_precede_start",
+          "callee": "self.post",
+          "lineNumber": 89
+        },
+        {
+          "caller": "test_end_date_cannot_precede_start",
+          "callee": "self.certificate",
+          "lineNumber": 89
+        },
+        {
+          "caller": "test_end_date_cannot_precede_start",
+          "callee": "self.assertEqual",
+          "lineNumber": 91
+        },
+        {
+          "caller": "test_end_date_cannot_precede_start",
+          "callee": "self.assertIn",
+          "lineNumber": 92
+        },
+        {
+          "caller": "test_fitness_certificate_without_end_date",
+          "callee": "self.post",
+          "lineNumber": 95
+        },
+        {
+          "caller": "test_fitness_certificate_without_end_date",
+          "callee": "self.certificate",
+          "lineNumber": 95
+        },
+        {
+          "caller": "test_fitness_certificate_without_end_date",
+          "callee": "self.assertEqual",
+          "lineNumber": 97
+        },
+        {
+          "caller": "test_admin_without_doctor_profile_cannot_sign",
+          "callee": "make_staff",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_admin_without_doctor_profile_cannot_sign",
+          "callee": "self.post",
+          "lineNumber": 102
+        },
+        {
+          "caller": "test_admin_without_doctor_profile_cannot_sign",
+          "callee": "self.certificate",
+          "lineNumber": 102
+        },
+        {
+          "caller": "test_admin_without_doctor_profile_cannot_sign",
+          "callee": "self.assertEqual",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_admin_without_doctor_profile_cannot_sign",
+          "callee": "self.assertEqual",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_admin_without_doctor_profile_cannot_sign",
+          "callee": "MedicalCertificate.objects.count",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_nurse_and_receptionist_cannot_issue",
+          "callee": "make_staff",
+          "lineNumber": 109
+        },
+        {
+          "caller": "test_nurse_and_receptionist_cannot_issue",
+          "callee": "f\"{role}_a\".lower",
+          "lineNumber": 109
+        },
+        {
+          "caller": "test_nurse_and_receptionist_cannot_issue",
+          "callee": "self.post",
+          "lineNumber": 111
+        },
+        {
+          "caller": "test_nurse_and_receptionist_cannot_issue",
+          "callee": "self.certificate",
+          "lineNumber": 111
+        },
+        {
+          "caller": "test_nurse_and_receptionist_cannot_issue",
+          "callee": "self.assertEqual",
+          "lineNumber": 113
+        },
+        {
+          "caller": "test_patient_of_another_hospital_is_refused",
+          "callee": "make_patient",
+          "lineNumber": 116
+        },
+        {
+          "caller": "test_patient_of_another_hospital_is_refused",
+          "callee": "self.post",
+          "lineNumber": 118
+        },
+        {
+          "caller": "test_patient_of_another_hospital_is_refused",
+          "callee": "self.certificate",
+          "lineNumber": 118
+        },
+        {
+          "caller": "test_patient_of_another_hospital_is_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 120
+        },
+        {
+          "caller": "test_patient_of_another_hospital_is_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 121
+        },
+        {
+          "caller": "test_patient_of_another_hospital_is_refused",
+          "callee": "MedicalCertificate.objects.count",
+          "lineNumber": 121
+        },
+        {
+          "caller": "test_certificate_cannot_be_edited_or_deleted",
+          "callee": "self.post",
+          "lineNumber": 124
+        },
+        {
+          "caller": "test_certificate_cannot_be_edited_or_deleted",
+          "callee": "self.certificate",
+          "lineNumber": 124
+        },
+        {
+          "caller": "test_certificate_cannot_be_edited_or_deleted",
+          "callee": "MedicalCertificate.objects.get",
+          "lineNumber": 125
+        },
+        {
+          "caller": "test_certificate_cannot_be_edited_or_deleted",
+          "callee": "self.as_user",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_certificate_cannot_be_edited_or_deleted",
+          "callee": "self.client.patch",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_certificate_cannot_be_edited_or_deleted",
+          "callee": "self.client.delete",
+          "lineNumber": 129
+        },
+        {
+          "caller": "test_certificate_cannot_be_edited_or_deleted",
+          "callee": "self.assertEqual",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_certificate_cannot_be_edited_or_deleted",
+          "callee": "self.assertEqual",
+          "lineNumber": 132
+        },
+        {
+          "caller": "test_other_hospital_doctor_cannot_read",
+          "callee": "self.post",
+          "lineNumber": 135
+        },
+        {
+          "caller": "test_other_hospital_doctor_cannot_read",
+          "callee": "self.certificate",
+          "lineNumber": 135
+        },
+        {
+          "caller": "test_other_hospital_doctor_cannot_read",
+          "callee": "make_staff",
+          "lineNumber": 136
+        },
+        {
+          "caller": "test_other_hospital_doctor_cannot_read",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 137
+        },
+        {
+          "caller": "test_other_hospital_doctor_cannot_read",
+          "callee": "self.client.get",
+          "lineNumber": 139
+        },
+        {
+          "caller": "test_other_hospital_doctor_cannot_read",
+          "callee": "self.assertEqual",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_other_hospital_doctor_cannot_read",
+          "callee": "self.assertEqual",
+          "lineNumber": 142
+        },
+        {
+          "caller": "test_other_hospital_doctor_cannot_read",
+          "callee": "rows",
+          "lineNumber": 142
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "self.post",
+          "lineNumber": 145
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "self.certificate",
+          "lineNumber": 145
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "make_patient",
+          "lineNumber": 146
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "MedicalCertificate.objects.create",
+          "lineNumber": 147
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "User.objects.create_user",
+          "lineNumber": 150
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "self.patient.save",
+          "lineNumber": 152
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 153
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "self.client.get",
+          "lineNumber": 155
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "self.client.post",
+          "lineNumber": 156
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "self.certificate",
+          "lineNumber": 156
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "self.assertEqual",
+          "lineNumber": 158
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "rows",
+          "lineNumber": 158
+        },
+        {
+          "caller": "test_patient_reads_only_their_own_certificates",
+          "callee": "self.assertEqual",
+          "lineNumber": 159
+        },
+        {
+          "caller": "referral",
+          "callee": "data.update",
+          "lineNumber": 165
+        },
+        {
+          "caller": "test_refer_to_colleague",
+          "callee": "self.post",
+          "lineNumber": 169
+        },
+        {
+          "caller": "test_refer_to_colleague",
+          "callee": "self.referral",
+          "lineNumber": 169
+        },
+        {
+          "caller": "test_refer_to_colleague",
+          "callee": "self.assertEqual",
+          "lineNumber": 171
+        },
+        {
+          "caller": "test_refer_to_colleague",
+          "callee": "Referral.objects.get",
+          "lineNumber": 172
+        },
+        {
+          "caller": "test_refer_to_colleague",
+          "callee": "self.assertEqual",
+          "lineNumber": 173
+        },
+        {
+          "caller": "test_refer_to_colleague",
+          "callee": "self.assertEqual",
+          "lineNumber": 174
+        },
+        {
+          "caller": "test_refer_to_colleague",
+          "callee": "self.assertEqual",
+          "lineNumber": 175
+        },
+        {
+          "caller": "test_refer_outside",
+          "callee": "self.post",
+          "lineNumber": 178
+        },
+        {
+          "caller": "test_refer_outside",
+          "callee": "self.referral",
+          "lineNumber": 178
+        },
+        {
+          "caller": "test_refer_outside",
+          "callee": "self.assertEqual",
+          "lineNumber": 180
+        },
+        {
+          "caller": "test_needs_exactly_one_target",
+          "callee": "self.post",
+          "lineNumber": 183
+        },
+        {
+          "caller": "test_needs_exactly_one_target",
+          "callee": "self.referral",
+          "lineNumber": 183
+        },
+        {
+          "caller": "test_needs_exactly_one_target",
+          "callee": "self.post",
+          "lineNumber": 184
+        },
+        {
+          "caller": "test_needs_exactly_one_target",
+          "callee": "self.referral",
+          "lineNumber": 185
+        },
+        {
+          "caller": "test_needs_exactly_one_target",
+          "callee": "self.assertEqual",
+          "lineNumber": 188
+        },
+        {
+          "caller": "test_needs_exactly_one_target",
+          "callee": "self.assertEqual",
+          "lineNumber": 189
+        },
+        {
+          "caller": "test_needs_a_reason",
+          "callee": "self.post",
+          "lineNumber": 192
+        },
+        {
+          "caller": "test_needs_a_reason",
+          "callee": "self.referral",
+          "lineNumber": 192
+        },
+        {
+          "caller": "test_needs_a_reason",
+          "callee": "self.assertEqual",
+          "lineNumber": 194
+        },
+        {
+          "caller": "test_cannot_refer_to_another_hospitals_doctor",
+          "callee": "make_staff",
+          "lineNumber": 197
+        },
+        {
+          "caller": "test_cannot_refer_to_another_hospitals_doctor",
+          "callee": "self.post",
+          "lineNumber": 199
+        },
+        {
+          "caller": "test_cannot_refer_to_another_hospitals_doctor",
+          "callee": "self.referral",
+          "lineNumber": 199
+        },
+        {
+          "caller": "test_cannot_refer_to_another_hospitals_doctor",
+          "callee": "self.assertEqual",
+          "lineNumber": 201
+        },
+        {
+          "caller": "test_cannot_refer_to_another_hospitals_doctor",
+          "callee": "self.assertEqual",
+          "lineNumber": 202
+        },
+        {
+          "caller": "test_cannot_refer_to_another_hospitals_doctor",
+          "callee": "Referral.objects.count",
+          "lineNumber": 202
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.post",
+          "lineNumber": 205
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.referral",
+          "lineNumber": 205
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "Referral.objects.get",
+          "lineNumber": 206
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.as_user",
+          "lineNumber": 207
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.client.patch",
+          "lineNumber": 209
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.client.patch",
+          "lineNumber": 210
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.client.delete",
+          "lineNumber": 211
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.assertEqual",
+          "lineNumber": 213
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.assertEqual",
+          "lineNumber": 214
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.assertEqual",
+          "lineNumber": 215
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "Referral.objects.get",
+          "lineNumber": 216
+        },
+        {
+          "caller": "test_only_status_changes_after_creation",
+          "callee": "self.assertEqual",
+          "lineNumber": 217
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 3,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/clinical/test_structured_notes.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 46,
+      "classes": [
+        {
+          "name": "StructuredNoteTests",
+          "startLine": 19,
+          "endLine": 60,
+          "methods": [
+            "setUp",
+            "test_sections_are_saved_and_returned",
+            "test_free_text_note_still_works",
+            "test_empty_note_is_refused",
+            "test_partial_update_keeps_other_sections"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "StructuredNoteTests",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 21
+        },
+        {
+          "caller": "setUp",
+          "callee": "Patient.objects.create",
+          "lineNumber": 22
+        },
+        {
+          "caller": "setUp",
+          "callee": "PatientHospital.objects.create",
+          "lineNumber": 23
+        },
+        {
+          "caller": "setUp",
+          "callee": "User.objects.create_user",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setUp",
+          "callee": "put_in_care",
+          "lineNumber": 27
+        },
+        {
+          "caller": "setUp",
+          "callee": "Visit.objects.get",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 29
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 30
+        },
+        {
+          "caller": "setUp",
+          "callee": "str",
+          "lineNumber": 31
+        },
+        {
+          "caller": "test_sections_are_saved_and_returned",
+          "callee": "self.client.post",
+          "lineNumber": 34
+        },
+        {
+          "caller": "test_sections_are_saved_and_returned",
+          "callee": "self.assertEqual",
+          "lineNumber": 39
+        },
+        {
+          "caller": "test_sections_are_saved_and_returned",
+          "callee": "self.assertEqual",
+          "lineNumber": 40
+        },
+        {
+          "caller": "test_sections_are_saved_and_returned",
+          "callee": "ClinicalNote.objects.get",
+          "lineNumber": 41
+        },
+        {
+          "caller": "test_sections_are_saved_and_returned",
+          "callee": "self.assertEqual",
+          "lineNumber": 42
+        },
+        {
+          "caller": "test_sections_are_saved_and_returned",
+          "callee": "note.as_text().splitlines",
+          "lineNumber": 42
+        },
+        {
+          "caller": "test_sections_are_saved_and_returned",
+          "callee": "note.as_text",
+          "lineNumber": 42
+        },
+        {
+          "caller": "test_free_text_note_still_works",
+          "callee": "self.client.post",
+          "lineNumber": 45
+        },
+        {
+          "caller": "test_free_text_note_still_works",
+          "callee": "self.assertEqual",
+          "lineNumber": 47
+        },
+        {
+          "caller": "test_empty_note_is_refused",
+          "callee": "self.client.post",
+          "lineNumber": 50
+        },
+        {
+          "caller": "test_empty_note_is_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 52
+        },
+        {
+          "caller": "test_partial_update_keeps_other_sections",
+          "callee": "self.client.post",
+          "lineNumber": 55
+        },
+        {
+          "caller": "test_partial_update_keeps_other_sections",
+          "callee": "self.client.patch",
+          "lineNumber": 57
+        },
+        {
+          "caller": "test_partial_update_keeps_other_sections",
+          "callee": "self.assertEqual",
+          "lineNumber": 59
+        },
+        {
+          "caller": "test_partial_update_keeps_other_sections",
+          "callee": "self.assertEqual",
+          "lineNumber": 60
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/test_vitals_immunizations.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 139,
+      "nonEmptyLines": 105,
+      "classes": [
+        {
+          "name": "ClinicalTestBase",
+          "startLine": 21,
+          "endLine": 35,
+          "methods": [
+            "setUp",
+            "post"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ExtendedVitalsTests",
+          "startLine": 38,
+          "endLine": 55,
+          "methods": [
+            "test_records_extended_vitals",
+            "test_rejects_out_of_range_scores"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ImmunizationTests",
+          "startLine": 58,
+          "endLine": 124,
+          "methods": [
+            "dose",
+            "test_doctor_records_dose_for_acting_hospital",
+            "test_rejects_future_dose_and_due_date_before_dose",
+            "test_lists_by_patient_and_hides_other_hospitals",
+            "test_cannot_record_for_patient_of_another_hospital",
+            "test_doses_cannot_be_deleted",
+            "test_receptionist_cannot_record_doses"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AllergyFilterTests",
+          "startLine": 127,
+          "endLine": 139,
+          "methods": [
+            "test_lists_only_the_requested_patients_allergies"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ClinicalTestBase",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "ExtendedVitalsTests",
+          "line": 38,
+          "isDefault": false
+        },
+        {
+          "name": "ImmunizationTests",
+          "line": 58,
+          "isDefault": false
+        },
+        {
+          "name": "AllergyFilterTests",
+          "line": 127,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 23
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 25
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_patient",
+          "lineNumber": 26
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_staff",
+          "lineNumber": 27
+        },
+        {
+          "caller": "setUp",
+          "callee": "put_in_care",
+          "lineNumber": 28
+        },
+        {
+          "caller": "setUp",
+          "callee": "Visit.objects.filter(patient=self.patient).first",
+          "lineNumber": 29
+        },
+        {
+          "caller": "setUp",
+          "callee": "Visit.objects.filter",
+          "lineNumber": 29
+        },
+        {
+          "caller": "post",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 32
+        },
+        {
+          "caller": "post",
+          "callee": "self.client.post",
+          "lineNumber": 33
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 34
+        },
+        {
+          "caller": "test_records_extended_vitals",
+          "callee": "self.post",
+          "lineNumber": 40
+        },
+        {
+          "caller": "test_records_extended_vitals",
+          "callee": "self.assertEqual",
+          "lineNumber": 45
+        },
+        {
+          "caller": "test_records_extended_vitals",
+          "callee": "VitalSign.objects.get",
+          "lineNumber": 46
+        },
+        {
+          "caller": "test_records_extended_vitals",
+          "callee": "self.assertEqual",
+          "lineNumber": 47
+        },
+        {
+          "caller": "test_rejects_out_of_range_scores",
+          "callee": "self.subTest",
+          "lineNumber": 51
+        },
+        {
+          "caller": "test_rejects_out_of_range_scores",
+          "callee": "self.post",
+          "lineNumber": 52
+        },
+        {
+          "caller": "test_rejects_out_of_range_scores",
+          "callee": "self.assertEqual",
+          "lineNumber": 53
+        },
+        {
+          "caller": "test_rejects_out_of_range_scores",
+          "callee": "self.assertIn",
+          "lineNumber": 54
+        },
+        {
+          "caller": "test_rejects_out_of_range_scores",
+          "callee": "self.assertFalse",
+          "lineNumber": 55
+        },
+        {
+          "caller": "test_rejects_out_of_range_scores",
+          "callee": "VitalSign.objects.exists",
+          "lineNumber": 55
+        },
+        {
+          "caller": "dose",
+          "callee": "str",
+          "lineNumber": 64
+        },
+        {
+          "caller": "dose",
+          "callee": "hospital_today",
+          "lineNumber": 64
+        },
+        {
+          "caller": "dose",
+          "callee": "str",
+          "lineNumber": 66
+        },
+        {
+          "caller": "dose",
+          "callee": "hospital_today",
+          "lineNumber": 66
+        },
+        {
+          "caller": "dose",
+          "callee": "timedelta",
+          "lineNumber": 66
+        },
+        {
+          "caller": "dose",
+          "callee": "data.update",
+          "lineNumber": 68
+        },
+        {
+          "caller": "test_doctor_records_dose_for_acting_hospital",
+          "callee": "self.post",
+          "lineNumber": 72
+        },
+        {
+          "caller": "test_doctor_records_dose_for_acting_hospital",
+          "callee": "self.dose",
+          "lineNumber": 72
+        },
+        {
+          "caller": "test_doctor_records_dose_for_acting_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 74
+        },
+        {
+          "caller": "test_doctor_records_dose_for_acting_hospital",
+          "callee": "Immunization.objects.get",
+          "lineNumber": 75
+        },
+        {
+          "caller": "test_doctor_records_dose_for_acting_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 76
+        },
+        {
+          "caller": "test_doctor_records_dose_for_acting_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 77
+        },
+        {
+          "caller": "test_doctor_records_dose_for_acting_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 78
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.post",
+          "lineNumber": 81
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.dose",
+          "lineNumber": 81
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "str",
+          "lineNumber": 81
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "hospital_today",
+          "lineNumber": 81
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "timedelta",
+          "lineNumber": 81
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.post",
+          "lineNumber": 82
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.dose",
+          "lineNumber": 82
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "str",
+          "lineNumber": 82
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "hospital_today",
+          "lineNumber": 82
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.post",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.dose",
+          "lineNumber": 83
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.assertIn",
+          "lineNumber": 85
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.assertIn",
+          "lineNumber": 86
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.assertIn",
+          "lineNumber": 87
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "self.assertFalse",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_rejects_future_dose_and_due_date_before_dose",
+          "callee": "Immunization.objects.exists",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "self.post",
+          "lineNumber": 91
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "self.dose",
+          "lineNumber": 91
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "make_patient",
+          "lineNumber": 92
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "Immunization.objects.create",
+          "lineNumber": 93
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "hospital_today",
+          "lineNumber": 94
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 97
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "self.client.get",
+          "lineNumber": 98
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "str",
+          "lineNumber": 98
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "self.assertEqual",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_lists_by_patient_and_hides_other_hospitals",
+          "callee": "rows",
+          "lineNumber": 100
+        },
+        {
+          "caller": "test_cannot_record_for_patient_of_another_hospital",
+          "callee": "make_patient",
+          "lineNumber": 103
+        },
+        {
+          "caller": "test_cannot_record_for_patient_of_another_hospital",
+          "callee": "self.post",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_cannot_record_for_patient_of_another_hospital",
+          "callee": "self.dose",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_cannot_record_for_patient_of_another_hospital",
+          "callee": "self.assertEqual",
+          "lineNumber": 107
+        },
+        {
+          "caller": "test_cannot_record_for_patient_of_another_hospital",
+          "callee": "self.assertFalse",
+          "lineNumber": 108
+        },
+        {
+          "caller": "test_cannot_record_for_patient_of_another_hospital",
+          "callee": "Immunization.objects.exists",
+          "lineNumber": 108
+        },
+        {
+          "caller": "test_doses_cannot_be_deleted",
+          "callee": "self.post",
+          "lineNumber": 111
+        },
+        {
+          "caller": "test_doses_cannot_be_deleted",
+          "callee": "self.dose",
+          "lineNumber": 111
+        },
+        {
+          "caller": "test_doses_cannot_be_deleted",
+          "callee": "Immunization.objects.get",
+          "lineNumber": 112
+        },
+        {
+          "caller": "test_doses_cannot_be_deleted",
+          "callee": "self.client.delete",
+          "lineNumber": 114
+        },
+        {
+          "caller": "test_doses_cannot_be_deleted",
+          "callee": "str",
+          "lineNumber": 114
+        },
+        {
+          "caller": "test_doses_cannot_be_deleted",
+          "callee": "self.assertEqual",
+          "lineNumber": 116
+        },
+        {
+          "caller": "test_doses_cannot_be_deleted",
+          "callee": "self.assertTrue",
+          "lineNumber": 117
+        },
+        {
+          "caller": "test_doses_cannot_be_deleted",
+          "callee": "Immunization.objects.filter(pk=dose.pk).exists",
+          "lineNumber": 117
+        },
+        {
+          "caller": "test_doses_cannot_be_deleted",
+          "callee": "Immunization.objects.filter",
+          "lineNumber": 117
+        },
+        {
+          "caller": "test_receptionist_cannot_record_doses",
+          "callee": "make_staff",
+          "lineNumber": 120
+        },
+        {
+          "caller": "test_receptionist_cannot_record_doses",
+          "callee": "self.post",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_receptionist_cannot_record_doses",
+          "callee": "self.dose",
+          "lineNumber": 122
+        },
+        {
+          "caller": "test_receptionist_cannot_record_doses",
+          "callee": "self.assertEqual",
+          "lineNumber": 124
+        },
+        {
+          "caller": "test_lists_only_the_requested_patients_allergies",
+          "callee": "make_patient",
+          "lineNumber": 131
+        },
+        {
+          "caller": "test_lists_only_the_requested_patients_allergies",
+          "callee": "put_in_care",
+          "lineNumber": 132
+        },
+        {
+          "caller": "test_lists_only_the_requested_patients_allergies",
+          "callee": "Allergy.objects.create",
+          "lineNumber": 133
+        },
+        {
+          "caller": "test_lists_only_the_requested_patients_allergies",
+          "callee": "Allergy.objects.create",
+          "lineNumber": 134
+        },
+        {
+          "caller": "test_lists_only_the_requested_patients_allergies",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 136
+        },
+        {
+          "caller": "test_lists_only_the_requested_patients_allergies",
+          "callee": "self.client.get",
+          "lineNumber": 137
+        },
+        {
+          "caller": "test_lists_only_the_requested_patients_allergies",
+          "callee": "str",
+          "lineNumber": 137
+        },
+        {
+          "caller": "test_lists_only_the_requested_patients_allergies",
+          "callee": "self.assertEqual",
+          "lineNumber": 139
+        },
+        {
+          "caller": "test_lists_only_the_requested_patients_allergies",
+          "callee": "rows",
+          "lineNumber": 139
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 0,
+        "classCount": 4
+      }
+    },
+    {
+      "path": "backend/clinical/tests.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 219,
+      "nonEmptyLines": 195,
+      "classes": [
+        {
+          "name": "ClinicalAPITests",
+          "startLine": 23,
+          "endLine": 219,
+          "methods": [
+            "setUp",
+            "_get_vitals_url",
+            "_get_notes_url",
+            "_get_diagnoses_url",
+            "_get_prescriptions_url",
+            "test_create_vital_signs",
+            "test_create_clinical_note",
+            "test_create_diagnosis",
+            "test_create_prescription",
+            "test_list_prescriptions",
+            "test_service_order",
+            "test_procedure"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ClinicalAPITests",
+          "line": 23,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 27
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 29
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 30
+        },
+        {
+          "caller": "setUp",
+          "callee": "Department.objects.create",
+          "lineNumber": 32
+        },
+        {
+          "caller": "setUp",
+          "callee": "User.objects.create_user",
+          "lineNumber": 35
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 40
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 46
+        },
+        {
+          "caller": "setUp",
+          "callee": "Doctor.objects.create",
+          "lineNumber": 55
+        },
+        {
+          "caller": "setUp",
+          "callee": "Patient.objects.create",
+          "lineNumber": 66
+        },
+        {
+          "caller": "setUp",
+          "callee": "PatientHospital.objects.create",
+          "lineNumber": 73
+        },
+        {
+          "caller": "setUp",
+          "callee": "Visit.objects.create",
+          "lineNumber": 80
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 88
+        },
+        {
+          "caller": "test_create_vital_signs",
+          "callee": "self.client.post",
+          "lineNumber": 104
+        },
+        {
+          "caller": "test_create_vital_signs",
+          "callee": "self._get_vitals_url",
+          "lineNumber": 105
+        },
+        {
+          "caller": "test_create_vital_signs",
+          "callee": "self.assertEqual",
+          "lineNumber": 119
+        },
+        {
+          "caller": "test_create_vital_signs",
+          "callee": "self.assertEqual",
+          "lineNumber": 120
+        },
+        {
+          "caller": "test_create_vital_signs",
+          "callee": "self.assertEqual",
+          "lineNumber": 121
+        },
+        {
+          "caller": "test_create_vital_signs",
+          "callee": "Decimal",
+          "lineNumber": 121
+        },
+        {
+          "caller": "test_create_vital_signs",
+          "callee": "Decimal",
+          "lineNumber": 121
+        },
+        {
+          "caller": "test_create_clinical_note",
+          "callee": "self.client.post",
+          "lineNumber": 125
+        },
+        {
+          "caller": "test_create_clinical_note",
+          "callee": "self._get_notes_url",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_create_clinical_note",
+          "callee": "self.assertEqual",
+          "lineNumber": 133
+        },
+        {
+          "caller": "test_create_clinical_note",
+          "callee": "self.assertEqual",
+          "lineNumber": 134
+        },
+        {
+          "caller": "test_create_diagnosis",
+          "callee": "self.client.post",
+          "lineNumber": 138
+        },
+        {
+          "caller": "test_create_diagnosis",
+          "callee": "self._get_diagnoses_url",
+          "lineNumber": 139
+        },
+        {
+          "caller": "test_create_diagnosis",
+          "callee": "self.assertEqual",
+          "lineNumber": 148
+        },
+        {
+          "caller": "test_create_diagnosis",
+          "callee": "self.assertEqual",
+          "lineNumber": 149
+        },
+        {
+          "caller": "test_create_prescription",
+          "callee": "self.client.post",
+          "lineNumber": 153
+        },
+        {
+          "caller": "test_create_prescription",
+          "callee": "self._get_prescriptions_url",
+          "lineNumber": 154
+        },
+        {
+          "caller": "test_create_prescription",
+          "callee": "self.assertEqual",
+          "lineNumber": 174
+        },
+        {
+          "caller": "test_create_prescription",
+          "callee": "self.assertEqual",
+          "lineNumber": 175
+        },
+        {
+          "caller": "test_list_prescriptions",
+          "callee": "Prescription.objects.create",
+          "lineNumber": 179
+        },
+        {
+          "caller": "test_list_prescriptions",
+          "callee": "PrescriptionItem.objects.create",
+          "lineNumber": 186
+        },
+        {
+          "caller": "test_list_prescriptions",
+          "callee": "self.client.get",
+          "lineNumber": 194
+        },
+        {
+          "caller": "test_list_prescriptions",
+          "callee": "self._get_prescriptions_url",
+          "lineNumber": 194
+        },
+        {
+          "caller": "test_list_prescriptions",
+          "callee": "self.assertEqual",
+          "lineNumber": 195
+        },
+        {
+          "caller": "test_list_prescriptions",
+          "callee": "response.data.get",
+          "lineNumber": 196
+        },
+        {
+          "caller": "test_list_prescriptions",
+          "callee": "self.assertEqual",
+          "lineNumber": 197
+        },
+        {
+          "caller": "test_list_prescriptions",
+          "callee": "len",
+          "lineNumber": 197
+        },
+        {
+          "caller": "test_service_order",
+          "callee": "ServiceOrder.objects.create",
+          "lineNumber": 201
+        },
+        {
+          "caller": "test_service_order",
+          "callee": "self.assertEqual",
+          "lineNumber": 207
+        },
+        {
+          "caller": "test_service_order",
+          "callee": "self.assertEqual",
+          "lineNumber": 208
+        },
+        {
+          "caller": "test_procedure",
+          "callee": "Procedure.objects.create",
+          "lineNumber": 212
+        },
+        {
+          "caller": "test_procedure",
+          "callee": "self.assertEqual",
+          "lineNumber": 218
+        },
+        {
+          "caller": "test_procedure",
+          "callee": "self.assertEqual",
+          "lineNumber": 219
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/clinical/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 36,
+      "nonEmptyLines": 32,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/clinical/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 226,
+      "nonEmptyLines": 177,
+      "functions": [
+        {
+          "name": "_signing_doctor",
+          "startLine": 150,
+          "endLine": 155,
+          "params": [
+            "user",
+            "hospital"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "VitalSignViewSet",
+          "startLine": 47,
+          "endLine": 50,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AllergyViewSet",
+          "startLine": 53,
+          "endLine": 63,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ClinicalNoteViewSet",
+          "startLine": 66,
+          "endLine": 69,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "DiagnosisViewSet",
+          "startLine": 72,
+          "endLine": 80,
+          "methods": [
+            "perform_create"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ServiceOrderViewSet",
+          "startLine": 83,
+          "endLine": 86,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ProcedureViewSet",
+          "startLine": 89,
+          "endLine": 92,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "MedicalRecordViewSet",
+          "startLine": 95,
+          "endLine": 98,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "PrescriptionViewSet",
+          "startLine": 101,
+          "endLine": 132,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        },
+        {
+          "name": "PrescriptionItemViewSet",
+          "startLine": 135,
+          "endLine": 147,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        },
+        {
+          "name": "_SignedByDoctorViewSet",
+          "startLine": 158,
+          "endLine": 177,
+          "methods": [
+            "get_queryset",
+            "perform_create"
+          ],
+          "properties": []
+        },
+        {
+          "name": "MedicalCertificateViewSet",
+          "startLine": 180,
+          "endLine": 186,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ReferralViewSet",
+          "startLine": 189,
+          "endLine": 203,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ImmunizationViewSet",
+          "startLine": 206,
+          "endLine": 226,
+          "methods": [
+            "get_queryset",
+            "perform_create"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "VitalSignViewSet",
+          "line": 47,
+          "isDefault": false
+        },
+        {
+          "name": "AllergyViewSet",
+          "line": 53,
+          "isDefault": false
+        },
+        {
+          "name": "ClinicalNoteViewSet",
+          "line": 66,
+          "isDefault": false
+        },
+        {
+          "name": "DiagnosisViewSet",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "ServiceOrderViewSet",
+          "line": 83,
+          "isDefault": false
+        },
+        {
+          "name": "ProcedureViewSet",
+          "line": 89,
+          "isDefault": false
+        },
+        {
+          "name": "MedicalRecordViewSet",
+          "line": 95,
+          "isDefault": false
+        },
+        {
+          "name": "PrescriptionViewSet",
+          "line": 101,
+          "isDefault": false
+        },
+        {
+          "name": "PrescriptionItemViewSet",
+          "line": 135,
+          "isDefault": false
+        },
+        {
+          "name": "_signing_doctor",
+          "line": 150,
+          "isDefault": false
+        },
+        {
+          "name": "_SignedByDoctorViewSet",
+          "line": 158,
+          "isDefault": false
+        },
+        {
+          "name": "MedicalCertificateViewSet",
+          "line": 180,
+          "isDefault": false
+        },
+        {
+          "name": "ReferralViewSet",
+          "line": 189,
+          "isDefault": false
+        },
+        {
+          "name": "ImmunizationViewSet",
+          "line": 206,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 59
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 59
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 60
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 62
+        },
+        {
+          "caller": "perform_create",
+          "callee": "self._check_tenancy",
+          "lineNumber": 78
+        },
+        {
+          "caller": "perform_create",
+          "callee": "serializer.save",
+          "lineNumber": 79
+        },
+        {
+          "caller": "perform_create",
+          "callee": "self._audit",
+          "lineNumber": 80
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 114
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 114
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 116
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 118
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 120
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 122
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 124
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 126
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 128
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 130
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 141
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 141
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 143
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 145
+        },
+        {
+          "caller": "_signing_doctor",
+          "callee": "Doctor.objects.filter(user=user, hospital=hospital).first",
+          "lineNumber": 152
+        },
+        {
+          "caller": "_signing_doctor",
+          "callee": "Doctor.objects.filter",
+          "lineNumber": 152
+        },
+        {
+          "caller": "_signing_doctor",
+          "callee": "ValidationError",
+          "lineNumber": 154
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 164
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 164
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 165
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 167
+        },
+        {
+          "caller": "perform_create",
+          "callee": "self._check_tenancy",
+          "lineNumber": 171
+        },
+        {
+          "caller": "perform_create",
+          "callee": "serializer.validated_data.get",
+          "lineNumber": 172
+        },
+        {
+          "caller": "perform_create",
+          "callee": "extra.get",
+          "lineNumber": 172
+        },
+        {
+          "caller": "perform_create",
+          "callee": "ValidationError",
+          "lineNumber": 174
+        },
+        {
+          "caller": "perform_create",
+          "callee": "_signing_doctor",
+          "lineNumber": 175
+        },
+        {
+          "caller": "perform_create",
+          "callee": "serializer.save",
+          "lineNumber": 176
+        },
+        {
+          "caller": "perform_create",
+          "callee": "self._audit",
+          "lineNumber": 177
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 199
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 199
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 200
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 202
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 215
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 215
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 216
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 218
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 219
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter(next_due_on__isnull=False).order_by",
+          "lineNumber": 220
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "queryset.filter",
+          "lineNumber": 220
+        },
+        {
+          "caller": "perform_create",
+          "callee": "self._check_tenancy",
+          "lineNumber": 224
+        },
+        {
+          "caller": "perform_create",
+          "callee": "serializer.save",
+          "lineNumber": 225
+        },
+        {
+          "caller": "perform_create",
+          "callee": "self._audit",
+          "lineNumber": 226
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 14,
+        "functionCount": 1,
+        "classCount": 13
+      }
+    },
+    {
+      "path": "backend/compounder/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/compounder/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/compounder/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "classes": [
+        {
+          "name": "CompounderConfig",
+          "startLine": 4,
+          "endLine": 5,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CompounderConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/compounder/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 27,
+      "nonEmptyLines": 21,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 6,
+          "endLine": 27,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/compounder/migrations/0002_compounder_hospital.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 7,
+          "endLine": 20,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/compounder/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/compounder/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 17,
+      "classes": [
+        {
+          "name": "Compounder",
+          "startLine": 4,
+          "endLine": 21,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Compounder",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/compounder/serializers.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 25,
+      "classes": [
+        {
+          "name": "CompounderSerializer",
+          "startLine": 5,
+          "endLine": 28,
+          "methods": [
+            "validate_hospital"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CompounderSerializer",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validate_hospital",
+          "callee": "self.context.get",
+          "lineNumber": 20
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 23
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/compounder/tests.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 78,
+      "nonEmptyLines": 64,
+      "classes": [
+        {
+          "name": "CompounderAPITests",
+          "startLine": 15,
+          "endLine": 78,
+          "methods": [
+            "setUp",
+            "_get_compounders_url",
+            "test_list_compounders",
+            "test_create_compounder"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CompounderAPITests",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "setUp",
+          "callee": "APIClient",
+          "lineNumber": 19
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 21
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 22
+        },
+        {
+          "caller": "setUp",
+          "callee": "Department.objects.create",
+          "lineNumber": 24
+        },
+        {
+          "caller": "setUp",
+          "callee": "User.objects.create_user",
+          "lineNumber": 27
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffProfile.objects.create",
+          "lineNumber": 32
+        },
+        {
+          "caller": "setUp",
+          "callee": "StaffHospitalMembership.objects.create",
+          "lineNumber": 38
+        },
+        {
+          "caller": "setUp",
+          "callee": "Compounder.objects.create",
+          "lineNumber": 46
+        },
+        {
+          "caller": "setUp",
+          "callee": "self.client.force_authenticate",
+          "lineNumber": 53
+        },
+        {
+          "caller": "test_list_compounders",
+          "callee": "self.client.get",
+          "lineNumber": 60
+        },
+        {
+          "caller": "test_list_compounders",
+          "callee": "self._get_compounders_url",
+          "lineNumber": 60
+        },
+        {
+          "caller": "test_list_compounders",
+          "callee": "self.assertEqual",
+          "lineNumber": 61
+        },
+        {
+          "caller": "test_list_compounders",
+          "callee": "response.data.get",
+          "lineNumber": 62
+        },
+        {
+          "caller": "test_list_compounders",
+          "callee": "self.assertEqual",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_list_compounders",
+          "callee": "len",
+          "lineNumber": 63
+        },
+        {
+          "caller": "test_list_compounders",
+          "callee": "self.assertEqual",
+          "lineNumber": 64
+        },
+        {
+          "caller": "test_create_compounder",
+          "callee": "self.client.post",
+          "lineNumber": 68
+        },
+        {
+          "caller": "test_create_compounder",
+          "callee": "self._get_compounders_url",
+          "lineNumber": 69
+        },
+        {
+          "caller": "test_create_compounder",
+          "callee": "self.assertEqual",
+          "lineNumber": 77
+        },
+        {
+          "caller": "test_create_compounder",
+          "callee": "self.assertEqual",
+          "lineNumber": 78
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/compounder/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/compounder/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 15,
+      "classes": [
+        {
+          "name": "CompounderViewSet",
+          "startLine": 8,
+          "endLine": 18,
+          "methods": [
+            "get_queryset"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CompounderViewSet",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "get_queryset",
+          "callee": "super().get_queryset",
+          "lineNumber": 14
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "super",
+          "lineNumber": 14
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "self.request.query_params.get",
+          "lineNumber": 15
+        },
+        {
+          "caller": "get_queryset",
+          "callee": "qs.filter",
+          "lineNumber": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/config/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 4,
+      "nonEmptyLines": 3,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

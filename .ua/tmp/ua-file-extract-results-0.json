@@ -1,0 +1,169 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "backend/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 82,
+      "nonEmptyLines": 62,
+      "services": [
+        {
+          "name": "builder",
+          "image": "python:3.12-slim",
+          "ports": [],
+          "startLine": 2,
+          "endLine": 30
+        },
+        {
+          "name": "runtime",
+          "image": "python:3.12-slim",
+          "ports": [
+            8000
+          ],
+          "startLine": 31,
+          "endLine": 82
+        }
+      ],
+      "steps": [
+        {
+          "name": "FROM python:3.12-slim as builder",
+          "startLine": 2,
+          "endLine": 2
+        },
+        {
+          "name": "ENV PYTHONDONTWRITEBYTECODE=1 \\",
+          "startLine": 5,
+          "endLine": 5
+        },
+        {
+          "name": "RUN apt-get update && apt-get install -y --no-install-recommends",
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "RUN python -m venv /opt/venv",
+          "startLine": 17,
+          "endLine": 17
+        },
+        {
+          "name": "ENV PATH=\"/opt/venv/bin:$PATH\"",
+          "startLine": 18,
+          "endLine": 18
+        },
+        {
+          "name": "RUN pip install --upgrade pip setuptools wheel",
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "name": "COPY backend/requirements-lock.txt /tmp/requirements-lock.txt",
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "RUN pip install -r /tmp/requirements-lock.txt",
+          "startLine": 27,
+          "endLine": 27
+        },
+        {
+          "name": "FROM python:3.12-slim as runtime",
+          "startLine": 31,
+          "endLine": 31
+        },
+        {
+          "name": "ENV PYTHONDONTWRITEBYTECODE=1 \\",
+          "startLine": 34,
+          "endLine": 34
+        },
+        {
+          "name": "RUN apt-get update && apt-get install -y --no-install-recommends",
+          "startLine": 41,
+          "endLine": 41
+        },
+        {
+          "name": "RUN groupadd -r django && useradd -r -g django -m -d /home/djang",
+          "startLine": 49,
+          "endLine": 49
+        },
+        {
+          "name": "COPY --from=builder /opt/venv /opt/venv",
+          "startLine": 52,
+          "endLine": 52
+        },
+        {
+          "name": "COPY --chown=django:django backend/entrypoint.sh /entrypoint.sh",
+          "startLine": 55,
+          "endLine": 55
+        },
+        {
+          "name": "RUN chmod +x /entrypoint.sh",
+          "startLine": 56,
+          "endLine": 56
+        },
+        {
+          "name": "WORKDIR /app",
+          "startLine": 59,
+          "endLine": 59
+        },
+        {
+          "name": "COPY --chown=django:django backend/ /app/",
+          "startLine": 62,
+          "endLine": 62
+        },
+        {
+          "name": "RUN mkdir -p /app/staticfiles /app/media /app/logs /app/backups ",
+          "startLine": 65,
+          "endLine": 65
+        },
+        {
+          "name": "USER django",
+          "startLine": 69,
+          "endLine": 69
+        },
+        {
+          "name": "EXPOSE 8000",
+          "startLine": 72,
+          "endLine": 72
+        },
+        {
+          "name": "HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 ",
+          "startLine": 75,
+          "endLine": 75
+        },
+        {
+          "name": "ENTRYPOINT [\"/entrypoint.sh\"]",
+          "startLine": 79,
+          "endLine": 79
+        },
+        {
+          "name": "CMD [\"gunicorn\", \"config.wsgi:application\", \"--bind\", \"0.0.0.0:8",
+          "startLine": 82,
+          "endLine": 82
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 2,
+        "stepCount": 23
+      }
+    }
+  ]
+}

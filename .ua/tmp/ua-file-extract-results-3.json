@@ -1,0 +1,2958 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 25,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 25,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 23,
+      "failed": 0,
+      "skipped": 2
+    }
+  },
+  "results": [
+    {
+      "path": ".claude/launch.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 153,
+      "nonEmptyLines": 153,
+      "sections": [
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "configurations",
+          "level": 1,
+          "line": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": ".ua/intermediate/scan-result.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 3667,
+      "nonEmptyLines": 3667,
+      "sections": [
+        {
+          "heading": "scriptCompleted",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "contentDigest",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "files",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "totalFiles",
+          "level": 1,
+          "line": 3642
+        },
+        {
+          "heading": "filteredByIgnore",
+          "level": 1,
+          "line": 3643
+        },
+        {
+          "heading": "estimatedComplexity",
+          "level": 1,
+          "line": 3644
+        },
+        {
+          "heading": "failures",
+          "level": 1,
+          "line": 3645
+        },
+        {
+          "heading": "stats",
+          "level": 1,
+          "line": 3646
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "backend/abdm/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/abdm/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 3,
+      "nonEmptyLines": 2,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/abdm/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "AbdmConfig",
+          "startLine": 4,
+          "endLine": 7,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AbdmConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/abdm/client.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 192,
+      "nonEmptyLines": 163,
+      "functions": [
+        {
+          "name": "is_configured",
+          "startLine": 56,
+          "endLine": 63,
+          "params": []
+        },
+        {
+          "name": "digits",
+          "startLine": 66,
+          "endLine": 67,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ABDMNotConfigured",
+          "startLine": 48,
+          "endLine": 49,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ABDMError",
+          "startLine": 52,
+          "endLine": 53,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ABDMClient",
+          "startLine": 70,
+          "endLine": 192,
+          "methods": [
+            "__init__",
+            "_headers",
+            "_call",
+            "gateway_token",
+            "public_key",
+            "encrypt",
+            "request_login_otp",
+            "verify_login_otp",
+            "_account_from"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ABDMNotConfigured",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "ABDMError",
+          "line": 52,
+          "isDefault": false
+        },
+        {
+          "name": "is_configured",
+          "line": 56,
+          "isDefault": false
+        },
+        {
+          "name": "digits",
+          "line": 66,
+          "isDefault": false
+        },
+        {
+          "name": "ABDMClient",
+          "line": 70,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "is_configured",
+          "callee": "bool",
+          "lineNumber": 57
+        },
+        {
+          "caller": "is_configured",
+          "callee": "getattr",
+          "lineNumber": 58
+        },
+        {
+          "caller": "is_configured",
+          "callee": "getattr",
+          "lineNumber": 59
+        },
+        {
+          "caller": "is_configured",
+          "callee": "getattr",
+          "lineNumber": 60
+        },
+        {
+          "caller": "is_configured",
+          "callee": "getattr",
+          "lineNumber": 61
+        },
+        {
+          "caller": "is_configured",
+          "callee": "getattr",
+          "lineNumber": 62
+        },
+        {
+          "caller": "digits",
+          "callee": "\"\".join",
+          "lineNumber": 67
+        },
+        {
+          "caller": "digits",
+          "callee": "str",
+          "lineNumber": 67
+        },
+        {
+          "caller": "digits",
+          "callee": "ch.isdigit",
+          "lineNumber": 67
+        },
+        {
+          "caller": "__init__",
+          "callee": "is_configured",
+          "lineNumber": 72
+        },
+        {
+          "caller": "__init__",
+          "callee": "ABDMNotConfigured",
+          "lineNumber": 73
+        },
+        {
+          "caller": "__init__",
+          "callee": "settings.ABDM_BASE_URL.rstrip",
+          "lineNumber": 76
+        },
+        {
+          "caller": "__init__",
+          "callee": "settings.ABDM_ABHA_BASE_URL.rstrip",
+          "lineNumber": 77
+        },
+        {
+          "caller": "__init__",
+          "callee": "getattr",
+          "lineNumber": 78
+        },
+        {
+          "caller": "_headers",
+          "callee": "str",
+          "lineNumber": 85
+        },
+        {
+          "caller": "_headers",
+          "callee": "uuid.uuid4",
+          "lineNumber": 85
+        },
+        {
+          "caller": "_headers",
+          "callee": "datetime.now(timezone.utc).isoformat(timespec=\"milliseconds\").replace",
+          "lineNumber": 86
+        },
+        {
+          "caller": "_headers",
+          "callee": "datetime.now(timezone.utc).isoformat",
+          "lineNumber": 86
+        },
+        {
+          "caller": "_headers",
+          "callee": "datetime.now",
+          "lineNumber": 86
+        },
+        {
+          "caller": "_headers",
+          "callee": "self.gateway_token",
+          "lineNumber": 90
+        },
+        {
+          "caller": "_call",
+          "callee": "requests.request",
+          "lineNumber": 95
+        },
+        {
+          "caller": "_call",
+          "callee": "self._headers",
+          "lineNumber": 96
+        },
+        {
+          "caller": "_call",
+          "callee": "logger.error",
+          "lineNumber": 99
+        },
+        {
+          "caller": "_call",
+          "callee": "type",
+          "lineNumber": 99
+        },
+        {
+          "caller": "_call",
+          "callee": "ABDMError",
+          "lineNumber": 100
+        },
+        {
+          "caller": "_call",
+          "callee": "logger.error",
+          "lineNumber": 103
+        },
+        {
+          "caller": "_call",
+          "callee": "ABDMError",
+          "lineNumber": 105
+        },
+        {
+          "caller": "_call",
+          "callee": "ABDMError",
+          "lineNumber": 107
+        },
+        {
+          "caller": "_call",
+          "callee": "ABDMError",
+          "lineNumber": 108
+        },
+        {
+          "caller": "_call",
+          "callee": "response.json",
+          "lineNumber": 110
+        },
+        {
+          "caller": "_call",
+          "callee": "ABDMError",
+          "lineNumber": 112
+        },
+        {
+          "caller": "gateway_token",
+          "callee": "cache.get",
+          "lineNumber": 117
+        },
+        {
+          "caller": "gateway_token",
+          "callee": "self._call",
+          "lineNumber": 120
+        },
+        {
+          "caller": "gateway_token",
+          "callee": "body.get",
+          "lineNumber": 125
+        },
+        {
+          "caller": "gateway_token",
+          "callee": "ABDMError",
+          "lineNumber": 127
+        },
+        {
+          "caller": "gateway_token",
+          "callee": "int",
+          "lineNumber": 128
+        },
+        {
+          "caller": "gateway_token",
+          "callee": "body.get",
+          "lineNumber": 128
+        },
+        {
+          "caller": "gateway_token",
+          "callee": "cache.set",
+          "lineNumber": 129
+        },
+        {
+          "caller": "gateway_token",
+          "callee": "max",
+          "lineNumber": 129
+        },
+        {
+          "caller": "public_key",
+          "callee": "cache.get",
+          "lineNumber": 133
+        },
+        {
+          "caller": "public_key",
+          "callee": "self._call",
+          "lineNumber": 135
+        },
+        {
+          "caller": "public_key",
+          "callee": "body.get",
+          "lineNumber": 136
+        },
+        {
+          "caller": "public_key",
+          "callee": "ABDMError",
+          "lineNumber": 138
+        },
+        {
+          "caller": "public_key",
+          "callee": "cache.set",
+          "lineNumber": 139
+        },
+        {
+          "caller": "encrypt",
+          "callee": "self.public_key().strip",
+          "lineNumber": 144
+        },
+        {
+          "caller": "encrypt",
+          "callee": "self.public_key",
+          "lineNumber": 144
+        },
+        {
+          "caller": "encrypt",
+          "callee": "serialization.load_pem_public_key",
+          "lineNumber": 146
+        },
+        {
+          "caller": "encrypt",
+          "callee": "key_text.encode",
+          "lineNumber": 146
+        },
+        {
+          "caller": "encrypt",
+          "callee": "serialization.load_der_public_key",
+          "lineNumber": 148
+        },
+        {
+          "caller": "encrypt",
+          "callee": "base64.b64decode",
+          "lineNumber": 148
+        },
+        {
+          "caller": "encrypt",
+          "callee": "key.encrypt",
+          "lineNumber": 149
+        },
+        {
+          "caller": "encrypt",
+          "callee": "str(text).encode",
+          "lineNumber": 150
+        },
+        {
+          "caller": "encrypt",
+          "callee": "str",
+          "lineNumber": 150
+        },
+        {
+          "caller": "encrypt",
+          "callee": "padding.OAEP",
+          "lineNumber": 151
+        },
+        {
+          "caller": "encrypt",
+          "callee": "padding.MGF1",
+          "lineNumber": 151
+        },
+        {
+          "caller": "encrypt",
+          "callee": "hashes.SHA1",
+          "lineNumber": 151
+        },
+        {
+          "caller": "encrypt",
+          "callee": "hashes.SHA1",
+          "lineNumber": 151
+        },
+        {
+          "caller": "encrypt",
+          "callee": "base64.b64encode(cipher).decode",
+          "lineNumber": 153
+        },
+        {
+          "caller": "encrypt",
+          "callee": "base64.b64encode",
+          "lineNumber": 153
+        },
+        {
+          "caller": "request_login_otp",
+          "callee": "self._call",
+          "lineNumber": 159
+        },
+        {
+          "caller": "request_login_otp",
+          "callee": "self.encrypt",
+          "lineNumber": 162
+        },
+        {
+          "caller": "request_login_otp",
+          "callee": "body.get",
+          "lineNumber": 165
+        },
+        {
+          "caller": "request_login_otp",
+          "callee": "ABDMError",
+          "lineNumber": 167
+        },
+        {
+          "caller": "verify_login_otp",
+          "callee": "self._call",
+          "lineNumber": 172
+        },
+        {
+          "caller": "verify_login_otp",
+          "callee": "self.encrypt",
+          "lineNumber": 174
+        },
+        {
+          "caller": "verify_login_otp",
+          "callee": "str(body.get(\"authResult\", \"\")).lower",
+          "lineNumber": 176
+        },
+        {
+          "caller": "verify_login_otp",
+          "callee": "str",
+          "lineNumber": 176
+        },
+        {
+          "caller": "verify_login_otp",
+          "callee": "body.get",
+          "lineNumber": 176
+        },
+        {
+          "caller": "verify_login_otp",
+          "callee": "ABDMError",
+          "lineNumber": 177
+        },
+        {
+          "caller": "verify_login_otp",
+          "callee": "self._account_from",
+          "lineNumber": 178
+        },
+        {
+          "caller": "_account_from",
+          "callee": "body.get",
+          "lineNumber": 182
+        },
+        {
+          "caller": "_account_from",
+          "callee": "ABDMError",
+          "lineNumber": 184
+        },
+        {
+          "caller": "_account_from",
+          "callee": "account.get",
+          "lineNumber": 187
+        },
+        {
+          "caller": "_account_from",
+          "callee": "account.get",
+          "lineNumber": 188
+        },
+        {
+          "caller": "_account_from",
+          "callee": "account.get",
+          "lineNumber": 189
+        },
+        {
+          "caller": "_account_from",
+          "callee": "account.get",
+          "lineNumber": 190
+        },
+        {
+          "caller": "_account_from",
+          "callee": "account.get",
+          "lineNumber": 191
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 5,
+        "functionCount": 2,
+        "classCount": 3
+      }
+    },
+    {
+      "path": "backend/abdm/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 99,
+      "nonEmptyLines": 94,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 99,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/abdm/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/abdm/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 33,
+      "nonEmptyLines": 27,
+      "classes": [
+        {
+          "name": "ABHALink",
+          "startLine": 5,
+          "endLine": 33,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ABHALink",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/abdm/test_abha_link.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 194,
+      "nonEmptyLines": 161,
+      "functions": [
+        {
+          "name": "decrypt",
+          "startLine": 36,
+          "endLine": 40,
+          "params": [
+            "value"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "FakeABDM",
+          "startLine": 43,
+          "endLine": 75,
+          "methods": [
+            "__init__",
+            "__call__",
+            "_reply",
+            "call_to"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ABHALinkTests",
+          "startLine": 79,
+          "endLine": 194,
+          "methods": [
+            "setUp",
+            "_patient",
+            "_client",
+            "_request_otp",
+            "_confirm",
+            "test_disabled_integration_is_not_found",
+            "test_missing_credentials_report_unavailable",
+            "test_verified_abha_is_linked_and_audited_without_secrets",
+            "test_input_and_scope_are_checked",
+            "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+            "test_different_abha_returned_by_abdm_is_not_linked",
+            "test_abha_already_linked_to_another_patient_is_refused",
+            "test_rejected_credentials_surface_as_bad_gateway"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "decrypt",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "FakeABDM",
+          "line": 43,
+          "isDefault": false
+        },
+        {
+          "name": "ABHALinkTests",
+          "line": 78,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "decrypt",
+          "callee": "PRIVATE_KEY.decrypt(\n        base64.b64decode(value),\n        padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA1()), algorithm=hashes.SHA1(), label=None),\n    ).decode",
+          "lineNumber": 37
+        },
+        {
+          "caller": "decrypt",
+          "callee": "PRIVATE_KEY.decrypt",
+          "lineNumber": 37
+        },
+        {
+          "caller": "decrypt",
+          "callee": "base64.b64decode",
+          "lineNumber": 38
+        },
+        {
+          "caller": "decrypt",
+          "callee": "padding.OAEP",
+          "lineNumber": 39
+        },
+        {
+          "caller": "decrypt",
+          "callee": "padding.MGF1",
+          "lineNumber": 39
+        },
+        {
+          "caller": "decrypt",
+          "callee": "hashes.SHA1",
+          "lineNumber": 39
+        },
+        {
+          "caller": "decrypt",
+          "callee": "hashes.SHA1",
+          "lineNumber": 39
+        },
+        {
+          "caller": "__call__",
+          "callee": "self.calls.append",
+          "lineNumber": 52
+        },
+        {
+          "caller": "__call__",
+          "callee": "self._reply",
+          "lineNumber": 54
+        },
+        {
+          "caller": "__call__",
+          "callee": "url.endswith",
+          "lineNumber": 55
+        },
+        {
+          "caller": "__call__",
+          "callee": "self._reply",
+          "lineNumber": 56
+        },
+        {
+          "caller": "__call__",
+          "callee": "url.endswith",
+          "lineNumber": 57
+        },
+        {
+          "caller": "__call__",
+          "callee": "self._reply",
+          "lineNumber": 58
+        },
+        {
+          "caller": "__call__",
+          "callee": "url.endswith",
+          "lineNumber": 59
+        },
+        {
+          "caller": "__call__",
+          "callee": "self._reply",
+          "lineNumber": 60
+        },
+        {
+          "caller": "__call__",
+          "callee": "url.endswith",
+          "lineNumber": 61
+        },
+        {
+          "caller": "__call__",
+          "callee": "self._reply",
+          "lineNumber": 62
+        },
+        {
+          "caller": "__call__",
+          "callee": "self._reply",
+          "lineNumber": 66
+        },
+        {
+          "caller": "_reply",
+          "callee": "mock.Mock",
+          "lineNumber": 70
+        },
+        {
+          "caller": "call_to",
+          "callee": "next",
+          "lineNumber": 75
+        },
+        {
+          "caller": "call_to",
+          "callee": "c[\"url\"].endswith",
+          "lineNumber": 75
+        },
+        {
+          "caller": "setUp",
+          "callee": "cache.clear",
+          "lineNumber": 81
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 82
+        },
+        {
+          "caller": "setUp",
+          "callee": "Hospital.objects.create",
+          "lineNumber": 83
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_staff",
+          "lineNumber": 84
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_staff",
+          "lineNumber": 85
+        },
+        {
+          "caller": "setUp",
+          "callee": "make_staff",
+          "lineNumber": 86
+        },
+        {
+          "caller": "setUp",
+          "callee": "self._patient",
+          "lineNumber": 87
+        },
+        {
+          "caller": "setUp",
+          "callee": "self._patient",
+          "lineNumber": 88
+        },
+        {
+          "caller": "setUp",
+          "callee": "self._patient",
+          "lineNumber": 89
+        },
+        {
+          "caller": "setUp",
+          "callee": "self._client",
+          "lineNumber": 90
+        },
+        {
+          "caller": "_patient",
+          "callee": "Patient.objects.create",
+          "lineNumber": 94
+        },
+        {
+          "caller": "_patient",
+          "callee": "PatientHospital.objects.create",
+          "lineNumber": 95
+        },
+        {
+          "caller": "_client",
+          "callee": "APIClient",
+          "lineNumber": 99
+        },
+        {
+          "caller": "_client",
+          "callee": "client.force_authenticate",
+          "lineNumber": 100
+        },
+        {
+          "caller": "_client",
+          "callee": "client.credentials",
+          "lineNumber": 101
+        },
+        {
+          "caller": "_client",
+          "callee": "str",
+          "lineNumber": 101
+        },
+        {
+          "caller": "_request_otp",
+          "callee": "mock.patch",
+          "lineNumber": 105
+        },
+        {
+          "caller": "_request_otp",
+          "callee": "(client or self.client).post",
+          "lineNumber": 106
+        },
+        {
+          "caller": "_confirm",
+          "callee": "mock.patch",
+          "lineNumber": 111
+        },
+        {
+          "caller": "_confirm",
+          "callee": "(client or self.client).post",
+          "lineNumber": 112
+        },
+        {
+          "caller": "test_disabled_integration_is_not_found",
+          "callee": "self.assertEqual",
+          "lineNumber": 119
+        },
+        {
+          "caller": "test_disabled_integration_is_not_found",
+          "callee": "self.client.get",
+          "lineNumber": 119
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "self.client.get(\"/api/abdm/status/\").json",
+          "lineNumber": 123
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "self.client.get",
+          "lineNumber": 123
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "self.assertFalse",
+          "lineNumber": 124
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "self.assertNotIn",
+          "lineNumber": 125
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "json.dumps(status_body).lower",
+          "lineNumber": 125
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "json.dumps",
+          "lineNumber": 125
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "self._request_otp",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "FakeABDM",
+          "lineNumber": 126
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "self.assertEqual",
+          "lineNumber": 127
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "self.assertIn",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_missing_credentials_report_unavailable",
+          "callee": "resp.json",
+          "lineNumber": 128
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "FakeABDM",
+          "lineNumber": 133
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self._request_otp",
+          "lineNumber": 134
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 135
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 136
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "resp.json",
+          "lineNumber": 136
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "fake.call_to",
+          "lineNumber": 138
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 139
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 140
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "fake.call_to",
+          "lineNumber": 141
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 142
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "decrypt",
+          "lineNumber": 142
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 143
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self._confirm",
+          "lineNumber": 145
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 146
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 147
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "decrypt",
+          "lineNumber": 147
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "fake.call_to",
+          "lineNumber": 147
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "ABHALink.objects.get",
+          "lineNumber": 148
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 149
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 150
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "resp.json",
+          "lineNumber": 150
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "\" \".join",
+          "lineNumber": 152
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "AuditLog.objects.filter(action__startswith=\"abdm.\").values_list",
+          "lineNumber": 152
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "AuditLog.objects.filter",
+          "lineNumber": 152
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertIn",
+          "lineNumber": 153
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertNotIn",
+          "lineNumber": 154
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertNotIn",
+          "lineNumber": 155
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.client.get(f\"/api/abdm/abha/links/?patient={self.patient.id}\").json",
+          "lineNumber": 157
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.client.get",
+          "lineNumber": 157
+        },
+        {
+          "caller": "test_verified_abha_is_linked_and_audited_without_secrets",
+          "callee": "self.assertEqual",
+          "lineNumber": 158
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "self.assertEqual",
+          "lineNumber": 163
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "self._request_otp",
+          "lineNumber": 163
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "FakeABDM",
+          "lineNumber": 163
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "self.assertEqual",
+          "lineNumber": 164
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "self._request_otp",
+          "lineNumber": 164
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "FakeABDM",
+          "lineNumber": 164
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "self.assertEqual",
+          "lineNumber": 165
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "self._request_otp",
+          "lineNumber": 165
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "FakeABDM",
+          "lineNumber": 165
+        },
+        {
+          "caller": "test_input_and_scope_are_checked",
+          "callee": "self._client",
+          "lineNumber": 165
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "FakeABDM",
+          "lineNumber": 168
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "self._request_otp",
+          "lineNumber": 169
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "self.assertEqual",
+          "lineNumber": 170
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "self._confirm",
+          "lineNumber": 170
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "self._client",
+          "lineNumber": 170
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "self.assertEqual",
+          "lineNumber": 171
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "self._confirm",
+          "lineNumber": 171
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "self.assertEqual",
+          "lineNumber": 172
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "self._confirm",
+          "lineNumber": 172
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "self.assertFalse",
+          "lineNumber": 173
+        },
+        {
+          "caller": "test_otp_check_is_bound_to_the_staff_member_who_started_it",
+          "callee": "ABHALink.objects.exists",
+          "lineNumber": 173
+        },
+        {
+          "caller": "test_different_abha_returned_by_abdm_is_not_linked",
+          "callee": "FakeABDM",
+          "lineNumber": 176
+        },
+        {
+          "caller": "test_different_abha_returned_by_abdm_is_not_linked",
+          "callee": "self._request_otp",
+          "lineNumber": 177
+        },
+        {
+          "caller": "test_different_abha_returned_by_abdm_is_not_linked",
+          "callee": "self.assertEqual",
+          "lineNumber": 178
+        },
+        {
+          "caller": "test_different_abha_returned_by_abdm_is_not_linked",
+          "callee": "self._confirm",
+          "lineNumber": 178
+        },
+        {
+          "caller": "test_different_abha_returned_by_abdm_is_not_linked",
+          "callee": "self.assertFalse",
+          "lineNumber": 179
+        },
+        {
+          "caller": "test_different_abha_returned_by_abdm_is_not_linked",
+          "callee": "ABHALink.objects.exists",
+          "lineNumber": 179
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "ABHALink.objects.create",
+          "lineNumber": 182
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "FakeABDM",
+          "lineNumber": 183
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "self._request_otp",
+          "lineNumber": 184
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "self._confirm",
+          "lineNumber": 185
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "self.assertEqual",
+          "lineNumber": 186
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "self.assertIn",
+          "lineNumber": 187
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "resp.json",
+          "lineNumber": 187
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "self.assertFalse",
+          "lineNumber": 188
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "ABHALink.objects.filter(patient=self.patient).exists",
+          "lineNumber": 188
+        },
+        {
+          "caller": "test_abha_already_linked_to_another_patient_is_refused",
+          "callee": "ABHALink.objects.filter",
+          "lineNumber": 188
+        },
+        {
+          "caller": "test_rejected_credentials_surface_as_bad_gateway",
+          "callee": "self._request_otp",
+          "lineNumber": 191
+        },
+        {
+          "caller": "test_rejected_credentials_surface_as_bad_gateway",
+          "callee": "FakeABDM",
+          "lineNumber": 191
+        },
+        {
+          "caller": "test_rejected_credentials_surface_as_bad_gateway",
+          "callee": "self.assertEqual",
+          "lineNumber": 192
+        },
+        {
+          "caller": "test_rejected_credentials_surface_as_bad_gateway",
+          "callee": "self.assertIn",
+          "lineNumber": 193
+        },
+        {
+          "caller": "test_rejected_credentials_surface_as_bad_gateway",
+          "callee": "resp.json",
+          "lineNumber": 193
+        },
+        {
+          "caller": "test_rejected_credentials_surface_as_bad_gateway",
+          "callee": "self.assertNotIn",
+          "lineNumber": 194
+        },
+        {
+          "caller": "test_rejected_credentials_surface_as_bad_gateway",
+          "callee": "resp.content.decode",
+          "lineNumber": 194
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 1,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "backend/abdm/urls.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 16,
+      "nonEmptyLines": 12,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/abdm/views.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 229,
+      "nonEmptyLines": 181,
+      "functions": [
+        {
+          "name": "format_abha_number",
+          "startLine": 46,
+          "endLine": 48,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "mask_abha_number",
+          "startLine": 51,
+          "endLine": 52,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "_service_unavailable",
+          "startLine": 84,
+          "endLine": 85,
+          "params": [
+            "message"
+          ]
+        },
+        {
+          "name": "_bad_gateway",
+          "startLine": 88,
+          "endLine": 89,
+          "params": [
+            "message"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CanLinkABHA",
+          "startLine": 41,
+          "endLine": 43,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "RequestOTPSerializer",
+          "startLine": 55,
+          "endLine": 63,
+          "methods": [
+            "validate_abha_number"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConfirmOTPSerializer",
+          "startLine": 66,
+          "endLine": 68,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ABHALinkSerializer",
+          "startLine": 71,
+          "endLine": 77,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ABDMUnavailable",
+          "startLine": 80,
+          "endLine": 81,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ABDMBaseView",
+          "startLine": 92,
+          "endLine": 121,
+          "methods": [
+            "check_permissions",
+            "patient_in_hospital",
+            "abdm_client"
+          ],
+          "properties": []
+        },
+        {
+          "name": "StatusView",
+          "startLine": 124,
+          "endLine": 137,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        },
+        {
+          "name": "RequestOTPView",
+          "startLine": 140,
+          "endLine": 161,
+          "methods": [
+            "post"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConfirmOTPView",
+          "startLine": 164,
+          "endLine": 214,
+          "methods": [
+            "post",
+            "_save_link"
+          ],
+          "properties": []
+        },
+        {
+          "name": "LinkListView",
+          "startLine": 217,
+          "endLine": 229,
+          "methods": [
+            "get"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CanLinkABHA",
+          "line": 41,
+          "isDefault": false
+        },
+        {
+          "name": "format_abha_number",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "mask_abha_number",
+          "line": 51,
+          "isDefault": false
+        },
+        {
+          "name": "RequestOTPSerializer",
+          "line": 55,
+          "isDefault": false
+        },
+        {
+          "name": "ConfirmOTPSerializer",
+          "line": 66,
+          "isDefault": false
+        },
+        {
+          "name": "ABHALinkSerializer",
+          "line": 71,
+          "isDefault": false
+        },
+        {
+          "name": "ABDMUnavailable",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "_service_unavailable",
+          "line": 84,
+          "isDefault": false
+        },
+        {
+          "name": "_bad_gateway",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "ABDMBaseView",
+          "line": 92,
+          "isDefault": false
+        },
+        {
+          "name": "StatusView",
+          "line": 124,
+          "isDefault": false
+        },
+        {
+          "name": "RequestOTPView",
+          "line": 140,
+          "isDefault": false
+        },
+        {
+          "name": "ConfirmOTPView",
+          "line": 164,
+          "isDefault": false
+        },
+        {
+          "name": "LinkListView",
+          "line": 217,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "format_abha_number",
+          "callee": "digits",
+          "lineNumber": 47
+        },
+        {
+          "caller": "mask_abha_number",
+          "callee": "digits",
+          "lineNumber": 52
+        },
+        {
+          "caller": "validate_abha_number",
+          "callee": "len",
+          "lineNumber": 61
+        },
+        {
+          "caller": "validate_abha_number",
+          "callee": "digits",
+          "lineNumber": 61
+        },
+        {
+          "caller": "validate_abha_number",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 62
+        },
+        {
+          "caller": "validate_abha_number",
+          "callee": "format_abha_number",
+          "lineNumber": 63
+        },
+        {
+          "caller": "_service_unavailable",
+          "callee": "Response",
+          "lineNumber": 85
+        },
+        {
+          "caller": "_bad_gateway",
+          "callee": "Response",
+          "lineNumber": 89
+        },
+        {
+          "caller": "check_permissions",
+          "callee": "getattr",
+          "lineNumber": 98
+        },
+        {
+          "caller": "check_permissions",
+          "callee": "NotFound",
+          "lineNumber": 99
+        },
+        {
+          "caller": "check_permissions",
+          "callee": "super().check_permissions",
+          "lineNumber": 100
+        },
+        {
+          "caller": "check_permissions",
+          "callee": "super",
+          "lineNumber": 100
+        },
+        {
+          "caller": "check_permissions",
+          "callee": "get_request_hospital_id",
+          "lineNumber": 101
+        },
+        {
+          "caller": "check_permissions",
+          "callee": "ValidationError",
+          "lineNumber": 103
+        },
+        {
+          "caller": "check_permissions",
+          "callee": "user_has_hospital_access",
+          "lineNumber": 104
+        },
+        {
+          "caller": "check_permissions",
+          "callee": "self.permission_denied",
+          "lineNumber": 105
+        },
+        {
+          "caller": "patient_in_hospital",
+          "callee": "Q",
+          "lineNumber": 109
+        },
+        {
+          "caller": "patient_in_hospital",
+          "callee": "Q",
+          "lineNumber": 109
+        },
+        {
+          "caller": "patient_in_hospital",
+          "callee": "Patient.objects.filter(in_hospital, pk=patient_id).distinct().first",
+          "lineNumber": 112
+        },
+        {
+          "caller": "patient_in_hospital",
+          "callee": "Patient.objects.filter(in_hospital, pk=patient_id).distinct",
+          "lineNumber": 112
+        },
+        {
+          "caller": "patient_in_hospital",
+          "callee": "Patient.objects.filter",
+          "lineNumber": 112
+        },
+        {
+          "caller": "patient_in_hospital",
+          "callee": "NotFound",
+          "lineNumber": 114
+        },
+        {
+          "caller": "abdm_client",
+          "callee": "ABDMClient",
+          "lineNumber": 119
+        },
+        {
+          "caller": "abdm_client",
+          "callee": "ABDMUnavailable",
+          "lineNumber": 121
+        },
+        {
+          "caller": "abdm_client",
+          "callee": "str",
+          "lineNumber": 121
+        },
+        {
+          "caller": "get",
+          "callee": "getattr",
+          "lineNumber": 130
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 131
+        },
+        {
+          "caller": "get",
+          "callee": "is_configured",
+          "lineNumber": 133
+        },
+        {
+          "caller": "get",
+          "callee": "urlparse",
+          "lineNumber": 134
+        },
+        {
+          "caller": "post",
+          "callee": "RequestOTPSerializer",
+          "lineNumber": 142
+        },
+        {
+          "caller": "post",
+          "callee": "data.is_valid",
+          "lineNumber": 143
+        },
+        {
+          "caller": "post",
+          "callee": "self.patient_in_hospital",
+          "lineNumber": 144
+        },
+        {
+          "caller": "post",
+          "callee": "self.abdm_client().request_login_otp",
+          "lineNumber": 148
+        },
+        {
+          "caller": "post",
+          "callee": "self.abdm_client",
+          "lineNumber": 148
+        },
+        {
+          "caller": "post",
+          "callee": "digits",
+          "lineNumber": 148
+        },
+        {
+          "caller": "post",
+          "callee": "_service_unavailable",
+          "lineNumber": 150
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 150
+        },
+        {
+          "caller": "post",
+          "callee": "_bad_gateway",
+          "lineNumber": 152
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 152
+        },
+        {
+          "caller": "post",
+          "callee": "cache.set",
+          "lineNumber": 154
+        },
+        {
+          "caller": "post",
+          "callee": "PENDING_KEY.format",
+          "lineNumber": 154
+        },
+        {
+          "caller": "post",
+          "callee": "record_audit",
+          "lineNumber": 158
+        },
+        {
+          "caller": "post",
+          "callee": "mask_abha_number",
+          "lineNumber": 159
+        },
+        {
+          "caller": "post",
+          "callee": "Response",
+          "lineNumber": 160
+        },
+        {
+          "caller": "post",
+          "callee": "ConfirmOTPSerializer",
+          "lineNumber": 166
+        },
+        {
+          "caller": "post",
+          "callee": "data.is_valid",
+          "lineNumber": 167
+        },
+        {
+          "caller": "post",
+          "callee": "cache.get",
+          "lineNumber": 169
+        },
+        {
+          "caller": "post",
+          "callee": "PENDING_KEY.format",
+          "lineNumber": 169
+        },
+        {
+          "caller": "post",
+          "callee": "Response",
+          "lineNumber": 171
+        },
+        {
+          "caller": "post",
+          "callee": "self.patient_in_hospital",
+          "lineNumber": 173
+        },
+        {
+          "caller": "post",
+          "callee": "self.abdm_client().verify_login_otp",
+          "lineNumber": 175
+        },
+        {
+          "caller": "post",
+          "callee": "self.abdm_client",
+          "lineNumber": 175
+        },
+        {
+          "caller": "post",
+          "callee": "_service_unavailable",
+          "lineNumber": 177
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 177
+        },
+        {
+          "caller": "post",
+          "callee": "_bad_gateway",
+          "lineNumber": 179
+        },
+        {
+          "caller": "post",
+          "callee": "str",
+          "lineNumber": 179
+        },
+        {
+          "caller": "post",
+          "callee": "cache.delete",
+          "lineNumber": 180
+        },
+        {
+          "caller": "post",
+          "callee": "PENDING_KEY.format",
+          "lineNumber": 180
+        },
+        {
+          "caller": "post",
+          "callee": "digits",
+          "lineNumber": 182
+        },
+        {
+          "caller": "post",
+          "callee": "digits",
+          "lineNumber": 182
+        },
+        {
+          "caller": "post",
+          "callee": "Response",
+          "lineNumber": 183
+        },
+        {
+          "caller": "post",
+          "callee": "self._save_link",
+          "lineNumber": 185
+        },
+        {
+          "caller": "_save_link",
+          "callee": "ABHALink.objects.filter(hospital_id=self.hospital_id, abha_number=abha_number).exclude",
+          "lineNumber": 189
+        },
+        {
+          "caller": "_save_link",
+          "callee": "ABHALink.objects.filter",
+          "lineNumber": 189
+        },
+        {
+          "caller": "_save_link",
+          "callee": "taken.exists",
+          "lineNumber": 190
+        },
+        {
+          "caller": "_save_link",
+          "callee": "Response",
+          "lineNumber": 191
+        },
+        {
+          "caller": "_save_link",
+          "callee": "transaction.atomic",
+          "lineNumber": 195
+        },
+        {
+          "caller": "_save_link",
+          "callee": "ABHALink.objects.update_or_create",
+          "lineNumber": 196
+        },
+        {
+          "caller": "_save_link",
+          "callee": "account.get",
+          "lineNumber": 200
+        },
+        {
+          "caller": "_save_link",
+          "callee": "account.get",
+          "lineNumber": 201
+        },
+        {
+          "caller": "_save_link",
+          "callee": "Response",
+          "lineNumber": 207
+        },
+        {
+          "caller": "_save_link",
+          "callee": "record_audit",
+          "lineNumber": 209
+        },
+        {
+          "caller": "_save_link",
+          "callee": "mask_abha_number",
+          "lineNumber": 210
+        },
+        {
+          "caller": "_save_link",
+          "callee": "ABHALinkSerializer",
+          "lineNumber": 211
+        },
+        {
+          "caller": "_save_link",
+          "callee": "account.get",
+          "lineNumber": 213
+        },
+        {
+          "caller": "_save_link",
+          "callee": "Response",
+          "lineNumber": 214
+        },
+        {
+          "caller": "get",
+          "callee": "ABHALink.objects.filter(hospital_id=self.hospital_id).select_related",
+          "lineNumber": 223
+        },
+        {
+          "caller": "get",
+          "callee": "ABHALink.objects.filter",
+          "lineNumber": 223
+        },
+        {
+          "caller": "get",
+          "callee": "request.query_params.get",
+          "lineNumber": 224
+        },
+        {
+          "caller": "get",
+          "callee": "str(patient_id).isdigit",
+          "lineNumber": 226
+        },
+        {
+          "caller": "get",
+          "callee": "str",
+          "lineNumber": 226
+        },
+        {
+          "caller": "get",
+          "callee": "ValidationError",
+          "lineNumber": 227
+        },
+        {
+          "caller": "get",
+          "callee": "links.filter",
+          "lineNumber": 228
+        },
+        {
+          "caller": "get",
+          "callee": "int",
+          "lineNumber": 228
+        },
+        {
+          "caller": "get",
+          "callee": "Response",
+          "lineNumber": 229
+        },
+        {
+          "caller": "get",
+          "callee": "ABHALinkSerializer",
+          "lineNumber": 229
+        },
+        {
+          "caller": "get",
+          "callee": "links.order_by",
+          "lineNumber": 229
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 14,
+        "functionCount": 4,
+        "classCount": 10
+      }
+    },
+    {
+      "path": "backend/ai_advanced/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/ai_advanced/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 7,
+      "classes": [
+        {
+          "name": "AiAdvancedConfig",
+          "startLine": 4,
+          "endLine": 10,
+          "methods": [
+            "ready"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AiAdvancedConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/ai_advanced/signals.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 114,
+      "nonEmptyLines": 103,
+      "functions": [
+        {
+          "name": "agent_post_save",
+          "startLine": 25,
+          "endLine": 34,
+          "params": [
+            "sender",
+            "instance",
+            "created",
+            "**kwargs"
+          ]
+        },
+        {
+          "name": "execution_post_save",
+          "startLine": 38,
+          "endLine": 61,
+          "params": [
+            "sender",
+            "instance",
+            "created",
+            "**kwargs"
+          ]
+        },
+        {
+          "name": "tool_invocation_post_save",
+          "startLine": 65,
+          "endLine": 78,
+          "params": [
+            "sender",
+            "instance",
+            "created",
+            "**kwargs"
+          ]
+        },
+        {
+          "name": "safety_violation_post_save",
+          "startLine": 82,
+          "endLine": 96,
+          "params": [
+            "sender",
+            "instance",
+            "created",
+            "**kwargs"
+          ]
+        },
+        {
+          "name": "cost_tracking_post_save",
+          "startLine": 100,
+          "endLine": 114,
+          "params": [
+            "sender",
+            "instance",
+            "created",
+            "**kwargs"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "agent_post_save",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "execution_post_save",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "tool_invocation_post_save",
+          "line": 64,
+          "isDefault": false
+        },
+        {
+          "name": "safety_violation_post_save",
+          "line": 81,
+          "isDefault": false
+        },
+        {
+          "name": "cost_tracking_post_save",
+          "line": 99,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "agent_post_save",
+          "callee": "AuditEvent.objects.create",
+          "lineNumber": 27
+        },
+        {
+          "caller": "agent_post_save",
+          "callee": "str",
+          "lineNumber": 32
+        },
+        {
+          "caller": "execution_post_save",
+          "callee": "AuditEvent.objects.create",
+          "lineNumber": 40
+        },
+        {
+          "caller": "execution_post_save",
+          "callee": "str",
+          "lineNumber": 45
+        },
+        {
+          "caller": "execution_post_save",
+          "callee": "str",
+          "lineNumber": 46
+        },
+        {
+          "caller": "execution_post_save",
+          "callee": "AuditEvent.objects.create",
+          "lineNumber": 49
+        },
+        {
+          "caller": "execution_post_save",
+          "callee": "str",
+          "lineNumber": 54
+        },
+        {
+          "caller": "execution_post_save",
+          "callee": "str",
+          "lineNumber": 56
+        },
+        {
+          "caller": "execution_post_save",
+          "callee": "float",
+          "lineNumber": 59
+        },
+        {
+          "caller": "tool_invocation_post_save",
+          "callee": "AuditEvent.objects.create",
+          "lineNumber": 67
+        },
+        {
+          "caller": "tool_invocation_post_save",
+          "callee": "str",
+          "lineNumber": 72
+        },
+        {
+          "caller": "tool_invocation_post_save",
+          "callee": "str",
+          "lineNumber": 75
+        },
+        {
+          "caller": "safety_violation_post_save",
+          "callee": "AuditEvent.objects.create",
+          "lineNumber": 84
+        },
+        {
+          "caller": "safety_violation_post_save",
+          "callee": "str",
+          "lineNumber": 89
+        },
+        {
+          "caller": "safety_violation_post_save",
+          "callee": "str",
+          "lineNumber": 93
+        },
+        {
+          "caller": "safety_violation_post_save",
+          "callee": "str",
+          "lineNumber": 94
+        },
+        {
+          "caller": "cost_tracking_post_save",
+          "callee": "getattr",
+          "lineNumber": 101
+        },
+        {
+          "caller": "cost_tracking_post_save",
+          "callee": "AuditEvent.objects.create",
+          "lineNumber": 102
+        },
+        {
+          "caller": "cost_tracking_post_save",
+          "callee": "str",
+          "lineNumber": 107
+        },
+        {
+          "caller": "cost_tracking_post_save",
+          "callee": "float",
+          "lineNumber": 109
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 5,
+        "functionCount": 5,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/ai_scribe/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/ai_scribe/admin.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 107,
+      "nonEmptyLines": 92,
+      "classes": [
+        {
+          "name": "ConsultationSessionAdmin",
+          "startLine": 13,
+          "endLine": 27,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ConversationTranscriptAdmin",
+          "startLine": 31,
+          "endLine": 43,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AIConsultationDraftAdmin",
+          "startLine": 47,
+          "endLine": 69,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "DoctorReviewAdmin",
+          "startLine": 73,
+          "endLine": 85,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ClinicalExtractionSchemaAdmin",
+          "startLine": 89,
+          "endLine": 93,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AIPromptTemplateAdmin",
+          "startLine": 97,
+          "endLine": 101,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsultationSessionAdmin",
+          "line": 12,
+          "isDefault": false
+        },
+        {
+          "name": "ConversationTranscriptAdmin",
+          "line": 30,
+          "isDefault": false
+        },
+        {
+          "name": "AIConsultationDraftAdmin",
+          "line": 46,
+          "isDefault": false
+        },
+        {
+          "name": "DoctorReviewAdmin",
+          "line": 72,
+          "isDefault": false
+        },
+        {
+          "name": "ClinicalExtractionSchemaAdmin",
+          "line": 88,
+          "isDefault": false
+        },
+        {
+          "name": "AIPromptTemplateAdmin",
+          "line": 96,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 6,
+        "functionCount": 0,
+        "classCount": 6
+      }
+    },
+    {
+      "path": "backend/ai_scribe/apps.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 5,
+      "classes": [
+        {
+          "name": "AiScribeConfig",
+          "startLine": 4,
+          "endLine": 7,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AiScribeConfig",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/ai_scribe/migrations/0001_initial.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 185,
+      "nonEmptyLines": 179,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 185,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/ai_scribe/migrations/0002_consultationsession_recording_consent_at_and_more.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 28,
+      "classes": [
+        {
+          "name": "Migration",
+          "startLine": 8,
+          "endLine": 32,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Migration",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "backend/ai_scribe/migrations/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/ai_scribe/models.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 466,
+      "nonEmptyLines": 391,
+      "classes": [
+        {
+          "name": "ConsultationSession",
+          "startLine": 6,
+          "endLine": 112,
+          "methods": [
+            "__str__",
+            "can_start_recording",
+            "can_stop_recording"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConversationTranscript",
+          "startLine": 115,
+          "endLine": 191,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AIConsultationDraft",
+          "startLine": 194,
+          "endLine": 318,
+          "methods": [
+            "__str__",
+            "is_editable",
+            "can_approve"
+          ],
+          "properties": []
+        },
+        {
+          "name": "DoctorReview",
+          "startLine": 321,
+          "endLine": 393,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ClinicalExtractionSchema",
+          "startLine": 396,
+          "endLine": 422,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AIPromptTemplate",
+          "startLine": 425,
+          "endLine": 466,
+          "methods": [
+            "__str__"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsultationSession",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "ConversationTranscript",
+          "line": 115,
+          "isDefault": false
+        },
+        {
+          "name": "AIConsultationDraft",
+          "line": 194,
+          "isDefault": false
+        },
+        {
+          "name": "DoctorReview",
+          "line": 321,
+          "isDefault": false
+        },
+        {
+          "name": "ClinicalExtractionSchema",
+          "line": 396,
+          "isDefault": false
+        },
+        {
+          "name": "AIPromptTemplate",
+          "line": 425,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 6,
+        "functionCount": 0,
+        "classCount": 6
+      }
+    },
+    {
+      "path": "backend/ai_scribe/serializers.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 331,
+      "nonEmptyLines": 297,
+      "functions": [
+        {
+          "name": "draft_review_label",
+          "startLine": 151,
+          "endLine": 157,
+          "params": [
+            "draft"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ConsultationSessionSerializer",
+          "startLine": 15,
+          "endLine": 111,
+          "methods": [
+            "validate_hospital",
+            "validate_language",
+            "validate",
+            "create"
+          ],
+          "properties": []
+        },
+        {
+          "name": "ConversationTranscriptSerializer",
+          "startLine": 114,
+          "endLine": 147,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AIConsultationDraftSerializer",
+          "startLine": 160,
+          "endLine": 235,
+          "methods": [
+            "get_review_label"
+          ],
+          "properties": []
+        },
+        {
+          "name": "AIConsultationDraftListSerializer",
+          "startLine": 238,
+          "endLine": 266,
+          "methods": [
+            "get_review_label"
+          ],
+          "properties": []
+        },
+        {
+          "name": "DoctorReviewSerializer",
+          "startLine": 269,
+          "endLine": 289,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "ClinicalExtractionSchemaSerializer",
+          "startLine": 292,
+          "endLine": 306,
+          "methods": [],
+          "properties": []
+        },
+        {
+          "name": "AIPromptTemplateSerializer",
+          "startLine": 309,
+          "endLine": 331,
+          "methods": [],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "ConsultationSessionSerializer",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "ConversationTranscriptSerializer",
+          "line": 114,
+          "isDefault": false
+        },
+        {
+          "name": "draft_review_label",
+          "line": 151,
+          "isDefault": false
+        },
+        {
+          "name": "AIConsultationDraftSerializer",
+          "line": 160,
+          "isDefault": false
+        },
+        {
+          "name": "AIConsultationDraftListSerializer",
+          "line": 238,
+          "isDefault": false
+        },
+        {
+          "name": "DoctorReviewSerializer",
+          "line": 269,
+          "isDefault": false
+        },
+        {
+          "name": "ClinicalExtractionSchemaSerializer",
+          "line": 292,
+          "isDefault": false
+        },
+        {
+          "name": "AIPromptTemplateSerializer",
+          "line": 309,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validate_hospital",
+          "callee": "self.context.get",
+          "lineNumber": 61
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 63
+        },
+        {
+          "caller": "validate_hospital",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 65
+        },
+        {
+          "caller": "validate_language",
+          "callee": "normalize_language",
+          "lineNumber": 72
+        },
+        {
+          "caller": "validate_language",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 74
+        },
+        {
+          "caller": "validate_language",
+          "callee": "str",
+          "lineNumber": 74
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "validate",
+          "callee": "get_user_hospital_ids",
+          "lineNumber": 80
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 82
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 87
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 89
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 94
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 97
+        },
+        {
+          "caller": "validate",
+          "callee": "attrs.get",
+          "lineNumber": 100
+        },
+        {
+          "caller": "validate",
+          "callee": "serializers.ValidationError",
+          "lineNumber": 102
+        },
+        {
+          "caller": "create",
+          "callee": "super().create",
+          "lineNumber": 111
+        },
+        {
+          "caller": "create",
+          "callee": "super",
+          "lineNumber": 111
+        },
+        {
+          "caller": "get_review_label",
+          "callee": "draft_review_label",
+          "lineNumber": 164
+        },
+        {
+          "caller": "get_review_label",
+          "callee": "draft_review_label",
+          "lineNumber": 242
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 8,
+        "functionCount": 1,
+        "classCount": 7
+      }
+    },
+    {
+      "path": "backend/ai_scribe/services/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend/ai_scribe/services/languages.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 69,
+      "nonEmptyLines": 59,
+      "functions": [
+        {
+          "name": "normalize_language",
+          "startLine": 56,
+          "endLine": 63,
+          "params": [
+            "code"
+          ]
+        },
+        {
+          "name": "detected_language_code",
+          "startLine": 66,
+          "endLine": 69,
+          "params": [
+            "name"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "normalize_language",
+          "line": 56,
+          "isDefault": false
+        },
+        {
+          "name": "detected_language_code",
+          "line": 66,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "normalize_language",
+          "callee": "str(code or \"\").strip().lower",
+          "lineNumber": 58
+        },
+        {
+          "caller": "normalize_language",
+          "callee": "str(code or \"\").strip",
+          "lineNumber": 58
+        },
+        {
+          "caller": "normalize_language",
+          "callee": "str",
+          "lineNumber": 58
+        },
+        {
+          "caller": "normalize_language",
+          "callee": "_ALIASES.get",
+          "lineNumber": 59
+        },
+        {
+          "caller": "normalize_language",
+          "callee": "\", \".join",
+          "lineNumber": 61
+        },
+        {
+          "caller": "normalize_language",
+          "callee": "ValueError",
+          "lineNumber": 62
+        },
+        {
+          "caller": "detected_language_code",
+          "callee": "str(name or \"\").strip().lower",
+          "lineNumber": 68
+        },
+        {
+          "caller": "detected_language_code",
+          "callee": "str(name or \"\").strip",
+          "lineNumber": 68
+        },
+        {
+          "caller": "detected_language_code",
+          "callee": "str",
+          "lineNumber": 68
+        },
+        {
+          "caller": "detected_language_code",
+          "callee": "_DETECTED_NAMES.get",
+          "lineNumber": 69
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}
