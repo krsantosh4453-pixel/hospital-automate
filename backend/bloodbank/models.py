@@ -89,6 +89,8 @@ class BloodTransaction(models.Model):
     request = models.ForeignKey(
         BloodRequest,
         on_delete=models.CASCADE,
+        null=True,
+        blank=True,
         related_name="transactions"
     )
     inventory = models.ForeignKey(

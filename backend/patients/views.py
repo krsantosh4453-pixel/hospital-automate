@@ -23,6 +23,8 @@ from users.permissions import (
     IsHospitalManagerReadOnly,
     IsLabStaff,
     IsPharmacist,
+    IsBloodBankStaff,
+    IsBloodBankStaffReadOnly,
     IsPatientReadOnly,
     IsLinkedPatient,
     get_linked_patient,
@@ -52,7 +54,7 @@ class PatientViewSet(HospitalScopedViewSet):
     queryset = Patient.objects.select_related("hospital").prefetch_related("hospital_memberships", "allergies")
     serializer_class = PatientSerializer
     permission_classes = [
-        IsReceptionist | IsDoctor | IsNurse | IsAdmin | IsPatientReadOnly | IsHospitalManagerReadOnly | IsBillingStaffReadOnly
+        IsReceptionist | IsDoctor | IsNurse | IsAdmin | IsPatientReadOnly | IsHospitalManagerReadOnly | IsBillingStaffReadOnly | IsBloodBankStaffReadOnly
     ]
 
     def get_permissions(self):
@@ -70,7 +72,8 @@ class PatientViewSet(HospitalScopedViewSet):
         if action_name == "lookup":
             # Finding a patient to order for; Lab Staff may not browse the list.
             # Pharmacists find the patient named on a paper prescription (F13).
-            return [(IsLabStaff | IsPharmacist | IsReceptionist | IsDoctor | IsNurse | IsAdmin)()]
+            # Blood Bank Staff need patient search to create blood requests (F-08).
+            return [(IsLabStaff | IsPharmacist | IsBloodBankStaff | IsReceptionist | IsDoctor | IsNurse | IsAdmin)()]
         if action_name == "timeline":
             # Clinical history: clinicians, and the patient for their own record.
             return [(IsDoctor | IsNurse | IsAdmin | IsLinkedPatient)()]
@@ -230,7 +233,9 @@ class PatientViewSet(HospitalScopedViewSet):
         """Documents of this patient that belong to the acting hospitals."""
         rows = patient.documents.all()
         if get_linked_patient(self.request.user) and not is_active_staff(self.request.user):
-            return rows
+            from .models import released_to_patient
+
+            return released_to_patient(rows)
         return rows.filter(hospital_id__in=self.get_acting_hospital_ids())
 
     def get_object_hospital_id(self, obj):
@@ -418,7 +423,9 @@ class PatientViewSet(HospitalScopedViewSet):
         membership, created = ensure_uhid(patient, Hospital.objects.get(pk=hospital_id))
         record_audit(request, "patients.link" if created else "patients.link.repeat", patient,
                      hospital=hospital_id, details={"uhid": membership.uhid})
-        data = self.get_serializer(patient).data
+        # ``created`` lets a screen tell "registered now" from "already here"
+        # (the status code says the same; clients reading only the body need it).
+        data = {**self.get_serializer(patient).data, "created": created}
         return Response(data, status=status.HTTP_201_CREATED if created else status.HTTP_200_OK)
 
     def _possible_duplicates(self, data, limit=5):

@@ -309,6 +309,11 @@ class IsLabStaff(RoleBasedPermission):
     required_roles = [StaffRole.LAB_STAFF, StaffRole.ADMIN]
 
 
+class IsRadiologyStaff(RoleBasedPermission):
+    """Radiology Staff (radiographer): schedule and perform imaging, attach images. Nothing else."""
+    required_roles = [StaffRole.RADIOLOGY_STAFF, StaffRole.ADMIN]
+
+
 class IsBillingStaff(RoleBasedPermission):
     """Billing Staff: Invoices, payments, insurance/financial workflows."""
     required_roles = [StaffRole.BILLING_STAFF, StaffRole.ADMIN]
@@ -383,6 +388,8 @@ IsPharmacistReadOnly = read_only(IsPharmacist)
 IsHospitalManagerReadOnly = read_only(IsHospitalManager)
 # Billing Staff look patients up to bill them; they never change the record.
 IsBillingStaffReadOnly = read_only(IsBillingStaff)
+# Blood Bank Staff look up patients to create blood requests; read-only on the patient record.
+IsBloodBankStaffReadOnly = read_only(IsBloodBankStaff)
 
 
 # Object-level permissions
