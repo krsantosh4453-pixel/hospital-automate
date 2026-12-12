@@ -130,6 +130,7 @@ kubeconfig
 backend/db.sqlite3
 !.env.example
 !.env.production.example
+!.env.docker.example
 
 # Playwright end-to-end tests
 test-results/
@@ -138,6 +139,10 @@ backend/e2e.sqlite3
 backend/e2e-otp.log
 
 # Local AI tool state
+.claude/
 .claude-flow/
 backend/.claude-flow/
 .cursor/
+
+# Database backups
+backend/db.sqlite3.backup*

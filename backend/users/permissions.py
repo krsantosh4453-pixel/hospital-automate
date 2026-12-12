@@ -388,6 +388,8 @@ IsPharmacistReadOnly = read_only(IsPharmacist)
 IsHospitalManagerReadOnly = read_only(IsHospitalManager)
 # Billing Staff look patients up to bill them; they never change the record.
 IsBillingStaffReadOnly = read_only(IsBillingStaff)
+# Blood Bank Staff look up patients to create blood requests; read-only on the patient record.
+IsBloodBankStaffReadOnly = read_only(IsBloodBankStaff)
 
 
 # Object-level permissions

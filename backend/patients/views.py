@@ -23,6 +23,8 @@ from users.permissions import (
     IsHospitalManagerReadOnly,
     IsLabStaff,
     IsPharmacist,
+    IsBloodBankStaff,
+    IsBloodBankStaffReadOnly,
     IsPatientReadOnly,
     IsLinkedPatient,
     get_linked_patient,
@@ -52,7 +54,7 @@ class PatientViewSet(HospitalScopedViewSet):
     queryset = Patient.objects.select_related("hospital").prefetch_related("hospital_memberships", "allergies")
     serializer_class = PatientSerializer
     permission_classes = [
-        IsReceptionist | IsDoctor | IsNurse | IsAdmin | IsPatientReadOnly | IsHospitalManagerReadOnly | IsBillingStaffReadOnly
+        IsReceptionist | IsDoctor | IsNurse | IsAdmin | IsPatientReadOnly | IsHospitalManagerReadOnly | IsBillingStaffReadOnly | IsBloodBankStaffReadOnly
     ]
 
     def get_permissions(self):
@@ -71,7 +73,8 @@ class PatientViewSet(HospitalScopedViewSet):
         if action_name == "lookup":
             # Finding a patient to order for; Lab Staff may not browse the list.
             # Pharmacists find the patient named on a paper prescription (F13).
-            return [(IsLabStaff | IsPharmacist | IsReceptionist | IsDoctor | IsNurse | IsAdmin)()]
+            # Blood Bank Staff need patient search to create blood requests (F-08).
+            return [(IsLabStaff | IsPharmacist | IsBloodBankStaff | IsReceptionist | IsDoctor | IsNurse | IsAdmin)()]
         if action_name == "timeline":
             # Clinical history: clinicians, and the patient for their own record.
             return [(IsDoctor | IsNurse | IsAdmin | IsLinkedPatient)()]

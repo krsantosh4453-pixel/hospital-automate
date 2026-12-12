@@ -1,6 +1,6 @@
 # Exact versions verified on 2026-10-25 (Python 3.12): 217 backend tests pass on
 # SQLite and PostgreSQL 16, pip-audit reports no known vulnerabilities.
-# Regenerate: python -m venv v && v/bin/pip install 'Django==6.0.9' -r requirements-production.txt && v/bin/pip freeze
+# Regenerate: python -m venv v && v/bin/pip install 'Django==6.0.11' -r requirements-production.txt && v/bin/pip freeze
 aiohappyeyeballs==2.7.1
 aiohttp==3.14.5
 aiohttp-retry==2.9.1
@@ -21,7 +21,7 @@ click-repl==0.4.1
 coverage==7.17.0
 cron-descriptor==1.4.5
 cryptography==50.0.2
-Django==6.0.9
+Django==6.0.11
 django-celery-beat==2.9.0
 django-cors-headers==4.9.0
 django-csp==4.0

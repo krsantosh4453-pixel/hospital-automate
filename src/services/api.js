@@ -392,6 +392,8 @@ const api = {
       keepSelectedHospitalIfMember(data.hospitals)
       return data
     },
+    // -> { otp_required, otp_available }: whether to try the one-time-code step.
+    staffLoginOptions: async () => request(`${API_BASE_URL}/auth/staff/login/options/`),
     staffLoginStartOtp: async (username, password) =>
       request(`${API_BASE_URL}/auth/staff/login/otp/start/`, {
         method: 'POST',
@@ -1724,6 +1726,12 @@ const api = {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),
         }),
+      receive: async (data) =>
+        request(`${API_BASE_URL}/bloodbank/transactions/receive/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        }),
     },
   },
 
@@ -2054,6 +2062,10 @@ api.users = {
     request(`${API_BASE_URL}/users/invite/`, { method: "POST", ...jsonBody(data) }),
   resendInvite: async (userId) =>
     request(`${API_BASE_URL}/users/${userId}/invite/`, { method: "POST" }),
+  // Admin only: -> { locked, seconds_left } / end the lock -> { was_locked }
+  signInLock: async (userId) => request(`${API_BASE_URL}/users/${userId}/sign-in-lock/`),
+  unlockSignIn: async (userId) =>
+    request(`${API_BASE_URL}/users/${userId}/sign-in-lock/`, { method: "DELETE" }),
 }
 
 // Public invitation link: who it is for (GET) and setting the first password (POST).

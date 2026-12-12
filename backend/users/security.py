@@ -101,6 +101,29 @@ def clear_login_failures(identifier, user):
         cache.delete(_account_key(user))
 
 
+def account_lock_keys(user):
+    """Every counter that can lock this account: its own, and the username and email typed for it."""
+    identifiers = {value for value in (user.username, user.email) if value}
+    return [_account_key(user), *(_key(identifier) for identifier in sorted(identifiers))]
+
+
+def lock_seconds_left(keys):
+    """Seconds until the longest of these locks ends; None when the cache cannot say (no TTL support)."""
+    ttl = getattr(cache, "ttl", None)
+    if ttl is None:
+        return None
+    remaining = [ttl(key) or 0 for key in keys if _locked(key)]
+    return max(remaining, default=0)
+
+
+def clear_account_lock(user):
+    """Admin unlock: end every lock on this account. Returns whether it was locked."""
+    keys = account_lock_keys(user)
+    was_locked = any_locked_out(keys)
+    cache.delete_many(keys)
+    return was_locked
+
+
 
 def issue_otp_challenge(user):
     """A signed, expiring proof that this user passed the password step."""
