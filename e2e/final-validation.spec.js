@@ -341,7 +341,7 @@ async function patientSignIn(page, phone, { email } = {}) {
     await page.goto("/patient-login")
     await page.getByRole("tab", { name: "Email" }).click()
     await page.getByLabel("Email").first().fill(email)
-    await page.getByLabel("Password").fill(PASS)
+    await page.getByLabel("Password", { exact: true }).fill(PASS)
     await page.getByRole("button", { name: "Sign In" }).click()
     const ok = await page.waitForURL(/\/patient$/, { timeout: 10000 }).then(() => true).catch(() => false)
     const state = await load()

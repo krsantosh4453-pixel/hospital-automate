@@ -4,7 +4,7 @@ import { FlaskConical } from "lucide-react"
 import { useAuth } from "../assets/context/AuthContext.jsx"
 import { useRole } from "../assets/context/RoleContext.jsx"
 import api from "../services/api.js"
-import { Alert, Button, Field, Input, Select } from "./ui"
+import { Alert, Button, Field, Input, PasswordInput, Select } from "./ui"
 import { useLanguage } from "../assets/context/LanguageContext.jsx"
 
 /*
@@ -73,7 +73,7 @@ function DevLoginPanel({ role: chosenRole, onRoleChange, defaultRole = "Admin", 
           <Input value={identifier} onChange={(e) => setIdentifier(e.target.value)} autoComplete="username" disabled={loading} />
         </Field>
         <Field label="Password" required>
-          <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" disabled={loading} />
+          <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" disabled={loading} />
         </Field>
         <Field label="Sign in as" required>
           <Select value={role} onChange={(e) => setRole(e.target.value)} disabled={loading}>

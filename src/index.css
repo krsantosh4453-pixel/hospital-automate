@@ -1,4 +1,6 @@
-@import "tailwindcss";
+/* Scan only the frontend sources: the default whole-repo scan also reads
+   backend/ and the mobile app, which stalls the dev server on slow disks. */
+@import "tailwindcss" source(".");
 
 /*
  * HMS design tokens ("Clinical Calm").

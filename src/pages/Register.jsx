@@ -7,7 +7,7 @@ import {
   saveSelectedLoginRole,
 } from "../utils/roleRouting.js"
 import { BrandMark } from "../components/Sidebar.jsx"
-import { Alert, Button } from "../components/ui"
+import { Alert, Button, PasswordInput } from "../components/ui"
 import { useLanguage } from "../assets/context/LanguageContext.jsx"
 import { AuthLink, useAuthNavigate, useInSignInDialog } from "../components/auth/SignInDialog.jsx"
 
@@ -355,10 +355,8 @@ function Register() {
 
             <div>
               <label htmlFor="reg-field-14" className="hms-label">{t("Password")}</label>
-              <input
+              <PasswordInput
                 id="reg-field-14"
-                type="password"
-                className={inputClass}
                 value={form.password}
                 onChange={(e) => setField("password", e.target.value)}
                 required
@@ -367,10 +365,8 @@ function Register() {
             </div>
             <div>
               <label htmlFor="reg-field-15" className="hms-label">{t("Confirm Password")}</label>
-              <input
+              <PasswordInput
                 id="reg-field-15"
-                type="password"
-                className={inputClass}
                 value={form.confirm_password}
                 onChange={(e) => setField("confirm_password", e.target.value)}
                 required

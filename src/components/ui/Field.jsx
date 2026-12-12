@@ -1,4 +1,5 @@
-import { Children, cloneElement, isValidElement, useId } from "react"
+import { Children, cloneElement, isValidElement, useId, useState } from "react"
+import { Eye, EyeOff } from "lucide-react"
 import { useT } from "./useT.js"
 
 /**
@@ -52,6 +53,47 @@ export function Field({ label, hint, error, required = false, className = "", ch
 
 export function Input({ className = "", ...props }) {
   return <input className={`hms-input w-full ${className}`} {...props} />
+}
+
+/**
+ * Password input with a show/hide button (idea from Keycloak's login theme,
+ * themes/.../base/login/field.ftl, Apache-2.0; re-implemented here).
+ * Use it inside Field like Input: id, aria-* and required reach the input.
+ * The button is type="button", so it never submits the form.
+ */
+export function PasswordInput({ id, className = "", disabled, ...props }) {
+  const tr = useT()
+  const autoId = useId()
+  const inputId = id || autoId
+  const [visible, setVisible] = useState(false)
+  const label = tr(visible ? "Hide password" : "Show password")
+  const Icon = visible ? EyeOff : Eye
+
+  return (
+    <div className="relative">
+      <input
+        {...props}
+        id={inputId}
+        type={visible ? "text" : "password"}
+        disabled={disabled}
+        autoCapitalize="none"
+        spellCheck={false}
+        className={`hms-input w-full pr-11 ${className}`}
+      />
+      <button
+        type="button"
+        onClick={() => setVisible((shown) => !shown)}
+        disabled={disabled}
+        aria-label={label}
+        aria-controls={inputId}
+        aria-pressed={visible}
+        title={label}
+        className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-ink-500 hover:text-ink-900 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-600 disabled:opacity-50"
+      >
+        <Icon size={18} aria-hidden="true" />
+      </button>
+    </div>
+  )
 }
 
 export function Select({ className = "", children, ...props }) {

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Pill } from "lucide-react"
 import { useAuth } from "../../assets/context/AuthContext.jsx"
 import api from "../../services/api.js"
-import { Alert, Card, EmptyState, SegmentedControl, SkeletonRows, StatusBadge, TableWrap } from "../../components/ui"
+import { Alert, Card, EmptyState, SegmentedControl, SkeletonRows, StatusBadge, TableWrap, PageHeader } from "../../components/ui"
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
 import { useRefreshTick } from "../../hooks/useRefreshTick.js"
 
@@ -50,23 +50,24 @@ function PatientPrescriptions() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-[22px] font-semibold tracking-tight text-ink-900 sm:text-2xl">{t("Prescriptions")}</h1>
-          <p className="mt-1 text-sm text-ink-500">{t("Medicines your doctors have prescribed.")}</p>
-        </div>
-        <SegmentedControl
-          label="Filter prescriptions"
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { value: "all", label: "All" },
-            { value: "current", label: "Current" },
-            { value: "dispensed", label: "Dispensed" },
-            { value: "cancelled", label: "Cancelled" },
-          ]}
-        />
-      </header>
+      <PageHeader
+        className="mb-0!"
+        title={t("Prescriptions")}
+        description={t("Medicines your doctors have prescribed.")}
+        actions={
+          <SegmentedControl
+            label="Filter prescriptions"
+            value={filter}
+            onChange={setFilter}
+            options={[
+              { value: "all", label: "All" },
+              { value: "current", label: "Current" },
+              { value: "dispensed", label: "Dispensed" },
+              { value: "cancelled", label: "Cancelled" },
+            ]}
+          />
+        }
+      />
 
       {error && <Alert tone="danger">{error}</Alert>}
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { BrandMark } from "../components/Sidebar.jsx"
 import api from "../services/api.js"
-import { Alert, Button, Field, Input } from "../components/ui"
+import { Alert, Button, Field, Input, PasswordInput } from "../components/ui"
 import { useLanguage } from "../assets/context/LanguageContext.jsx"
 import { withNodes } from "../utils/withNodes.jsx"
 
@@ -93,10 +93,10 @@ function StaffInvite() {
                     <Input value={invite.username} readOnly autoComplete="username" />
                   </Field>
                   <Field label="New password" required hint="At least 8 characters, not only numbers">
-                    <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
+                    <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" />
                   </Field>
                   <Field label="Confirm password" required>
-                    <Input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
+                    <PasswordInput value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" />
                   </Field>
                   <Button type="submit" className="w-full justify-center" loading={saving} disabled={!password || !confirm}>
                     {t("Set password")}

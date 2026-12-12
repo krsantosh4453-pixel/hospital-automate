@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useAuth } from "../../assets/context/AuthContext.jsx"
 import api from "../../services/api.js"
 import { FlaskConical, Printer } from "lucide-react"
-import { Alert, Button, Card, EmptyState, PrintSheet, SegmentedControl, SkeletonRows, StatusBadge } from "../../components/ui"
+import { Alert, Button, Card, EmptyState, PrintSheet, SegmentedControl, SkeletonRows, StatusBadge, PageHeader } from "../../components/ui"
 import { ImagingReportDocument, LabReportDocument } from "../../components/documents/ClinicalDocuments.jsx"
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
 import { useRefreshTick } from "../../hooks/useRefreshTick.js"
@@ -57,22 +57,23 @@ function PatientLabResults() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-[22px] font-semibold tracking-tight text-ink-900 sm:text-2xl">{t("Lab reports")}</h1>
-          <p className="mt-1 text-sm text-ink-500">{t("Results appear here once the laboratory has verified and released them.")}</p>
-        </div>
-        <SegmentedControl
-          label="Filter lab tests"
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { value: "all", label: "All" },
-            { value: "ready", label: "Results ready" },
-            { value: "progress", label: "In progress" },
-          ]}
-        />
-      </header>
+      <PageHeader
+        className="mb-0!"
+        title={t("Lab reports")}
+        description={t("Results appear here once the laboratory has verified and released them.")}
+        actions={
+          <SegmentedControl
+            label="Filter lab tests"
+            value={filter}
+            onChange={setFilter}
+            options={[
+              { value: "all", label: "All" },
+              { value: "ready", label: "Results ready" },
+              { value: "progress", label: "In progress" },
+            ]}
+          />
+        }
+      />
 
       {error && <Alert tone="danger">{error}</Alert>}
 

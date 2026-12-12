@@ -6,6 +6,7 @@ import { Alert, Badge, Button, Card, CardBody, CardHeader, PageHeader, useConfir
 import InviteStaffForm, { InviteLink } from "../../components/admin/InviteStaffForm.jsx"
 import { STAFF_ROLES as ROLES } from "../../config/staffRoles.js"
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
+import { useRole } from "../../assets/context/RoleContext.jsx"
 
 // Staff of the selected hospital, managed through /api/users/. Staff join
 // only by invitation from here (they set a password from the link); the
@@ -15,6 +16,8 @@ function Users() {
   const [confirm, confirmDialog] = useConfirm()
 
   const { selectedHospital } = usePatient()
+  // Only an Admin may end a sign-in lock; the server checks this too.
+  const isAdmin = useRole().activeRoleName === "Admin"
   const [staff, setStaff] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
@@ -88,6 +91,11 @@ function Users() {
       active ? t("{name} can sign in to this hospital again.", { name: member.name }) : t("{name}'s access was removed.", { name: member.name }),
     )
   }
+
+  // A lock after repeated wrong passwords ends by itself (1 to 15 minutes);
+  // an Admin can end it now. The server audits each unlock.
+  const unlockSignIn = (member) =>
+    run(member.id, () => api.users.unlockSignIn(member.id), t("{name} can sign in again.", { name: member.name }))
 
   const resendInvite = (member) =>
     run(
@@ -264,8 +272,22 @@ function Users() {
                         {member.invite_pending && (
                           <Badge tone="warning" className="ml-2">{t("Invite pending")}</Badge>
                         )}
+                        {member.sign_in_locked && (
+                          <Badge tone="danger" className="ml-2">{t("Sign-in locked")}</Badge>
+                        )}
                       </td>
                       <td className="py-3 text-right whitespace-nowrap">
+                        {member.sign_in_locked && isAdmin && (
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            className="mr-2"
+                            disabled={busyId === member.id}
+                            onClick={() => unlockSignIn(member)}
+                          >
+                            {t("Unlock sign-in")}
+                          </Button>
+                        )}
                         {member.invite_pending && active && (
                           <Button
                             size="sm"

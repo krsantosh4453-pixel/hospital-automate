@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import { CalendarDays, ChevronRight, FileText, FlaskConical, History, Pill, ReceiptIndianRupee, Ticket } from "lucide-react"
 import { useAuth } from "../../assets/context/AuthContext.jsx"
 import api from "../../services/api.js"
-import { Alert, Card, CardHeader, EmptyState, SkeletonRows, StatTile, StatusBadge } from "../../components/ui"
+import { Alert, Card, CardHeader, EmptyState, SkeletonRows, StatTile, StatusBadge, PageHeader } from "../../components/ui"
 import { UPCOMING_STATUSES } from "../../config/appointmentStatus.js"
 import PatientTimeline from "../../components/clinical/PatientTimeline.jsx"
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
@@ -78,10 +78,11 @@ function PatientDashboard() {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-[22px] font-semibold tracking-tight text-ink-900 sm:text-2xl">{firstName ? `Hello, ${firstName}` : t("Welcome")}</h1>
-        <p className="mt-1 text-sm text-ink-500">{t("Your appointments, medicines, reports and bills in one place.")}</p>
-      </header>
+      <PageHeader
+        className="mb-0!"
+        title={firstName ? `Hello, ${firstName}` : t("Welcome")}
+        description={t("Your appointments, medicines, reports and bills in one place.")}
+      />
 
       {error && <Alert tone="warning">{error}</Alert>}
 

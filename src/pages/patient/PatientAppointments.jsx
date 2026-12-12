@@ -5,7 +5,7 @@ import api from "../../services/api.js"
 import { appointmentRef } from "../../utils/appointmentRef.js"
 import { useRefreshTick } from "../../hooks/useRefreshTick.js"
 import { CalendarDays, CalendarPlus } from "lucide-react"
-import { Alert, Button, Card, EmptyState, SegmentedControl, SkeletonRows, StatusBadge } from "../../components/ui"
+import { Alert, Button, Card, EmptyState, SegmentedControl, SkeletonRows, StatusBadge, PageHeader } from "../../components/ui"
 import BookAppointmentModal from "./BookAppointmentModal.jsx"
 import ManageAppointmentDialog, { canManageOnline } from "../../components/patient/ManageAppointmentDialog.jsx"
 import { UPCOMING_STATUSES } from "../../config/appointmentStatus.js"
@@ -64,28 +64,29 @@ function PatientAppointments() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-[22px] font-semibold tracking-tight text-ink-900 sm:text-2xl">{t("Appointments")}</h1>
-          <p className="mt-1 text-sm text-ink-500">{t("Your bookings at the hospital.")}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => setBooking(true)}>
-          <CalendarPlus size={16} aria-hidden="true" />{" "}{t("Book appointment")}
-        </Button>
-        <SegmentedControl
-          label="Filter appointments"
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { value: "all", label: "All" },
-            { value: "upcoming", label: "Upcoming" },
-            { value: "past", label: "Past" },
-            { value: "cancelled", label: "Cancelled" },
-          ]}
-        />
-        </div>
-      </header>
+      <PageHeader
+        className="mb-0!"
+        title={t("Appointments")}
+        description={t("Your bookings at the hospital.")}
+        actions={
+          <div className="flex flex-wrap items-center gap-3">
+            <Button onClick={() => setBooking(true)}>
+              <CalendarPlus size={16} aria-hidden="true" />{" "}{t("Book appointment")}
+            </Button>
+            <SegmentedControl
+              label="Filter appointments"
+              value={filter}
+              onChange={setFilter}
+              options={[
+                { value: "all", label: "All" },
+                { value: "upcoming", label: "Upcoming" },
+                { value: "past", label: "Past" },
+                { value: "cancelled", label: "Cancelled" },
+              ]}
+            />
+          </div>
+        }
+      />
 
       <BookAppointmentModal
         open={booking}

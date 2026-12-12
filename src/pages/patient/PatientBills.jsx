@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Printer, ReceiptIndianRupee } from "lucide-react"
 import { useAuth } from "../../assets/context/AuthContext.jsx"
 import api from "../../services/api.js"
-import { Alert, Button, Card, EmptyState, PrintSheet, SegmentedControl, SkeletonRows, StatusBadge } from "../../components/ui"
+import { Alert, Button, Card, EmptyState, PrintSheet, SegmentedControl, SkeletonRows, StatusBadge, PageHeader } from "../../components/ui"
 import { InvoiceDocument } from "../../components/documents/ClinicalDocuments.jsx"
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
 import { hasBalanceDue, toPaise } from "../../utils/money.js"
@@ -59,22 +59,23 @@ function PatientBills() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-[22px] font-semibold tracking-tight text-ink-900 sm:text-2xl">{t("Bills")}</h1>
-          <p className="mt-1 text-sm text-ink-500">{t("Your invoices, what has been paid and what is still due.")}</p>
-        </div>
-        <SegmentedControl
-          label="Filter bills"
-          value={filter}
-          onChange={setFilter}
-          options={[
-            { value: "all", label: "All" },
-            { value: "due", label: "Balance due" },
-            { value: "paid", label: "Paid" },
-          ]}
-        />
-      </header>
+      <PageHeader
+        className="mb-0!"
+        title={t("Bills")}
+        description={t("Your invoices, what has been paid and what is still due.")}
+        actions={
+          <SegmentedControl
+            label="Filter bills"
+            value={filter}
+            onChange={setFilter}
+            options={[
+              { value: "all", label: "All" },
+              { value: "due", label: "Balance due" },
+              { value: "paid", label: "Paid" },
+            ]}
+          />
+        }
+      />
 
       {error && <Alert tone="danger">{error}</Alert>}
 

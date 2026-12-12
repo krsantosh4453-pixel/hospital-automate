@@ -1,0 +1,80 @@
+/*
+ * Staff dashboard (Home.jsx + home/DashboardWidgets.jsx), after the reference
+ * admin design: a bright teal welcome strip, and glassy blue-teal cards with
+ * a cyan edge on the dotted page background.
+ */
+.dash-banner {
+  background:
+    radial-gradient(38% 120% at 52% 40%, rgb(1 160 196 / 0.75), transparent 70%),
+    linear-gradient(90deg, #0b4f60 0%, #036b84 30%, #0a7f9a 50%, #035f74 75%, #00485b 100%);
+  border-bottom: 1px solid rgb(63 196 216 / 0.35);
+  box-shadow: 0 10px 24px -18px rgb(0 0 0 / 0.7);
+}
+
+/* Photo edges melt into the strip */
+.dash-banner__doctor {
+  margin-left: 18px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 80%, transparent 100%);
+}
+
+/* The heart graphic's dark backdrop drops out against the brighter strip */
+.dash-banner__heart {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(90% 95% at 55% 50%, #000 75%, transparent 100%);
+  mask-image: radial-gradient(90% 95% at 55% 50%, #000 75%, transparent 100%);
+}
+
+.dash-banner__hospital {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+}
+
+.dash-glass {
+  background: linear-gradient(180deg, rgb(1 108 128 / 0.92), rgb(1 88 106 / 0.92));
+  border: 1px solid rgb(16 160 186 / 0.65);
+  box-shadow:
+    0 12px 26px -18px rgb(0 0 0 / 0.75),
+    0 0 18px -8px rgb(40 200 230 / 0.35),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+/* Small boxes inside cards (quick actions) */
+.dash-tile {
+  background: linear-gradient(180deg, rgb(13 124 148 / 0.85), rgb(7 102 124 / 0.85));
+  border: 1px solid rgb(30 170 196 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+.dash-tile:hover {
+  border-color: rgb(110 220 236 / 0.8);
+}
+
+/* "Needs attention" rows */
+.dash-alert--warning {
+  background: linear-gradient(90deg, #a08b2b 0%, #6f7d4c 55%, #5a7a63 100%);
+  border: 1px solid rgb(240 200 80 / 0.45);
+}
+
+.dash-alert--danger {
+  background: linear-gradient(90deg, #a6403a 0%, #7d4b52 55%, #5d5a63 100%);
+  border: 1px solid rgb(250 130 120 / 0.45);
+}
+
+.dash-alert--neutral {
+  background: linear-gradient(90deg, #2c7f92 0%, #1e6b7c 100%);
+  border: 1px solid rgb(120 210 225 / 0.4);
+}
+
+/* Glowing progress bar (appointments) */
+.dash-bar {
+  height: 8px;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  overflow: hidden;
+  display: flex;
+}
+
+.dash-bar > span {
+  box-shadow: 0 0 10px 1px currentColor;
+}

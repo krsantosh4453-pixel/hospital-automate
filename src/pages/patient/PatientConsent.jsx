@@ -4,7 +4,7 @@ import { useHospitals } from "../../assets/context/HospitalsContext.jsx"
 import api from "../../services/api.js"
 import { hospitalToday } from "../../utils/hospitalDate.js"
 import { CircleCheckIcon, ClipboardListIcon, PenLineIcon, XIcon } from "lucide-react"
-import { Alert, Card, SkeletonRows, useConfirm } from "../../components/ui"
+import { Alert, Card, SkeletonRows, useConfirm, PageHeader } from "../../components/ui"
 import FamilyAccessCard from "../../components/patient/FamilyAccessCard.jsx"
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
 import { usePatient } from "../../assets/context/PatientContext.jsx"
@@ -173,10 +173,11 @@ function PatientConsent() {
 
   return (
     <>{confirmDialog}<div className="space-y-6">
-      <header>
-        <h1 className="text-[22px] font-semibold tracking-tight text-ink-900 sm:text-2xl">{t("Consent and sharing")}</h1>
-        <p className="mt-1 text-sm text-ink-500">{t("Review and sign consent forms, and control who can see your records.")}</p>
-      </header>
+      <PageHeader
+        className="mb-0!"
+        title={t("Consent and sharing")}
+        description={t("Review and sign consent forms, and control who can see your records.")}
+      />
 
       {error && <Alert tone="danger" onDismiss={() => setError(null)}>{error}</Alert>}
       {notice && !error && <Alert tone="success" onDismiss={() => setNotice("")}>{notice}</Alert>}

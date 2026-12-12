@@ -1,5 +1,7 @@
 import { useMemo, useState, useEffect, useId } from "react"
 import { usePatient } from "../assets/context/PatientContext.jsx"
+import { useAuth } from "../assets/context/AuthContext.jsx"
+import { signedInStaffAt } from "../utils/staffIdentity.js"
 import api from "../services/api.js"
 import { ChartColumnIcon, ClipboardListIcon, DropletIcon, HeartPulseIcon, HospitalIcon, HouseIcon, NotebookPenIcon, PillIcon, StethoscopeIcon, UserIcon, UsersIcon, WalletIcon } from "lucide-react"
 import { useToast } from "../components/Toast.jsx"
@@ -19,20 +21,27 @@ function Compounder() {
   // CURRENT USER
   // =====================================================
 
-  const currentUser = {
-    id: "C001",
-    name: "Rakesh Kumar",
-    role: "Compounder",
-    hospitalId: selectedHospital?.id || 1,
-    department: "General Medicine",
-    shift: "Morning",
-    phone: "9876543210",
-    email: "rakesh@example.com",
-    qualification: "Diploma in Pharmacy",
-    joiningDate: "10 Jan 2025",
-    status: "On Duty",
-  }
+  // The signed-in staff member, with the role and department of their
+  // membership at the selected hospital (never a placeholder person). Shift,
+  // qualification, joining date and duty status are not stored for staff
+  // logins, so they stay blank ("—") instead of being invented.
+  const { user: authUser } = useAuth()
+  const identity = signedInStaffAt(authUser, selectedHospital?.id)
+  const currentUser = useMemo(() => ({
+    id: identity.id,
+    name: identity.name,
+    role: identity.role,
+    hospitalId: identity.hospitalId,
+    department: identity.department,
+    shift: "",
+    phone: identity.phone,
+    email: identity.email,
+    qualification: "",
+    joiningDate: "",
+    status: "",
+  }), [identity.id, identity.name, identity.role, identity.hospitalId, identity.department, identity.phone, identity.email])
 
+  // The server also enforces this (compounder writes need a staff role there).
   const isAdmin = currentUser.role === "Admin"
   // =====================================================
   // COMPOUNDER DATA
@@ -242,6 +251,13 @@ function Compounder() {
 
   const [editingProfile, setEditingProfile] =
     useState(false)
+
+  // Follow the signed-in user and the selected hospital (sign-in finishing
+  // after the first render, switching hospital, signing out).
+  useEffect(() => {
+    setProfile(currentUser)
+    setEditingProfile(false)
+  }, [currentUser])
 
   const handleProfileChange = (e) => {
     setProfile((prev) => ({

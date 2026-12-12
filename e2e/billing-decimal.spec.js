@@ -142,7 +142,7 @@ test("the patient sees a partly paid bill as owing, on the dashboard and the Bil
   await patientPage.goto("/patient-login")
   await patientPage.getByRole("tab", { name: "Email" }).click()
   await patientPage.getByLabel("Email").first().fill(PATIENT_EMAIL)
-  await patientPage.getByLabel("Password").fill(E2E_PASSWORD)
+  await patientPage.getByLabel("Password", { exact: true }).fill(E2E_PASSWORD)
   await patientPage.getByRole("button", { name: "Sign In" }).click()
   await expect(patientPage).toHaveURL(/\/patient$/)
 

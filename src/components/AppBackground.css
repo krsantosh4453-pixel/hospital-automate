@@ -13,8 +13,9 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  /* Deep teal page, matching the reference design (#004c4c–#005858) */
   background:
-    linear-gradient(180deg, #dbedee 0%, var(--color-canvas) 42%, #d1e6e8 100%);
+    linear-gradient(180deg, #004a4b 0%, #005455 45%, #004d4f 100%);
 }
 
 /* Large blurred colour washes that drift very slowly */
@@ -24,14 +25,14 @@
   height: 52vmax;
   border-radius: 9999px;
   filter: blur(72px);
-  opacity: 0.15;
+  opacity: 0.35;
   will-change: transform;
 }
 
 .hms-backdrop__wash--brand {
   top: -24vmax;
   left: -14vmax;
-  background: radial-gradient(circle, rgb(126 196 202 / 0.75), transparent 66%);
+  background: radial-gradient(circle, rgb(0 120 124 / 0.6), transparent 66%);
   animation: hms-drift-brand 32s ease-in-out infinite alternate;
 }
 
@@ -40,30 +41,28 @@
   right: -22vmax;
   width: 44vmax;
   height: 44vmax;
-  background: radial-gradient(circle, rgb(205 208 239 / 0.8), transparent 66%);
+  background: radial-gradient(circle, rgb(0 110 116 / 0.55), transparent 66%);
   animation: hms-drift-accent 38s ease-in-out infinite alternate;
 }
 
 .hms-backdrop__wash--mint {
   bottom: -30vmax;
   left: 28vw;
-  background: radial-gradient(circle, rgb(212 239 221 / 0.85), transparent 66%);
+  background: radial-gradient(circle, rgb(0 96 98 / 0.55), transparent 66%);
   animation: hms-drift-mint 44s ease-in-out infinite alternate;
 }
 
-/* Fine dot grid, fading out towards the bottom of the screen */
+/* Fine light dot grid over the whole page */
 .hms-backdrop__grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(circle, rgb(21 89 100 / 0.13) 1px, transparent 1.4px);
+  background-image: radial-gradient(circle, rgb(160 235 238 / 0.16) 1px, transparent 1.5px);
   background-size: 24px 24px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.55) 55%, transparent 100%);
 }
 
 /* The same grid in brand teal, revealed only in a circle around the pointer */
 .hms-backdrop__grid--lit {
-  background-image: radial-gradient(circle, rgb(37 136 147 / 0.55) 1.1px, transparent 1.6px);
+  background-image: radial-gradient(circle, rgb(150 240 244 / 0.45) 1.1px, transparent 1.6px);
   -webkit-mask-image: radial-gradient(240px circle at var(--pointer-x) var(--pointer-y), #000, transparent 70%);
   mask-image: radial-gradient(240px circle at var(--pointer-x) var(--pointer-y), #000, transparent 70%);
   opacity: var(--pointer-on);
@@ -76,8 +75,8 @@
   inset: 0;
   background: radial-gradient(
     560px circle at var(--pointer-x) var(--pointer-y),
-    rgb(70 165 174 / 0.13),
-    rgb(99 105 187 / 0.05) 45%,
+    rgb(40 170 176 / 0.12),
+    rgb(20 140 146 / 0.04) 45%,
     transparent 70%
   );
   opacity: var(--pointer-on);
@@ -119,4 +118,22 @@
   .hms-backdrop {
     display: none;
   }
+}
+
+/*
+ * Page areas (#main-content, #patient-main) carry .hms-surface-dark so text
+ * written directly on the page reads white on the teal backdrop; the area
+ * itself stays transparent so the backdrop shows through. Cards on the page
+ * use the reference design's glassy teal.
+ */
+.hms-page-dark.hms-surface-dark {
+  background-color: transparent;
+  --card-surface: #03656a;
+  --card-raised: #02555a;
+}
+
+.hms-page-dark :is(.bg-surface, .hms-card, .bg-white:is(.rounded-xl, .rounded-2xl, .rounded-3xl)) {
+  background-image: linear-gradient(160deg, rgb(255 255 255 / 0.06), transparent 55%);
+  border-color: rgb(64 200 206 / 0.45);
+  box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.06);
 }

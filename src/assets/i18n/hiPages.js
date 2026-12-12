@@ -1183,6 +1183,12 @@ const HI_PAGES = {
   Finish: "पूरा करें",
   "For authorised hospital staff only.": "केवल अधिकृत अस्पताल स्टाफ़ के लिए।",
   "Forgot password?": "पासवर्ड भूल गए?",
+  "Use your hospital staff account.": "अपने अस्पताल स्टाफ़ खाते से साइन इन करें।",
+  "Sign-in locked": "साइन-इन रुका हुआ",
+  "Unlock sign-in": "साइन-इन खोलें",
+  "{name} can sign in again.": "{name} फिर से साइन इन कर सकते हैं।",
+  "Show password": "पासवर्ड दिखाएँ",
+  "Hide password": "पासवर्ड छिपाएँ",
   "Full Name": "पूरा नाम",
   "Go to staff sign-in": "स्टाफ़ साइन-इन पर जाएँ",
   "Head of Department": "विभागाध्यक्ष",
@@ -2497,6 +2503,22 @@ const HI_PAGES = {
   "Confirm the patient's identity and email address in person. The link to set a password goes only to this email.": "मरीज़ की पहचान और ईमेल पता सामने से पक्का करें। पासवर्ड सेट करने का लिंक केवल इसी ईमेल पर जाएगा।",
   "Patient's email": "मरीज़ का ईमेल",
   "Send portal invitation": "पोर्टल आमंत्रण भेजें",
+
+  // Appointment calendar (DateCalendar.jsx)
+  "Choose a date": "तारीख़ चुनें",
+  "Appointment date": "अपॉइंटमेंट की तारीख़",
+  "New date": "नई तारीख़",
+  "Previous month": "पिछला महीना",
+  "Next month": "अगला महीना",
+  Selected: "चुनी गई",
+  "Not available": "उपलब्ध नहीं",
+  Mon: "सोम",
+  Tue: "मंगल",
+  Wed: "बुध",
+  Thu: "गुरु",
+  Fri: "शुक्र",
+  Sat: "शनि",
+  Sun: "रवि",
 }
 
 export default HI_PAGES

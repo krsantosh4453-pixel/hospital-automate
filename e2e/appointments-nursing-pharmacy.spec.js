@@ -20,7 +20,7 @@ async function patientSignsIn(page) {
   await page.goto("/patient-login")
   await page.getByRole("tab", { name: "Email" }).click()
   await page.getByLabel("Email").first().fill("demo.patient@example.test")
-  await page.getByLabel("Password").fill(E2E_PASSWORD)
+  await page.getByLabel("Password", { exact: true }).fill(E2E_PASSWORD)
   await page.getByRole("button", { name: "Sign In" }).click()
   await expect(page).toHaveURL(/\/patient$/)
 }
