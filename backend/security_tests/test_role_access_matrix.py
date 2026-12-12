@@ -37,7 +37,8 @@ ENDPOINTS = {
 # Server-only extras: every staff member reads the doctors directory (names
 # for dropdowns, no patient data); the Reports page of the front desk counts
 # prescriptions; the Inventory page lists medicines; Billing Staff look up
-# patients (read only) to raise their bills.
+# patients (read only) to raise their bills; Blood Bank Staff look up
+# patients (read only) to create blood requests (F-08).
 EXPECTED = {
     StaffRole.DOCTOR: "Patients Appointments Queue Doctors Prescriptions Laboratory BloodBank IPD Emergency",
     StaffRole.NURSE: "Patients Appointments Queue Doctors Nurses Prescriptions Laboratory BloodBank IPD Emergency",
@@ -45,7 +46,7 @@ EXPECTED = {
     StaffRole.PHARMACIST: "Doctors Prescriptions Pharmacy Compounders Inventory Medicines",
     StaffRole.RECEPTIONIST: "Patients Appointments Queue Doctors Prescriptions Billing",
     StaffRole.LAB_STAFF: "Doctors Laboratory",
-    StaffRole.BLOOD_BANK_STAFF: "Doctors BloodBank",
+    StaffRole.BLOOD_BANK_STAFF: "Doctors BloodBank Patients",
     StaffRole.BILLING_STAFF: "Patients Doctors Billing",
     StaffRole.INVENTORY_STAFF: "Doctors Inventory Medicines",
     StaffRole.HOSPITAL_MANAGER: (
@@ -114,6 +115,29 @@ class RoleAccessMatrixTests(TestCase):
         self.assertEqual(client.patch(detail, {"name": "Changed"}, format="json").status_code, 403)
         self.assertEqual(client.delete(detail).status_code, 403)
         # Clinical documents stay closed to billing.
+        self.assertEqual(client.get(f"{ENDPOINTS['Patients']}{record.id}/documents/{scope}").status_code, 403)
+
+    def test_blood_bank_staff_only_look_patients_up(self):
+        """Blood Bank Staff can search patients to create blood requests, but cannot create or modify them."""
+        client = self.client_for(StaffRole.BLOOD_BANK_STAFF)
+        scope = f"?hospital={self.hospital.id}"
+        self.assertEqual(client.get(ENDPOINTS["Patients"], {"hospital": self.hospital.id}).status_code, 200)
+
+        created = client.post(
+            ENDPOINTS["Patients"] + scope,
+            {"hospital": self.hospital.id, **MANAGER_READ_ONLY["Patients"]},
+            format="json",
+        )
+        self.assertEqual(created.status_code, 403)
+
+        from patients.models import Patient
+
+        record = Patient.objects.create(hospital=self.hospital, name="BB Patient", age=30, gender="Male", phone="9000004003")
+        detail = f"{ENDPOINTS['Patients']}{record.id}/{scope}"
+        self.assertEqual(client.get(detail).status_code, 200)
+        self.assertEqual(client.patch(detail, {"name": "Changed"}, format="json").status_code, 403)
+        self.assertEqual(client.delete(detail).status_code, 403)
+        # Clinical documents stay closed to blood bank staff.
         self.assertEqual(client.get(f"{ENDPOINTS['Patients']}{record.id}/documents/{scope}").status_code, 403)
 
     def test_hospital_manager_cannot_read_prescriptions_or_clinical_notes(self):
