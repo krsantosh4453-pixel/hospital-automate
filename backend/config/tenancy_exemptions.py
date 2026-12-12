@@ -104,6 +104,7 @@ TENANCY_EXEMPTIONS = {
     "reports.views.ScheduledReportViewSet": (OWN_CHECKS, "Filters by the caller's hospitals"),
     "users.staff_admin.StaffListView": (OWN_CHECKS, "Admin or Manager of the acting hospital"),
     "users.staff_admin.StaffMembershipView": (OWN_CHECKS, "Admin or Manager of the acting hospital"),
+    "users.staff_admin.StaffSignInLockView": (OWN_CHECKS, "Admin of the acting hospital, its own staff only"),
     "users.staff_invite.StaffInviteView": (OWN_CHECKS, "Admin or Manager of the acting hospital"),
     "users.staff_invite.StaffInviteResendView": (OWN_CHECKS, "Admin or Manager of the acting hospital"),
     # Server configuration only (clinical staff); no patient or hospital rows

@@ -17,6 +17,7 @@ from rest_framework.views import APIView
 from audit.services import record_audit
 from hospital.models import Department
 
+from . import security
 from .tokens import revoke_all_sessions
 from .models import StaffHospitalMembership, StaffRole
 from .permissions import (
@@ -148,3 +149,41 @@ class StaffMembershipView(APIView):
         record_audit(request, "users.staff.membership_changed", membership.staff, hospital=hospital_id,
                      details={"user": user_id, **changes})
         return Response(_row(membership.staff, membership))
+
+
+class StaffSignInLockView(APIView):
+    """
+    GET    /api/users/<id>/sign-in-lock/ -> {locked, seconds_left}
+    DELETE /api/users/<id>/sign-in-lock/ -> {was_locked}
+
+    Only an Admin of the acting hospital, and only for that hospital's staff.
+    A Hospital Manager cannot end a lock: unlocking bypasses a brute-force
+    safeguard, so it stays with the Admin. Every unlock is audited.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def _target(self, request, user_id):
+        hospital_id, roles = _acting_hospital(request)
+        if StaffRole.ADMIN not in roles:
+            raise PermissionDenied("Only this hospital's Admin can see or end a sign-in lock.")
+        membership = (
+            StaffHospitalMembership.objects.select_related("staff__user")
+            .filter(staff__user_id=user_id, hospital_id=hospital_id).first()
+        )
+        if membership is None:
+            raise NotFound("This person is not staff at this hospital.")
+        return hospital_id, membership.staff
+
+    def get(self, request, user_id):
+        _, profile = self._target(request, user_id)
+        keys = security.account_lock_keys(profile.user)
+        locked = security.any_locked_out(keys)
+        return Response({"locked": locked, "seconds_left": security.lock_seconds_left(keys) if locked else 0})
+
+    def delete(self, request, user_id):
+        hospital_id, profile = self._target(request, user_id)
+        was_locked = security.clear_account_lock(profile.user)
+        record_audit(request, "auth.staff_login.unlocked", profile, hospital=hospital_id,
+                     details={"staff_user_id": profile.user_id, "was_locked": was_locked})
+        return Response({"was_locked": was_locked})
