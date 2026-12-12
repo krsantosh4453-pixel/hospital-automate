@@ -28,7 +28,7 @@ const GROUPS = {
   workflows: { testIgnore: FINAL_SPEC },
 }
 const GROUP = process.env.E2E_GROUP || "all"
-if (!GROUPS[GROUP]) throw new Error(`E2E_GROUP must be one of: ${Object.keys(GROUPS).join(", ")}`)
+if (!Object.hasOwn(GROUPS, GROUP)) throw new Error(`E2E_GROUP must be one of: ${Object.keys(GROUPS).join(", ")}`)
 
 export default defineConfig({
   testDir: "e2e",
