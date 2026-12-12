@@ -101,13 +101,23 @@ jobs:
   # ============================================================
   # Backend Tests
   # ============================================================
+  # The same suite twice, on SQLite and on PostgreSQL 16, as two jobs that run
+  # side by side instead of one after the other in a single job.
   backend-tests:
-    name: Backend Tests
+    name: Backend Tests (${{ matrix.db }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - db: sqlite
+            postgres_image: ''   # an empty image means the service is not started
+          - db: postgres
+            postgres_image: postgres:16-alpine
     services:
       postgres:
-        image: postgres:16-alpine
+        image: ${{ matrix.postgres_image }}
         env:
           POSTGRES_DB: hms_test
           POSTGRES_USER: hms_test
@@ -140,6 +150,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: 'pip'
+          cache-dependency-path: backend/requirements-lock.txt
 
       - name: Install dependencies
         run: |
@@ -147,17 +158,21 @@ jobs:
 
       # Tests use Django's runner: the suite is unittest-style (tests.py and
       # test_*.py), and pytest without configuration would skip tests.py files.
+      # The checks do not depend on the database, so the SQLite job runs them once.
       - name: Run Django system checks
+        if: matrix.db == 'sqlite'
         run: |
           cd backend
           python manage.py check
 
       - name: Check for missing migrations
+        if: matrix.db == 'sqlite'
         run: |
           cd backend
           python manage.py makemigrations --check --dry-run
 
       - name: Run backend tests (SQLite)
+        if: matrix.db == 'sqlite'
         run: |
           cd backend
           python manage.py test --noinput
@@ -165,6 +180,7 @@ jobs:
       # Row locks (beds, transfers, payments) are only real on PostgreSQL.
       # REQUIRE_ROW_LOCK_TESTS makes the run fail instead of skipping them.
       - name: Run backend tests (PostgreSQL 16)
+        if: matrix.db == 'postgres'
         env:
           PGPASSWORD: ci-${{ github.run_id }}-${{ github.run_attempt }}
           REQUIRE_ROW_LOCK_TESTS: '1'
@@ -176,10 +192,16 @@ jobs:
   # ============================================================
   # Browser end-to-end tests (Playwright, synthetic demo hospital)
   # ============================================================
+  # Two groups side by side, each with its own backend, database and browser
+  # (see E2E_GROUP in playwright.config.js). Together they run every spec.
   e2e:
-    name: E2E (Playwright)
+    name: E2E (Playwright, ${{ matrix.group }})
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [final, workflows]
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -189,6 +211,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: 'pip'
+          cache-dependency-path: backend/requirements-lock.txt
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -200,12 +223,25 @@ jobs:
         run: |
           pip install -r backend/requirements-lock.txt
           npm ci
-          npx playwright install --with-deps chromium
+
+      # The browser download is cached per Playwright version (package-lock.json);
+      # the system libraries it needs are installed on every run.
+      - name: Cache Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      # Headless runs use the headless shell only; the full Chromium is not needed.
+      - name: Install Playwright browser
+        run: |
+          npx playwright install --with-deps --only-shell chromium
 
       # playwright.config.js starts a throwaway backend (config.settings.e2e) and Vite.
       - name: Run E2E tests
         env:
           E2E_PYTHON: python
+          E2E_GROUP: ${{ matrix.group }}
         run: |
           npx playwright test
 
@@ -213,9 +249,36 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-traces
+          name: playwright-traces-${{ matrix.group }}
           path: test-results/
           retention-days: 7
+
+  # ============================================================
+  # Required checks
+  # ============================================================
+  # Branch protection requires the check names "Backend Tests" and
+  # "E2E (Playwright)". The split jobs above report under their own names, so
+  # these keep the required names and pass only when every split job passed
+  # (a failed, cancelled or skipped split job fails them).
+  backend-tests-result:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: backend-tests
+    if: always()
+    steps:
+      - name: Every backend test job passed
+        run: test "${{ needs.backend-tests.result }}" = success
+
+  e2e-result:
+    name: E2E (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: e2e
+    if: always()
+    steps:
+      - name: Every E2E job passed
+        run: test "${{ needs.e2e.result }}" = success
 
   # ============================================================
   # Security Scanning
@@ -284,7 +347,9 @@ jobs:
     name: Docker Build Test
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    needs: [backend-lint, frontend-lint, backend-tests, e2e, security-scan]
+    # Runs alongside the other jobs: it builds and test-deploys images on this
+    # runner only and publishes nothing, so it does not need to wait for them.
+    # The workflow (and release.yml's `needs: ci`) still fails if any job fails.
     env:
       BACKUP_DIR: /tmp/hms-backups
     steps:
@@ -315,6 +380,9 @@ jobs:
           # No build-args: backend/Dockerfile declares no ARG, and settings are read
           # from the environment at run time, never baked into the image.
           tags: hms-backend:test
+          # Layers come from the GitHub Actions cache when their inputs are unchanged.
+          cache-from: type=gha,scope=hms-backend
+          cache-to: type=gha,scope=hms-backend,mode=max
 
       - name: Build frontend image
         uses: docker/build-push-action@v5
@@ -324,6 +392,8 @@ jobs:
           target: runtime
           load: true
           tags: hms-frontend:test
+          cache-from: type=gha,scope=hms-frontend
+          cache-to: type=gha,scope=hms-frontend,mode=max
 
       - name: Test backend image
         run: |
