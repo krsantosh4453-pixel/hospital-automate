@@ -1,0 +1,33 @@
+/*
+ * Guest home hero: deep teal gradient with a fine white dot grid, and the
+ * doctor photo fading into it on the right.
+ */
+.guest-hero {
+  background-color: #004446;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.14) 1px, transparent 1.6px),
+    radial-gradient(60% 120% at 88% 45%, rgb(0 94 98 / 0.9), transparent 70%),
+    linear-gradient(110deg, #003f41 0%, #004a4d 55%, #005a5d 100%);
+  background-size: 22px 22px, 100% 100%, 100% 100%;
+  border: 1px solid rgb(64 200 206 / 0.4);
+  box-shadow: 0 18px 40px -24px rgb(0 40 42 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+
+/* Glassy teal tiles with a cyan edge, as in the reference design */
+.guest-glass {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.01) 55%), #03646a;
+  border: 1px solid rgb(64 200 206 / 0.5);
+  box-shadow: 0 10px 24px -16px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.07);
+}
+
+/* Fade the photo's left and top edges so its backdrop melts into the hero */
+.guest-hero__doctor {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 24%),
+    linear-gradient(to bottom, transparent 0%, #000 6%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 24%),
+    linear-gradient(to bottom, transparent 0%, #000 6%);
+  mask-composite: intersect;
+}

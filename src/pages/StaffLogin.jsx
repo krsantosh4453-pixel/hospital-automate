@@ -6,7 +6,7 @@ import { SignInLink, useInSignInDialog } from "../components/auth/SignInDialog.j
 import { ArrowLeft, KeyRound, LockKeyhole, ShieldCheck, UserRound } from "lucide-react"
 import { BrandMark } from "../components/Sidebar.jsx"
 import DevLoginPanel from "../components/DevLoginPanel.jsx"
-import { Alert, Button, Field, Input } from "../components/ui"
+import { Alert, Button, Field, Input, PasswordInput } from "../components/ui"
 import { useLanguage } from "../assets/context/LanguageContext.jsx"
 
 function StaffLogin() {
@@ -34,6 +34,16 @@ function StaffLogin() {
     setLoading(true)
 
     try {
+      // Skip the code request only when the server says codes are neither
+      // required nor available (as the mobile app does). If the options
+      // cannot be read, keep the code-first flow. The server enforces its
+      // policy either way: a password alone is refused when codes are required.
+      const options = await api.auth.staffLoginOptions().catch(() => null)
+      if (options && !options.otp_required && !options.otp_available) {
+        await staffLogin(username, password)
+        navigate("/")
+        return
+      }
       let data
       try {
         data = await staffLoginStartOtp(username, password)
@@ -185,8 +195,7 @@ function StaffLogin() {
                         />
                       </Field>
                       <Field label="New password" required hint="At least 8 characters.">
-                        <Input
-                          type="password"
+                        <PasswordInput
                           minLength={8}
                           value={newPassword}
                           onChange={(e) => setNewPassword(e.target.value)}
@@ -209,7 +218,7 @@ function StaffLogin() {
                     <Input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" disabled={loading} autoFocus />
                   </Field>
                   <Field label="Password" required>
-                    <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" disabled={loading} />
+                    <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" disabled={loading} />
                   </Field>
                   <Button type="submit" size="lg" loading={loading} className="w-full justify-center">
                     {t("Continue")}

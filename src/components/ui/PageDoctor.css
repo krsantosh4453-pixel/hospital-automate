@@ -1,0 +1,193 @@
+/*
+ * Interactive doctor portrait beside page titles (PageDoctor.jsx): a glassy
+ * tile with a cyan ring that tilts towards the pointer, a moving shine, an
+ * "online" dot, and a speech bubble.
+ */
+.page-doctor {
+  perspective: 600px;
+}
+
+.page-doctor__card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  background: linear-gradient(180deg, #0a7f92, #035a69);
+  border: 3px solid rgb(170 230 225 / 0.8);
+  box-shadow:
+    0 10px 22px -12px rgb(0 0 0 / 0.7),
+    0 0 0 4px rgb(63 196 216 / 0.12),
+    0 0 18px -4px rgb(63 216 240 / 0.45);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.page-doctor__card:hover,
+.page-doctor__card[aria-expanded="true"] {
+  border-color: rgb(140 236 248 / 0.95);
+  box-shadow:
+    0 14px 28px -12px rgb(0 0 0 / 0.75),
+    0 0 0 5px rgb(63 196 216 / 0.2),
+    0 0 26px -2px rgb(63 216 240 / 0.6);
+}
+
+.page-doctor__card img {
+  transition: transform 0.35s ease;
+}
+
+.page-doctor__card:hover img {
+  transform: scale(1.08);
+}
+
+/* A soft light sweep across the photo on hover */
+.page-doctor__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.35) 48%, transparent 66%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.page-doctor__card:hover .page-doctor__shine {
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+}
+
+/* Green "available" dot with a gentle pulse */
+.page-doctor__status {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #34d399;
+  border: 2px solid #04434d;
+  animation: page-doctor-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+/* Phones: the bubble opens below the portrait; wider screens: to its right */
+.page-doctor__bubble {
+  background: linear-gradient(180deg, #0b7488, #065565);
+  border: 1px solid rgb(95 216 232 / 0.6);
+  box-shadow: 0 16px 32px -16px rgb(0 0 0 / 0.8);
+  animation: page-doctor-pop 0.18s ease-out;
+}
+
+/* Tail pointing back at the portrait */
+.page-doctor__bubble::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 28px;
+  width: 12px;
+  height: 12px;
+  background: #0b7488;
+  border-left: 1px solid rgb(95 216 232 / 0.6);
+  border-top: 1px solid rgb(95 216 232 / 0.6);
+  transform: rotate(45deg);
+}
+
+@media (min-width: 640px) {
+  .page-doctor__bubble {
+    transform: translateY(-50%);
+    animation-name: page-doctor-pop-side;
+  }
+
+  .page-doctor__bubble::before {
+    top: 50%;
+    left: -7px;
+    background: #0a6e81;
+    border-top: 0;
+    border-bottom: 1px solid rgb(95 216 232 / 0.6);
+    transform: translateY(-50%) rotate(45deg);
+  }
+}
+
+@keyframes page-doctor-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0.6); }
+  70% { box-shadow: 0 0 0 8px rgb(52 211 153 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0); }
+}
+
+@keyframes page-doctor-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes page-doctor-pop-side {
+  from { opacity: 0; transform: translateY(-50%) scale(0.92); }
+  to { opacity: 1; transform: translateY(-50%) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-doctor__card,
+  .page-doctor__card img,
+  .page-doctor__shine,
+  .page-doctor__bubble {
+    transition: none;
+    animation: none;
+  }
+
+  .page-doctor__card {
+    transform: none;
+  }
+
+  .page-doctor__status {
+    animation: none;
+  }
+}
+
+@media print {
+  .page-doctor {
+    display: none;
+  }
+}
+
+/* Hero card around every page title (PageHeader.jsx) */
+.page-hero {
+  background:
+    radial-gradient(60% 120% at 0% 0%, rgb(120 220 225 / 0.14), transparent 60%),
+    linear-gradient(180deg, rgb(64 120 124 / 0.55), rgb(36 92 98 / 0.55));
+  border: 1px solid rgb(150 225 228 / 0.35);
+  box-shadow: 0 18px 36px -24px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.page-hero__hospital {
+  min-height: 150px;
+  border: 2px solid rgb(190 235 240 / 0.55);
+  box-shadow: 0 12px 26px -16px rgb(0 0 0 / 0.8);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.page-hero__hospital figcaption {
+  background: linear-gradient(to top, rgb(4 40 48 / 0.8), transparent);
+}
+
+.page-hero__hospital img {
+  transition: transform 0.5s ease;
+}
+
+.page-hero__hospital:hover {
+  transform: translateY(-2px);
+  border-color: rgb(210 245 248 / 0.9);
+}
+
+.page-hero__hospital:hover img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero__hospital,
+  .page-hero__hospital img {
+    transition: none;
+  }
+}
+
+@media print {
+  .page-hero__hospital {
+    display: none !important;
+  }
+}

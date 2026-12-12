@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useAuth } from "../../assets/context/AuthContext.jsx"
 import api from "../../services/api.js"
 import { Eye, FileText, Trash2, Upload } from "lucide-react"
-import { Alert, Badge, Button, Card, EmptyState, Field, Input, Modal, Select, SkeletonRows, TableWrap, useConfirm } from "../../components/ui"
+import { Alert, Badge, Button, Card, EmptyState, Field, Input, Modal, Select, SkeletonRows, TableWrap, useConfirm, PageHeader } from "../../components/ui"
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
 
 function PatientDocuments() {
@@ -109,13 +109,12 @@ function PatientDocuments() {
 
   return (
     <>{confirmDialog}<div className="space-y-6">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-[22px] font-semibold tracking-tight text-ink-900 sm:text-2xl">{t("Medical records")}</h1>
-          <p className="mt-1 text-sm text-ink-500">{t("Documents you or the hospital have added to your record.")}</p>
-        </div>
-        {!isProxy && <Button icon={Upload} onClick={() => setShowUpload(true)}>{t("Upload document")}</Button>}
-      </header>
+      <PageHeader
+        className="mb-0!"
+        title={t("Medical records")}
+        description={t("Documents you or the hospital have added to your record.")}
+        actions={!isProxy && <Button icon={Upload} onClick={() => setShowUpload(true)}>{t("Upload document")}</Button>}
+      />
 
       {error && <Alert tone="danger" onDismiss={() => setError(null)}>{error}</Alert>}
 

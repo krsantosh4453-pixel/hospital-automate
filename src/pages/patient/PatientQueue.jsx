@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useAuth } from "../../assets/context/AuthContext.jsx"
 import api from "../../services/api.js"
 import { Ticket } from "lucide-react"
-import { Alert, Card, EmptyState, SkeletonRows, StatusBadge } from "../../components/ui"
+import { Alert, Card, EmptyState, SkeletonRows, StatusBadge, PageHeader } from "../../components/ui"
 import { useLanguage } from "../../assets/context/LanguageContext.jsx"
 
 function PatientQueue() {
@@ -50,10 +50,11 @@ function PatientQueue() {
 
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="text-[22px] font-semibold tracking-tight text-ink-900 sm:text-2xl">{t("Queue / token")}</h1>
-        <p className="mt-1 text-sm text-ink-500">{t("Your place in today's consultation queue. This page refreshes every 30 seconds.")}</p>
-      </header>
+      <PageHeader
+        className="mb-0!"
+        title={t("Queue / token")}
+        description={t("Your place in today's consultation queue. This page refreshes every 30 seconds.")}
+      />
 
       {error && <Alert tone="danger">{error}</Alert>}
 

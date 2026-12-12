@@ -42,7 +42,8 @@ describe("Hindi page text (A17)", () => {
 
     expect(host.querySelector("h1").textContent).toBe("रेडियोलॉजी")
     expect(host.textContent).toContain("Some text nobody translated")
-    expect(host.querySelector("button").textContent).toBe("रीफ़्रेश करें")
+    // The first button in a page header is the doctor guide; Refresh follows it.
+    expect(host.querySelector("button:not(.page-doctor__card)").textContent).toBe("रीफ़्रेश करें")
     expect([...host.querySelectorAll("th")].map((th) => th.textContent)).toEqual(["मरीज़", "क्रमांक"])
   })
 
