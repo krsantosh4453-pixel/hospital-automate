@@ -1,7 +1,7 @@
 # E2E Hospital Workflow Test Report
 
 **Date:** 2026-12-11  
-**Last updated:** 2026-12-12 (Session 3 — Blood Bank request → approve → issue flow completed)  
+**Last updated:** 2026-12-12 (Session 4 — Blood Grouping ABO + Rh Typing full 8-step lab workflows; F-08 fixed)  
 **Tester:** Claude Code (automated browser test via Chrome DevTools MCP)  
 **Branch:** `ui/redesign-2026-10-25`  
 **Hospital:** E2E Demo Hospital (id=3), December 2026  
@@ -21,6 +21,9 @@
 | Phase 6: Doctor views lab result | PASS | Dr. Arjun Sharma viewed released CBC in consultation + lab pages |
 | Blood Bank — Receive blood | PASS | O+ Whole Blood 5 units received; inventory updated |
 | Blood Bank — Request → Approve → Issue | PASS | Doctor created request; Blood Bank Staff approved + issued; stock 5→4 |
+| F-08 fix: Blood Bank Staff patient search | PASS | `IsBloodBankStaffReadOnly` added to `PatientViewSet`; `/api/patients/?search=...` returns 200 |
+| Blood Grouping (ABO) — LAB-3 — full 8 steps | PASS | Ordered→Collected→Dispatched→Received→Processing→Result Entered→Verified→Released |
+| Rh Typing — LAB-4 — full 8 steps | PASS | Ordered→Collected→Dispatched→Received→Processing→Result Entered→Verified→Released |
 
 ---
 
@@ -289,7 +292,7 @@ This is standard React controlled-input behavior — not a defect.
 | F-05 | MEDIUM | **Workaround** | Only one E2E lab staff account; self-verification policy enabled for testing |
 | F-06 | LOW | Info | Lab result textarea requires `type_text`, not `fill` (React controlled input) |
 | F-07 | LOW | Open | "Receive blood" button visible to Doctor role; should be Blood Bank Staff only |
-| F-08 | MEDIUM | Open | Blood Bank Staff cannot search patients → cannot create blood requests (RBAC gap) |
+| F-08 | MEDIUM | **Fixed** | Blood Bank Staff cannot search patients → `IsBloodBankStaffReadOnly` added to `PatientViewSet`; commit ef7736b |
 | F-09 | LOW | Info | `BloodTransaction.request` was NOT NULL → fixed (migration 0004); `BloodRequest.patient` still NOT NULL by design |
 | O-01 | — | Correct | Separation of duties: same user cannot enter and verify result (without policy) |
 | O-02 | — | Correct | Doctor role correctly blocked from lab result verification |
@@ -300,16 +303,88 @@ This is standard React controlled-input behavior — not a defect.
 
 | Test | Status | Notes |
 |------|--------|-------|
-| Blood Grouping (ABO) lab order — full 8 steps | Not run | F-04 fixed; test catalog now includes it |
-| Rh Typing lab order — full 8 steps | Not run | F-04 fixed; test catalog now includes it |
+| Blood Grouping (ABO) lab order — full 8 steps | **PASS** | LAB-3 completed 2026-12-12; all 8 stages passed; result: O+ group |
+| Rh Typing lab order — full 8 steps | **PASS** | LAB-4 completed 2026-12-12; all 8 stages passed; result: Rh Positive |
 | Blood Bank request → approve → issue flow | **PASS** | Completed 2026-12-12; Doctor created, Blood Bank Staff approved + issued |
 | Reset `allow_self_verification` to False and retest with 2 accounts | Not run | Needs second lab staff account in seed |
 
 ---
 
+## Blood Grouping (ABO) — LAB-3 — Full 8-Step Workflow
+
+**Date:** 2026-12-12 (Session 4)  
+**Actor:** Suresh Kumar (staff_9100002001), Lab Staff  
+**Patient:** Rahul Sharma (E2E-2026-000001)
+
+| Step | Stage | Action | Result |
+|------|-------|--------|--------|
+| 1 | Ordered | New order created | PASS |
+| 2 | Collected | Collect Sample | PASS |
+| 3 | Dispatched | Dispatch Sample | PASS |
+| 4 | Received | Receive in Lab | PASS |
+| 5 | Processing | Start Processing | PASS |
+| 6 | Result Entered | Enter Result | PASS |
+| 7 | Verified | Verify Result | PASS |
+| 8 | Released | Release Result | PASS |
+
+**Result text entered (step 6):**
+```
+Blood Group: O Positive (O+)
+ABO Typing: Group O
+Forward Grouping: Anti-A: Neg, Anti-B: Neg, Anti-D: Pos
+Reverse Grouping: A cells: Pos, B cells: Pos
+```
+
+**Full 8-step workflow: PASS**
+
+---
+
+## Rh Typing — LAB-4 — Full 8-Step Workflow
+
+**Date:** 2026-12-12 (Session 4)  
+**Actor:** Suresh Kumar (staff_9100002001), Lab Staff  
+**Patient:** Rahul Sharma (E2E-2026-000001)
+
+| Step | Stage | Action | Result |
+|------|-------|--------|--------|
+| 1 | Ordered | New order created | PASS |
+| 2 | Collected | Collect Sample | PASS |
+| 3 | Dispatched | Dispatch Sample | PASS |
+| 4 | Received | Receive in Lab | PASS |
+| 5 | Processing | Start Processing | PASS |
+| 6 | Result Entered | Enter Result | PASS |
+| 7 | Verified | Verify Result | PASS |
+| 8 | Released | Release Result | PASS |
+
+**Result text entered (step 6):**
+```
+Rh Factor: Positive (Rh+)
+Anti-D Test: Reactive
+Result: D Antigen Present
+Conclusion: Patient is Rh Positive
+```
+
+**Full 8-step workflow: PASS**
+
+---
+
+## Finding F-08: Blood Bank Staff Patient Search Permission — FIXED
+
+**Severity:** MEDIUM → FIXED  
+**Status:** Resolved (Session 4, commit ef7736b)
+
+**Root cause:** `PatientViewSet.permission_classes` did not include Blood Bank Staff. When Blood Bank Staff tried to create a blood request, `PatientPicker.jsx` calls `GET /api/patients/?search=...` which returned HTTP 403.
+
+**Fix applied:**
+1. `backend/users/permissions.py` — Added `IsBloodBankStaffReadOnly = read_only(IsBloodBankStaff)` alias (read-only on the patient record)
+2. `backend/patients/views.py` — Added `IsBloodBankStaffReadOnly` to `PatientViewSet.permission_classes`
+
+**Verified:** Blood Bank Staff `GET /api/patients/?search=Rahul` now returns HTTP 200 with patient results.
+
+---
+
 ## Recommended Next Steps
 
-1. **Grant patient search permission to Blood Bank Staff** (F-08) — currently Blood Bank Staff cannot create blood requests because they cannot search patients. Either add patient search to their RBAC permissions, or allow `patient` to be null on `BloodRequest` and add an optional patient-search flow for roles that have access.
-2. **Restrict "Receive blood" to Blood Bank Staff role** (F-07) — currently visible to all roles including Doctor.
-3. **Create second E2E lab staff account** in seed/fixture so the full two-person lab workflow can be tested without the `allow_self_verification` policy workaround.
-4. **Test Blood Grouping + Rh Typing lab orders** now that F-04 is fixed.
+1. **Restrict "Receive blood" to Blood Bank Staff role** (F-07) — currently visible to all roles including Doctor.
+2. **Create second E2E lab staff account** in seed/fixture so the full two-person lab workflow can be tested without the `allow_self_verification` policy workaround.
+3. **End-to-end Blood Bank request created by Blood Bank Staff** — now that F-08 is fixed, Blood Bank Staff can search patients and create requests directly (not requiring a Doctor to do it).
