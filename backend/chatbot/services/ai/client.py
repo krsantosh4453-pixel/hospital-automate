@@ -6,12 +6,15 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Callable, Iterator
+import socket
+from typing import Iterator
+from urllib.parse import urlsplit
 
 import requests
 from django.conf import settings
 
-from chatbot.services.ai.config import ProviderConfig
+from chatbot.services.ai.config import ProviderConfig, is_listed_host, is_private_address
+from chatbot.services.ai.connection import Cancellation, ReportingAdapter
 
 logger = logging.getLogger(__name__)
 
@@ -31,8 +34,18 @@ class ProviderClient:
     def __init__(self, config: ProviderConfig):
         self.config = config
 
-    def _session(self) -> requests.Session:
+    def _on_connect(self, connected: socket.socket, cancelled: Cancellation) -> None:
+        """Nothing is sent before this: a local name that leads outside the network is refused here."""
+        host = urlsplit(self.config.base_url).hostname or ""
+        if self.config.is_local and not is_listed_host(host) and not is_private_address(connected.getpeername()[0]):
+            raise ProviderError("the local address leads outside the network")
+        cancelled.attach(connected)
+
+    def _session(self, cancelled: Cancellation) -> requests.Session:
         session = requests.Session()
+        adapter = ReportingAdapter(lambda connected: self._on_connect(connected, cancelled))
+        session.mount("http://", adapter)
+        session.mount("https://", adapter)
         if self.config.is_local:
             # An HTTP(S)_PROXY variable must not carry local traffic out of the network.
             session.trust_env = False
@@ -43,16 +56,19 @@ class ProviderClient:
     def is_healthy(self) -> bool:
         """Whether the server answers. Sends no prompt and no patient data."""
         try:
-            with self._session() as session:
+            with self._session(Cancellation()) as session:
                 response = session.get(
                     f"{self.config.base_url}/models", timeout=HEALTH_TIMEOUT_SECONDS, allow_redirects=False
                 )
-        except requests.RequestException:
+        except (requests.RequestException, ProviderError):
             return False
         return response.status_code == 200
 
-    def stream(self, messages: list[dict], cancelled: Callable[[], bool]) -> Iterator[str]:
-        """Text as the model writes it. Raises ProviderError when the answer does not arrive whole."""
+    def stream(self, messages: list[dict], cancelled: Cancellation) -> Iterator[str]:
+        """
+        Text as the model writes it. Raises ProviderError when the answer does
+        not arrive whole, and simply ends when it was cancelled.
+        """
         payload = {
             "model": self.config.model,
             "messages": messages,
@@ -62,7 +78,7 @@ class ProviderClient:
         }
         timeout = (settings.CHATBOT_AI_CONNECT_TIMEOUT_SECONDS, settings.CHATBOT_AI_READ_TIMEOUT_SECONDS)
         try:
-            with self._session() as session, session.post(
+            with self._session(cancelled) as session, session.post(
                 f"{self.config.base_url}/chat/completions",
                 # A redirect could lead from the local server to an outside host.
                 json=payload, stream=True, timeout=timeout, allow_redirects=False,
@@ -72,12 +88,14 @@ class ProviderClient:
                         f"HTTP {response.status_code}", retryable=response.status_code in _RETRYABLE_STATUSES
                     )
                 yield from self._read(response, cancelled)
-        except requests.RequestException as exc:
+        except (requests.RequestException, OSError, ValueError) as exc:
+            if cancelled():
+                return
             # The exception text can hold the URL; its type says enough.
             raise ProviderError(type(exc).__name__, retryable=True) from None
 
     @staticmethod
-    def _read(response: requests.Response, cancelled: Callable[[], bool]) -> Iterator[str]:
+    def _read(response: requests.Response, cancelled: Cancellation) -> Iterator[str]:
         finished = False
         # chunk_size=1: hand over each line as it arrives instead of filling a buffer first.
         for line in response.iter_lines(chunk_size=1):
@@ -97,5 +115,5 @@ class ProviderClient:
             if content:
                 yield content
             finished = finished or bool(choice.get("finish_reason"))
-        if not finished:
+        if not finished and not cancelled():
             raise ProviderError("stream ended early", retryable=True)

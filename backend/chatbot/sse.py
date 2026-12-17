@@ -46,7 +46,9 @@ class _Frames:
             return encode(_FAILED)
 
     def close(self) -> None:
-        self._events.close()
+        close = getattr(self._events, "close", None)
+        if close is not None:
+            close()
 
 
 def event_stream_response(events: Iterator[Event]) -> StreamingHttpResponse:

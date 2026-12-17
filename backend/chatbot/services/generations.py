@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import timedelta
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 from rest_framework import status
@@ -17,6 +18,7 @@ from rest_framework.exceptions import APIException, Throttled
 
 from chatbot.models import ChatConversation, ChatGeneration, ChatMessage
 from chatbot.services.access import ChatActor
+from chatbot.services.conversation_service import openable
 
 Status = ChatGeneration.Status
 TITLE_LENGTH = 60
@@ -49,26 +51,19 @@ def release_stale(**filters) -> None:
     )
 
 
-def ai_slots_free() -> bool:
-    """AI answers occupy a web thread each; the rest of the API must keep some."""
-    running = ChatGeneration.objects.filter(
-        status=Status.RUNNING, uses_ai=True, started_at__gte=_stale_before()
-    ).count()
-    return running < settings.CHATBOT_MAX_ACTIVE_AI_REPLIES
-
-
 def conversation_for(actor: ChatActor, conversation_id) -> ChatConversation:
     """
     The caller's own conversation in this hospital, else a new one. An id of
-    another person, another hospital or a deleted chat is simply not found.
+    another person, another hospital, an earlier role or a deleted chat is
+    simply not found.
     """
     if conversation_id is not None:
-        own = ChatConversation.objects.filter(
-            pk=conversation_id, user=actor.user, hospital_id=actor.hospital_id, is_active=True
-        ).first()
+        own = openable(actor).filter(pk=conversation_id).first()
         if own is not None:
             return own
-    return ChatConversation.objects.create(user=actor.user, hospital_id=actor.hospital_id)
+    return ChatConversation.objects.create(
+        user=actor.user, hospital_id=actor.hospital_id, opened_as=actor.opened_as
+    )
 
 
 def _earlier(actor: ChatActor, client_request_id) -> ChatGeneration | None:
@@ -80,10 +75,16 @@ def _earlier(actor: ChatActor, client_request_id) -> ChatGeneration | None:
     )
 
 
+def _refuse_when_busy(actor: ChatActor) -> None:
+    if ChatGeneration.objects.filter(user=actor.user, status=Status.RUNNING).count() >= MAX_RUNNING_PER_USER:
+        raise Throttled(detail="Please wait for your earlier questions to be answered.")
+
+
 def _resume(generation: ChatGeneration, actor: ChatActor, message: str) -> Begun:
     """A repeated client_request_id: replay a finished answer, or answer an interrupted question again."""
     conversation = generation.conversation
-    if conversation.hospital_id != actor.hospital_id or not conversation.is_active:
+    in_reach = conversation.hospital_id == actor.hospital_id and conversation.is_active
+    if not in_reach or not actor.may_open(conversation.opened_as):
         raise RequestConflict("This request id belongs to another conversation.")
     if generation.user_message.content != message:
         raise RequestConflict("This request id was already used for a different question.")
@@ -91,9 +92,10 @@ def _resume(generation: ChatGeneration, actor: ChatActor, message: str) -> Begun
         return Begun(generation, is_replay=True)
     if generation.status == Status.RUNNING:
         raise RequestConflict()
+    _refuse_when_busy(actor)
     partial = generation.assistant_message
     restarted = ChatGeneration.objects.filter(pk=generation.pk, status=Status.INTERRUPTED).update(
-        status=Status.RUNNING, stop_requested=False, uses_ai=False, assistant_message=None,
+        status=Status.RUNNING, stop_requested=False, assistant_message=None,
         started_at=timezone.now(), finished_at=None,
     )
     if not restarted:
@@ -109,11 +111,13 @@ def begin(actor: ChatActor, message: str, intent: str, conversation_id=None, cli
     release_stale(user=actor.user)
     try:
         with transaction.atomic():
+            # One question of a user at a time passes here, so that the count below is true.
+            # no_key: rows that point to the user can still be written meanwhile.
+            get_user_model().objects.select_for_update(no_key=True).get(pk=actor.user.pk)
             earlier = _earlier(actor, client_request_id)
             if earlier is not None:
                 return _resume(earlier, actor, message)
-            if ChatGeneration.objects.filter(user=actor.user, status=Status.RUNNING).count() >= MAX_RUNNING_PER_USER:
-                raise Throttled(detail="Please wait for your earlier questions to be answered.")
+            _refuse_when_busy(actor)
             conversation = conversation_for(actor, conversation_id)
             user_message = ChatMessage.objects.create(
                 conversation=conversation, role=ChatMessage.Role.USER, content=message, intent=intent

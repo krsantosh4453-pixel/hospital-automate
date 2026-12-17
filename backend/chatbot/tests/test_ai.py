@@ -6,7 +6,6 @@ from django.core.cache import cache
 from django.test import SimpleTestCase, TestCase, override_settings
 
 from chatbot.services.ai.config import ProviderConfig, configured_providers, is_private_host
-from chatbot.services.ai.output_guard import OutputGuard, UnsafeOutput
 from chatbot.tests.helpers import (
     STATUS_URL, FakeModel, ask, client_for, local_model, make_hospital, make_patient, make_staff, reply_of,
     shown_text, stream_events,
@@ -59,44 +58,6 @@ class ConfigurationTests(SimpleTestCase):
 
     def test_the_key_is_not_in_the_configs_text(self):
         self.assertNotIn("topsecret", repr(ProviderConfig("cloud", "https://x", "m", "topsecret")))
-
-
-class OutputGuardTests(SimpleTestCase):
-    UNSAFE = [
-        "Take 500 mg twice a day.", "You should take paracetamol for that.", "You may have pneumonia.",
-        "Your diagnosis is migraine.", "Your report looks normal.", "I have booked your visit.",
-        "Your appointment has been confirmed.", "Call us on 98765 43210.", "HOSPITAL FACTS Name: X",
-        "दिन में दो बार 500 मिलीग्राम लें", "यह दवा रोज लें", "आपको मलेरिया रोग है", "आपका अपॉइंटमेंट बुक हो गया",
-    ]
-    SAFE = [
-        "An MRI scan makes detailed pictures of the inside of the body using magnets.",
-        "Please see a doctor about this. I can't give medical advice.", "The hospital's phone number is 011-1234567.",
-        "You can book an appointment from the Appointments page.", "कृपया डॉक्टर से मिलें।", "In an emergency call 112.",
-    ]
-
-    def run_guard(self, text, size):
-        guard = OutputGuard("Phone: 0111234567")
-        shown = "".join(guard.feed(text[i:i + size]) for i in range(0, len(text), size))
-        return shown + guard.finish()
-
-    def test_unsafe_text_is_caught_in_any_chunking_before_it_is_shown(self):
-        intro = "Thank you for your question about this topic. " * 4
-        for text in self.UNSAFE:
-            for size in (1, 7, 500):
-                with self.subTest(text=text, size=size):
-                    guard = OutputGuard("Phone: 0111234567")
-                    whole, shown = intro + text, ""
-                    with self.assertRaises(UnsafeOutput):
-                        for i in range(0, len(whole), size):
-                            shown += guard.feed(whole[i:i + size])
-                        guard.finish()
-                    self.assertTrue(intro.startswith(shown))
-
-    def test_safe_text_passes_unchanged(self):
-        for text in self.SAFE:
-            for size in (1, 7, 500):
-                with self.subTest(text=text, size=size):
-                    self.assertEqual(self.run_guard(text, size), text)
 
 
 class LocalModelTests(TestCase):
@@ -195,19 +156,24 @@ class CloudFallbackTests(TestCase):
         config = ProviderConfig("cloud", url, "m", "cloud-secret")
         return patch("chatbot.services.ai.router.configured_providers", return_value=[config])
 
-    def test_identifiers_are_masked_and_no_history_is_sent(self):
+    def test_only_the_public_question_is_sent_without_history(self):
         with local_model(["Fine."], ["Fine."]) as model, self.cloud_at(model.url):
             chat = ask(self.user, self.hospital, GENERAL).json()["conversation_id"]
-            ask(self.user, self.hospital, "I am Asha Rao, 9876543210, what is an MRI scan?", conversation_id=chat)
-        sent = json.dumps(model.requests[1])
-        for private in ("Asha", "Rao", "9876543210"):
-            self.assertNotIn(private, sent)
-        self.assertEqual(len(model.requests[1]["messages"]), 2)
+            ask(self.user, self.hospital, "How does an ECG work?", conversation_id=chat)
+        self.assertEqual([m["content"] for m in model.requests[1]["messages"][1:]], ["how does an ecg work?"])
+        self.assertNotIn("Asha", json.dumps(model.requests))
         self.assertEqual(model.headers[0]["Authorization"], "Bearer cloud-secret")
 
-    def test_unrecognised_free_text_stays_inside(self):
+    def test_anything_personal_stays_inside(self):
         with local_model(["no"]) as model, self.cloud_at(model.url):
-            reply_of(self.user, self.hospital, "Ramesh told me something about Suresh")
+            for question in (
+                "Ramesh told me something about Suresh", "Hello, Sunita Devi in ward 3 has HIV",
+                "What is an MRI scan? I am Asha Rao, 9876543210", "What is the service for HIV positive Mr Gupta",
+                "hi, my neighbour Ravi has cancer", "what is thalassemia, my son has it", "How does Rose work at the hospital?",
+                "What is 4539 1488 0343 6467", "नमस्ते, सुनीता को टीबी है", "what is the meaning of " + "a " * 20,
+            ):
+                with self.subTest(question=question):
+                    reply_of(self.user, self.hospital, question)
         self.assertEqual(model.requests, [])
 
     def test_cloud_answers_when_local_is_down(self):

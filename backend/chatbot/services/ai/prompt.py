@@ -1,16 +1,17 @@
 """
 What a model is told. It never receives records: those questions are answered
-by Django (data_replies.py). It gets public hospital facts, the question, and,
-for the local model only, the earlier general turns of the conversation.
+by Django (data_replies.py). The local model gets public hospital facts, the
+question and the earlier general turns of the conversation. A cloud model gets
+the public facts and only questions made of public words (public_question.py).
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from ai_scribe.services.llm import redact_identifiers
 from chatbot.services.access import ChatActor
 from chatbot.services.ai.config import ProviderConfig
-from chatbot.services.data_service import get_hospital_info, uhid_at
+from chatbot.services.ai.public_question import public_form
+from chatbot.services.data_service import get_hospital_info
 from chatbot.services.intent_service import Intent
 from chatbot.services.reply_texts import HINDI
 
@@ -49,19 +50,20 @@ class Prompt:
     question: str
     intent: str
     history: list[dict] = field(default_factory=list)
-    # Identifiers of the caller, masked before anything leaves the network.
-    names: list[str] = field(default_factory=list)
-    identifiers: list[str] = field(default_factory=list)
 
     def allowed_for(self, provider: ProviderConfig) -> bool:
-        return provider.is_local or self.intent in _CLOUD_INTENTS
+        if provider.is_local:
+            return True
+        return self.intent in _CLOUD_INTENTS and public_form(self.question) is not None
 
     def messages_for(self, provider: ProviderConfig) -> list[dict]:
         system = {"role": "system", "content": self.system}
         if provider.is_local:
             return [system, *self.history, {"role": "user", "content": self.question}]
-        # Cloud: no earlier messages, and the question with identifiers masked.
-        question = redact_identifiers(self.question, self.identifiers, names=self.names)
+        question = public_form(self.question)
+        if question is None:
+            # allowed_for() is checked first; this keeps a future caller from skipping it.
+            raise ValueError("this question may not leave the hospital's network")
         return [system, {"role": "user", "content": question}]
 
 
@@ -76,9 +78,4 @@ def build_prompt(actor: ChatActor, question: str, intent: str, language: str, hi
         audience="a staff member" if actor.is_staff else "a patient",
         language_rule=_HINDI_RULE if language == HINDI else _MIRROR_RULE,
     )
-    names, identifiers = [actor.user.get_full_name()], [actor.user.email, actor.user.username]
-    if actor.patient is not None:
-        patient = actor.patient
-        names.append(patient.name)
-        identifiers += [patient.phone, patient.address, uhid_at(patient, actor.hospital_id)]
-    return Prompt(system, question, intent, history, names, identifiers)
+    return Prompt(system, question, intent, history)

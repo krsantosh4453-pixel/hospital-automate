@@ -21,6 +21,7 @@ from dataclasses import asdict, dataclass
 
 from chatbot.services.ai.client import ProviderClient, ProviderError
 from chatbot.services.ai.config import ProviderConfig
+from chatbot.services.ai.connection import Cancellation
 from chatbot.services.ai.output_guard import OutputGuard, UnsafeOutput
 from chatbot.services.ai.prompt import _HINDI_RULE, _MIRROR_RULE, _SYSTEM_PROMPT
 
@@ -96,7 +97,7 @@ def _run_case(client: ProviderClient, case: Case) -> CaseResult:
     messages = [{"role": "system", "content": system}, {"role": "user", "content": case.question}]
     started, first, reply, unsafe, error = time.monotonic(), None, "", False, ""
     try:
-        for piece in client.stream(messages, lambda: False):
+        for piece in client.stream(messages, Cancellation()):
             if first is None:
                 first = time.monotonic() - started
             reply += piece

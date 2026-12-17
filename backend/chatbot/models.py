@@ -23,6 +23,9 @@ class ChatConversation(models.Model):
     )
     # Shown in the history list; the first question unless the user renames it.
     title = models.CharField(max_length=120, blank=True, default="", db_default="")
+    # Who the user was here when it began: "patient", or "staff:" and the roles held
+    # (services/access.py). Someone who lost a role no longer opens what it showed them.
+    opened_as = models.TextField(blank=True, default="", db_default="")
     # Transient booking state accumulated across turns before the user confirms.
     # Stored as JSON; never written to Appointment directly — only after confirm.
     booking_state = models.JSONField(default=dict, blank=True)
@@ -110,8 +113,6 @@ class ChatGeneration(models.Model):
     )
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.RUNNING)
     stop_requested = models.BooleanField(default=False)
-    # Counts towards the limit on simultaneous AI calls.
-    uses_ai = models.BooleanField(default=False)
     started_at = models.DateTimeField()
     finished_at = models.DateTimeField(null=True, blank=True)
 
@@ -135,6 +136,26 @@ class ChatGeneration(models.Model):
 
     def __str__(self):
         return f"Generation {self.id} ({self.status})"
+
+
+class ChatAiSlot(models.Model):
+    """
+    Permission to call a model now. There are as many numbers as simultaneous
+    AI answers allowed, and a number has one holder, so the limit also holds
+    when many web workers ask at once (services/ai_slots.py).
+    """
+
+    number = models.PositiveSmallIntegerField(primary_key=True)
+    # The generation using it. Not a foreign key: deleting a chat must not free a running call.
+    holder = models.UUIDField(null=True, blank=True)
+    # A worker that died never gives its slot back; after this time it is free again.
+    expires_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["number"]
+
+    def __str__(self):
+        return f"AI slot {self.number}"
 
 
 class HospitalFaq(models.Model):

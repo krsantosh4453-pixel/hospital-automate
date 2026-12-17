@@ -147,7 +147,7 @@ class TestConversationHistory(TestCase):
 
     def test_delete_conversation(self):
         from chatbot.models import ChatConversation
-        conv = ChatConversation.objects.create(user=self.user, hospital=self.hospital)
+        conv = ChatConversation.objects.create(user=self.user, hospital=self.hospital, opened_as="staff:Admin")
         resp = self.client.delete(_conv_detail_url(str(conv.id)))
         self.assertEqual(resp.status_code, 204)
         conv.refresh_from_db()

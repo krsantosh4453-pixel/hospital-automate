@@ -32,6 +32,25 @@ class ChatActor:
     def is_staff(self) -> bool:
         return self.kind == STAFF
 
+    @property
+    def opened_as(self) -> str:
+        """What a conversation begun by this caller remembers about them."""
+        return f"{STAFF}:{','.join(sorted(self.roles))}" if self.is_staff else PATIENT
+
+    def may_open(self, opened_as: str) -> bool:
+        """
+        Whether a conversation begun as ``opened_as`` may still be read: a
+        patient's by that patient, a staff member's while they hold at least
+        the roles they had then.
+        """
+        if not opened_as:
+            # From before this was recorded. Only someone who was never staff surely asked as a patient.
+            return not self.is_staff and not hasattr(self.user, "staff_profile")
+        kind, _, roles = opened_as.partition(":")
+        if kind != self.kind:
+            return False
+        return not self.is_staff or set(filter(None, roles.split(","))) <= set(self.roles)
+
     def may(self, permission: str) -> bool:
         """Whether a staff member holds e.g. ``"Laboratory.View"`` here (users/role_permissions.py)."""
         return self.is_staff and permission in permissions_for(self.user, self.hospital_id)
@@ -70,14 +89,15 @@ def resolve_actor(user, hospital_id: int) -> ChatActor | None:
     return ChatActor(user, hospital_id, PATIENT, patient=get_linked_patient(user))
 
 
-def still_allowed(user_id: int, hospital_id: int, session_id=None) -> bool:
+def still_allowed(user_id: int, hospital_id: int, session_id=None, opened_as: str | None = None) -> bool:
     """
     Re-check a caller while a reply is being streamed: the account, the device
-    session and the hospital membership, all read again from the database.
+    session, the hospital membership and the role, all read again from the database.
     """
     from users.tokens import is_session_revoked
 
     user = get_user_model().objects.filter(pk=user_id, is_active=True).first()
     if user is None or (session_id is not None and is_session_revoked(session_id)):
         return False
-    return resolve_actor(user, hospital_id) is not None
+    actor = resolve_actor(user, hospital_id)
+    return actor is not None and (opened_as is None or actor.may_open(opened_as))

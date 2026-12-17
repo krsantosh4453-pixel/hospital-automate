@@ -518,8 +518,8 @@ CHATBOT_LOCAL_API_KEY = os.environ.get('CHATBOT_LOCAL_API_KEY', '')
 CHATBOT_LOCAL_ALLOWED_HOSTS = [
     host.strip() for host in os.environ.get('CHATBOT_LOCAL_ALLOWED_HOSTS', '').split(',') if host.strip()
 ]
-# Optional second choice, off unless switched on. Gets general questions only,
-# with the caller's identifiers masked; never records or earlier messages.
+# Optional second choice, off unless switched on. Gets only questions made entirely
+# of public words ("what is an MRI scan"); never free text, records or earlier messages.
 CHATBOT_CLOUD_ENABLED = os.environ.get('CHATBOT_CLOUD_ENABLED', 'False').lower() == 'true'
 CHATBOT_CLOUD_BASE_URL = os.environ.get('CHATBOT_CLOUD_BASE_URL', '')
 CHATBOT_CLOUD_MODEL = os.environ.get('CHATBOT_CLOUD_MODEL', '')

@@ -8,19 +8,30 @@ from django.http import Http404
 from django.utils import timezone
 
 from chatbot.models import ChatConversation, ChatGeneration, ChatMessage
-from chatbot.services.access import accessible_hospital_ids
+from chatbot.services.access import ChatActor, accessible_hospital_ids, resolve_actor
+
+
+def openable(actor: ChatActor) -> QuerySet:
+    """This caller's conversations in the hospital they act in, begun with access they still have."""
+    own = ChatConversation.objects.filter(user=actor.user, hospital_id=actor.hospital_id, is_active=True)
+    # A handful of different values at most: one for each set of roles the user has had here.
+    begun_as = own.order_by().values_list("opened_as", flat=True).distinct()
+    return own.filter(opened_as__in=[value for value in begun_as if actor.may_open(value)])
 
 
 def own_conversations(user, hospital_id: int | None) -> QuerySet:
     """
-    Conversations this user may open now. Membership is checked on every call:
-    chats of a hospital the user has left are hidden, and a request acting in
-    one hospital never sees another's.
+    Conversations this user may open now. Membership and role are checked on
+    every call: chats of a hospital the user has left, or begun in a role they
+    no longer hold, are hidden, and a request acting in one hospital never
+    sees another's.
     """
-    hospital_ids = accessible_hospital_ids(user)
-    if hospital_id is not None:
-        hospital_ids &= {hospital_id}
-    return ChatConversation.objects.filter(user=user, is_active=True, hospital_id__in=hospital_ids)
+    hospital_ids = accessible_hospital_ids(user) if hospital_id is None else {hospital_id}
+    actors = [actor for actor in (resolve_actor(user, pk) for pk in hospital_ids) if actor is not None]
+    found = ChatConversation.objects.none()
+    for actor in actors:
+        found = found | openable(actor)
+    return found
 
 
 def with_summary(conversations: QuerySet) -> QuerySet:

@@ -110,7 +110,7 @@ class ConversationIsolationTests(TestCase):
         self.owner = make_staff(self.a)
         StaffHospitalMembership.objects.create(
             staff=self.owner.staff_profile, hospital=self.b, role="Admin", is_active=True)
-        self.chat = ChatConversation.objects.create(user=self.owner, hospital=self.a, title="Private")
+        self.chat = ChatConversation.objects.create(user=self.owner, hospital=self.a, title="Private", opened_as="staff:Admin")
         message = ChatMessage.objects.create(conversation=self.chat, role="user", content="private words")
         from django.utils import timezone
         self.generation = ChatGeneration.objects.create(

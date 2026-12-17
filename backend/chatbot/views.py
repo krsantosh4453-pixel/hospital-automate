@@ -12,11 +12,15 @@ GET    conversations/{id}/         messages
 PATCH  conversations/{id}/         rename
 DELETE conversations/{id}/         delete
 """
+import logging
 from functools import partial
+from typing import Iterator
 
 from django.conf import settings
 from rest_framework import status
-from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
+from rest_framework.exceptions import (
+    APIException, AuthenticationFailed, NotAuthenticated, PermissionDenied, ValidationError,
+)
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
@@ -24,6 +28,7 @@ from rest_framework.views import APIView
 
 from chatbot.models import ChatConversation, ChatGeneration, HospitalFaq
 from chatbot.serializers import (
+    MAX_MESSAGE_LENGTH,
     ChatMessageSerializer,
     ChatRequestSerializer,
     ConversationListQuerySerializer,
@@ -37,11 +42,13 @@ from chatbot.services import generations
 from chatbot.services.access import ChatActor, resolve_actor, still_allowed
 from chatbot.services.ai.router import ai_is_available
 from chatbot.services.reply_texts import ENGLISH, LANGUAGES, text
-from chatbot.services.turn_service import Question, start_turn
+from chatbot.services.turn_service import Event, Question, emergency_events, start_turn
 from chatbot.sse import event_stream_response
 from users.permissions import IsAdmin, IsHospitalManager, get_request_hospital_id
 from users.viewsets import HospitalScopedViewSet
 from users.tokens import SESSION_CLAIM
+
+logger = logging.getLogger(__name__)
 
 
 class ChatbotDisabled(APIException):
@@ -73,6 +80,37 @@ class ChatbotView(APIView):
 class _AskView(ChatbotView):
     throttle_scope = "chatbot"
 
+    def respond(self, events: Iterator[Event]):
+        raise NotImplementedError
+
+    def handle_exception(self, exc):
+        """
+        Someone describing an emergency gets the emergency numbers whatever
+        stopped their question: no hospital selected, no access, a rate limit,
+        a failing database. Only signing in is still required.
+        """
+        if not isinstance(exc, (NotAuthenticated, AuthenticationFailed)):
+            events = self._emergency_help()
+            if events is not None:
+                if not isinstance(exc, APIException):
+                    logger.error("chatbot: emergency reply sent after an internal failure", exc_info=exc)
+                self.headers = self.default_response_headers
+                return self.respond(events)
+        return super().handle_exception(exc)
+
+    def _emergency_help(self) -> Iterator[Event] | None:
+        try:
+            data = self.request.data
+        except APIException:
+            return None
+        message = data.get("message") if hasattr(data, "get") else None
+        if not isinstance(message, str):
+            return None
+        language = data.get("language")
+        if len(message) > 2 * MAX_MESSAGE_LENGTH:
+            message = f"{message[:MAX_MESSAGE_LENGTH]} {message[-MAX_MESSAGE_LENGTH:]}"
+        return emergency_events(message, language if language in LANGUAGES else ENGLISH)
+
     def question(self, request, time_limit: float) -> Question:
         serializer = ChatRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -86,7 +124,8 @@ class _AskView(ChatbotView):
             actor=actor, message=data["message"], language=data["language"],
             conversation_id=data["conversation_id"], client_request_id=data["client_request_id"],
             meta=request.META, time_limit=time_limit,
-            still_allowed=partial(still_allowed, request.user.pk, actor.hospital_id, token.get(SESSION_CLAIM)),
+            still_allowed=partial(still_allowed, request.user.pk, actor.hospital_id, token.get(SESSION_CLAIM),
+                                  actor.opened_as),
         )
 
 
@@ -94,8 +133,11 @@ class ChatView(_AskView):
     """The whole reply in one JSON answer, for clients that do not stream."""
 
     def post(self, request):
+        return self.respond(start_turn(self.question(request, settings.CHATBOT_BLOCKING_TIMEOUT_SECONDS)))
+
+    def respond(self, events: Iterator[Event]):
         started, done = {}, {}
-        for event in start_turn(self.question(request, settings.CHATBOT_BLOCKING_TIMEOUT_SECONDS)):
+        for event in events:
             if event.kind == "start":
                 started = event.data
             elif event.kind == "done":
@@ -113,8 +155,10 @@ class ChatStreamView(_AskView):
         return JSONRenderer(), JSONRenderer.media_type
 
     def post(self, request):
-        question = self.question(request, settings.CHATBOT_AI_TOTAL_TIMEOUT_SECONDS)
-        return event_stream_response(start_turn(question))
+        return self.respond(start_turn(self.question(request, settings.CHATBOT_AI_TOTAL_TIMEOUT_SECONDS)))
+
+    def respond(self, events: Iterator[Event]):
+        return event_stream_response(events)
 
 
 class GenerationView(ChatbotView):
@@ -158,7 +202,8 @@ class ConversationListView(ChatbotView):
         serializer = ConversationTitleSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         conversation = ChatConversation.objects.create(
-            user=request.user, hospital_id=actor.hospital_id, title=serializer.validated_data.get("title", "")
+            user=request.user, hospital_id=actor.hospital_id, opened_as=actor.opened_as,
+            title=serializer.validated_data.get("title", ""),
         )
         return Response(_summary(conversation), status=status.HTTP_201_CREATED)
 

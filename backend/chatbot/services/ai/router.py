@@ -8,13 +8,14 @@ from __future__ import annotations
 import logging
 import time
 from dataclasses import dataclass
-from typing import Callable, Iterator
+from typing import Iterator
 
 from django.conf import settings
 from django.core.cache import cache
 
 from chatbot.services.ai.client import ProviderClient, ProviderError
 from chatbot.services.ai.config import ProviderConfig, configured_providers
+from chatbot.services.ai.connection import Cancellation
 from chatbot.services.ai.prompt import Prompt
 
 logger = logging.getLogger(__name__)
@@ -60,7 +61,7 @@ def ai_is_available() -> bool:
     return False
 
 
-def stream_answer(prompt: Prompt, cancelled: Callable[[], bool]) -> Iterator[Chunk]:
+def stream_answer(prompt: Prompt, cancelled: Cancellation) -> Iterator[Chunk]:
     """
     The first provider that starts answering keeps the answer. A failure
     before its first word is retried, then passed to the next provider; a
@@ -80,6 +81,8 @@ def stream_answer(prompt: Prompt, cancelled: Callable[[], bool]) -> Iterator[Chu
                     return
                 raise ProviderError("empty answer")
             except ProviderError as exc:
+                if cancelled():
+                    return
                 logger.warning("chatbot: %s provider failed (%s), attempt %d", config.name, exc, attempt + 1)
                 if started:
                     raise

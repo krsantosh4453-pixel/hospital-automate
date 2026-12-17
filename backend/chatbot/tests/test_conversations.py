@@ -18,7 +18,7 @@ class ConversationTests(TestCase):
         self.headers = {"X-Hospital-ID": str(self.hospital.pk)}
 
     def chat(self, title="", *contents):
-        conversation = ChatConversation.objects.create(user=self.user, hospital=self.hospital, title=title)
+        conversation = ChatConversation.objects.create(user=self.user, hospital=self.hospital, title=title, opened_as="staff:Admin")
         for content in contents:
             ChatMessage.objects.create(conversation=conversation, role="user", content=content)
         return conversation

@@ -127,6 +127,10 @@ TEXTS: dict[str, dict[str, str]] = {
         "departments": "Departments: {departments}",
         "no_information": "I don't have information on that. Please ask the front desk.",
         "no_information_phone": "I don't have information on that. Please ask the front desk on {phone}.",
+        "urgent_help": (
+            "If this is urgent: call 112 or an ambulance (108). "
+            "If you are thinking of harming yourself, call Tele-MANAS on 14416, free, day and night."
+        ),
         "greeting": "Hello! Welcome to {hospital}.",
     },
     HINDI: {
@@ -235,6 +239,10 @@ TEXTS: dict[str, dict[str, str]] = {
         "departments": "विभाग: {departments}",
         "no_information": "मेरे पास इसकी जानकारी नहीं है। कृपया रिसेप्शन से पूछें।",
         "no_information_phone": "मेरे पास इसकी जानकारी नहीं है। कृपया रिसेप्शन से {phone} पर पूछें।",
+        "urgent_help": (
+            "अगर यह आपात स्थिति है: 112 या एम्बुलेंस (108) पर कॉल करें। "
+            "अगर खुद को नुकसान पहुँचाने के विचार आ रहे हैं, तो टेली-मानस 14416 पर कॉल करें, यह मुफ़्त है और दिन-रात खुला है।"
+        ),
         "greeting": "नमस्ते! {hospital} में आपका स्वागत है।",
     },
 }

@@ -137,17 +137,18 @@ def check_llm() -> CheckResult:
 
 def check_chatbot_llm() -> CheckResult:
     """The assistant's own AI (CHATBOT_*), local model first."""
+    from chatbot.services.ai.client import ProviderClient
     from chatbot.services.ai.config import configured_providers
 
     providers = configured_providers()
     if not providers:
         return CheckResult("chatbot_llm", BLOCKED, "CHATBOT_AI_ENABLED is off, or no CHATBOT_LOCAL_* / CHATBOT_CLOUD_* "
                                                    "provider is usable; replies come from hospital data")
-    results = [_check_openai_compatible("chatbot_llm", p.base_url, p.api_key, p.model) for p in providers]
-    failed = [result.detail for result in results if result.status != PASS]
-    if failed:
-        return CheckResult("chatbot_llm", FAIL, "; ".join(failed))
-    return CheckResult("chatbot_llm", PASS, "; ".join(result.detail for result in results))
+    # The chat's own client: no redirects, no proxy for the local model, no address in the output.
+    silent = [provider.name for provider in providers if not ProviderClient(provider).is_healthy()]
+    if silent:
+        return CheckResult("chatbot_llm", FAIL, f"no valid answer from: {', '.join(silent)}")
+    return CheckResult("chatbot_llm", PASS, f"answering: {', '.join(provider.name for provider in providers)}")
 
 
 def google_auth_error(redirect_url: str) -> str:
