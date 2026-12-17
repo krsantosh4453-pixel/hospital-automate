@@ -17,8 +17,22 @@ const FRONTEND_PORT = 5185
 // final-validation.spec.js derives its accounts' passwords from it.
 process.env.FINAL_RUN_ID = process.env.FINAL_RUN_ID || `FV${Date.now().toString(36).toUpperCase()}`
 
+// CI runs the suite as two jobs side by side, each with its own backend and
+// database: E2E_GROUP=final runs final-validation.spec.js (about half the
+// time), E2E_GROUP=workflows runs every other spec. Unset runs everything.
+// The two groups are exact complements, so no spec can fall out of CI.
+const FINAL_SPEC = "final-validation.spec.js"
+const GROUPS = {
+  all: {},
+  final: { testMatch: FINAL_SPEC },
+  workflows: { testIgnore: FINAL_SPEC },
+}
+const GROUP = process.env.E2E_GROUP || "all"
+if (!Object.hasOwn(GROUPS, GROUP)) throw new Error(`E2E_GROUP must be one of: ${Object.keys(GROUPS).join(", ")}`)
+
 export default defineConfig({
   testDir: "e2e",
+  ...GROUPS[GROUP],
   fullyParallel: false,
   workers: 1,
   retries: process.env.CI ? 1 : 0,
